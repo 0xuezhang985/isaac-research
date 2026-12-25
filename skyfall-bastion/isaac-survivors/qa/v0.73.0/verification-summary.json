@@ -1,0 +1,88 @@
+{
+ "version": "0.73.0",
+ "verifiedAt": "2026-10-18T23:57:50.555Z",
+ "scope": "The first enemy-side behaviour split in many rounds: Trite, Hopper and Leaper ship BigJumpUp/BigJumpDown, so they now run a three-phase BigJump (windup, air, land) instead of the shared short hop. Their leap interpolates to a bounded target so it cannot overshoot the player.",
+ "ruleFiles": 106,
+ "ruleTests": 42749,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-073.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/enemies-030.test.mjs": "clot keeps the legacy hop; leaper moved to BigJump",
+  "test/enemies-036.test.mjs": "trite asserted through the BigJump phase instead of state==='jump'"
+ },
+ "system": {
+  "set": "BIG_JUMPERS = trite, hopper, leaper",
+  "phases": {
+   "windup": 0.28,
+   "air": 0.3,
+   "land": 0.22
+  },
+  "reach": 96,
+  "rest": 1.4,
+  "render": "BigJumpUp / Hop / BigJumpDown"
+ },
+ "evidence": "qa/v0.73.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "animation sets: BigJumpUp/BigJumpDown exist on these three actors",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9168104,
+  "sha256": "74f3fdb67d6c19dd6c44fbd44485ed541a4b3b4a7b2e9609f2903061a5cf15fb",
+  "offlineRequests": 0,
+  "healthVersion": "0.73.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.73.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Three kinds only; the rest of the spider group still shares one rhythm",
+  "Timings are demo values chosen to look right, not native frame data",
+  "Milestones remain 0/5"
+ ]
+}

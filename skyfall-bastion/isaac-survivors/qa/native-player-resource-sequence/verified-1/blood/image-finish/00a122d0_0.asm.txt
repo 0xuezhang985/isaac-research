@@ -1,0 +1,77 @@
+00a122d0: push ebp
+00a122d1: mov ebp, esp
+00a122d3: push -1
+00a122d5: push 0xb10b6d
+00a122da: mov eax, dword ptr fs:[0]
+00a122e0: push eax
+00a122e1: sub esp, 8
+00a122e4: push ebx
+00a122e5: push esi
+00a122e6: push edi
+00a122e7: mov eax, dword ptr [0xbf93b4]
+00a122ec: xor eax, ebp
+00a122ee: push eax
+00a122ef: lea eax, [ebp - 0xc]
+00a122f2: mov dword ptr fs:[0], eax
+00a122f8: mov ebx, ecx
+00a122fa: mov esi, dword ptr [ebx]
+00a122fc: mov dword ptr [ebp - 0x14], ebx
+00a122ff: mov dword ptr [ebp - 4], 0
+00a12306: push 0x1c
+00a12308: mov dword ptr [ebp - 0x10], 0
+00a1230f: call 0xa0f4c0
+00a12314: mov edi, eax
+00a12316: add esp, 4
+00a12319: mov dword ptr [ebp - 0x10], edi
+00a1231c: mov eax, dword ptr [ebp + 0xc]
+00a1231f: mov dword ptr [ebp - 4], 1
+00a12326: mov ecx, dword ptr [eax]
+00a12328: add eax, 4
+00a1232b: mov dword ptr [edi + 0x10], ecx
+00a1232e: lea ecx, [edi + 0x14]
+00a12331: push eax
+00a12332: call 0x40c550
+00a12337: mov dword ptr [edi], esi
+00a12339: mov dword ptr [edi + 4], esi
+00a1233c: mov dword ptr [edi + 8], esi
+00a1233f: mov word ptr [edi + 0xc], 0
+00a12345: mov dword ptr [ebp - 4], 2
+00a1234c: xor ecx, ecx
+00a1234e: mov eax, dword ptr [ebx]
+00a12350: mov esi, dword ptr [eax + 4]
+00a12353: cmp byte ptr [esi + 0xd], cl
+00a12356: jne 0xa12378
+00a12358: mov edx, dword ptr [edi + 0x10]
+00a1235b: mov eax, esi
+00a1235d: nop dword ptr [eax]
+00a12360: mov esi, eax
+00a12362: cmp edx, dword ptr [eax + 0x10]
+00a12365: jae 0xa1236b
+00a12367: mov eax, dword ptr [eax]
+00a12369: jmp 0xa1236e
+00a1236b: mov eax, dword ptr [eax + 8]
+00a1236e: sbb ecx, ecx
+00a12370: neg ecx
+00a12372: cmp byte ptr [eax + 0xd], 0
+00a12376: je 0xa12360
+00a12378: cmp dword ptr [ebx + 4], 0x9249249
+00a1237f: je 0xa123a6
+00a12381: push edi
+00a12382: push ecx
+00a12383: push esi
+00a12384: mov ecx, ebx
+00a12386: call 0x415bd0
+00a1238b: mov ecx, dword ptr [ebp + 8]
+00a1238e: mov dword ptr [ecx], eax
+00a12390: mov eax, ecx
+00a12392: mov ecx, dword ptr [ebp - 0xc]
+00a12395: mov dword ptr fs:[0], ecx
+00a1239c: pop ecx
+00a1239d: pop edi
+00a1239e: pop esi
+00a1239f: pop ebx
+00a123a0: mov esp, ebp
+00a123a2: pop ebp
+00a123a3: ret 8
+00a123a6: call 0x4170d0
+00a123ab: int3 

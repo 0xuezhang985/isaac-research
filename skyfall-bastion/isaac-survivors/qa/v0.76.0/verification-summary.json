@@ -1,0 +1,83 @@
+{
+ "version": "0.76.0",
+ "verifiedAt": "2026-10-19T00:03:21.100Z",
+ "scope": "The bony family gets its directional walk and a lunge. bony/blackBony ship WalkDown/WalkUp/WalkHori and AttackDown/AttackUp/AttackHori; the renderer always played WalkHori and never played an attack. Now the walk follows the movement axis and a short lunge plays the matching Attack set.",
+ "ruleFiles": 109,
+ "ruleTests": 42761,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-076.test.mjs": 4
+ },
+ "system": {
+  "set": "BONY_AXIS = bony, blackBony",
+  "lunge": {
+   "range": 64,
+   "time": 0.45,
+   "rest": 1.8,
+   "speed": 1.7
+  },
+  "render": "Walk<axis> / Attack<axis>"
+ },
+ "evidence": "qa/v0.76.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "animation sets carry Walk<axis>/Attack<axis> on exactly these two actors",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9171226,
+  "sha256": "ef749aaa8032bed89e2551c46b6ca162ab019e7ac687ad06601e80e8e5f06e5b",
+  "offlineRequests": 0,
+  "healthVersion": "0.76.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.76.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Lunge timing and range are demo values",
+  "holyBony still uses the left/right sets only (its attack animations are directional too, but it is a separate kind)",
+  "Milestones remain 0/5"
+ ]
+}

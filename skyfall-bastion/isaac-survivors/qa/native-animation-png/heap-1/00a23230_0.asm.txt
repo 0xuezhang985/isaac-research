@@ -1,0 +1,17 @@
+00a23230: push ebp
+00a23231: mov ebp, esp
+00a23233: and esp, 0xfffffff8
+00a23236: sub esp, 0x10
+00a23239: mov edx, dword ptr [ebp + 8]
+00a2323c: add ecx, 8
+00a2323f: mov dword ptr [esp + 4], edx
+00a23243: mov eax, dword ptr [edx + 8]
+00a23246: mov dword ptr [esp], eax
+00a23249: lea eax, [esp]
+00a2324c: push eax
+00a2324d: lea eax, [esp + 0xc]
+00a23251: push eax
+00a23252: call 0x5cca10
+00a23257: mov esp, ebp
+00a23259: pop ebp
+00a2325a: ret 4

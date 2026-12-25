@@ -1,0 +1,96 @@
+007cba30: push ebp
+007cba31: mov ebp, esp
+007cba33: sub esp, 8
+007cba36: push ebx
+007cba37: push esi
+007cba38: mov esi, ecx
+007cba3a: push edi
+007cba3b: mov edi, dword ptr [0xc71678]
+007cba41: mov ebx, dword ptr [esi + 0x2c]
+007cba44: mov byte ptr [esi + 0x1825], 1
+007cba4b: test ebx, ebx
+007cba4d: jne 0x7cba69
+007cba4f: mov ecx, edi
+007cba51: call 0x706940
+007cba56: cmp byte ptr [eax + 0x6c], 0
+007cba5a: jne 0x7cba8b
+007cba5c: mov byte ptr [esi + 0x1825], 0
+007cba63: mov byte ptr [ebp - 1], 0
+007cba67: jmp 0x7cba98
+007cba69: cmp ebx, 1
+007cba6c: jne 0x7cba8b
+007cba6e: cmp dword ptr [esi + 0x1aec], 0x1a
+007cba75: jne 0x7cba8b
+007cba77: mov edi, dword ptr [0xc71678]
+007cba7d: xor al, al
+007cba7f: mov byte ptr [esi + 0x1825], 0
+007cba86: jmp 0x7cbb1a
+007cba8b: mov al, 1
+007cba8d: mov byte ptr [ebp - 1], al
+007cba90: test ebx, ebx
+007cba92: jne 0x7cbb1a
+007cba98: mov ecx, dword ptr [esi + 0x13c0]
+007cba9e: test ecx, ecx
+007cbaa0: js 0x7cbaf2
+007cbaa2: mov eax, dword ptr [0xc7169c]
+007cbaa7: mov edx, dword ptr [eax + 0x2a678]
+007cbaad: mov ecx, dword ptr [eax + 0x2a67c]
+007cbab3: mov eax, 0x63e7063f
+007cbab8: sub ecx, edx
+007cbaba: mov dword ptr [ebp - 8], edx
+007cbabd: imul ecx
+007cbabf: mov ecx, dword ptr [esi + 0x13c0]
+007cbac5: sar edx, 7
+007cbac8: mov eax, edx
+007cbaca: shr eax, 0x1f
+007cbacd: add eax, edx
+007cbacf: cmp ecx, eax
+007cbad1: jge 0x7cbaf2
+007cbad3: imul ebx, ecx, 0x148
+007cbad9: add ebx, dword ptr [ebp - 8]
+007cbadc: je 0x7cbaf4
+007cbade: mov al, byte ptr [ebp - 1]
+007cbae1: test al, al
+007cbae3: je 0x7cbb12
+007cbae5: cmp byte ptr [ebx + 0xd0], 0
+007cbaec: je 0x7cbb12
+007cbaee: mov al, 1
+007cbaf0: jmp 0x7cbb14
+007cbaf2: xor ebx, ebx
+007cbaf4: push ecx
+007cbaf5: push 0xb6ac64
+007cbafa: push 0x10
+007cbafc: call 0xa112c0
+007cbb01: mov al, byte ptr [esi + 0x1825]
+007cbb07: add esp, 0xc
+007cbb0a: mov edi, dword ptr [0xc71678]
+007cbb10: jmp 0x7cbae1
+007cbb12: xor al, al
+007cbb14: mov byte ptr [esi + 0x1825], al
+007cbb1a: cmp dword ptr [edi + 0x26614], 2
+007cbb21: jl 0x7cbb50
+007cbb23: test al, al
+007cbb25: je 0x7cbb48
+007cbb27: mov ecx, dword ptr [edi + 0x26620]
+007cbb2d: push esi
+007cbb2e: mov eax, dword ptr [ecx]
+007cbb30: mov eax, dword ptr [eax + 0x48]
+007cbb33: call eax
+007cbb35: test al, al
+007cbb37: je 0x7cbb48
+007cbb39: mov al, 1
+007cbb3b: mov byte ptr [esi + 0x1825], al
+007cbb41: pop edi
+007cbb42: pop esi
+007cbb43: pop ebx
+007cbb44: mov esp, ebp
+007cbb46: pop ebp
+007cbb47: ret 
+007cbb48: xor al, al
+007cbb4a: mov byte ptr [esi + 0x1825], al
+007cbb50: pop edi
+007cbb51: pop esi
+007cbb52: pop ebx
+007cbb53: mov esp, ebp
+007cbb55: pop ebp
+007cbb56: ret 

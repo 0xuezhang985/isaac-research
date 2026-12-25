@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-000",
+  "runId": "20261017T063851Z",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "PE headers + section table only (no bulk copy)"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/summary.json",
+      "sha256": "219ecc955d390817bf5c814ef72bf09ab6e53d9a85f4ed3177f1f27037b96fc8",
+      "range": "whole file"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/summary.json",
+      "sha256": "not-hashed-this-run",
+      "range": "whole file (8 retry entries, 00763570 complete=true)"
+    },
+    {
+      "id": "S4",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-doctor.txt",
+      "sha256": "generated-this-run",
+      "range": "full `rea doctor` output, 3056 lines"
+    },
+    {
+      "id": "S5",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-providers.txt",
+      "sha256": "generated-this-run",
+      "range": "full `rea providers` output (open:false, capabilities[18])"
+    },
+    {
+      "id": "S6",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-version.txt",
+      "sha256": "generated-this-run",
+      "range": "single line: 6.4.0"
+    }
+  ]
+}

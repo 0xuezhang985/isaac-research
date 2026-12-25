@@ -1,0 +1,57 @@
+0042f660: push ebp
+0042f661: mov ebp, esp
+0042f663: push esi
+0042f664: push edi
+0042f665: mov edi, ecx
+0042f667: mov esi, dword ptr [edi]
+0042f669: test esi, esi
+0042f66b: je 0x42f6c5
+0042f66d: push ebx
+0042f66e: mov ebx, dword ptr [edi + 4]
+0042f671: cmp esi, ebx
+0042f673: je 0x42f685
+0042f675: mov ecx, esi
+0042f677: call 0x40d040
+0042f67c: add esi, 0x18
+0042f67f: cmp esi, ebx
+0042f681: jne 0x42f675
+0042f683: mov esi, dword ptr [edi]
+0042f685: mov ecx, dword ptr [edi + 8]
+0042f688: mov eax, 0x2aaaaaab
+0042f68d: sub ecx, esi
+0042f68f: imul ecx
+0042f691: pop ebx
+0042f692: sar edx, 2
+0042f695: mov eax, edx
+0042f697: shr eax, 0x1f
+0042f69a: add eax, edx
+0042f69c: lea eax, [eax + eax*2]
+0042f69f: shl eax, 3
+0042f6a2: cmp eax, 0x1000
+0042f6a7: jb 0x42f6bb
+0042f6a9: mov ecx, dword ptr [esi - 4]
+0042f6ac: add eax, 0x23
+0042f6af: sub esi, ecx
+0042f6b1: add esi, -4
+0042f6b4: cmp esi, 0x1f
+0042f6b7: ja 0x42f6e8
+0042f6b9: mov esi, ecx
+0042f6bb: push eax
+0042f6bc: push esi
+0042f6bd: call 0xaef15c
+0042f6c2: add esp, 8
+0042f6c5: mov ecx, dword ptr [ebp + 8]
+0042f6c8: mov eax, dword ptr [ebp + 0xc]
+0042f6cb: mov dword ptr [edi], ecx
+0042f6cd: lea eax, [eax + eax*2]
+0042f6d0: lea eax, [ecx + eax*8]
+0042f6d3: mov dword ptr [edi + 4], eax
+0042f6d6: mov eax, dword ptr [ebp + 0x10]
+0042f6d9: lea eax, [eax + eax*2]
+0042f6dc: lea eax, [ecx + eax*8]
+0042f6df: mov dword ptr [edi + 8], eax
+0042f6e2: pop edi
+0042f6e3: pop esi
+0042f6e4: pop ebp
+0042f6e5: ret 0xc
+0042f6e8: call dword ptr [0xb18894]

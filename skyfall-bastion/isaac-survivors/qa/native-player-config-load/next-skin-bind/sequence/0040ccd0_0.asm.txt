@@ -1,0 +1,90 @@
+0040ccd0: push ebp
+0040ccd1: mov ebp, esp
+0040ccd3: push ecx
+0040ccd4: push ebx
+0040ccd5: push esi
+0040ccd6: mov esi, ecx
+0040ccd8: push edi
+0040ccd9: mov edi, dword ptr [ebp + 0xc]
+0040ccdc: mov ecx, dword ptr [esi + 0x14]
+0040ccdf: mov dword ptr [ebp - 4], ecx
+0040cce2: cmp edi, ecx
+0040cce4: ja 0x40cd0e
+0040cce6: mov ebx, esi
+0040cce8: cmp ecx, 0x10
+0040cceb: jb 0x40ccef
+0040cced: mov ebx, dword ptr [esi]
+0040ccef: push edi
+0040ccf0: push dword ptr [ebp + 8]
+0040ccf3: mov dword ptr [esi + 0x10], edi
+0040ccf6: push ebx
+0040ccf7: call 0xaf08bd
+0040ccfc: add esp, 0xc
+0040ccff: mov byte ptr [ebx + edi], 0
+0040cd03: mov eax, esi
+0040cd05: pop edi
+0040cd06: pop esi
+0040cd07: pop ebx
+0040cd08: mov esp, ebp
+0040cd0a: pop ebp
+0040cd0b: ret 8
+0040cd0e: cmp edi, 0x7fffffff
+0040cd14: ja 0x40cdb5
+0040cd1a: mov ebx, edi
+0040cd1c: or ebx, 0xf
+0040cd1f: cmp ebx, 0x7fffffff
+0040cd25: jbe 0x40cd2e
+0040cd27: mov ebx, 0x7fffffff
+0040cd2c: jmp 0x40cd4c
+0040cd2e: mov edx, ecx
+0040cd30: mov eax, 0x7fffffff
+0040cd35: shr edx, 1
+0040cd37: sub eax, edx
+0040cd39: cmp ecx, eax
+0040cd3b: jbe 0x40cd44
+0040cd3d: mov ebx, 0x7fffffff
+0040cd42: jmp 0x40cd4c
+0040cd44: lea eax, [edx + ecx]
+0040cd47: cmp ebx, eax
+0040cd49: cmovb ebx, eax
+0040cd4c: lea ecx, [ebx + 1]
+0040cd4f: call 0x40cf00
+0040cd54: push edi
+0040cd55: push dword ptr [ebp + 8]
+0040cd58: mov dword ptr [ebp + 0xc], eax
+0040cd5b: push eax
+0040cd5c: mov dword ptr [esi + 0x10], edi
+0040cd5f: mov dword ptr [esi + 0x14], ebx
+0040cd62: call 0xaf05df
+0040cd67: mov ebx, dword ptr [ebp + 0xc]
+0040cd6a: add esp, 0xc
+0040cd6d: mov eax, dword ptr [ebp - 4]
+0040cd70: mov byte ptr [ebx + edi], 0
+0040cd74: cmp eax, 0x10
+0040cd77: jb 0x40cda2
+0040cd79: lea ecx, [eax + 1]
+0040cd7c: mov eax, dword ptr [esi]
+0040cd7e: cmp ecx, 0x1000
+0040cd84: jb 0x40cd98
+0040cd86: mov edx, dword ptr [eax - 4]
+0040cd89: add ecx, 0x23
+0040cd8c: sub eax, edx
+0040cd8e: add eax, -4
+0040cd91: cmp eax, 0x1f
+0040cd94: ja 0x40cdaf
+0040cd96: mov eax, edx
+0040cd98: push ecx
+0040cd99: push eax
+0040cd9a: call 0xaef15c
+0040cd9f: add esp, 8
+0040cda2: pop edi
+0040cda3: mov dword ptr [esi], ebx
+0040cda5: mov eax, esi
+0040cda7: pop esi
+0040cda8: pop ebx
+0040cda9: mov esp, ebp
+0040cdab: pop ebp
+0040cdac: ret 8
+0040cdaf: call dword ptr [0xb18894]
+0040cdb5: call 0x40ccc0
+0040cdba: int3 

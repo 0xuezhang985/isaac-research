@@ -1,0 +1,111 @@
+{
+ "function": "007729d0",
+ "entries": [
+  {
+   "address": "007e9020",
+   "callsInCache": 34,
+   "pseudocode": "007e9020.c",
+   "meaning": "RNG next(max)",
+   "evidence": "xorshift on *in_ECX with shift counts in in_ECX[1..3]; returns uVar2 % param_1; aborts when the seed is zero",
+   "verified": true
+  },
+  {
+   "address": "00417850",
+   "callsInCache": 38,
+   "pseudocode": "00417850.c",
+   "meaning": "game object pointer",
+   "evidence": "returns DAT_00c71678 + 0x26614, a fixed global base, not the caller ECX",
+   "verified": true
+  },
+  {
+   "address": "00429550",
+   "callsInCache": 37,
+   "pseudocode": "00429550.c",
+   "meaning": "boolean test on the game object (field 0 > 1)",
+   "evidence": "return 1 < *in_ECX",
+   "verified": true
+  },
+  {
+   "address": "007706e0",
+   "callsInCache": 63,
+   "pseudocode": "007706e0.c",
+   "meaning": "HasCollectible(id, ignoreModifiers)",
+   "evidence": "walks the collectible list and compares ids; treats several items as pairs (e.g. 0x8b/0x1ca)",
+   "verified": true
+  },
+  {
+   "address": "00771550",
+   "callsInCache": 26,
+   "pseudocode": "00771550.c",
+   "meaning": "HasTrinket(id, ignoreModifiers)",
+   "evidence": "checks player+0x2ef8/0x2ef0 then scans the trinket slots at +0x16c0",
+   "verified": true
+  },
+  {
+   "address": "0072fd10",
+   "callsInCache": 20,
+   "pseudocode": "0072fd10.c",
+   "meaning": "entity lookup by id",
+   "evidence": "indexes two parallel arrays with a bounds check and returns the pointer or 0 (negative ids use the other list)",
+   "verified": true
+  },
+  {
+   "address": "009302e0",
+   "callsInCache": 16,
+   "pseudocode": "009302e0.c",
+   "meaning": "AddCollectible(id, count)",
+   "evidence": "looks the id up, then 00930220 adds param_3 to the entry counter (+[1]) and param_1[2] to (+[2]), ORs flags from entry+0x54 and sets a dirty byte",
+   "verified": true,
+   "supersedes": "earlier guess \"writeEntityField\""
+  },
+  {
+   "address": "0041cb80",
+   "callsInCache": 16,
+   "pseudocode": "0041cb80.c",
+   "meaning": "max() of two ints",
+   "evidence": "return *in_ECX < *in_EDX ? in_EDX : in_ECX",
+   "verified": true
+  },
+  {
+   "address": "0041cb60",
+   "callsInCache": 16,
+   "pseudocode": "0041cb60.c",
+   "meaning": "min() of two ints",
+   "evidence": "mirror of 0041cb80",
+   "verified": true
+  },
+  {
+   "address": "005cbd00",
+   "callsInCache": 30,
+   "pseudocode": "005cbd00.c",
+   "meaning": "array element access with stride 0x10",
+   "evidence": "return param_1 * 0x10 + *in_ECX",
+   "verified": true
+  },
+  {
+   "address": "005b17c0",
+   "callsInCache": 1,
+   "pseudocode": "005b17c0.c",
+   "meaning": "collectible config by id (0x10 stride, bounds-checked)",
+   "evidence": "returns table_base + id*0x10 and prints \"Collectible ID out of bounds!\"",
+   "verified": true
+  },
+  {
+   "address": "007915a0",
+   "callsInCache": 1,
+   "pseudocode": "007915a0.c",
+   "meaning": "apply the same collectible action across the four player slots",
+   "evidence": "when param_2 < 0 it loops 0..3 and recurses with each slot index",
+   "verified": true
+  },
+  {
+   "address": "007c7960",
+   "callsInCache": 6,
+   "pseudocode": "007c7960.c",
+   "meaning": "seed-indexed table lookup (needs item 0x188 first)",
+   "evidence": "returns 0 unless HasCollectible(0x188); indexes a table with (game seed clamped 0..13) + 0x6ee7",
+   "verified": true,
+   "note": "the returned value is compared against item ids in EvaluateCache, so it may be an \"extra item id\" source"
+  }
+ ]
+}

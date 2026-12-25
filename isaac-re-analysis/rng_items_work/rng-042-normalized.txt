@@ -1,0 +1,84 @@
+
+uint FUN_007333f0(void)
+
+{
+  uint in_EAX;
+  uint uVar1;
+  uint in_ECX;
+  uint *puVar2;
+  uint uVar3;
+  uint uVar4;
+  int *piVar5;
+  int *piVar6;
+  uint uVar7;
+  int local_8;
+  
+  if ((*(int *)(DAT_00c71678 + 0x67748) < 1) ||
+     (in_EAX = FUN_009be080(0x282,DAT_00c71678 + 0x1baa8,1), in_EAX != 0)) {
+    return in_EAX & 0xffffff00;
+  }
+  if (in_ECX == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar3 = in_ECX >> 7 ^ in_ECX;
+  uVar3 = uVar3 << 0x11 ^ uVar3;
+  uVar3 = uVar3 >> 0x15 ^ uVar3;
+  if ((float)((double)(int)uVar3 + (double)(&DAT_00bacb00)[-((int)uVar3 >> 0x1f)]) * 2.3283062e-10 <
+      (float)*(int *)(DAT_00c71678 + 0x67748) * 0.01) {
+    return 1;
+  }
+  uVar4 = 0;
+  uVar7 = *(uint *)(*(int *)(DAT_00c71678 + 0x18300) + 0x1264);
+  if (uVar7 != 0) {
+    puVar2 = *(uint **)(*(int *)(DAT_00c71678 + 0x18300) + 0x125c);
+    do {
+      uVar1 = *puVar2;
+      if ((((uVar1 != 0) && (*(int *)(uVar1 + 0x28) == 5)) && (*(int *)(uVar1 + 0x2c) == 100)) &&
+         ((*(int *)(uVar1 + 0x30) == 0x282 && (*(int *)(uVar1 + 0x534) == 0)))) {
+LAB_007335dc:
+        return uVar1 & 0xffffff00;
+      }
+      uVar4 = uVar4 + 1;
+      puVar2 = puVar2 + 1;
+    } while (uVar4 < uVar7);
+  }
+  piVar5 = (int *)(DAT_00c71678 + 0x24);
+  local_8 = 0;
+  do {
+    if ((*piVar5 != 0) && (piVar5[0xc] != 0)) {
+      piVar6 = (int *)piVar5[0x19];
+      uVar7 = 0;
+      uVar1 = (piVar5[0x1a] - (int)piVar6) / 0x78;
+      if (uVar1 != 0) {
+        do {
+          if ((((*piVar6 == 5) && (piVar6[1] == 100)) && (piVar6[5] == 0)) && (piVar6[2] == 0x282))
+          goto LAB_007335dc;
+          uVar7 = uVar7 + 1;
+          piVar6 = piVar6 + 0x1e;
+        } while (uVar7 < uVar1);
+      }
+    }
+    local_8 = local_8 + 1;
+    piVar5 = piVar5 + 0x2e;
+    if (0x20e < local_8) {
+      uVar4 = 4 - *(int *)(DAT_00c71678 + 0x67748);
+      uVar7 = 1;
+      if (1 < (int)uVar4) {
+        uVar7 = uVar4;
+      }
+      if (uVar3 != 0) {
+        uVar3 = uVar3 >> 7 ^ uVar3;
+        uVar4 = uVar3 << 0x11 ^ uVar3;
+        if (uVar7 != 0) {
+          uVar4 = uVar4 >> 0x15 ^ uVar4;
+          return CONCAT31((int3)((ulonglong)uVar4 / (ulonglong)uVar7 >> 8),uVar4 % uVar7 == 0);
+        }
+        return CONCAT31((int3)(uVar3 >> 8),1);
+      }
+                    /* WARNING: Subroutine does not return */
+      FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+    }
+  } while( true );
+}
+

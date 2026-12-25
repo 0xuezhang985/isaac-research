@@ -1,0 +1,31 @@
+00706940: push esi
+00706941: mov esi, ecx
+00706943: cmp dword ptr [esi + 0x26630], 0
+0070694a: jbe 0x706954
+0070694c: lea eax, [esi + 0x26640]
+00706952: pop esi
+00706953: ret 
+00706954: mov ecx, dword ptr [0xc7169c]
+0070695a: mov eax, 0x63e7063f
+0070695f: mov esi, dword ptr [esi + 0x26584]
+00706965: push edi
+00706966: mov edi, dword ptr [ecx + 0x2a664]
+0070696c: mov ecx, dword ptr [ecx + 0x2a668]
+00706972: sub ecx, edi
+00706974: imul ecx
+00706976: xor eax, eax
+00706978: sar edx, 6
+0070697b: mov ecx, edx
+0070697d: shr ecx, 0x1f
+00706980: dec ecx
+00706981: add ecx, edx
+00706983: cmp eax, esi
+00706985: sbb eax, eax
+00706987: and eax, esi
+00706989: cmp eax, ecx
+0070698b: cmovb ecx, eax
+0070698e: imul eax, ecx, 0xa4
+00706994: add eax, edi
+00706996: pop edi
+00706997: pop esi
+00706998: ret 

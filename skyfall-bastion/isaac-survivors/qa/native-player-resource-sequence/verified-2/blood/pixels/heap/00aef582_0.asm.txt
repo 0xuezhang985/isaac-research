@@ -1,0 +1,17 @@
+00aef582: push ebp
+00aef583: mov ebp, esp
+00aef585: cmp dword ptr [0xc712e4], -1
+00aef58c: push dword ptr [ebp + 8]
+00aef58f: jne 0xaef598
+00aef591: call 0xaf0633
+00aef596: jmp 0xaef5a3
+00aef598: push 0xc712e4
+00aef59d: call 0xaf062d
+00aef5a2: pop ecx
+00aef5a3: neg eax
+00aef5a5: pop ecx
+00aef5a6: sbb eax, eax
+00aef5a8: not eax
+00aef5aa: and eax, dword ptr [ebp + 8]
+00aef5ad: pop ebp
+00aef5ae: ret 

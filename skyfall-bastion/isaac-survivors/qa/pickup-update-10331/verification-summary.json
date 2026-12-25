@@ -1,0 +1,921 @@
+{
+  "at": "2026-10-24T16:37:42.795410+00:00",
+  "version": "1.03.31",
+  "status": "verified-bounded-evidence-runtime-gap",
+  "newGameplayFix": false,
+  "runtimeIntegrated": false,
+  "runtimeFixed": false,
+  "originalBoundedParityPassed": true,
+  "fullOriginalEngineParity": false,
+  "acceptedMilestonesAdded": 0,
+  "ledgerWorkUnits": 514,
+  "native": {
+    "capturedCases": 29,
+    "capturedSteps": 1152,
+    "modeledCases": 28,
+    "modeledSteps": 1137,
+    "diagnosticCases": [
+      {
+        "label": "flags-0-256",
+        "steps": 15,
+        "stop": "new-world-entity",
+        "boundary": {
+          "address": "0x6fe410",
+          "reason": "new-world-entity",
+          "caller": "0x428b42",
+          "args": [
+            5,
+            10,
+            536968972,
+            13088320,
+            0,
+            1,
+            2588892940
+          ],
+          "spawn": {
+            "type": 5,
+            "variant": 10,
+            "subtype": 1,
+            "seed": 2588892940,
+            "positionBits": {
+              "x": 1128439009,
+              "y": 1128404468
+            },
+            "velocityBits": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        "reason": "Duplication branch: native Seek/stop, RNG, flash, reset and second-pickup factory boundary captured; complete duplicate lifecycle and independent branch model remain open."
+      }
+    ],
+    "assertions": 48509,
+    "differences": 0,
+    "firstDifferences": [],
+    "soundCalls": 19,
+    "deviceCommands": 323,
+    "wrongModelsRejected": {
+      "instantCollision": 699,
+      "skipWaitOnLastTick": 88,
+      "ignoreFreeze": 40,
+      "sameDropSound": 2,
+      "collisionOnlyAtEnd": 167,
+      "removeCollectImmediately": 44,
+      "zeroPriorClock": 46
+    },
+    "repeatByteIdentical": true,
+    "sourceSha256": "f06f43d638c8df50267d0eaa22da98babdb4a6b713eb97f1c0e2e5804788f8aa",
+    "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "scope": "Prepared stationary hearts: real Spawn/Init then full Pickup.Update/base animation and SFX/OpenAL-device commands. Collect is prepared, removal stops at real entry; rotten heart stops before 1000:7 Init. Duplication is diagnostic only. No health/collision consumer, full engine, runtime repair or milestone acceptance.",
+    "directory": "F:\\xuhuohua\\isaac-re-pickup-update-20261025",
+    "reaEvidenceId": "ev_d5bf5554dc0cdb136d778f7538516db57e12bf8ce1fb513341d65519f49e0f6f",
+    "recordedInstructionsPerRun": 16190480,
+    "instructionCountIncludesPreparationAndRuntime": true,
+    "ucrtInstructionsPerRun": 143885,
+    "vcruntimeInstructionsPerRun": 899
+  },
+  "tests": {
+    "targeted": 5457,
+    "fullRules": 65826,
+    "browser": {
+      "online": {
+        "version": "1.03.31",
+        "offline": false,
+        "rows": [
+          {
+            "birth": {
+              "id": 31,
+              "kind": "red",
+              "age": 0,
+              "delay": 0.3,
+              "calls": [
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                }
+              ],
+              "version": "1.03.31"
+            },
+            "after": {
+              "kind": "red",
+              "removed": true,
+              "removedAtTick": 11,
+              "healthBefore": 1,
+              "healthAfter": 3,
+              "calls": [
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                }
+              ],
+              "frameErrors": 0
+            },
+            "missingAppear": true,
+            "missingCollect": true,
+            "earlyContactComparedToPreparedNative": true,
+            "preparedDropRngAndPositions": true
+          },
+          {
+            "birth": {
+              "id": 196,
+              "kind": "soul",
+              "age": 0,
+              "delay": 0.3,
+              "calls": [
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                }
+              ],
+              "version": "1.03.31"
+            },
+            "after": {
+              "kind": "soul",
+              "removed": true,
+              "removedAtTick": 11,
+              "healthBefore": 1,
+              "healthAfter": 3,
+              "calls": [
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                }
+              ],
+              "frameErrors": 0
+            },
+            "missingAppear": true,
+            "missingCollect": true,
+            "earlyContactComparedToPreparedNative": true,
+            "preparedDropRngAndPositions": true
+          }
+        ],
+        "fullHealthControl": {
+          "present": true,
+          "hp": 6,
+          "maxHp": 6
+        },
+        "errors": [],
+        "network": [],
+        "runtimeFixed": false,
+        "originalParityPassed": false,
+        "naturalRun": false
+      },
+      "offline": {
+        "version": "1.03.31",
+        "offline": true,
+        "rows": [
+          {
+            "birth": {
+              "id": 31,
+              "kind": "red",
+              "age": 0,
+              "delay": 0.3,
+              "calls": [
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                }
+              ],
+              "version": "1.03.31"
+            },
+            "after": {
+              "kind": "red",
+              "removed": true,
+              "removedAtTick": 11,
+              "healthBefore": 1,
+              "healthAfter": 3,
+              "calls": [
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "heart",
+                  "animation": "Idle"
+                }
+              ],
+              "frameErrors": 0
+            },
+            "missingAppear": true,
+            "missingCollect": true,
+            "earlyContactComparedToPreparedNative": true,
+            "preparedDropRngAndPositions": true
+          },
+          {
+            "birth": {
+              "id": 196,
+              "kind": "soul",
+              "age": 0,
+              "delay": 0.3,
+              "calls": [
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                }
+              ],
+              "version": "1.03.31"
+            },
+            "after": {
+              "kind": "soul",
+              "removed": true,
+              "removedAtTick": 11,
+              "healthBefore": 1,
+              "healthAfter": 3,
+              "calls": [
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                },
+                {
+                  "key": "pickupSoulHeart",
+                  "animation": "Idle"
+                }
+              ],
+              "frameErrors": 0
+            },
+            "missingAppear": true,
+            "missingCollect": true,
+            "earlyContactComparedToPreparedNative": true,
+            "preparedDropRngAndPositions": true
+          }
+        ],
+        "fullHealthControl": {
+          "present": true,
+          "hp": 6,
+          "maxHp": 6
+        },
+        "errors": [],
+        "network": [],
+        "runtimeFixed": false,
+        "originalParityPassed": false,
+        "naturalRun": false
+      },
+      "hp-drop-online": {
+        "version": "1.03.31",
+        "offline": false,
+        "rows": [
+          {
+            "level": 3,
+            "kind": "gaper",
+            "variant": 71,
+            "flags": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 0.9,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": false,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 3,
+            "kind": "monstro",
+            "variant": 71,
+            "flags": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 2.85,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "item",
+                "id": 14
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": false,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 4,
+            "kind": "gaper",
+            "variant": 72,
+            "flags": [
+              32768,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 0.9,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": true,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 4,
+            "kind": "monstro",
+            "variant": 72,
+            "flags": [
+              32768,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 2.85,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "item",
+                "id": 14
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": true,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          }
+        ],
+        "errors": [],
+        "network": [],
+        "runtimeFixed": false,
+        "preparedRngStream": true,
+        "realHitDropRngNotConsumed": true,
+        "originalParityPassed": false,
+        "naturalRun": false
+      },
+      "hp-drop-offline": {
+        "version": "1.03.31",
+        "offline": true,
+        "rows": [
+          {
+            "level": 3,
+            "kind": "gaper",
+            "variant": 71,
+            "flags": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 0.9,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": false,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 3,
+            "kind": "monstro",
+            "variant": 71,
+            "flags": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 2.85,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "item",
+                "id": 14
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": false,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 4,
+            "kind": "gaper",
+            "variant": 72,
+            "flags": [
+              32768,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 0.9,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": true,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          },
+          {
+            "level": 4,
+            "kind": "monstro",
+            "variant": 72,
+            "flags": [
+              32768,
+              0,
+              0,
+              0
+            ],
+            "damage": 3.5,
+            "hpBefore": 3.5,
+            "hpAfter": 0,
+            "kills": 1,
+            "deathDuration": 2.85,
+            "rngDraws": 0,
+            "pickups": [
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "coin",
+                "value": 1
+              },
+              {
+                "kind": "item",
+                "id": 14
+              }
+            ],
+            "frameErrors": 0,
+            "version": "1.03.31",
+            "hpDropMissing": true,
+            "controlledPreparedKill": true,
+            "originalParityPassed": false
+          }
+        ],
+        "errors": [],
+        "network": [],
+        "runtimeFixed": false,
+        "preparedRngStream": true,
+        "realHitDropRngNotConsumed": true,
+        "originalParityPassed": false,
+        "naturalRun": false
+      }
+    },
+    "standardClientIterations": 2,
+    "dashboard": {
+      "rules": 22,
+      "browser": {
+        "checks": [
+          "default English",
+          "accepted milestones match actual ledger",
+          "item ID search",
+          "task inspector opens",
+          "active lifecycle checklist",
+          "escape closes inspector",
+          "five partial characters",
+          "no invented complete characters",
+          "all 140 boss entity records",
+          "rooms paginated not huge DOM",
+          "room next page",
+          "room pack and name filter",
+          "room provenance and no unique-room claim",
+          "latest evidence visible first",
+          "Chinese toggle",
+          "export includes full filtered ledger not one page",
+          "actual 60s automatic sync reflects new ledger unit without catalog rebuild or click",
+          "language preference persisted",
+          "reviewed partial task exposes current evidence link",
+          "reviewed partial task exposes actual scope and limits",
+          "mobile no horizontal page overflow",
+          "mobile detail opens",
+          "zero browser errors"
+        ],
+        "errors": [],
+        "gameplayChanged": false,
+        "authoritativeProgressMutated": false
+      }
+    }
+  },
+  "screenshotsInspected": [
+    "online/item-31-birth.png",
+    "offline/item-196-collected.png",
+    "hp-drop-online/level4-monstro.png",
+    "standard/shot-1.png",
+    "dashboard/chinese-detail.png",
+    "dashboard/desktop.png"
+  ],
+  "readonly": {
+    "at": "2026-10-24T16:32:15.615022+00:00",
+    "assetPairsChecked": 712,
+    "changedAssets": [],
+    "priorEvidenceArtifactsChecked": 52,
+    "changedPriorArtifacts": [],
+    "portable": {
+      "bytes": 23373235,
+      "sha256": "afe717a067581db8445e64165ff51b053fcda02a3ac9af89a7774c40f759d770"
+    }
+  },
+  "limitations": [
+    "Ordinary prepared stationary hearts, empty world/inventory, Lua disabled, warm object/ANM boundary; no full input/clock/collision/weapon chain or actual package mount proof.",
+    "Collect is prepared using real Play plus removed marker; actual player pickup/health/sound consumer and deletion cleanup remain open.",
+    "Rotten Heart stops at 1000:7 factory entry; duplication flag case remains diagnostic, not included in modeled parity.",
+    "Bandage4 HP_DROP still missing in actual Gaper/Monstro kills. Other familiar/Boss full behaviors remain incomplete.",
+    "No new normal-RAF acceptance, natural completion or Claude external review; existing HTTP health version failure remains open.",
+    "No runtime source/asset/portable changes, no new release, no milestone accepted."
+  ],
+  "verifiedAt": "2026-10-24T16:40:06.201549+00:00",
+  "diagnosticModelCorrection": "Original Base.Init +0x3a0 = 0xb727c5ac, not0; retained failed46-difference preview then source-confirmed correction and countermodel."
+}

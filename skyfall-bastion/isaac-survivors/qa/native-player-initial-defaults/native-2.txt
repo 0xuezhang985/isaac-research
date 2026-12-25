@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-initial-defaults.py", line 120, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-initial-defaults.py", line 113, in main
+    try:cases.append(h.run_defaults(q))
+                     ^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-initial-defaults.py", line 78, in run_defaults
+    assert bytes(self.u.mem_read(P.PLAYER,P.SIZE))==self.prefixRaw,'Cold resource lookup unexpectedly wrote Player before parse'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Cold resource lookup unexpectedly wrote Player before parse

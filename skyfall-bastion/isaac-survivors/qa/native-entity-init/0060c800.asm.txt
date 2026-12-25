@@ -1,0 +1,57 @@
+0060c800: push ebp
+0060c801: mov ebp, esp
+0060c803: push -1
+0060c805: push 0xaf6694
+0060c80a: mov eax, dword ptr fs:[0]
+0060c810: push eax
+0060c811: push ecx
+0060c812: push ebx
+0060c813: push esi
+0060c814: push edi
+0060c815: mov eax, dword ptr [0xbf93b4]
+0060c81a: xor eax, ebp
+0060c81c: push eax
+0060c81d: lea eax, [ebp - 0xc]
+0060c820: mov dword ptr fs:[0], eax
+0060c826: mov esi, ecx
+0060c828: push 0x18
+0060c82a: call 0xa0f4c0
+0060c82f: mov edi, eax
+0060c831: add esp, 4
+0060c834: mov dword ptr [ebp - 0x10], edi
+0060c837: mov ebx, dword ptr [ebp + 8]
+0060c83a: mov dword ptr [ebp - 4], 0
+0060c841: test edi, edi
+0060c843: je 0x60c857
+0060c845: mov ecx, edi
+0060c847: call 0x40cc10
+0060c84c: mov dword ptr [edi], 0xb63a64
+0060c852: mov dword ptr [edi + 0x14], ebx
+0060c855: jmp 0x60c859
+0060c857: xor edi, edi
+0060c859: mov dword ptr [ebp - 4], 0xffffffff
+0060c860: mov ecx, dword ptr [esi + 4]
+0060c863: test ecx, ecx
+0060c865: je 0x60c881
+0060c867: mov eax, dword ptr [ecx]
+0060c869: mov eax, dword ptr [eax + 0xc]
+0060c86c: call eax
+0060c86e: test al, al
+0060c870: je 0x60c881
+0060c872: mov eax, dword ptr [0xc7e854]
+0060c877: test eax, eax
+0060c879: je 0x60c881
+0060c87b: push esi
+0060c87c: call eax
+0060c87e: add esp, 4
+0060c881: mov dword ptr [esi], ebx
+0060c883: mov dword ptr [esi + 4], edi
+0060c886: mov ecx, dword ptr [ebp - 0xc]
+0060c889: mov dword ptr fs:[0], ecx
+0060c890: pop ecx
+0060c891: pop edi
+0060c892: pop esi
+0060c893: pop ebx
+0060c894: mov esp, ebp
+0060c896: pop ebp
+0060c897: ret 4

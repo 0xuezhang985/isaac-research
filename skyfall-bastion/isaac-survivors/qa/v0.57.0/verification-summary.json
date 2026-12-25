@@ -1,0 +1,147 @@
+{
+ "version": "0.57.0",
+ "verifiedAt": "2026-10-18T20:43:05.365Z",
+ "scope": "Two things: the family planner now matches shipped enemies by entity prefix (it had been comparing full anm2 basenames, so variants like \"rock spider 1\" looked unshipped and four families reported phantom work). With the plan corrected, the knight family (Appear+Down+Hori+Up) landed: Knight 41:0, Selfless 41:1, Loose 41:2, Brainless 41:3, Black 41:4 hp30, Bone 283:0, Floating 254:0 (actor only).",
+ "ruleFiles": 100,
+ "ruleTests": 42634,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-057.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/animation-timeline.test.mjs": "tracks 1542 -> 1602",
+  "test/migration-dashboard.test.mjs": "partial entities 65 -> 71",
+  "test/boom-fly.test.mjs": "containment test spawns the flies it asserts on instead of depending on the late wave RNG"
+ },
+ "updatedExpectations": [
+  "ordinary enemies 63 -> 70 (six spawnable knights plus the Floating Knight actor)",
+  "actors 108 -> 115, layer tracks 1542 -> 1602"
+ ],
+ "plannerFix": {
+  "before": "shipped compared full anm2 basenames",
+  "after": "shipped compares the id.variant prefix (818.000)",
+  "effect": "four families that looked unshipped now report 0 (gaper-walk, Appear+Fly, creep, Appear+Die+Fly)"
+ },
+ "gate": {
+  "familyPlan": "qa/enemy-families/plan.json (corrected unshipped counts)",
+  "perEntity": "hp and radius from entities2; each knight has Appear/Down/Hori/Up, and e.dirY drives which of the three navigation animations plays"
+ },
+ "evidence": "qa/v0.57.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 72,
+  "ordinaryEnemies": 70,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.57.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 8,
+ "naturalDeaths": 22,
+ "naturalTimedOut": 0,
+ "attribution": {
+  "runs": 30,
+  "hurtContacts": 134,
+  "knightFamily": 8
+ },
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 155.5,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 155.5
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 160.15,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 160.15,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 7248003,
+  "sha256": "273092b886ec0f6203a4efe0b6b5a401994f74d0bc9f76f58d00ccf1ba725f61",
+  "offlineRequests": 0,
+  "healthVersion": "0.57.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.57.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 70,
+  "bosses": 3,
+  "actors": 115,
+  "previousActors": 108,
+  "layerTracks": 1602,
+  "previousLayerTracks": 1542,
+  "backup": "qa/v0.56.0/backup-pre-knights"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Knights all reuse one walk behaviour: they do not charge, block or lose their armour",
+  "FloatingKnight has an actor but is not in a spawn table yet",
+  "two brittle tests had to be rebuilt because the late wave table keeps growing; both now assert on what they spawn",
+  "Milestones remain 0/5"
+ ]
+}

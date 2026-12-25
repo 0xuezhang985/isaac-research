@@ -1,0 +1,82 @@
+00a178d0: push ebp
+00a178d1: mov ebp, esp
+00a178d3: push -1
+00a178d5: push 0xaf0b60
+00a178da: mov eax, dword ptr fs:[0]
+00a178e0: push eax
+00a178e1: push esi
+00a178e2: push edi
+00a178e3: mov eax, dword ptr [0xbf93b4]
+00a178e8: xor eax, ebp
+00a178ea: push eax
+00a178eb: lea eax, [ebp - 0xc]
+00a178ee: mov dword ptr fs:[0], eax
+00a178f4: mov edi, ecx
+00a178f6: mov eax, dword ptr [ebp + 8]
+00a178f9: test eax, eax
+00a178fb: je 0xa1799a
+00a17901: cmp byte ptr [eax], 0
+00a17904: je 0xa1799a
+00a1790a: push eax
+00a1790b: mov ecx, 0xc379e0
+00a17910: mov dword ptr [ebp + 8], 0
+00a17917: call 0xa17180
+00a1791c: mov esi, eax
+00a1791e: mov ecx, edi
+00a17920: lea eax, [ebp + 8]
+00a17923: push eax
+00a17924: push esi
+00a17925: call 0xa17f40
+00a1792a: cmp dword ptr [ebp + 8], 0
+00a1792e: jne 0xa1794e
+00a17930: lea eax, [ebp + 8]
+00a17933: push eax
+00a17934: push esi
+00a17935: call 0xa17ea0
+00a1793a: mov eax, dword ptr [ebp + 0xc]
+00a1793d: test eax, eax
+00a1793f: jne 0xa17982
+00a17941: test esi, esi
+00a17943: je 0xa17984
+00a17945: mov dword ptr [ebp - 4], 1
+00a1794c: jmp 0xa1795c
+00a1794e: mov eax, dword ptr [ebp + 0xc]
+00a17951: test eax, eax
+00a17953: jne 0xa17982
+00a17955: test esi, esi
+00a17957: je 0xa17984
+00a17959: mov dword ptr [ebp - 4], eax
+00a1795c: push 0
+00a1795e: push 0
+00a17960: mov edx, esi
+00a17962: mov cl, 1
+00a17964: call 0xa648b0
+00a17969: mov eax, dword ptr [ebp + 8]
+00a1796c: add esp, 8
+00a1796f: mov ecx, dword ptr [ebp - 0xc]
+00a17972: mov dword ptr fs:[0], ecx
+00a17979: pop ecx
+00a1797a: pop edi
+00a1797b: pop esi
+00a1797c: mov esp, ebp
+00a1797e: pop ebp
+00a1797f: ret 8
+00a17982: mov dword ptr [eax], esi
+00a17984: mov eax, dword ptr [ebp + 8]
+00a17987: mov ecx, dword ptr [ebp - 0xc]
+00a1798a: mov dword ptr fs:[0], ecx
+00a17991: pop ecx
+00a17992: pop edi
+00a17993: pop esi
+00a17994: mov esp, ebp
+00a17996: pop ebp
+00a17997: ret 8
+00a1799a: xor eax, eax
+00a1799c: mov ecx, dword ptr [ebp - 0xc]
+00a1799f: mov dword ptr fs:[0], ecx
+00a179a6: pop ecx
+00a179a7: pop edi
+00a179a8: pop esi
+00a179a9: mov esp, ebp
+00a179ab: pop ebp
+00a179ac: ret 8

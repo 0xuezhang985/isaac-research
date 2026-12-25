@@ -1,0 +1,23 @@
+00aaf6b0: mov edx, ecx
+00aaf6b2: test edx, edx
+00aaf6b4: je 0xaaf6f1
+00aaf6b6: mov ecx, dword ptr [edx + 0x1c]
+00aaf6b9: test ecx, ecx
+00aaf6bb: je 0xaaf6f1
+00aaf6bd: mov dword ptr [edx + 0x14], 0
+00aaf6c4: mov dword ptr [edx + 8], 0
+00aaf6cb: mov dword ptr [edx + 0x18], 0
+00aaf6d2: mov eax, dword ptr [ecx + 0xc]
+00aaf6d5: neg eax
+00aaf6d7: push 0
+00aaf6d9: sbb eax, eax
+00aaf6db: and eax, 7
+00aaf6de: mov dword ptr [ecx], eax
+00aaf6e0: mov ecx, dword ptr [edx + 0x1c]
+00aaf6e3: mov ecx, dword ptr [ecx + 0x14]
+00aaf6e6: call 0xabd870
+00aaf6eb: add esp, 4
+00aaf6ee: xor eax, eax
+00aaf6f0: ret 
+00aaf6f1: mov eax, 0xfffffffe
+00aaf6f6: ret 

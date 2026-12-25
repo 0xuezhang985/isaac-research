@@ -1,0 +1,37 @@
+00413ff0: push ebp
+00413ff1: mov ebp, esp
+00413ff3: mov eax, dword ptr [ecx + 0x1c]
+00413ff6: push esi
+00413ff7: mov esi, dword ptr [eax]
+00413ff9: test esi, esi
+00413ffb: je 0x41403c
+00413ffd: mov eax, dword ptr [ecx + 0xc]
+00414000: cmp esi, dword ptr [eax]
+00414002: jbe 0x41403c
+00414004: mov edx, dword ptr [ebp + 8]
+00414007: cmp edx, -1
+0041400a: je 0x414017
+0041400c: cmp dl, byte ptr [esi - 1]
+0041400f: je 0x414017
+00414011: test byte ptr [ecx + 0x3c], 2
+00414015: jne 0x41403c
+00414017: mov eax, dword ptr [ecx + 0x2c]
+0041401a: inc dword ptr [eax]
+0041401c: mov eax, dword ptr [ecx + 0x1c]
+0041401f: dec dword ptr [eax]
+00414021: cmp edx, -1
+00414024: je 0x41402d
+00414026: mov ecx, dword ptr [ecx + 0x1c]
+00414029: mov ecx, dword ptr [ecx]
+0041402b: mov byte ptr [ecx], dl
+0041402d: xor eax, eax
+0041402f: cmp edx, -1
+00414032: pop esi
+00414033: cmove edx, eax
+00414036: mov eax, edx
+00414038: pop ebp
+00414039: ret 4
+0041403c: or eax, 0xffffffff
+0041403f: pop esi
+00414040: pop ebp
+00414041: ret 4

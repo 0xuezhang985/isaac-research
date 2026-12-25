@@ -1,0 +1,1151 @@
+{
+  "checks": [
+    "English is default",
+    "Cain menu selection",
+    "WASD moves player",
+    "E opens free chest; walking collects its item",
+    "Automatic targeting/shooting kills without aim input",
+    "Manual time hook advances simulation",
+    "Pause freezes game",
+    "Resume continues game",
+    "Space places bomb",
+    "Chinese toggle",
+    "Leveling heals ONLY; same stats and inventory",
+    "No upgrade-selection overlay",
+    "Death screen",
+    "Restart resets run",
+    "Fullscreen button",
+    "F exits fullscreen",
+    "Blur pauses safely",
+    "Existing unrelated saves preserved",
+    "Original audio decoded and unlocked",
+    "Natural two-floor run completed with movement and automatic fire",
+    "Victory overlay",
+    "Mobile joystick moves and auto-fires",
+    "Mobile bomb button",
+    "Mobile has no horizontal overflow",
+    "Standalone copied HTML plays and kills enemies with network disabled",
+    "Standalone makes ZERO HTTP requests",
+    "Standalone original audio works offline",
+    "No browser console/page errors"
+  ],
+  "errors": [],
+  "states": {
+    "01-menu": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "seed": 123456,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "player": {
+        "x": 240,
+        "y": 144,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "character": "isaac",
+        "invulnerable": true
+      },
+      "items": {},
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "chests": [
+        {
+          "x": 168,
+          "y": 144,
+          "cost": 0,
+          "opened": false,
+          "pool": "treasure",
+          "price": 0
+        }
+      ],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "menu",
+      "language": "en",
+      "audio": {
+        "enabled": true,
+        "state": "locked",
+        "buffers": 0
+      }
+    },
+    "02-combat": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "seed": 420,
+      "kills": 6,
+      "time": 13.53,
+      "difficulty": 1.06,
+      "level": 1,
+      "xp": 11,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "player": {
+        "x": 181.5,
+        "y": 120.2,
+        "vx": 0,
+        "vy": 0,
+        "hp": 8,
+        "maxHp": 8,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "12": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 4.2,
+        "shotsPerSecond": 3.1,
+        "speed": 143
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "chests": [
+        {
+          "x": 168,
+          "y": 144,
+          "cost": 0,
+          "opened": true,
+          "pool": "treasure",
+          "age": 13.083333333333563,
+          "price": 0
+        }
+      ],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 100.76607442384152,
+          "y": 115.25715641142111
+        },
+        {
+          "kind": "coin",
+          "x": 101.71445865136901,
+          "y": 100.57493338195866
+        },
+        {
+          "kind": "coin",
+          "x": 151.22349255654774,
+          "y": 198.68552373221286
+        },
+        {
+          "kind": "coin",
+          "x": 260.91873298683714,
+          "y": 196.09603639486204
+        },
+        {
+          "kind": "coin",
+          "x": 86.59623498453963,
+          "y": 87.60848291468844
+        },
+        {
+          "kind": "coin",
+          "x": 87.51093288197228,
+          "y": 109.71284020834484
+        }
+      ],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "en",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "03-chinese": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "seed": 420,
+      "kills": 6,
+      "time": 15.43,
+      "difficulty": 1.07,
+      "level": 1,
+      "xp": 11,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 0,
+      "player": {
+        "x": 267.3,
+        "y": 120.2,
+        "vx": 0,
+        "vy": 0,
+        "hp": 8,
+        "maxHp": 8,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "12": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 4.2,
+        "shotsPerSecond": 3.1,
+        "speed": 143
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 7,
+          "kind": "gaper",
+          "x": 386.4,
+          "y": 193.4,
+          "hp": 2.3,
+          "state": "walk"
+        }
+      ],
+      "chests": [
+        {
+          "x": 168,
+          "y": 144,
+          "cost": 0,
+          "opened": true,
+          "pool": "treasure",
+          "age": 14.983333333333658,
+          "price": 0
+        }
+      ],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 100.76607442384152,
+          "y": 115.25715641142111
+        },
+        {
+          "kind": "coin",
+          "x": 101.71445865136901,
+          "y": 100.57493338195866
+        },
+        {
+          "kind": "coin",
+          "x": 151.22349255654774,
+          "y": 198.68552373221286
+        },
+        {
+          "kind": "coin",
+          "x": 260.91873298683714,
+          "y": 196.09603639486204
+        },
+        {
+          "kind": "coin",
+          "x": 86.59623498453963,
+          "y": 87.60848291468844
+        },
+        {
+          "kind": "coin",
+          "x": 87.51093288197228,
+          "y": 109.71284020834484
+        }
+      ],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 2,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "04-level-heal": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "seed": 420,
+      "kills": 6,
+      "time": 15.43,
+      "difficulty": 1.07,
+      "level": 4,
+      "xp": 15,
+      "xpNeeded": 47,
+      "coins": 8,
+      "bombs": 0,
+      "player": {
+        "x": 267.3,
+        "y": 120.2,
+        "vx": 0,
+        "vy": 0,
+        "hp": 8,
+        "maxHp": 8,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "12": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 4.2,
+        "shotsPerSecond": 3.1,
+        "speed": 143
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 7,
+          "kind": "gaper",
+          "x": 386.4,
+          "y": 193.4,
+          "hp": 2.3,
+          "state": "walk"
+        }
+      ],
+      "chests": [
+        {
+          "x": 168,
+          "y": 144,
+          "cost": 0,
+          "opened": true,
+          "pool": "treasure",
+          "age": 14.983333333333658,
+          "price": 0
+        }
+      ],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 100.76607442384152,
+          "y": 115.25715641142111
+        },
+        {
+          "kind": "coin",
+          "x": 101.71445865136901,
+          "y": 100.57493338195866
+        },
+        {
+          "kind": "coin",
+          "x": 151.22349255654774,
+          "y": 198.68552373221286
+        },
+        {
+          "kind": "coin",
+          "x": 260.91873298683714,
+          "y": 196.09603639486204
+        },
+        {
+          "kind": "coin",
+          "x": 86.59623498453963,
+          "y": 87.60848291468844
+        },
+        {
+          "kind": "coin",
+          "x": 87.51093288197228,
+          "y": 109.71284020834484
+        }
+      ],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 2,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "05-death": {
+      "mode": "dead",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "seed": 420,
+      "kills": 6,
+      "time": 15.43,
+      "difficulty": 1.07,
+      "level": 4,
+      "xp": 15,
+      "xpNeeded": 47,
+      "coins": 8,
+      "bombs": 0,
+      "player": {
+        "x": 267.3,
+        "y": 120.2,
+        "vx": 0,
+        "vy": 0,
+        "hp": 0,
+        "maxHp": 8,
+        "character": "isaac",
+        "invulnerable": true
+      },
+      "items": {
+        "12": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 4.2,
+        "shotsPerSecond": 3.1,
+        "speed": 143
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 7,
+          "kind": "gaper",
+          "x": 386.4,
+          "y": 193.4,
+          "hp": 2.3,
+          "state": "walk"
+        }
+      ],
+      "chests": [
+        {
+          "x": 168,
+          "y": 144,
+          "cost": 0,
+          "opened": true,
+          "pool": "treasure",
+          "age": 14.983333333333658,
+          "price": 0
+        }
+      ],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 100.76607442384152,
+          "y": 115.25715641142111
+        },
+        {
+          "kind": "coin",
+          "x": 101.71445865136901,
+          "y": 100.57493338195866
+        },
+        {
+          "kind": "coin",
+          "x": 151.22349255654774,
+          "y": 198.68552373221286
+        },
+        {
+          "kind": "coin",
+          "x": 260.91873298683714,
+          "y": 196.09603639486204
+        },
+        {
+          "kind": "coin",
+          "x": 86.59623498453963,
+          "y": 87.60848291468844
+        },
+        {
+          "kind": "coin",
+          "x": 87.51093288197228,
+          "y": 109.71284020834484
+        }
+      ],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 2,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "dead",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "06-enemy-build-fixture": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 1,
+      "roomKind": "combat",
+      "links": {
+        "left": 0,
+        "up": 3,
+        "right": 4,
+        "down": 7
+      },
+      "seed": 420,
+      "kills": 1,
+      "time": 0.8,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 3,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "player": {
+        "x": 240,
+        "y": 205,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "character": "isaac",
+        "invulnerable": true
+      },
+      "items": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "8": 1,
+        "103": 1,
+        "237": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 3.775,
+        "shotsPerSecond": 3.4255,
+        "speed": 130
+      },
+      "rocks": [
+        {
+          "x": 208,
+          "y": 80,
+          "r": 13
+        },
+        {
+          "x": 272,
+          "y": 80,
+          "r": 13
+        },
+        {
+          "x": 176,
+          "y": 112,
+          "r": 13
+        },
+        {
+          "x": 304,
+          "y": 112,
+          "r": 13
+        },
+        {
+          "x": 176,
+          "y": 176,
+          "r": 13
+        },
+        {
+          "x": 304,
+          "y": 176,
+          "r": 13
+        },
+        {
+          "x": 208,
+          "y": 208,
+          "r": 13
+        },
+        {
+          "x": 272,
+          "y": 208,
+          "r": 13
+        }
+      ],
+      "enemyCount": 4,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "gaper",
+          "x": 122.4,
+          "y": 113.2,
+          "hp": 10,
+          "state": "walk"
+        },
+        {
+          "id": 2,
+          "kind": "fly",
+          "x": 165,
+          "y": 100,
+          "hp": 4,
+          "state": "walk"
+        },
+        {
+          "id": 4,
+          "kind": "clotty",
+          "x": 315,
+          "y": 100,
+          "hp": 16,
+          "state": "walk"
+        },
+        {
+          "id": 5,
+          "kind": "hopper",
+          "x": 390,
+          "y": 100,
+          "hp": 13,
+          "state": "walk"
+        }
+      ],
+      "chests": [
+        {
+          "x": 240,
+          "y": 144,
+          "cost": 9,
+          "opened": false,
+          "pool": "treasure",
+          "price": 9
+        }
+      ],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 247.36980557441711,
+          "y": 102.35151481628418
+        }
+      ],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 9,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "07-original-brimstone-fixture": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "seed": 420,
+      "kills": 0,
+      "time": 1.15,
+      "difficulty": 1.01,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "player": {
+        "x": 170,
+        "y": 195,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "character": "isaac",
+        "invulnerable": true
+      },
+      "items": {
+        "118": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "monstro",
+          "x": 320,
+          "y": 144,
+          "hp": 229.5,
+          "state": "walk"
+        }
+      ],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "natural-floor-1-boss": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 1,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "seed": 1,
+      "kills": 0,
+      "time": 18,
+      "difficulty": 1.09,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "player": {
+        "x": 237.3,
+        "y": 203.2,
+        "vx": -33.6,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "2": 1,
+        "3": 1,
+        "8": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 2.275,
+        "shotsPerSecond": 2.635,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "monstro",
+          "x": 240,
+          "y": 87,
+          "hp": 207.8,
+          "state": "walk"
+        }
+      ],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": true,
+        "charge": 2.4,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 3,
+        "hostile": 7
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "natural-floor-2-boss": {
+      "mode": "playing",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 2,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "seed": 1,
+      "kills": 8,
+      "time": 63,
+      "difficulty": 1.75,
+      "level": 2,
+      "xp": 17,
+      "xpNeeded": 28,
+      "coins": 1,
+      "bombs": 1,
+      "player": {
+        "x": 237.8,
+        "y": 153.7,
+        "vx": 123,
+        "vy": 16.9,
+        "hp": 12,
+        "maxHp": 12,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "8": 1,
+        "16": 1,
+        "31": 1,
+        "182": 1,
+        "203": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 5.057499999999999,
+        "shotsPerSecond": 2.7404,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 1,
+      "enemies": [
+        {
+          "id": 10,
+          "kind": "duke",
+          "x": 240.7,
+          "y": 84.1,
+          "hp": 521.9,
+          "state": "walk"
+        }
+      ],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": true,
+        "charge": 0.2,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "playing",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "09-natural-result": {
+      "mode": "won",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 2,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "seed": 1,
+      "kills": 37,
+      "time": 93.13,
+      "difficulty": 1.89,
+      "level": 4,
+      "xp": 15,
+      "xpNeeded": 47,
+      "coins": 57,
+      "bombs": 1,
+      "player": {
+        "x": 238.7,
+        "y": 114.8,
+        "vx": -6.7,
+        "vy": 126.4,
+        "hp": 12,
+        "maxHp": 12,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "8": 1,
+        "16": 1,
+        "31": 1,
+        "32": 1,
+        "182": 1,
+        "203": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 5.057499999999999,
+        "shotsPerSecond": 3.4255000000000004,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "chests": [],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 104.7020823189977,
+          "y": 196.67664097019295
+        },
+        {
+          "kind": "coin",
+          "x": 114.03461400959523,
+          "y": 189.8610682315455
+        },
+        {
+          "kind": "coin",
+          "x": 377.61270029070727,
+          "y": 65.94117497846382
+        },
+        {
+          "kind": "coin",
+          "x": 374.1071994376456,
+          "y": 69.84827947065132
+        },
+        {
+          "kind": "coin",
+          "x": 106.78003286643433,
+          "y": 208.46705177185032
+        },
+        {
+          "kind": "coin",
+          "x": 99.45246671958374,
+          "y": 202.63487651702854
+        },
+        {
+          "kind": "coin",
+          "x": 348.63017258037155,
+          "y": 67.09562740582376
+        },
+        {
+          "kind": "coin",
+          "x": 342.5497471987111,
+          "y": 55.24935088414102
+        }
+      ],
+      "boss": {
+        "active": true,
+        "charge": 30,
+        "required": 30,
+        "dead": true,
+        "exitReady": true
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "won",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    },
+    "natural": {
+      "mode": "won",
+      "coordinates": "480x288 logical pixels; origin top-left, x right, y down",
+      "floor": 2,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "seed": 1,
+      "kills": 37,
+      "time": 93.13,
+      "difficulty": 1.89,
+      "level": 4,
+      "xp": 15,
+      "xpNeeded": 47,
+      "coins": 57,
+      "bombs": 1,
+      "player": {
+        "x": 238.7,
+        "y": 114.8,
+        "vx": -6.7,
+        "vy": 126.4,
+        "hp": 12,
+        "maxHp": 12,
+        "character": "isaac",
+        "invulnerable": false
+      },
+      "items": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "8": 1,
+        "16": 1,
+        "31": 1,
+        "32": 1,
+        "182": 1,
+        "203": 1
+      },
+      "autoAim": true,
+      "stats": {
+        "damage": 5.057499999999999,
+        "shotsPerSecond": 3.4255000000000004,
+        "speed": 130
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "chests": [],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 104.7020823189977,
+          "y": 196.67664097019295
+        },
+        {
+          "kind": "coin",
+          "x": 114.03461400959523,
+          "y": 189.8610682315455
+        },
+        {
+          "kind": "coin",
+          "x": 377.61270029070727,
+          "y": 65.94117497846382
+        },
+        {
+          "kind": "coin",
+          "x": 374.1071994376456,
+          "y": 69.84827947065132
+        },
+        {
+          "kind": "coin",
+          "x": 106.78003286643433,
+          "y": 208.46705177185032
+        },
+        {
+          "kind": "coin",
+          "x": 99.45246671958374,
+          "y": 202.63487651702854
+        },
+        {
+          "kind": "coin",
+          "x": 348.63017258037155,
+          "y": 67.09562740582376
+        },
+        {
+          "kind": "coin",
+          "x": 342.5497471987111,
+          "y": 55.24935088414102
+        }
+      ],
+      "boss": {
+        "active": true,
+        "charge": 30,
+        "required": 30,
+        "dead": true,
+        "exitReady": true
+      },
+      "projectiles": {
+        "friendly": 0,
+        "hostile": 0
+      },
+      "upgradeChoices": 0,
+      "screen": "won",
+      "language": "zh",
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 13
+      }
+    }
+  }
+}

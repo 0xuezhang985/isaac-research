@@ -1,0 +1,75 @@
+004155d0: push ebp
+004155d1: mov ebp, esp
+004155d3: push esi
+004155d4: mov esi, ecx
+004155d6: mov eax, dword ptr [esi + 0x18]
+004155d9: test eax, eax
+004155db: je 0x4155ee
+004155dd: nop dword ptr [eax]
+004155e0: mov dword ptr [eax + 0x10], 0
+004155e7: mov eax, dword ptr [eax + 0x2c]
+004155ea: test eax, eax
+004155ec: jne 0x4155e0
+004155ee: mov eax, dword ptr [esi + 0x20]
+004155f1: mov dword ptr [esi + 0x18], 0
+004155f8: test eax, eax
+004155fa: je 0x41560e
+004155fc: nop dword ptr [eax]
+00415600: mov dword ptr [eax + 0x10], 0
+00415607: mov eax, dword ptr [eax + 0x18]
+0041560a: test eax, eax
+0041560c: jne 0x415600
+0041560e: mov eax, dword ptr [ebp + 8]
+00415611: mov dword ptr [esi + 0x20], 0
+00415618: cmp byte ptr [eax], 0xef
+0041561b: jne 0x415630
+0041561d: cmp byte ptr [eax + 1], 0xbb
+00415621: jne 0x415630
+00415623: cmp byte ptr [eax + 2], 0xbf
+00415627: jne 0x415630
+00415629: add eax, 3
+0041562c: mov dword ptr [ebp + 8], eax
+0041562f: nop 
+00415630: movzx ecx, byte ptr [eax]
+00415633: cmp byte ptr [ecx + 0xb1b060], 0
+0041563a: je 0x41564e
+0041563c: nop dword ptr [eax]
+00415640: movzx ecx, byte ptr [eax + 1]
+00415644: inc eax
+00415645: cmp byte ptr [ecx + 0xb1b060], 0
+0041564c: jne 0x415640
+0041564e: mov dword ptr [ebp + 8], eax
+00415651: mov cl, byte ptr [eax]
+00415653: test cl, cl
+00415655: je 0x4156b0
+00415657: cmp cl, 0x3c
+0041565a: jne 0x4156a6
+0041565c: inc eax
+0041565d: mov ecx, esi
+0041565f: mov dword ptr [ebp + 8], eax
+00415662: lea eax, [ebp + 8]
+00415665: push eax
+00415666: call 0x416040
+0041566b: mov ecx, eax
+0041566d: test ecx, ecx
+0041566f: jne 0x415676
+00415671: mov eax, dword ptr [ebp + 8]
+00415674: jmp 0x415630
+00415676: cmp dword ptr [esi + 0x18], 0
+0041567a: je 0x41568a
+0041567c: mov eax, dword ptr [esi + 0x1c]
+0041567f: mov dword ptr [ecx + 0x28], eax
+00415682: mov eax, dword ptr [esi + 0x1c]
+00415685: mov dword ptr [eax + 0x2c], ecx
+00415688: jmp 0x415694
+0041568a: mov dword ptr [ecx + 0x28], 0
+00415691: mov dword ptr [esi + 0x18], ecx
+00415694: mov dword ptr [esi + 0x1c], ecx
+00415697: mov dword ptr [ecx + 0x10], esi
+0041569a: mov dword ptr [ecx + 0x2c], 0
+004156a1: mov eax, dword ptr [ebp + 8]
+004156a4: jmp 0x415630
+004156a6: mov dword ptr [0xc7de4c], 0xb1b66c
+004156b0: pop esi
+004156b1: pop ebp
+004156b2: ret 4

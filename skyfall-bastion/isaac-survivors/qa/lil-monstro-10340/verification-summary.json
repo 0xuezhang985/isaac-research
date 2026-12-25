@@ -1,0 +1,216 @@
+{
+  "at": "2026-10-25T02:15:03.413442+00:00",
+  "version": "1.03.40",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 0,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "tests": {
+    "targeted": {
+      "tests": 271,
+      "passed": 271,
+      "failed": 0,
+      "log": "qa/lil-monstro-10340/targeted-final.tap"
+    },
+    "full": {
+      "tests": 78684,
+      "passed": 78684,
+      "failed": 0,
+      "log": "qa/lil-monstro-10340/full-final.tap"
+    },
+    "lilMonstroOnline": {
+      "checks": 12,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/lil-monstro-10340/lil-monstro-http/report.json"
+    },
+    "lilMonstroOffline": {
+      "checks": 12,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/lil-monstro-10340/lil-monstro-offline/report.json"
+    },
+    "numberOneOnline": {
+      "checks": 13,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/lil-monstro-10340/number-one-http/report.json"
+    },
+    "numberOneOffline": {
+      "checks": 13,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/lil-monstro-10340/number-one-offline/report.json"
+    },
+    "mascaraOnline": {
+      "checks": 11,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/lil-monstro-10340/mascara-http/report.json"
+    },
+    "mascaraOffline": {
+      "checks": 11,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/lil-monstro-10340/mascara-offline/report.json"
+    },
+    "telepathyOnline": {
+      "checks": 7,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/lil-monstro-10340/http/report.json"
+    },
+    "telepathyOffline": {
+      "checks": 7,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/lil-monstro-10340/offline/report.json"
+    },
+    "allItems": {
+      "rows": 175,
+      "collectibles": 167,
+      "trinkets": 8,
+      "errors": 0,
+      "report": "qa/lil-monstro-10340/browser/report.json",
+      "meaning": "Acquisition/activation/render wiring only; not all-item native acceptance."
+    },
+    "normalClock": {
+      "wallSeconds": 45.258,
+      "manualTime": false,
+      "errors": 0,
+      "report": "qa/lil-monstro-10340/normal-clock.json"
+    },
+    "naturalRun": {
+      "status": "completed-without-runtime-errors-not-a-clear",
+      "reason": "wall-limit-600s",
+      "wallSeconds": 600.733,
+      "gameSeconds": 600.8,
+      "floor": 8,
+      "kills": 142,
+      "mode": "playing",
+      "manualTime": false,
+      "debugHooks": false,
+      "preparedInventory": false,
+      "forcedDamageOrWin": false,
+      "errors": 0,
+      "externalNetworkRequests": 0,
+      "naturalCompletion": false,
+      "report": "qa/lil-monstro-10340/natural-run.json"
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": 0,
+      "report": "qa/lil-monstro-10340/dashboard-final/browser-report.json",
+      "finalCatalogRetest": "passed"
+    },
+    "standardClient": {
+      "iterations": 2,
+      "errors": 0,
+      "directory": "qa/lil-monstro-10340/standard",
+      "warning": "External skill package MODULE_TYPELESS_PACKAGE_JSON only."
+    },
+    "metadata": {
+      "tests": 216,
+      "passed": 216,
+      "failed": 0,
+      "log": "qa/lil-monstro-10340/metadata-final.tap"
+    }
+  },
+  "nativeComparison": {
+    "chargeTicks": 2100,
+    "projectileCases": 130,
+    "projectileFields": 2340,
+    "followTicks": 240,
+    "followFields": 6240,
+    "failures": [],
+    "traces": [
+      {
+        "name": "charge-native-2.json",
+        "sha256": "275d9b0f5e49289f8bc8e2cd5d33f906503b114572fc69ca6689a549b689acc7",
+        "instructions": 397570
+      },
+      {
+        "name": "projectile-native-2.json",
+        "sha256": "1b45046a9461cc34f10abaa5c8e948a5b2f4b53d584e45f824188b2009402325",
+        "instructions": 112824
+      },
+      {
+        "name": "follow-native-1.json",
+        "sha256": "631c76c6ec3888e27417d5d02b08a4429d4d3702d2840ce3315635bbee3c9656",
+        "instructions": 127915
+      }
+    ],
+    "reaLookup": "No retained matching REA record; reused immutable Ghidra export and strict original-byte execution. Failed decompilation is not recovered source."
+  },
+  "limits": [
+    "Original engine/source not restored; not 1:1.",
+    "Prepared endpoints do not prove complete Init/Update/scheduler.",
+    "Native charge-flash SetColor request captured but color queue not connected.",
+    "Auto-release, continuous aim, units, timing, horizontal collision and WebAudio remain explicit mode bridges."
+  ],
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24647134,
+    "sha256": "4e854af8c305543dd65990a6ef7647206a6f1a3764ebf6ba750ced27c0033a31"
+  },
+  "assets": {
+    "items": 167,
+    "actors": 500
+  },
+  "ledgerAtRelease": 529,
+  "verifiedAt": "2026-10-25T02:28:28.820603+00:00",
+  "allReleaseChecksPassed": false,
+  "localValidationPassed": false,
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "1.03.5"
+  },
+  "healthExpectedVersion": "1.03.40",
+  "healthVersionMatches": false,
+  "runtimeChecksPassed": true,
+  "serviceGate": "failed-version-mismatch-preserved-without-service-restart",
+  "integrity": {
+    "at": "2026-10-25T02:19:42.252653+00:00",
+    "priorImmutable": {
+      "checked": 469,
+      "failures": []
+    },
+    "assets": {
+      "currentFiles": 739,
+      "oldFilesUnchanged": 738,
+      "oldFailures": [],
+      "failures": [],
+      "dataHashMatches": true
+    },
+    "sourceFiles": 16
+  },
+  "visualInspection": [
+    "lil-monstro-http/charge-frame-15.png",
+    "lil-monstro-http/arcing-blood-tears.png",
+    "lil-monstro-http/ordered-followers.png",
+    "lil-monstro-http/preview-zh.png",
+    "lil-monstro-offline/arcing-blood-tears.png",
+    "standard/shot-1.png",
+    "dashboard/desktop.png",
+    "dashboard/mobile.png",
+    "normal-clock.png",
+    "natural-run.png",
+    "dashboard-final/desktop.png"
+  ],
+  "failureHistory": [
+    "rules-initial.tap: missing animation-length argument displaced runtime fire callback; fixed and retested.",
+    "projectile-diff-initial.json: 25 native velocity differences due to ordinary normalization incorrectly applied to 108; corrected.",
+    "rules-third.tap: random angles may coincide after rounding; preserve exact angles and twelve actual tears.",
+    "full-initial.tap: five failures from obsolete constant-radius and current-version evidence expectations; old files preserved and fresh witnesses generated.",
+    "mascara-regression.log: --offline argument was ignored by old script; rerun with actual MASCARA_QA_URL and confirmed network blocking.",
+    "Finalization rejected /health version 1.03.5 versus actual page/package 1.03.40. Failure preserved, localValidationPassed=false; existing service PID22192 not restarted."
+  ],
+  "nextWork": "道具/跟班接入优先：471十二发、蓄力、散射/大小/重力、原跟随和原音效已接入；下一单元补共用Entity.SetColor及颜色队列消费者，恢复其已捕获的蓄满闪色并覆盖其他道具原生颜色，不重复已通过的2100控制步/130弹体/240跟随步。随后已有无效主动/被动与有原生证据的新道具批量接入。特殊跟班、完整工厂/原时钟/碰撞、全部联动仍partial；敌人/Boss专项延期，全量范围不减，accepted0/5。"
+}

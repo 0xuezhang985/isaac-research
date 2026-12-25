@@ -1,0 +1,20 @@
+{
+  "peSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "scope": "Static only; not executed by this contiguous harness. Time-scale producer was already isolated in NATIVE-TIME-SCALE.md.",
+  "sections": [
+    {
+      "name": "unexecuted-null50-velocity-tail",
+      "start": "0x77a3a5",
+      "endExclusive": "0x77a460",
+      "sha256": "330faa8c6e56bf6402ec4b4d647a712af05af5715e074818918f2ceef894e2f8",
+      "assembly": "0077a3a5 push 0x32\n0077a3a7 mov ecx, esi\n0077a3a9 call 0x930680\n0077a3ae test al, al\n0077a3b0 je 0x77a460\n0077a3b6 cmp byte ptr [edi + 0x190], 0\n0077a3bd movss xmm2, dword ptr [ebp - 0x5c]\n0077a3c2 movss xmm1, dword ptr [ebp - 0x54]\n0077a3c7 mulss xmm2, dword ptr [0xbaa0d0]\n0077a3cf mulss xmm1, dword ptr [0xbaa0d0]\n0077a3d7 addss xmm2, dword ptr [ebp - 0x24]\n0077a3dc addss xmm1, dword ptr [edi + 0x364]\n0077a3e4 movss dword ptr [edi + 0x360], xmm2\n0077a3ec movss dword ptr [edi + 0x364], xmm1\n0077a3f4 je 0x77a460\n0077a3f6 movss xmm3, dword ptr [edi + 0x1a0]\n0077a3fe movss xmm2, dword ptr [edi + 0x19c]\n0077a406 movaps xmm0, xmm3\n0077a409 movss xmm5, dword ptr [edi + 0x198]\n0077a411 movaps xmm1, xmm2\n0077a414 movss xmm4, dword ptr [edi + 0x194]\n0077a41c mulss xmm1, xmm4\n0077a420 mulss xmm0, xmm5\n0077a424 addss xmm1, xmm0\n0077a428 mulss xmm2, xmm1\n0077a42c mulss xmm3, xmm1\n0077a430 mulss xmm2, dword ptr [0xbaa3a4]\n0077a438 mulss xmm3, dword ptr [0xbaa3a4]\n0077a440 addss xmm2, xmm2\n0077a444 addss xmm3, xmm3\n0077a448 subss xmm4, xmm2\n0077a44c subss xmm5, xmm3\n0077a450 movss dword ptr [edi + 0x360], xmm4\n0077a458 movss dword ptr [edi + 0x364], xmm5"
+    },
+    {
+      "name": "existing-step-result-store",
+      "start": "0x7835d0",
+      "endExclusive": "0x7835e1",
+      "sha256": "0f8486ae14fd021b42ab66f78cf5fbcecf4712b3401a8c3cf734fbaac926fb6c",
+      "assembly": "007835d0 mov ecx, edi\n007835d2 call 0x757a10\n007835d7 mov ecx, edi\n007835d9 movss dword ptr [edi + 0x39c], xmm0"
+    }
+  ]
+}

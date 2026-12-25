@@ -1,0 +1,181 @@
+{
+ "version": "0.34.0",
+ "verifiedAt": "2026-10-18T14:04:45.716Z",
+ "scope": "Fifth enemy batch (spider family): Big Spider (entities2 94:0, baseHP 20), Ticking Spider (250:0, baseHP 13) and Coal Spider (818:2, baseHP 15). Big/Coal Spider carry Idle/Walk and chase on foot; Ticking Spider carries Walk/Jump/InAir so it uses the hopper branch, with a dedicated InAir frame selection because it has no Hop animation. 33 wired entities.",
+ "ruleFiles": 100,
+ "ruleTests": 42496,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-034.test.mjs": 3
+ },
+ "updatedExpectations": [
+  "migration-dashboard: partial wired enemies/bossentities 30 -> 33",
+  "animation-timeline: track count 1341 -> 1357 for the three new actors"
+ ],
+ "evidence": "qa/v0.34.0/enemies5/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml (94:0 baseHP 20; 250:0 baseHP 13; 818:2 baseHP 15)",
+  "assets": [
+   "gfx/094.000_big spider.anm2",
+   "gfx/250.000_ticking spider.anm2",
+   "gfx/818.002_coal spider 1.anm2"
+  ],
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 94,
+  "demoEntities": 33,
+  "ordinaryEnemies": 31,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 485,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2941,
+ "browserScripts": 40,
+ "browserSuiteSummary": "qa/v0.34.0/browser-suite-summary.json (all 40 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 9,
+ "naturalDeaths": 21,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.32.0 pool policy (unchanged)",
+  "runs": 75,
+  "wins": 32,
+  "winRate": 42.7,
+  "evidence": "qa/v0.32.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 109.48,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 109.48
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.6,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.6,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6095030,
+  "sha256": "f10d3351e56b497ebed2f87f1bfcc1554c41ce961f34d150aa601bef4d290901",
+  "offlineRequests": 0,
+  "healthVersion": "0.34.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.34.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 94,
+  "ordinaryEnemies": 31,
+  "bosses": 3,
+  "actors": 74,
+  "previousActors": 71,
+  "layerTracks": 1357,
+  "previousLayerTracks": 1341,
+  "backup": "qa/v0.33.0/backup-pre-0.34"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.34.0/enemies5/01-three-spiders.png",
+  "qa/v0.34.0/enemies5/02-deaths.png",
+  "qa/v0.34.0/enemies5/03-offline.png"
+ ],
+ "visualFindings": [
+  "The three spiders render through their own anm2 sets; the Ticking Spider uses InAir while hopping and Walk otherwise.",
+  "Spawned health matches the native baseHP scaled by the live difficulty and all three die through the ordinary path.",
+  "The offline single file spawns the same three with the same native HP."
+ ],
+ "limits": [
+  "Demo chase speed stands in for the missing per-variant native movement speed",
+  "The Ticking Spider has no Death animation, so its death uses the 0.9 s fallback duration; it also has no bomb-tick behaviour",
+  "Big Spider/Coal Spider have no spider-specific jump rhythm",
+  "The 30-run natural sample (9/30) is existence evidence only"
+ ]
+}

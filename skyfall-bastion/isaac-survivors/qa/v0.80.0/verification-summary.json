@@ -1,0 +1,78 @@
+{
+ "version": "0.80.0",
+ "verifiedAt": "2026-10-19T00:10:47.334Z",
+ "scope": "The appear phase now actually plays. It was applied before the per-kind animation branches, so every kind with its own branch (knights, gapers, spitters, bosses) overwrote it and Appear never showed on them. The override moved to the last step and became a helper, so one rule serves the renderer and the tests.",
+ "ruleFiles": 113,
+ "ruleTests": 42777,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-080.test.mjs": 4
+ },
+ "bugfix": {
+  "what": "appear override applied before per-kind branches",
+  "symptom": "knight/gaper/spitter/boss bodies popped in with their walk animation even though the appear hold was running",
+  "fix": "anim=appearAnim(anim,e.appearT,actor) runs after every branch"
+ },
+ "evidence": "qa/v0.80.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "actors with an Appear animation",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9173553,
+  "sha256": "be3f31cef7903a354d3b702ba56a8fd7b9e9a75899be44b3aca297930a862d01",
+  "offlineRequests": 0,
+  "healthVersion": "0.80.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.80.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The fix is visual ordering plus one helper; it changes no timings",
+  "gaper ships no Appear animation, so it still pops in and that is a data fact",
+  "Milestones remain 0/5"
+ ]
+}

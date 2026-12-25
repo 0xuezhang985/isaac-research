@@ -1,0 +1,191 @@
+{
+ "version": "0.39.0",
+ "passed": 16,
+ "checks": [
+  "version 0.39.0",
+  "a real run is under way",
+  {
+   "name": "Trite: native baseHP 10, radius 13x0.8",
+   "detail": {
+    "kind": "trite",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Rock Spider: native baseHP 12, radius 13x0.8",
+   "detail": {
+    "kind": "rockSpider",
+    "hp": 12.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Black Bony: native baseHP 8, radius 13x0.8",
+   "detail": {
+    "kind": "blackBony",
+    "hp": 8.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "trite",
+     "hp": 10.01,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "rockSpider",
+     "hp": 12.01,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "blackBony",
+     "hp": 8.01,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "Trite carries Hop/BigJumpUp",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "BigJumpUp",
+    "BigJumpDown"
+   ]
+  },
+  {
+   "name": "Rock Spider carries Walk",
+   "detail": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ]
+  },
+  {
+   "name": "Black Bony carries WalkHori/AttackHori",
+   "detail": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ]
+  },
+  "Trite hops through the hopper branch",
+  {
+   "name": "both walkers chase",
+   "detail": [
+    100.17738095238099,
+    90.1596428571431
+   ]
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.39.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "trite": 10,
+    "rockSpider": 12,
+    "blackBony": 8
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "trite",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "rockSpider",
+    "hp": 12.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "blackBony",
+    "hp": 8.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "trite": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "BigJumpUp",
+    "BigJumpDown"
+   ],
+   "rockSpider": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ],
+   "blackBony": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ]
+  },
+  "behaviour": {
+   "jumped": true
+  },
+  "moved": [
+   100.17738095238099,
+   90.1596428571431
+  ],
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "trite": 10,
+   "rockSpider": 12,
+   "blackBony": 8
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

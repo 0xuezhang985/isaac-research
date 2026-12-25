@@ -1,0 +1,162 @@
+{
+ "version": "0.24.0",
+ "verifiedAt": "2026-10-18T11:31:07.197Z",
+ "scope": "Content batch: 3 active items whose effects reuse existing primitives - 33 The Bible (flight until the room changes, built on the 0.22.0 flight system), 37 Mr. Boom (a free bomb entity with the shared COMBAT.bombDamage) and 44 Teleport! (random-room teleport through the existing room system). 88 wired items. Cooldowns stay the demo survivor-mode seconds, not original maxcharges.",
+ "ruleFiles": 100,
+ "ruleTests": 42432,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/actives.test.mjs": 5
+ },
+ "updatedExpectations": [
+  "game.test: wired items 85 -> 88; the per-item mechanical-effect loop now covers actives 33/37/44 with room flight, a bomb entity and a room change",
+  "migration-dashboard: partial wired collectibles 85 -> 88",
+  "trial menu 88 -> 91 options in check-v0240-trial-browser, native-stats-browser and tear-system-browser",
+  "trial browser loop treats the six actives as activeSlot pickups instead of inventory items"
+ ],
+ "evidence": "qa/v0.24.0/actives/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "repentance/resources-dlc3/items.xml (33 maxcharges 4, 37/44 maxcharges 2, pools)",
+  "evidenceSha256": "d43a9a95515d4d74ba31c66d1c337982ec465b86de8bac0f034ce5072ca93e25",
+  "modelSha256": "d96024a84fc2e2295200f1ea6d5d2aa73e07b78f65d94f19a5e4c8b1f9cf6788",
+  "demoItems": 88,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1416,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 455,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2682,
+ "browserScripts": 30,
+ "browserSuiteSummary": "qa/v0.24.0/browser-suite-summary.json (all 30 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 10,
+ "naturalDeaths": 20,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "judas": {
+   "screen": "dead",
+   "seconds": 143.7,
+   "floor": 2
+  },
+  "isaac": {
+   "screen": "won",
+   "seconds": 158.7,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 143.73,
+   "floor": 2
+  },
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 158.67,
+   "floor": 2
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5662485,
+  "sha256": "9704cc47c4f465834c54aea1f4d95d9aad800bb20b1da62daa94d68f9677907d",
+  "offlineRequests": 0,
+  "healthVersion": "0.24.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.24.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 88,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 178,
+  "previousItems": 85,
+  "previousSourceRecords": 175,
+  "backup": "qa/v0.23.0"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.24.0/actives/01-bible-flight.png",
+  "qa/v0.24.0/actives/02-mr-boom.png",
+  "qa/v0.24.0/actives/03-teleport.png",
+  "qa/v0.24.0/actives/04-menu-zh.png",
+  "qa/v0.24.0/actives/05-offline.png"
+ ],
+ "visualFindings": [
+  "The Bible shows the active slot with a running cooldown while the body crosses a rock.",
+  "Mr. Boom drops a bomb entity without changing the bomb counter.",
+  "Teleport! lands the player in a different room with the pedestal screen intact; the Chinese menu lists 圣经 / 炸弹先生 / 传送！."
+ ],
+ "limits": [
+  "Original maxcharges/room-clear recharge is not implemented; actives keep the demo timer (paused with the game)",
+  "The Bible has no instant-death-vs-Mom rule and Teleport! cannot reach secret/devil rooms (the demo has neither)",
+  "Mr. Boom is a free bomb entity, not the original bomb companion",
+  "The 30-run natural sample (10/30) is existence evidence only; difficulty must be read from the five-seed study in qa/variance"
+ ]
+}

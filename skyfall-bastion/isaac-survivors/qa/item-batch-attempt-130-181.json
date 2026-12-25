@@ -1,0 +1,43 @@
+{
+ "schema": "item-batch-attempt@2",
+ "ids": [
+  130,
+  181
+ ],
+ "attempt": "copied both icons with their content hash, wrote manifest entries, data rows, treasure pool rows and content rows with flight:true, and extended the flight set",
+ "outcome": "reverted; the workspace is green again at 43,562 rules",
+ "whyReverted": "eighteen shipped-set guards and pins move with any item addition, so a batch has to land together with every regenerated report",
+ "coverage": {
+  "icons": "graphics/resources/gfx/items/collectibles/collectibles_130_apony.png and _181_whitepony.png, named in assets by sha256 prefix",
+  "pool": "treasure (weight 1, decrease 1, remove 0.1) like the other actives",
+  "mechanic": "flight already exists: FLIGHT_ITEMS in native-flight.js just needs the two ids once their content rows exist",
+  "cache": "both are flying+speed; the speed op measured as multiplier 0 (probe saturation), so no stat is applied"
+ },
+ "checklist": [
+  "copy icons + manifest entries",
+  "data.json items and pool rows",
+  "content rows with flight:true",
+  "FLIGHT_ITEMS gains the ids",
+  "regenerate: literal assets, reachability, pool gaps, active blocker (and re-add nextBatch fields), active charges, cooldown compare, migration status",
+  "update pins: item counts, active counts, cooldown map size, pool rows/ids, dashboard partial count, handoff tuple, record assets.items",
+  "flight.test.mjs expects the flight set and content rows to agree"
+ ],
+ "attempts": 2,
+ "secondAttempt": {
+  "did": "shipped both ponies with real icons, data rows, pool rows, content rows with flight:true, FLIGHT_ITEMS, and moved eleven count pins",
+  "result": "still 18 failures; reverted again",
+  "newFailures": [
+   "item 130/181 have a mechanical effect: the game sweep needs a flight branch for them",
+   "the 26-stat-item classification compares demo flight items against the generator set, which does not list these two",
+   "audit-item-effects keeps its own bucket table and reports 130/181 as uncovered",
+   "item-coverage.json was stale at 164 until the audit was rerun",
+   "excluded-candidate and cache-type reports still described them as pending"
+  ],
+  "conclusion": "pins are not the blocker: three audits derive their buckets from hard-coded lists, so the batch needs those audits to read the content (flight flag, cache tokens) before it can land"
+ },
+ "nextRoundPlan": [
+  "make audit-item-effects and the candidate/cache-type reports derive buckets from content.js (flight flag, cache array) instead of fixed lists",
+  "add the flight branch to the mechanical-effect sweep",
+  "then land the batch and rerun every report in the checklist"
+ ]
+}

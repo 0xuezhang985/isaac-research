@@ -1,0 +1,16 @@
+00a52820: push ebp
+00a52821: mov ebp, esp
+00a52823: cmp dword ptr [ecx + 4], 0
+00a52827: je 0xa5282f
+00a52829: xor eax, eax
+00a5282b: pop ebp
+00a5282c: ret 0xc
+00a5282f: push dword ptr [ecx + 0xc]
+00a52832: push dword ptr [ebp + 0x10]
+00a52835: push dword ptr [ebp + 0xc]
+00a52838: push dword ptr [ebp + 8]
+00a5283b: call dword ptr [0xb188c8]
+00a52841: add esp, 0x10
+00a52844: imul eax, dword ptr [ebp + 0xc]
+00a52848: pop ebp
+00a52849: ret 0xc

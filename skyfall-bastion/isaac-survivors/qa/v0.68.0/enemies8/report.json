@@ -1,0 +1,183 @@
+{
+ "version": "0.68.0",
+ "passed": 17,
+ "checks": [
+  "version 0.68.0",
+  "a real run is under way",
+  {
+   "name": "I.Blob: native baseHP 15, radius 13x0.8",
+   "detail": {
+    "kind": "iBlob",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Level 2 Spider: native baseHP 13, radius 13x0.8",
+   "detail": {
+    "kind": "level2Spider",
+    "hp": 13.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Eggy: native baseHP 20, radius 13x0.8",
+   "detail": {
+    "kind": "eggy",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "iBlob",
+     "hp": 15.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "level2Spider",
+     "hp": 13.01,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "eggy",
+     "hp": 20.02,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "I.Blob carries Attack/Hop",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ]
+  },
+  {
+   "name": "Level 2 Spider carries InAir/Walk",
+   "detail": [
+    "Walk",
+    "Jump",
+    "InAir",
+    "Idle"
+   ]
+  },
+  {
+   "name": "Eggy carries Hop/Die",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Die",
+    "Appear"
+   ]
+  },
+  {
+   "name": "I.Blob sprays four shots (spawned 4)",
+   "detail": {
+    "spawned": 4
+   }
+  },
+  "Level 2 Spider jumps",
+  "Eggy hops",
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.68.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "iBlob": 15,
+    "level2Spider": 13,
+    "eggy": 20
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "iBlob",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "level2Spider",
+    "hp": 13.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "eggy",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "iBlob": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ],
+   "level2Spider": [
+    "Walk",
+    "Jump",
+    "InAir",
+    "Idle"
+   ],
+   "eggy": [
+    "Hop",
+    "Idle",
+    "Die",
+    "Appear"
+   ]
+  },
+  "spray": {
+   "spawned": 4
+  },
+  "jumps": {
+   "level2Spider": true,
+   "eggy": true
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "iBlob": 15,
+   "level2Spider": 13,
+   "eggy": 20
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

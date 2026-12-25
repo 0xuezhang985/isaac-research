@@ -1,0 +1,372 @@
+{
+  "at": "2026-10-24T23:03:12.776643+00:00",
+  "previousTurn": "progress; 397-file seal verified before changes",
+  "goalStatus": "active",
+  "priority": "items-first; enemy/Boss-specific work deferred",
+  "runtimeVersion": "1.03.34",
+  "newPlayableContent": 0,
+  "runtimeIntegrated": false,
+  "workUnits": 523,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "native": {
+    "cases": 268,
+    "mismatches": 0,
+    "originalInstructionsIncludingCRT": 603101,
+    "crtInstructions": 13651,
+    "gameInstructions": 589450,
+    "declaredServices": {
+      "memcpy": 749,
+      "memmove": 158,
+      "memset": 712,
+      "operatorNew": 303,
+      "sizedDelete": 303,
+      "malloc": 712,
+      "free": 632,
+      "warning": 7
+    },
+    "serviceCallsNotIncludedInInstructionCount": 3576,
+    "repeatByteIdentical": true,
+    "realANMCaseCount": 64,
+    "emptyChannelSyntheticCases": 3,
+    "emptySlotSentinelCases": 3,
+    "mutationChecks": 8,
+    "sourceFiles": 8,
+    "preparedBoundary": "Slots, costume/animation records, upstream direction/name/frame/state bytes; no whole Player.Update, native ANM loader, renderer, clock or OS execution."
+  },
+  "rea": {
+    "path": "F:\\xuhuohua\\isaac-re-costume-sync-20261025\\play-rea.json",
+    "sha256": "5e9f6fc226e1b3ff325ab45c3e7fa1f311f094113803f67dbc9478308eef3b18",
+    "evidenceId": "ev_2e23b1c282f4cff3f23337e1e26762cd65735df2eadd0f55d782a6599525292c",
+    "relationshipCoverage": {
+      "status": "partial",
+      "limitations": [
+        "Ghidra's caller inventory omits sources of 1 call reference(s) into this function's body."
+      ],
+      "limited_directions": [
+        "callers"
+      ],
+      "diagnostics": [
+        "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+      ]
+    },
+    "valueFlow": {
+      "available": true,
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0
+    },
+    "limitations": [
+      "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+      "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+      "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+      "Ghidra Listing reports a terminal call at 0x40a372 to 0x40a380 FUN_0040a380 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+      "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+      "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+      "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+      "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion.",
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "Ghidra Listing reports a terminal call at 0x40a372 to 0x40a380 FUN_0040a380 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation."
+    ]
+  },
+  "targetedRules": {
+    "tests": 623,
+    "pass": 623,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fullRules": {
+    "tests": 71644,
+    "pass": 71644,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalMetadataRules": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browser": {
+    "model": {
+      "cases": 268,
+      "mismatches": [],
+      "runtimeIntegrated": false,
+      "errors": []
+    },
+    "online": {
+      "version": "1.03.34",
+      "offline": false,
+      "checks": [
+        "real-trial-wasd-pickup-no-passive-effect",
+        "q-native-effect-and-original-decoded-sound",
+        "cooldown-rejects-repeat",
+        "pause-freezes-cooldown",
+        "shared-brimstone-homing-color",
+        "chinese-description",
+        "room-clears-effect-without-cooldown-refill"
+      ],
+      "used": {
+        "homing": true,
+        "height": -47.5,
+        "color": "purple",
+        "effects": [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        "cooldown": 19.900000000000006,
+        "audioPlayed": true,
+        "audioSeconds": 1.9486666666666668,
+        "version": "1.03.34"
+      },
+      "errors": [],
+      "network": []
+    },
+    "offline": {
+      "version": "1.03.34",
+      "offline": true,
+      "checks": [
+        "real-trial-wasd-pickup-no-passive-effect",
+        "q-native-effect-and-original-decoded-sound",
+        "cooldown-rejects-repeat",
+        "pause-freezes-cooldown",
+        "shared-brimstone-homing-color",
+        "chinese-description",
+        "room-clears-effect-without-cooldown-refill"
+      ],
+      "used": {
+        "homing": true,
+        "height": -47.5,
+        "color": "purple",
+        "effects": [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        "cooldown": 19.900000000000006,
+        "audioPlayed": true,
+        "audioSeconds": 1.9486666666666668,
+        "version": "1.03.34"
+      },
+      "errors": [],
+      "network": []
+    },
+    "dashboard": {
+      "checks": [
+        "default English",
+        "accepted milestones match actual ledger",
+        "item ID search",
+        "task inspector opens",
+        "active lifecycle checklist",
+        "escape closes inspector",
+        "five partial characters",
+        "no invented complete characters",
+        "all 140 boss entity records",
+        "rooms paginated not huge DOM",
+        "room next page",
+        "room pack and name filter",
+        "room provenance and no unique-room claim",
+        "latest evidence visible first",
+        "Chinese toggle",
+        "export includes full filtered ledger not one page",
+        "actual 60s automatic sync reflects new ledger unit without catalog rebuild or click",
+        "language preference persisted",
+        "reviewed partial task exposes current evidence link",
+        "reviewed partial task exposes actual scope and limits",
+        "mobile no horizontal page overflow",
+        "mobile detail opens",
+        "zero browser errors"
+      ],
+      "errors": [],
+      "gameplayChanged": false,
+      "authoritativeProgressMutated": false
+    },
+    "standardClient": {
+      "bursts": 2,
+      "playerX": [
+        309,
+        265.7
+      ],
+      "log": "client.log",
+      "warning": "Existing standard-client module-type warning; no skill/library edits."
+    }
+  },
+  "normalClock": {
+    "at": "2026-10-24T22:57:41.536Z",
+    "wallSeconds": 45.165,
+    "manualTime": false,
+    "samples": [
+      {
+        "version": "1.03.34",
+        "time": 5.13,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 10.15,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 15.17,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 20.17,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 25.18,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 30.2,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 35.2,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 40.22,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      },
+      {
+        "version": "1.03.34",
+        "time": 45.22,
+        "floor": 1,
+        "mode": "playing",
+        "screen": "playing",
+        "hp": 6,
+        "errors": 0
+      }
+    ],
+    "errors": []
+  },
+  "screenshotReview": {
+    "reviewed": true,
+    "files": [
+      {
+        "path": "http/used-tears.png",
+        "sha256": "bcdffe11a05f21d48b34be66bd83f6faf53fb49f51d7e85dd67699ac70dd33dd"
+      },
+      {
+        "path": "offline/preview-zh.png",
+        "sha256": "f15c6d8c50a38fc2e51a7d813224a4d0f0f692484bc7a20f41964f25e2c0d3ec"
+      },
+      {
+        "path": "client/shot-1.png",
+        "sha256": "d0065531fe8c193bf786ad1169790ef8b752a67a792ea9db6f3417c3d8a4baf5"
+      },
+      {
+        "path": "normal-clock.png",
+        "sha256": "174b0ac822f7fd7b740a8f5a11897592724e41b4f30bea29ced8aadc0bde9f12"
+      },
+      {
+        "path": "dashboard/desktop.png",
+        "sha256": "ce3332ed7a59bb5ed838da2bcc538f6ba31a5227c0339078dd80f5b5b004f4e0"
+      },
+      {
+        "path": "dashboard/chinese-detail.png",
+        "sha256": "19b20d1f061ad5caf36b77005087eff54ead894fae98cb3a2347278f6d6188f4"
+      }
+    ],
+    "observations": "Existing item pickup/use and purple projectiles visible online/offline; Chinese preview readable; movement and normal-clock expedition render. Task page shows 523 local units, newest ordinary sync unit and 0/5 accepted. These images do not show new costume integration."
+  },
+  "inputAudit": {
+    "file": "input-audit.json",
+    "assetPairs": 719,
+    "previousEvidenceFiles": 187,
+    "sourceFiles": 8,
+    "staticConsumers": 9,
+    "errors": []
+  },
+  "portable": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 24088054,
+    "sha256": "537673c7e472e547bd36d4fae7e28e60f15d821d1b4be7ae173d0b74013246e6"
+  },
+  "naturalCompletion": {
+    "attempted": false,
+    "passed": false
+  },
+  "externalClaudeReview": {
+    "performed": false
+  },
+  "retainedFailures": [
+    "shared-helper-regression.log: old assertion rejected an empty null-channel vector; corrected only after original-code counterexamples confirmed the valid behavior."
+  ],
+  "limitations": [
+    "No new renderer/runtime connection or newly playable content.",
+    "Original input/clock/collision/full engine and 1:1 fidelity remain unverified.",
+    "Static normal draw-call order is located, but base/overlay draw flag and GPU path are not dynamically verified.",
+    "Full AddCostume and special-action lifecycle remain open.",
+    "REA caller coverage partial with one missing internal-entry reference; unresolved indirect flows/PDB state unknown.",
+    "No new portable build or milestone acceptance."
+  ],
+  "nextWork": "道具优先：下一单元直接连接共享渲染，复用已验证配置/拆分/15槽/皮肤路径/普通头身同步与动画推进；只核对接线必要的base/overlay绘制顺序，交付3/192与皇后/122的原图层、四个基础头饰priority99、五角色叠加和离房清理。不要再重复268例普通同步或旧路径/配置取证代替接入。原时钟、特殊动作和完整生命周期继续注明未知；敌人/Boss专项延期，全量范围及accepted0/5不变。"
+}

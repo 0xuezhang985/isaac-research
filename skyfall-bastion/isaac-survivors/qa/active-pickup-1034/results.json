@@ -1,0 +1,69 @@
+{
+  "version": "1.03.4",
+  "status": "verified-bounded",
+  "at": "2026-10-22T13:46:05.700418+00:00",
+  "request": "修复主动道具反复拾取",
+  "baselineReproduction": {
+    "version": "1.03.3",
+    "controlledSeconds": 60,
+    "swaps": 35,
+    "newTestsBeforeFix": {
+      "passed": 1,
+      "failed": 6
+    },
+    "globalLockBefore": 0.8,
+    "globalLockAfterOneFrame": 0.6333333333333329,
+    "rooms": 10
+  },
+  "rules": {
+    "passed": 43916,
+    "failed": 0,
+    "skipped": 0,
+    "focused": 51
+  },
+  "browser": {
+    "httpChecks": 14,
+    "offlineChecks": 14,
+    "aiSeconds": 60,
+    "aiRepeatedSwaps": 0,
+    "visitedRooms": 10,
+    "knownUpgradeSwaps": 1,
+    "manualWASDReturn": true,
+    "cooldownPreserved": true,
+    "screenshotsInspected": true
+  },
+  "normalClock": {
+    "manualTime": false,
+    "wallSeconds": 45.154,
+    "gameTime": 45.18,
+    "errors": []
+  },
+  "smoke": {
+    "httpChecks": 10,
+    "offlineChecks": 9
+  },
+  "dashboardChecks": 23,
+  "portable": {
+    "bytes": 21024185,
+    "sha256": "a3ba3ab3fad1a3b7d44491c7b2f149bcc1623e40e230ce04e975652f4bec91fd"
+  },
+  "acceptedMilestonesAdded": 0,
+  "automation": "PAUSED",
+  "sourceHashes": {
+    "autonomy.js": "18cb27530ae540486981b5ba7294219928209aa487506815406afb94e0f1cbc5",
+    "game.js": "e9a225f6e2567e7556dc7f558b61ed8844e0d6d6605df6b86003b5369a1bcb7c",
+    "content.js": "94928a9877a6524423358cea24772b758667e5fdef3f52fd4c50f1408ab83c08",
+    "index.html": "39687e8ce4ddb87e0c58f6775e3f842a69d8f8fca0fdeeebe610faf77ad2b84b",
+    "package.json": "395a5f0de8098cac92da0cf329a284bd72085a06eb2ba3864de71dd1b2e9f2f4",
+    "server.mjs": "232d4fe847c62db9b8170602e27de688747404f052472afb8d815163981d9c08",
+    "test/active-pickup-expedition.test.mjs": "8849b9b33a56f50febf6470a4986d1000ff3b2f234ba814ea0fc30b8887f6767",
+    "migration-progress.json": "1afda4694889a5159663f35d3236e871fac7227edb13d2d5ad2c6b1b3c3358f5",
+    "migration/catalog.json": "36371f6a61fef612b3649dff03b8ae8c9dd06ff3906e8347cbbfda23809030e2",
+    "migration/status.json": "c7d7087d9e1bde884d59d93bafd086599e65fe210f91ff09c7fe7353db67d77e"
+  },
+  "limitations": [
+    "Demo-only pickup/AI rule repair; not original engine fidelity.",
+    "No new natural completion or all-active-use tactics verification.",
+    "Existing AI preference retained; unranked active items do not replace each other automatically."
+  ]
+}

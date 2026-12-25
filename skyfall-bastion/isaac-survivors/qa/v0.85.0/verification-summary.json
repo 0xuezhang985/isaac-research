@@ -1,0 +1,78 @@
+{
+ "version": "0.85.0",
+ "verifiedAt": "2026-10-19T01:14:01.202Z",
+ "scope": "The player Hit animation was declared and never played. A 0.35 s flash now starts on damage and is ticked by the existing damage clock (the one authority for player timers), and the renderer shows Hit while it runs.",
+ "ruleFiles": 116,
+ "ruleTests": 42789,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/player-085.test.mjs": 4
+ },
+ "change": {
+  "file": "damage-clock.js",
+  "why": "the flash is a player timer, so it ticks where damageCooldown ticks rather than in a second scheduler",
+  "flashSeconds": 0.35
+ },
+ "evidence": "qa/v0.85.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "player actor carries Hit",
+  "evidenceSha256": "2ae00d72f81c90e7c56dc30dcfe185f71aa673317536eeb8f23011c5a43ae47c",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9174353,
+  "sha256": "7e946cce0fb697742aa39a5198502cb6d4d13987ea12dabbd6a3501b5838a27a",
+  "offlineRequests": 0,
+  "healthVersion": "0.85.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.85.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "chub SpitHori/SpitDown/SpitUp were left alone: no state in chub.js corresponds to a spit, and inventing one would be a guess",
+  "The flash length is a demo value",
+  "Milestones remain 0/5"
+ ]
+}

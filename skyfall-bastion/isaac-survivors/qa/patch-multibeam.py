@@ -1,0 +1,26 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[1]
+def replace(file,old,new):
+    p=R/file;b=p.read_bytes();a=old.encode('utf-8');c=new.encode('utf-8')
+    assert b.count(a)==1,(file,old[:70],b.count(a))
+    p.write_bytes(b.replace(a,c))
+replace('game.js',"    const s=this.stats;\r\n    if(s.beam&&!familiar){", "    const s=this.stats;\r\n    // Shared demo spread: every weapon consumes the same forward shot count.\r\n    const count=familiar?1:s.count,offsets=Array.from({length:count},(_,i)=>(i-(count-1)/2)*.17);\r\n    if(s.beam&&!familiar){")
+replace('game.js',"      this.beams.push({id:this.serial++,x:origin.x,y:origin.y-8,angle,length:0,t:COMBAT.beamDuration,max:COMBAT.beamDuration,color:s.projectileColor,age:0,tick:0,damage:damage*COMBAT.beamDamage,targetId:this.nearest()?.id});", "      const targetId=this.nearest()?.id;\r\n      for(const spreadOffset of offsets)this.beams.push({id:this.serial++,x:origin.x,y:origin.y-8,angle:angle+spreadOffset,spreadOffset,length:0,t:COMBAT.beamDuration,max:COMBAT.beamDuration,color:s.projectileColor,age:0,tick:0,damage:damage*COMBAT.beamDamage,targetId});")
+replace('game.js',"    const angles=[];const count=familiar?1:s.count;", "    const angles=offsets.map(offset=>angle+offset);")
+replace('game.js',"    for(let i=0;i<count;i++)angles.push(angle+(i-(count-1)/2)*.17);\r\n", "")
+replace('game.js',"const angle=Math.atan2(target.y-this.player.y,target.x-this.player.x),delta=", "const angle=Math.atan2(target.y-this.player.y,target.x-this.player.x)+(beam.spreadOffset??0),delta=")
+replace('game.js',"trialItem!=='118+3'", "!['118+3','118+2','118+2+3'].includes(trialItem)")
+replace('game.js',"this.trialItem==='118+3'?[118,3]:[this.trialItem]", "typeof this.trialItem==='string'?this.trialItem.split('+').map(Number):[this.trialItem]")
+replace('hud.js',"String(beam?1:s.count+(s.back?1:0)),beam?1:s.count+(s.back?1:0)", "String(s.count+(!beam&&s.back?1:0)),s.count+(!beam&&s.back?1:0)")
+replace('hud.js',"['count','Forward tears','前向泪弹',String]", "['count',after.beam?'Streams':'Forward tears',after.beam?'束流数量':'前向泪弹',String]")
+replace('hud.js',"    // In beam mode the cooldown is the relevant number, not nonexistent extra tear volleys.\r\n    if(key==='count'&&after.beam)continue;", "    // Charge speed and stream count both affect beam mode.")
+replace('hud.js',"after.beam&&[2,5,55,237].includes(id)", "after.beam&&[5,55,237].includes(id)")
+replace('hud.js',"  if(after.beam&&after.homing&&[3,118,182].includes(id))", "  if(after.beam&&after.count>1&&[2,118].includes(id))notes.push(label(`${after.count} simultaneous streams; each keeps its spread and damage ticks.`,`${after.count} 束同时持续喷吐，各自保留散射角和伤害节奏。`,lang));\r\n  if(after.beam&&after.homing&&[3,118,182].includes(id))")
+replace('content.js',"+2 forward tears (max 7). Damage ×0.65; fire rate −15%.", "+2 forward tears or Brimstone streams (max 7). Damage ×0.65; fire rate −15%.")
+replace('content.js',"前向泪弹 +2（最多 7 颗）；伤害 ×0.65，射速降低 15%。", "前向泪弹或硫磺火束流 +2（最多 7 发）；伤害 ×0.65，射速降低 15%。")
+replace('main.js',"const combo=document.createElement('option');combo.value='118+3';combo.textContent=lang==='zh'?'硫磺火 ＋ 弯勺':'Brimstone + Spoon Bender';$('trial-item').append(combo);", "for(const [value,en,zh] of [['118+3','Brimstone + Spoon Bender','硫磺火 ＋ 弯勺'],['118+2','Brimstone + Inner Eye','硫磺火 ＋ 内眼（三束）'],['118+2+3','Brimstone + Inner Eye + Spoon','硫磺火 ＋ 内眼 ＋ 弯勺']]){const combo=document.createElement('option');combo.value=value;combo.textContent=lang==='zh'?zh:en;$('trial-item').append(combo);}")
+replace('main.js',"$('trial-item').value==='118+3'?'118+3':Number($('trial-item').value)", "$('trial-item').value.includes('+')?$('trial-item').value:Number($('trial-item').value)")
+replace('test/hud.test.mjs',"assert.ok(preview.notes.some(n=>n.includes('Tear-only')));assert.ok(!preview.changes.some(c=>c.key==='count'));", "assert.ok(preview.notes.some(n=>n.includes('3 simultaneous')));assert.equal(preview.changes.find(c=>c.key==='count').after,3);")
+for file in ['content.js','index.html','package.json']:
+    p=R/file;p.write_bytes(p.read_bytes().replace(b'0.15.2',b'0.15.3'))
+print('Updated shared shot pattern, beam tracking, HUD and trial controls; UTF-8 preserved.')

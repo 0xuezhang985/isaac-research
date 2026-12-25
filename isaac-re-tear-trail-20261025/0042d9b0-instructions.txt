@@ -1,0 +1,9 @@
+0042d9b0  55  PUSH EBP
+0042d9b1  8bec  MOV EBP,ESP
+0042d9b3  8b5508  MOV EDX,dword ptr [EBP + 0x8]
+0042d9b6  8b02  MOV EAX,dword ptr [EDX]
+0042d9b8  8981e4000000  MOV dword ptr [ECX + 0xe4],EAX
+0042d9be  8b4204  MOV EAX,dword ptr [EDX + 0x4]
+0042d9c1  8981e8000000  MOV dword ptr [ECX + 0xe8],EAX
+0042d9c7  5d  POP EBP
+0042d9c8  c20400  RET 0x4

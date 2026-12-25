@@ -1,0 +1,89 @@
+{
+ "version": "0.89.0",
+ "verifiedAt": "2026-10-19T01:19:55.885Z",
+ "scope": "Two things this round: the animation audit was made trustworthy (scan every root .js and match names with spaces squeezed, 629/123 -> 366/53), and the surviving clear gap was used: beam familiars now charge using the Charge*/FloatCharge* sets before firing.",
+ "ruleFiles": 120,
+ "ruleTests": 42805,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/familiar-089.test.mjs": 4
+ },
+ "auditFix": {
+  "before": {
+   "entries": 629,
+   "actors": 123
+  },
+  "after": {
+   "entries": 366,
+   "actors": 53
+  },
+  "why": "the old scan used a fixed file list and could not match names like \"Move Hori\" that code builds with a space"
+ },
+ "system": {
+  "helper": "familiarAnim({firing,dy,charging})",
+  "chargeSeconds": 0.45,
+  "fallback": true
+ },
+ "evidence": "qa/v0.89.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "familiar actors carry Charge/FloatCharge sets",
+  "evidenceSha256": "2ae00d72f81c90e7c56dc30dcfe185f71aa673317536eeb8f23011c5a43ae47c",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9174674,
+  "sha256": "91fad232ec030bdefbcb4363b979ce938dcaff9eb783f2a309afead6117e9e8a",
+  "offlineRequests": 0,
+  "healthVersion": "0.89.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.89.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Only the beam familiar charges; the tear familiars fire without a windup",
+  "0.45 s is a demo value",
+  "Milestones remain 0/5"
+ ]
+}

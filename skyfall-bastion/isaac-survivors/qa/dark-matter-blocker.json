@@ -1,0 +1,47 @@
+{
+ "schema": "item-admission-blocker@1",
+ "item": 259,
+ "name": "Dark Matter",
+ "attempt": "added to EXISTING and TEAR_ITEMS, then regenerated the model",
+ "result": {
+  "demoItems": 109,
+  "sampledCombos": 3000,
+  "mismatches": 30,
+  "highCopyCombos": 1000,
+  "highCopyMismatches": 3,
+  "mismatchedField": "color"
+ },
+ "conclusion": "stats matched exactly (damage/tears/shotSpeed/range/speed/luck), only the tear colour differs, so the tear-colour chain merge is the blocker rather than the stat model",
+ "samples": [
+  {
+   "character": "magdalene",
+   "items": {"259": 3, "143": 2, "632": 1, "189": 1, "159": 3, "8": 3, "571": 2},
+   "fields": ["color"],
+   "native": {"damage": 7.79487, "tears": 2.9225475223275326},
+   "model": {"damage": 7.79487010796203, "tears": 2.9225475788116455}
+  },
+  {
+   "character": "samson",
+   "items": {"182": 1, "190": 1, "14": 1, "208": 1, "197": 3, "19": 1, "259": 1, "46": 1},
+   "fields": ["color"],
+   "native": {"damage": 19.356825, "tears": 1.8236691834922436},
+   "model": {"damage": 19.356824344096122, "tears": 1.823669195175171}
+  },
+  {
+   "character": "cain",
+   "items": {"87": 1, "182": 1, "129": 1, "259": 1, "197": 1, "118": 1},
+   "fields": ["color"],
+   "native": {"damage": 17.164272, "tears": 1.9681064414942966},
+   "model": {"damage": 17.16427171263834, "tears": 1.9681063890457153}
+  },
+  {
+   "character": "judas",
+   "items": {"2": 1, "259": 3, "341": 2, "82": 2, "185": 1, "71": 3, "110": 1, "345": 2},
+   "fields": ["color"],
+   "native": {"damage": 12.501174, "tears": 2.2096138383106236},
+   "model": {"damage": 12.501174944780193, "tears": 2.2096139001846313}
+  }
+ ],
+ "reverted": true,
+ "modelAfterRevert": {"demoItems": 108, "mismatches": 0, "highCopyMismatches": 0}
+}

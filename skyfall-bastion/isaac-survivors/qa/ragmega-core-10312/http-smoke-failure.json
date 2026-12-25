@@ -1,0 +1,15 @@
+{
+  "passed": false,
+  "command": "node qa/smoke.mjs",
+  "failure": "health version",
+  "actual": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "1.03.5"
+  },
+  "expectedGameVersion": "1.03.11",
+  "serverSourceConstant": "1.03.9",
+  "listenerPid": 22192,
+  "cause": "Existing local server uses a hard-coded health version and has not restarted since earlier release. Current static JS and offline artifact are 1.03.11.",
+  "action": "Do not count HTTP smoke as passed. Correct version-reporting before next playable release; existing service was not restarted for this native-core unit."
+}

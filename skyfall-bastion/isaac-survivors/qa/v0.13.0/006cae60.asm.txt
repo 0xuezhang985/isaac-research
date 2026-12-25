@@ -1,0 +1,145 @@
+006cae60 push ebp
+006cae61 mov ebp, esp
+006cae63 sub esp, 0x14
+006cae66 push ebx
+006cae67 push esi
+006cae68 mov esi, ecx
+006cae6a movss dword ptr [ebp - 0xc], xmm1
+006cae6f push edi
+006cae70 mov eax, dword ptr [esi + 0x16c]
+006cae76 mov ecx, dword ptr [esi + 0x168]
+006cae7c mov dword ptr [ebp - 4], eax
+006cae7f mov eax, ecx
+006cae81 and eax, 0x200
+006cae86 or eax, 0
+006cae89 jne 0x6caff9
+006cae8f and ecx, 0x1000800
+006cae95 or ecx, eax
+006cae97 jne 0x6caff9
+006cae9d cmp dword ptr [esi + 0xf1c], -1
+006caea4 mov ecx, esi
+006caea6 je 0x6caeed
+006caea8 movss xmm2, dword ptr [0xbaa120]
+006caeb0 lea eax, [ebp - 0x10]
+006caeb3 push eax
+006caeb4 call 0x6d85a0
+006caeb9 mov ecx, eax
+006caebb movss xmm0, dword ptr [ecx]
+006caebf ucomiss xmm0, dword ptr [0xc7b640]
+006caec6 lahf 
+006caec7 test ah, 0x44
+006caeca jp 0x6caee2
+006caecc movss xmm0, dword ptr [ecx + 4]
+006caed1 ucomiss xmm0, dword ptr [0xc7b644]
+006caed8 lahf 
+006caed9 test ah, 0x44
+006caedc jnp 0x6caff9
+006caee2 mov al, 1
+006caee4 pop edi
+006caee5 pop esi
+006caee6 pop ebx
+006caee7 mov esp, ebp
+006caee9 pop ebp
+006caeea ret 8
+006caeed call 0x6be840
+006caef2 mov edi, eax
+006caef4 mov ecx, esi
+006caef6 push edi
+006caef7 call 0x6d7d60
+006caefc test al, al
+006caefe je 0x6caff9
+006caf04 cmp byte ptr [ebp + 8], 0
+006caf08 lea ebx, [esi + 0x33c]
+006caf0e movss xmm3, dword ptr [edi + 0x33c]
+006caf16 movss xmm4, dword ptr [edi + 0x340]
+006caf1e je 0x6caf5d
+006caf20 movss xmm2, dword ptr [edi + 0x360]
+006caf28 movss xmm1, dword ptr [edi + 0x364]
+006caf30 mulss xmm2, dword ptr [0xbaa784]
+006caf38 mulss xmm1, dword ptr [0xbaa784]
+006caf40 addss xmm2, xmm3
+006caf44 addss xmm1, xmm4
+006caf48 subss xmm2, dword ptr [ebx]
+006caf4c subss xmm1, dword ptr [ebx + 4]
+006caf51 movss dword ptr [ebp - 4], xmm2
+006caf56 movss dword ptr [ebp + 8], xmm1
+006caf5b jmp 0x6caf76
+006caf5d movaps xmm1, xmm3
+006caf60 movaps xmm0, xmm4
+006caf63 subss xmm1, dword ptr [ebx]
+006caf67 subss xmm0, dword ptr [ebx + 4]
+006caf6c movss dword ptr [ebp - 4], xmm1
+006caf71 movss dword ptr [ebp + 8], xmm0
+006caf76 mov eax, dword ptr [ebp + 0xc]
+006caf79 test eax, eax
+006caf7b je 0x6caf8c
+006caf7d push dword ptr [esi + 0x20]
+006caf80 mov ecx, esi
+006caf82 push eax
+006caf83 call 0x6ac710
+006caf88 test al, al
+006caf8a je 0x6caff9
+006caf8c movss xmm1, dword ptr [ebp - 4]
+006caf91 movss xmm0, dword ptr [ebp + 8]
+006caf96 mulss xmm1, xmm1
+006caf9a mulss xmm0, xmm0
+006caf9e addss xmm0, xmm1
+006cafa2 movss xmm1, dword ptr [ebp - 0xc]
+006cafa7 mulss xmm1, xmm1
+006cafab comiss xmm1, xmm0
+006cafae jbe 0x6caff9
+006cafb0 mov eax, dword ptr [0xc71678]
+006cafb5 mov edx, dword ptr [edi + 0x340]
+006cafbb push 0
+006cafbd push 0
+006cafbf mov ecx, dword ptr [eax + 0x18300]
+006cafc5 mov eax, dword ptr [edi + 0x33c]
+006cafcb push 0
+006cafcd push 0x3e7
+006cafd2 mov dword ptr [ebp - 0x10], eax
+006cafd5 lea eax, [ebp - 0x10]
+006cafd8 push 3
+006cafda push eax
+006cafdb push ebx
+006cafdc mov dword ptr [ebp - 0xc], edx
+006cafdf call 0x7f0df0
+006cafe4 test al, al
+006cafe6 jne 0x6caee2
+006cafec cmp dword ptr [esi + 0xc64], 8
+006caff3 je 0x6caee2
+006caff9 pop edi
+006caffa pop esi
+006caffb xor al, al
+006caffd pop ebx
+006caffe mov esp, ebp
+006cb000 pop ebp
+006cb001 ret 8
+006cb004 int3 
+006cb005 int3 
+006cb006 int3 
+006cb007 int3 
+006cb008 int3 
+006cb009 int3 
+006cb00a int3 
+006cb00b int3 
+006cb00c int3 
+006cb00d int3 
+006cb00e int3 
+006cb00f int3 
+006cb010 push ebp
+006cb011 mov ebp, esp
+006cb013 sub esp, 0xa0
+006cb019 mov eax, dword ptr [0xbf93b4]
+006cb01e xor eax, ebp
+006cb020 mov dword ptr [ebp - 8], eax
+006cb023 push ebx
+006cb024 push esi
+006cb025 mov esi, ecx
+006cb027 movss dword ptr [ebp - 0x6c], xmm1
+006cb02c mov ecx, dword ptr [ebp + 8]
+006cb02f mov ebx, edx
+006cb031 mov eax, ecx
+006cb033 mov dword ptr [ebp - 0x68], ebx
+006cb036 and eax, 0x80
+006cb03b or eax, 0
+006cb03e push edi

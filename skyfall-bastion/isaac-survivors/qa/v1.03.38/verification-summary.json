@@ -1,0 +1,160 @@
+{
+  "at": "2026-10-25T00:59:50.441612+00:00",
+  "version": "1.03.38",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 0,
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "ledgerAtRelease": 527,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "allReleaseChecksPassed": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24365619,
+    "sha256": "f01f7b47bba9214189b30baaf04b6f71adf005832acfb72e2b24813b4d057c0b"
+  },
+  "assets": {
+    "actors": 499,
+    "items": 166
+  },
+  "tests": {
+    "targeted": {
+      "tests": 125,
+      "passed": 125,
+      "failed": 0,
+      "log": "qa\\tear-splats-10338\\rules-native-final.tap"
+    },
+    "full": {
+      "tests": 75759,
+      "passed": 75759,
+      "failed": 0,
+      "log": "qa\\tear-splats-10338\\full-rules-final.tap"
+    },
+    "metadata": {
+      "tests": 156,
+      "passed": 156,
+      "failed": 0,
+      "log": "qa\\tear-splats-10338\\final-metadata-refreshed.tap"
+    },
+    "browser": {
+      "impact-http": {
+        "cases": 3,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/impact-http/report.json"
+      },
+      "impact-offline": {
+        "cases": 3,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/impact-offline/report.json"
+      },
+      "mascara-http": {
+        "cases": 11,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/mascara-http/report.json"
+      },
+      "mascara-offline": {
+        "cases": 11,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/mascara-offline/report.json"
+      },
+      "http": {
+        "cases": 7,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/http/report.json"
+      },
+      "offline": {
+        "cases": 7,
+        "errors": 0,
+        "report": "qa/tear-splats-10338/offline/report.json"
+      }
+    },
+    "allItemsBrowser": {
+      "rows": 174,
+      "errors": 0,
+      "scope": "Pickup/use/render wiring only, not full native item fidelity."
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": 0,
+      "report": "qa/tear-splats-10338/dashboard-final/browser-report.json"
+    },
+    "normalClock": {
+      "wallSeconds": 45.171,
+      "manualTime": false,
+      "errors": 0
+    },
+    "naturalRun": {
+      "wallSeconds": 300.405,
+      "reason": "wall-limit-300s",
+      "naturalCompletion": false,
+      "defaultSpawning": true,
+      "preparedInventory": false,
+      "forcedDamageOrWin": false,
+      "lastFloor": 4
+    },
+    "standardClient": {
+      "iterations": 2,
+      "directory": "qa/tear-splats-10338/standard-client",
+      "note": "Screenshots and render_game_to_text inspected; no error artifacts."
+    },
+    "visualInspection": "qa/tear-splats-10338/visual-inspection.json"
+  },
+  "nextWork": "道具/跟班接入优先：普通泪弹与310共享死亡血迹已接入，不重复尺寸/颜色/Init隔离取证。接续Number One6的0xa0a720武器条件与属性/原服装代表闭环，覆盖普通泪弹和已接武器后再入池；并优先修复已有跟班实际无效的共用消费者。血迹完整父级库存调用、原时钟/碰撞、GPU与特殊旗标路径仍未知；敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "limits": [
+    "Prepared warm resources; not cold resource loading or full native engine.",
+    "Emission geometry stops at Spawn; owner HasCollectible booleans are separate caller windows, not continuous inventory/parent-chain proof.",
+    "Canvas tile baking and game collision/death clock remain mode adapters; no original GPU pixel parity.",
+    "No new milestone accepted."
+  ],
+  "verifiedAt": "2026-10-25T01:12:49.022235+00:00",
+  "nativeComparison": {
+    "cases": 116,
+    "joinedCases": 12,
+    "producerCases": 104,
+    "mismatches": 0,
+    "ruleLog": "qa/tear-splats-10338/rules-native-final.tap",
+    "joinedSha256": "0fd9df11cc36f32913a93415b0b435b8cf68aa15b13402bbc95886bc057e0d45",
+    "producerSha256": "2fb12fe48b8103733879a7dd70c1dd642328e6d864923ae94b345ffc78cbf967",
+    "repeatedIdentically": true,
+    "instructionsPerJoinedRun": 598647,
+    "instructionsPerProducerRun": 5693698,
+    "sourceReproducible": true,
+    "limits": [
+      "Original warm prepared resources, not cold XML/PNG loading.",
+      "HasCollectible inputs in the color caller are separate explicit boolean windows; not a contiguous player inventory call.",
+      "Geometry stops at Spawn; color starts after Spawn/RTTI; complete tear caller scheduling remains unknown."
+    ],
+    "joinedRuns": [
+      "joined-config-1.json",
+      "joined-config-2.json"
+    ],
+    "producerRuns": [
+      "producer-config-1.json",
+      "producer-config-2.json"
+    ],
+    "probeSha256": "3ed205d000b2172589c51c97e3c2b3dfa39118c0bc6dc1da7d106f31505fd269",
+    "producerProbeSha256": "22da38e7b65751a40d4fd38785b66c98699c09154e6cdd063603bf7df96636c4"
+  },
+  "integrity": {
+    "priorImmutable": {
+      "checked": 603,
+      "failures": []
+    },
+    "assets": {
+      "currentFiles": 730,
+      "sourceAndCopyHashesMatch": true,
+      "dataHashMatches": true,
+      "failures": []
+    },
+    "historicalOriginalSkyfall": "109 checked against Oct15 baseline: 56 historical drifts, not a this-turn integrity baseline; no original Skyfall writes.",
+    "nativeSources": {
+      "checked": 28,
+      "failures": []
+    }
+  }
+}

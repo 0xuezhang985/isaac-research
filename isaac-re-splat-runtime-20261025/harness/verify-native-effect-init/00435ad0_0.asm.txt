@@ -1,0 +1,27 @@
+00435ad0: push ebp
+00435ad1: mov ebp, esp
+00435ad3: movss xmm0, dword ptr [ebp + 8]
+00435ad8: mov eax, ecx
+00435ada: mov dword ptr [ecx + 0x10], 0
+00435ae1: mov dword ptr [ecx + 0x14], 0
+00435ae8: mov dword ptr [ecx + 0x18], 0
+00435aef: mov dword ptr [ecx + 0x1c], 0
+00435af6: movss dword ptr [ecx + 0xc], xmm0
+00435afb: movd xmm0, dword ptr [ebp + 0xc]
+00435b00: cvtdq2ps xmm0, xmm0
+00435b03: movss dword ptr [ecx], xmm1
+00435b07: movss xmm1, dword ptr [0xbaa04c]
+00435b0f: mulss xmm0, xmm1
+00435b13: movss dword ptr [ecx + 4], xmm2
+00435b18: movss dword ptr [ecx + 8], xmm3
+00435b1d: movss dword ptr [ecx + 0x20], xmm0
+00435b22: movd xmm0, dword ptr [ebp + 0x10]
+00435b27: cvtdq2ps xmm0, xmm0
+00435b2a: mulss xmm0, xmm1
+00435b2e: movss dword ptr [ecx + 0x24], xmm0
+00435b33: movd xmm0, dword ptr [ebp + 0x14]
+00435b38: cvtdq2ps xmm0, xmm0
+00435b3b: mulss xmm0, xmm1
+00435b3f: movss dword ptr [ecx + 0x28], xmm0
+00435b44: pop ebp
+00435b45: ret 0x10

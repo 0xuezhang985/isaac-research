@@ -1,0 +1,102 @@
+{
+ "version": "0.97.0",
+ "verifiedAt": "2026-10-19T08:39:20.878Z",
+ "scope": "First row of the EvaluateCache pipeline shipped. Reading 0x7c7960 fully showed it indexes a 12-entry table of the zodiac items (299 Taurus, 300 Aries, 301 Cancer, 302 Leo, 303 Virgo, 304 Libra, 305 Scorpio, 306 Sagittarius, 307 Capricorn, 308 Aquarius, 309 Pisces, 318 Gemini) and needs item 392 (Zodiac). So the block \"HasCollectible(301) || zodiacGranted(301) -> AddCollectible(108)\" is readable and true: Cancer inherits The Wafer. Item 301 is now in the demo and damage uses the wafer rule when 301 is held.",
+ "ruleFiles": 124,
+ "ruleTests": 42869,
+ "ruleFailures": 0,
+ "items": {
+  "before": 147,
+  "after": 148,
+  "added": [
+   301
+  ]
+ },
+ "finding": {
+  "function": "007c7960",
+  "meaning": "which zodiac sign Zodiac (392) grants",
+  "table": [
+   299,
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   318
+  ],
+  "tableAddress": "0x00b6bb10",
+  "entries": 12
+ },
+ "system": {
+  "row": "items[301] counts as the wafer in hurt()",
+  "file": "game.js",
+  "evidence": "0x7729d0 block for 0x12d"
+ },
+ "evidence": "qa/v0.97.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "qa/event-items/callee-glossary.json",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 148,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9218104,
+  "sha256": "58f71fa47f350f5e9ed745e7d31251c19933f663c7d779bd5d4bcd63579adb0a",
+  "offlineRequests": 0,
+  "healthVersion": "0.97.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.97.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 148,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Only 301 is wired; the other zodiac items (the 11 siblings) still need their own effects read",
+  "Zodiac (392) itself is not shipped, so the \"granted\" half of the condition never fires yet",
+  "301 changes no stat, so the conditional table remains empty",
+  "Milestones remain 0/5"
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "schema": "charger-derivation@3",
+ "derived": 10,
+ "chargeFrames": [
+  "blackMaw",
+  "carrionRider",
+  "gurgling",
+  "meatball",
+  "slog"
+ ],
+ "dashOnly": [
+  "blindBat",
+  "bulb",
+  "fatBat",
+  "oneTooth",
+  "wrinklyBaby"
+ ],
+ "byMachine": {
+  "charger": [
+   "blindBat",
+   "bulb",
+   "carrionRider",
+   "fatBat",
+   "gurgling",
+   "oneTooth",
+   "slog",
+   "wrinklyBaby"
+  ],
+  "mawCharge": [
+   "blackMaw"
+  ],
+  "unassigned": [
+   "meatball"
+  ]
+ },
+ "rows": [
+  {
+   "kind": "oneTooth",
+   "charge": [],
+   "dash": [
+    "Dash"
+   ],
+   "fly": [],
+   "machine": "charger",
+   "quality": "dashFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "gurgling",
+   "charge": [
+    "ChargeUp",
+    "ChargeDown",
+    "ChargeRight",
+    "ChargeLeft"
+   ],
+   "dash": [],
+   "fly": [],
+   "machine": "charger",
+   "quality": "chargeFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "fatBat",
+   "charge": [],
+   "dash": [
+    "Dash",
+    "DashStart"
+   ],
+   "fly": [],
+   "machine": "charger",
+   "quality": "dashFrames",
+   "shootEvents": [
+    {
+     "animation": "Shooting",
+     "events": [
+      "Shoot@6"
+     ]
+    }
+   ],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "wrinklyBaby",
+   "charge": [],
+   "dash": [
+    "DashStart",
+    "DashHori",
+    "DashDown",
+    "DashUp"
+   ],
+   "fly": [],
+   "machine": "charger",
+   "quality": "dashFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "slog",
+   "charge": [
+    "ChargeStart",
+    "ChargeLoop"
+   ],
+   "dash": [],
+   "fly": [],
+   "machine": "charger",
+   "quality": "chargeFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "bulb",
+   "charge": [],
+   "dash": [
+    "Dash"
+   ],
+   "fly": [
+    "FlyLit",
+    "Fly"
+   ],
+   "machine": "charger",
+   "quality": "dashFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "carrionRider",
+   "charge": [
+    "ChargeLeft",
+    "ChargeDown",
+    "ChargeRight",
+    "ChargeUp"
+   ],
+   "dash": [],
+   "fly": [],
+   "machine": "charger",
+   "quality": "chargeFrames",
+   "shootEvents": [],
+   "chargeEvents": [
+    {
+     "animation": "ChargeLeft",
+     "events": [
+      "Chomp@4"
+     ]
+    },
+    {
+     "animation": "ChargeDown",
+     "events": [
+      "Chomp@4"
+     ]
+    },
+    {
+     "animation": "ChargeRight",
+     "events": [
+      "Chomp@4"
+     ]
+    },
+    {
+     "animation": "ChargeUp",
+     "events": [
+      "Chomp@4"
+     ]
+    }
+   ],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "blindBat",
+   "charge": [],
+   "dash": [
+    "Dash"
+   ],
+   "fly": [
+    "FlyDown",
+    "Fly"
+   ],
+   "machine": "charger",
+   "quality": "dashFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  },
+  {
+   "kind": "meatball",
+   "charge": [
+    "Charge"
+   ],
+   "dash": [],
+   "fly": [],
+   "machine": "unassigned",
+   "quality": "chargeFrames",
+   "shootEvents": [
+    {
+     "animation": "Shoot1",
+     "events": [
+      "Shoot@6",
+      "Stop@27"
+     ]
+    },
+    {
+     "animation": "Shoot2",
+     "events": [
+      "Shoot@6",
+      "Stop@12"
+     ]
+    }
+   ],
+   "chargeEvents": [],
+   "reason": "shooter branch wins: the Shoot animation carries a native Shoot event while Charge carries none"
+  },
+  {
+   "kind": "blackMaw",
+   "charge": [
+    "Charge",
+    "Charge Shake"
+   ],
+   "dash": [],
+   "fly": [],
+   "machine": "mawCharge",
+   "quality": "chargeFrames",
+   "shootEvents": [],
+   "chargeEvents": [],
+   "reason": "owned by its charge/dash machine"
+  }
+ ],
+ "corroboratedByCode": [
+  "gurgling"
+ ],
+ "reading": "chargeFrames means the actor owns Charge* animations, which is what the native charger AI plays; machine names the shared system that owns the kind, and reason states the evidence for that ownership"
+}

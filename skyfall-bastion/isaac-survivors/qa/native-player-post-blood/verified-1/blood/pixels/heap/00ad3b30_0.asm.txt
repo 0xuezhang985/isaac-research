@@ -1,0 +1,35 @@
+00ad3b30: push ebp
+00ad3b31: mov ebp, esp
+00ad3b33: sub esp, 0x20
+00ad3b36: push ebx
+00ad3b37: mov ebx, ecx
+00ad3b39: mov eax, edx
+00ad3b3b: mov dword ptr [ebp - 0x14], eax
+00ad3b3e: push esi
+00ad3b3f: push edi
+00ad3b40: mov ecx, dword ptr [ebx + 4]
+00ad3b43: mov edx, dword ptr [eax + 4]
+00ad3b46: mov esi, dword ptr [ebx + 0x34]
+00ad3b49: mov edi, dword ptr [ebx + 0x1c]
+00ad3b4c: mov dword ptr [ebp - 4], ecx
+00ad3b4f: mov ecx, dword ptr [eax]
+00ad3b51: mov eax, dword ptr [ebx + 0x20]
+00ad3b54: mov dword ptr [ebp - 8], eax
+00ad3b57: mov eax, dword ptr [ebx + 0x30]
+00ad3b5a: mov dword ptr [ebp - 0x18], ebx
+00ad3b5d: mov dword ptr [ebp - 0xc], ecx
+00ad3b60: mov dword ptr [ebp - 0x10], edx
+00ad3b63: cmp esi, eax
+00ad3b65: jae 0xad3b6c
+00ad3b67: sub eax, esi
+00ad3b69: dec eax
+00ad3b6a: jmp 0xad3b71
+00ad3b6c: mov eax, dword ptr [ebx + 0x2c]
+00ad3b6f: sub eax, esi
+00ad3b71: mov ecx, dword ptr [ebp - 4]
+00ad3b74: cmp dword ptr [ecx], 9
+00ad3b77: ja 0xad407c
+00ad3b7d: nop dword ptr [eax]
+00ad3b80: mov ecx, dword ptr [ebp - 4]
+00ad3b83: mov edx, dword ptr [ecx]
+00ad3b85: jmp dword ptr [edx*4 + 0xad41a4]

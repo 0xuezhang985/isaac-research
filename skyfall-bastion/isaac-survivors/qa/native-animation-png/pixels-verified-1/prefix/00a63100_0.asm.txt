@@ -1,0 +1,89 @@
+00a63100: push ebp
+00a63101: mov ebp, esp
+00a63103: push ebx
+00a63104: mov ebx, ecx
+00a63106: push esi
+00a63107: mov esi, edx
+00a63109: test ebx, ebx
+00a6310b: je 0xa631df
+00a63111: test esi, esi
+00a63113: je 0xa631df
+00a63119: mov eax, dword ptr [ebp + 8]
+00a6311c: mov dl, byte ptr [ebp + 0x14]
+00a6311f: mov dh, byte ptr [ebp + 0x10]
+00a63122: mov dword ptr [esi], eax
+00a63124: mov eax, dword ptr [ebp + 0xc]
+00a63127: mov dword ptr [esi + 4], eax
+00a6312a: mov al, byte ptr [ebp + 0x1c]
+00a6312d: mov byte ptr [esi + 0x1a], al
+00a63130: mov al, byte ptr [ebp + 0x20]
+00a63133: mov byte ptr [esi + 0x1b], al
+00a63136: mov al, byte ptr [ebp + 0x18]
+00a63139: mov byte ptr [esi + 0x18], dh
+00a6313c: mov byte ptr [esi + 0x19], dl
+00a6313f: mov byte ptr [esi + 0x1c], al
+00a63142: push edi
+00a63143: cmp dl, 3
+00a63146: jne 0xa63150
+00a63148: mov byte ptr [esi + 0x1d], 1
+00a6314c: mov al, 1
+00a6314e: jmp 0xa6316a
+00a63150: lea edi, [esi + 0x1d]
+00a63153: mov al, 3
+00a63155: test dl, 2
+00a63158: jne 0xa6315c
+00a6315a: mov al, 1
+00a6315c: mov ah, al
+00a6315e: mov byte ptr [edi], ah
+00a63160: test dl, 4
+00a63163: je 0xa6316a
+00a63165: inc al
+00a63167: mov byte ptr [esi + 0x1d], al
+00a6316a: movzx eax, al
+00a6316d: movzx ecx, dh
+00a63170: xor edx, edx
+00a63172: imul ecx, eax
+00a63175: mov eax, 0x7fffffff
+00a6317a: movzx edi, cl
+00a6317d: mov byte ptr [esi + 0x1e], cl
+00a63180: lea ecx, [edi + 7]
+00a63183: shr ecx, 3
+00a63186: div ecx
+00a63188: mov ecx, dword ptr [ebp + 8]
+00a6318b: cmp ecx, eax
+00a6318d: jbe 0xa631d2
+00a6318f: mov eax, dword ptr [ebx + 0x44]
+00a63192: push 0xb9fbf8
+00a63197: test eax, eax
+00a63199: je 0xa631ad
+00a6319b: push ebx
+00a6319c: call eax
+00a6319e: add esp, 8
+00a631a1: mov dword ptr [esi + 0xc], 0
+00a631a8: pop edi
+00a631a9: pop esi
+00a631aa: pop ebx
+00a631ab: pop ebp
+00a631ac: ret 
+00a631ad: push 0xb9fcd8
+00a631b2: push 2
+00a631b4: call dword ptr [0xb18900]
+00a631ba: add esp, 4
+00a631bd: push eax
+00a631be: call 0x8c5d50
+00a631c3: add esp, 0xc
+00a631c6: mov dword ptr [esi + 0xc], 0
+00a631cd: pop edi
+00a631ce: pop esi
+00a631cf: pop ebx
+00a631d0: pop ebp
+00a631d1: ret 
+00a631d2: imul edi, ecx
+00a631d5: add edi, 7
+00a631d8: shr edi, 3
+00a631db: mov dword ptr [esi + 0xc], edi
+00a631de: pop edi
+00a631df: pop esi
+00a631e0: pop ebx
+00a631e1: pop ebp
+00a631e2: ret 

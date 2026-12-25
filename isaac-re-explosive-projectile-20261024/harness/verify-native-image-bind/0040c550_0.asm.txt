@@ -1,0 +1,41 @@
+0040c550: push ebp
+0040c551: mov ebp, esp
+0040c553: mov eax, dword ptr [ebp + 8]
+0040c556: push ebx
+0040c557: push esi
+0040c558: mov esi, ecx
+0040c55a: push edi
+0040c55b: mov dword ptr [esi], 0
+0040c561: mov dword ptr [esi + 4], 0
+0040c568: mov edi, dword ptr [eax + 4]
+0040c56b: mov ebx, dword ptr [eax]
+0040c56d: test edi, edi
+0040c56f: je 0x40c5a4
+0040c571: mov eax, dword ptr [edi]
+0040c573: mov ecx, edi
+0040c575: mov eax, dword ptr [eax + 4]
+0040c578: call eax
+0040c57a: test al, al
+0040c57c: je 0x40c5a4
+0040c57e: mov ecx, dword ptr [esi + 4]
+0040c581: test ecx, ecx
+0040c583: je 0x40c59f
+0040c585: mov eax, dword ptr [ecx]
+0040c587: mov eax, dword ptr [eax + 0xc]
+0040c58a: call eax
+0040c58c: test al, al
+0040c58e: je 0x40c59f
+0040c590: mov eax, dword ptr [0xc7163c]
+0040c595: test eax, eax
+0040c597: je 0x40c59f
+0040c599: push esi
+0040c59a: call eax
+0040c59c: add esp, 4
+0040c59f: mov dword ptr [esi + 4], edi
+0040c5a2: mov dword ptr [esi], ebx
+0040c5a4: pop edi
+0040c5a5: mov eax, esi
+0040c5a7: pop esi
+0040c5a8: pop ebx
+0040c5a9: pop ebp
+0040c5aa: ret 4

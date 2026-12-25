@@ -1,0 +1,85 @@
+00708250: push ebp
+00708251: mov ebp, esp
+00708253: sub esp, 0x14
+00708256: push ebx
+00708257: push esi
+00708258: mov esi, dword ptr [0xc71678]
+0070825e: lea eax, [ebp - 8]
+00708261: push edi
+00708262: push eax
+00708263: lea eax, [ebp - 0x14]
+00708266: mov dword ptr [ebp - 8], 0x4f
+0070826d: push eax
+0070826e: lea ecx, [esi + 0x1bbd8]
+00708274: call 0x4288a0
+00708279: mov eax, dword ptr [ebp - 0xc]
+0070827c: cmp byte ptr [eax + 0xd], 0
+00708280: jne 0x70833b
+00708286: cmp dword ptr [eax + 0x10], 0x4f
+0070828a: jg 0x70833b
+00708290: cmp eax, dword ptr [esi + 0x1bbd8]
+00708296: je 0x70833b
+0070829c: mov eax, dword ptr [esi + 0x1baac]
+007082a2: xor edx, edx
+007082a4: mov ebx, dword ptr [esi + 0x1baa8]
+007082aa: mov ecx, eax
+007082ac: sub ecx, ebx
+007082ae: mov dword ptr [ebp - 4], edx
+007082b1: sar ecx, 2
+007082b4: xor edi, edi
+007082b6: test ecx, ecx
+007082b8: je 0x708332
+007082ba: mov dword ptr [ebp - 8], eax
+007082bd: mov edx, ebx
+007082bf: nop 
+007082c0: mov ecx, eax
+007082c2: sub eax, ebx
+007082c4: sar eax, 2
+007082c7: test eax, eax
+007082c9: jne 0x7082ea
+007082cb: push 0xb7e6bc
+007082d0: push 0x10
+007082d2: call 0xa112c0
+007082d7: mov ecx, dword ptr [esi + 0x1baac]
+007082dd: add esp, 8
+007082e0: mov edx, dword ptr [esi + 0x1baa8]
+007082e6: mov eax, ecx
+007082e8: jmp 0x7082ed
+007082ea: mov eax, dword ptr [ebp - 8]
+007082ed: sub ecx, edx
+007082ef: sar ecx, 2
+007082f2: cmp edi, ecx
+007082f4: jae 0x7082f9
+007082f6: lea edx, [edx + edi*4]
+007082f9: mov ecx, dword ptr [edx]
+007082fb: cmp dword ptr [ecx + 0x2c], 0
+007082ff: jne 0x708318
+00708301: cmp dword ptr [ecx + 0x3bc], 0
+00708308: jne 0x708318
+0070830a: call 0x7db860
+0070830f: add dword ptr [ebp - 4], eax
+00708312: mov eax, dword ptr [esi + 0x1baac]
+00708318: mov ebx, dword ptr [esi + 0x1baa8]
+0070831e: mov ecx, eax
+00708320: sub ecx, ebx
+00708322: mov dword ptr [ebp - 8], eax
+00708325: inc edi
+00708326: sar ecx, 2
+00708329: mov edx, ebx
+0070832b: cmp edi, ecx
+0070832d: jb 0x7082c0
+0070832f: mov edx, dword ptr [ebp - 4]
+00708332: mov eax, edx
+00708334: pop edi
+00708335: pop esi
+00708336: pop ebx
+00708337: mov esp, ebp
+00708339: pop ebp
+0070833a: ret 
+0070833b: pop edi
+0070833c: pop esi
+0070833d: xor eax, eax
+0070833f: pop ebx
+00708340: mov esp, ebp
+00708342: pop ebp
+00708343: ret 

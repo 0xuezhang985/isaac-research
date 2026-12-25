@@ -1,0 +1,558 @@
+{
+  "verifiedAt": "2026-10-16T11:58:17.289743+00:00",
+  "scope": "Explicit original graphics construction, same-stack conditional layer configuration, isolated RGBA lookup functions; not complete startup, PNG/render pipeline or engine",
+  "version": "0.15.4",
+  "ruleFiles": 84,
+  "ruleTests": 42064,
+  "newRuleTests": 14,
+  "browserChecks": {
+    "browser-results.json": 10,
+    "runtime-offline-results.json": 11,
+    "dashboard/browser-report.json": 23
+  },
+  "totalBrowserChecks": 44,
+  "standardClientIterations": 2,
+  "constructorInstructions": 492,
+  "layerInstructions": 506,
+  "alphaInstructionsPerBranch": [
+    1434641,
+    1434641
+  ],
+  "pixelsPerAlphaBranch": 65536,
+  "alphaBranches": 2,
+  "wholeStartupExecuted": false,
+  "fullPngCallerExecuted": false,
+  "liveNativeSession": 12336,
+  "liveNativePid": 22224,
+  "boundary": "0x756893",
+  "nextResource": {
+    "path": "gfx/DarkPrincesCrown.anm2",
+    "loadGraphics": 1,
+    "spriteOffset": 1604,
+    "returnAddress": "0x756898"
+  },
+  "normalClock": {
+    "state": {
+      "version": "0.15.4",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 6
+      },
+      "autonomy": {
+        "enabled": true,
+        "route": "balanced",
+        "status": "explore",
+        "floor": 1,
+        "floorStart": 0.15,
+        "wait": 0,
+        "nextDecision": 12.270000000000183,
+        "input": {
+          "x": 0.933938280102443,
+          "y": 0.35743431418834254
+        },
+        "target": {
+          "x": 1120,
+          "y": 224
+        },
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": true
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": true
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 3,
+      "roomKind": "shop",
+      "links": {
+        "down": 1,
+        "left": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 3,
+      "time": 12.15,
+      "difficulty": 1.06,
+      "level": 1,
+      "xp": 4,
+      "xpNeeded": 20,
+      "coins": 11,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 891.4,
+        "y": -181.1,
+        "vx": 119.8,
+        "vy": 48.3,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": false,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 0,
+        "hurtCooldownSeconds": 0,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "4": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 5.25,
+        "shotsPerSecond": 3.1,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1.0608363045368465,
+        "damage": 1.0405000000000006,
+        "speed": 1.0034714285714286
+      },
+      "rocks": [],
+      "enemyCount": 6,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "fly",
+          "x": 369.3,
+          "y": 26.4,
+          "hp": 4.2,
+          "maxHp": 4.2,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        },
+        {
+          "id": 3,
+          "kind": "gaper",
+          "x": 319.1,
+          "y": 271.9,
+          "hp": 10.6,
+          "maxHp": 10.6,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        },
+        {
+          "id": 5,
+          "kind": "gaper",
+          "x": 368.5,
+          "y": -48.6,
+          "hp": 10.6,
+          "maxHp": 10.6,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        },
+        {
+          "id": 8,
+          "kind": "gaper",
+          "x": 226.7,
+          "y": 49.2,
+          "hp": 10.6,
+          "maxHp": 10.6,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        },
+        {
+          "id": 7,
+          "kind": "fly",
+          "x": 206.6,
+          "y": -272.3,
+          "hp": 4.2,
+          "maxHp": 4.2,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        },
+        {
+          "id": 9,
+          "kind": "gaper",
+          "x": 1414.5,
+          "y": -251.2,
+          "hp": 10.6,
+          "maxHp": 10.6,
+          "damage": 1.0405000000000006,
+          "state": "walk"
+        }
+      ],
+      "deaths": [],
+      "chests": [
+        {
+          "x": 1120,
+          "y": -288,
+          "cost": 15,
+          "opened": false,
+          "pool": "shop",
+          "touching": false,
+          "price": 15
+        }
+      ],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "purple"
+        ],
+        "hostile": 0,
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Base damage",
+            "value": "5.25",
+            "raw": 5.25
+          },
+          {
+            "key": "rate",
+            "label": "Fire rate",
+            "value": "3.10/s",
+            "raw": 3.1
+          },
+          {
+            "key": "speed",
+            "label": "Move speed",
+            "value": "130 px/s",
+            "raw": 130
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "270 px/s",
+            "raw": 270
+          },
+          {
+            "key": "range",
+            "label": "Range at rest",
+            "value": "~297 px",
+            "raw": 297
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1
+          }
+        ],
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 881.4183415366315,
+          "y": -186.50746697521708
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "deathEffects": 0,
+        "bloodStains": 3
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": true,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "testAPI": false,
+    "manualCalls": 0,
+    "frames": 730,
+    "p95": 16.799999999999272
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.15.4"
+  },
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3886764,
+    "sha256": "1cda47b212cb9b04e1d1286f292e53f6171e3c60f345e750975751862b9b4dd2"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "runtimeFilesUnchanged": [
+    "animation-timeline.js",
+    "native-animation-metadata.js",
+    "render.js",
+    "game.js",
+    "hud.js",
+    "content.js",
+    "main.js",
+    "index.html",
+    "server.mjs",
+    "package.json",
+    "SKYFALL-DESCENT.html"
+  ],
+  "oldEvidencePreserved": {
+    "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\native-player-post-blood\\verified-5\\crown\\services\\services.json": "7b07e7b43a4affefb73ad697b87aa056c8c7d0c66545e107c08a8a127ddfbdde",
+    "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\native-player-post-blood\\verified-5\\crown\\textures\\gpu.json": "0496f0ceae7b03388156ac0e0e004b9aeb1cc11e8850fe1e92699a4732d9a580",
+    "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\native-player-post-blood\\verified-5\\crown\\png-text.json": "924a8a93c2246c29bd96d87a8d3e2ba78e6f2dbd24cc44312edd8529b877e73e"
+  },
+  "visualReview": [
+    "byte-gallery.png",
+    "gameplay.png",
+    "realtime.png",
+    "offline.png",
+    "standard-client/shot-1.png",
+    "dashboard/chinese-detail.png"
+  ],
+  "naturalCompletionRunsThisUnit": 0,
+  "externalClaudeReview": false,
+  "acceptedMilestonesAdded": 0,
+  "failuresPreserved": [
+    "Standalone static script did not initially include existing Capstone dependency path",
+    "QA module URL not exposed; browser-only local source route added without server changes"
+  ],
+  "limits": [
+    "Zero-input graphics constructor called on an explicit separate stack",
+    "Selected graphics profile 0x212 is conditional, not proven complete startup state",
+    "Bit4 OR was one isolated original instruction",
+    "Alpha transforms were called separately, not from full PNG caller",
+    "Alternate table formula remains unknown; exact PE lookup is verified",
+    "Relative resource mounts, pack priority, full Player.Init and input/clock/collision/weapon runtime remain incomplete"
+  ]
+}

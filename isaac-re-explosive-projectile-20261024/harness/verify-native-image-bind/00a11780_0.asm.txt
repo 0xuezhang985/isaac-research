@@ -1,0 +1,104 @@
+00a11780: push ebp
+00a11781: mov ebp, esp
+00a11783: push -1
+00a11785: push 0xb109a6
+00a1178a: mov eax, dword ptr fs:[0]
+00a11790: push eax
+00a11791: sub esp, 0x14
+00a11794: push esi
+00a11795: mov eax, dword ptr [0xbf93b4]
+00a1179a: xor eax, ebp
+00a1179c: push eax
+00a1179d: lea eax, [ebp - 0xc]
+00a117a0: mov dword ptr fs:[0], eax
+00a117a6: mov dword ptr [ebp - 0x14], 0
+00a117ad: mov esi, dword ptr [ebp + 0xc]
+00a117b0: test esi, esi
+00a117b2: je 0xa118a4
+00a117b8: cmp byte ptr [esi], 0
+00a117bb: je 0xa118a4
+00a117c1: push 0
+00a117c3: lea ecx, [ebp - 0x1c]
+00a117c6: call 0x40c4a0
+00a117cb: mov dword ptr [ebp - 4], 1
+00a117d2: mov ecx, 0xc37990
+00a117d7: mov eax, dword ptr [0xc37990]
+00a117dc: push -1
+00a117de: call dword ptr [eax + 0xc]
+00a117e1: push 0
+00a117e3: push 0
+00a117e5: xor edx, edx
+00a117e7: mov ecx, esi
+00a117e9: call 0xa5a7a0
+00a117ee: add esp, 8
+00a117f1: mov esi, eax
+00a117f3: mov ecx, esi
+00a117f5: call 0xa159d0
+00a117fa: mov dword ptr [ebp + 0xc], eax
+00a117fd: mov ecx, 0xc37988
+00a11802: lea eax, [ebp + 0xc]
+00a11805: push eax
+00a11806: lea eax, [ebp - 0x10]
+00a11809: push eax
+00a1180a: call 0xa12280
+00a1180f: test esi, esi
+00a11811: je 0xa1182b
+00a11813: push 0
+00a11815: push 0
+00a11817: mov edx, esi
+00a11819: mov byte ptr [ebp - 4], 2
+00a1181d: mov cl, 1
+00a1181f: call 0xa648b0
+00a11824: add esp, 8
+00a11827: mov byte ptr [ebp - 4], 1
+00a1182b: mov eax, dword ptr [ebp - 0x10]
+00a1182e: cmp eax, dword ptr [0xc37988]
+00a11834: je 0xa11842
+00a11836: add eax, 0x14
+00a11839: lea ecx, [ebp - 0x1c]
+00a1183c: push eax
+00a1183d: call 0x40c3b0
+00a11842: mov eax, dword ptr [0xc37990]
+00a11847: mov ecx, 0xc37990
+00a1184c: call dword ptr [eax + 0x10]
+00a1184f: mov esi, dword ptr [ebp + 8]
+00a11852: lea eax, [ebp - 0x1c]
+00a11855: push eax
+00a11856: mov ecx, esi
+00a11858: call 0x40c550
+00a1185d: mov dword ptr [ebp - 0x14], 1
+00a11864: mov dword ptr [ebp - 4], 3
+00a1186b: mov ecx, dword ptr [ebp - 0x18]
+00a1186e: test ecx, ecx
+00a11870: je 0xa11890
+00a11872: mov eax, dword ptr [ecx]
+00a11874: mov eax, dword ptr [eax + 0xc]
+00a11877: call eax
+00a11879: test al, al
+00a1187b: je 0xa11890
+00a1187d: mov ecx, dword ptr [0xc7163c]
+00a11883: test ecx, ecx
+00a11885: je 0xa11890
+00a11887: lea eax, [ebp - 0x1c]
+00a1188a: push eax
+00a1188b: call ecx
+00a1188d: add esp, 4
+00a11890: mov eax, esi
+00a11892: mov ecx, dword ptr [ebp - 0xc]
+00a11895: mov dword ptr fs:[0], ecx
+00a1189c: pop ecx
+00a1189d: pop esi
+00a1189e: mov esp, ebp
+00a118a0: pop ebp
+00a118a1: ret 8
+00a118a4: mov ecx, dword ptr [ebp + 8]
+00a118a7: push 0
+00a118a9: call 0x40c4a0
+00a118ae: mov eax, dword ptr [ebp + 8]
+00a118b1: mov ecx, dword ptr [ebp - 0xc]
+00a118b4: mov dword ptr fs:[0], ecx
+00a118bb: pop ecx
+00a118bc: pop esi
+00a118bd: mov esp, ebp
+00a118bf: pop ebp
+00a118c0: ret 8

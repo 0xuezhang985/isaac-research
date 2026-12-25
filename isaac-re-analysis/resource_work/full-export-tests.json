@@ -1,0 +1,22 @@
+{
+  "all_expected_outcomes": true,
+  "format_tests": 20,
+  "export_safety_tests": 8,
+  "results": [
+    {
+      "script": "test_archive.py",
+      "exit_code": 0,
+      "stderr": "test_archive_table_outside_file (__main__.ArchiveTests.test_archive_table_outside_file) ... ok\ntest_bad_archive_magic (__main__.ArchiveTests.test_bad_archive_magic) ... ok\ntest_cross_member_read_rejected (__main__.ArchiveTests.test_cross_member_read_rejected) ... ok\ntest_deflate_positive (__main__.ArchiveTests.test_deflate_positive) ... ok\ntest_frame_size_limit (__main__.ArchiveTests.test_frame_size_limit) ... ok\ntest_known_filename_hash (__main__.ArchiveTests.test_known_filename_hash) ... ok\ntest_memory_budget (__main__.ArchiveTests.test_memory_budget) ... ok\ntest_output_inventory_refuses_overwrite (__main__.ArchiveTests.test_output_inventory_refuses_overwrite) ... ok\ntest_path_traversal_rejected (__main__.ArchiveTests.test_path_traversal_rejected) ... ok\ntest_rebirth_empty_stb (__main__.ArchiveTests.test_rebirth_empty_stb) ... ok\ntest_safe_path_stays_in_root (__main__.ArchiveTests.test_safe_path_stays_in_root) ... ok\ntest_stb1_empty (__main__.ArchiveTests.test_stb1_empty) ... ok\ntest_stb1_one_room_fields (__main__.ArchiveTests.test_stb1_one_room_fields) ... ok\ntest_stb_trailing_rejected (__main__.ArchiveTests.test_stb_trailing_rejected) ... ok\ntest_stb_truncated_rejected (__main__.ArchiveTests.test_stb_truncated_rejected) ... ok\ntest_truncated_archive_header (__main__.ArchiveTests.test_truncated_archive_header) ... ok\ntest_truncated_deflate (__main__.ArchiveTests.test_truncated_deflate) ... ok\ntest_truncated_lzw (__main__.ArchiveTests.test_truncated_lzw) ... ok\ntest_wrong_checksum (__main__.ArchiveTests.test_wrong_checksum) ... ok\ntest_wrong_length (__main__.ArchiveTests.test_wrong_length) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 1.046s\n\nOK\n"
+    },
+    {
+      "script": "test_export_all.py",
+      "exit_code": 0,
+      "stderr": "test_case_insensitive_collision (__main__.ExportSafety.test_case_insensitive_collision) ... ok\ntest_duplicate_member (__main__.ExportSafety.test_duplicate_member) ... ok\ntest_extra_verification_record (__main__.ExportSafety.test_extra_verification_record) ... ok\ntest_hash_mismatch (__main__.ExportSafety.test_hash_mismatch) ... ok\ntest_safe_plan (__main__.ExportSafety.test_safe_plan) ... ok\ntest_unknown_stable_filename (__main__.ExportSafety.test_unknown_stable_filename) ... ok\ntest_unsafe_names (__main__.ExportSafety.test_unsafe_names) ... ok\ntest_unverified (__main__.ExportSafety.test_unverified) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.022s\n\nOK\n"
+    },
+    {
+      "case": "existing directory refused",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"F:\\xuhuohua\\isaac-re-analysis\\resource_work\\export_all.py\", line 174, in <module>\n    main()\n  File \"F:\\xuhuohua\\isaac-re-analysis\\resource_work\\export_all.py\", line 77, in main\n    raise FileExistsError(path)\nFileExistsError: F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\n"
+    }
+  ]
+}

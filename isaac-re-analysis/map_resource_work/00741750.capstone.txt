@@ -1,0 +1,63 @@
+00741750: 7907 jns 0x741759
+00741752: 83a504fcfffff1 and dword ptr [ebp - 0x3fc], 0xfffffff1
+00741759: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+0074175f: 90 nop 
+00741760: 8b0d7816c700 mov ecx, dword ptr [0xc71678]
+00741766: 8d8970af0100 lea ecx, [ecx + 0x1af70]
+0074176c: e84f6bffff call 0x7382c0
+00741771: 8b8de0fbffff mov ecx, dword ptr [ebp - 0x420]
+00741777: 8bc1 mov eax, ecx
+00741779: 41 inc ecx
+0074177a: 898de0fbffff mov dword ptr [ebp - 0x420], ecx
+00741780: 83f864 cmp eax, 0x64
+00741783: 720f jb 0x741794
+00741785: 6844a4b600 push 0xb6a444
+0074178a: 6a10 push 0x10
+0074178c: e82ffb2c00 call 0xa112c0
+00741791: 83c408 add esp, 8
+00741794: 68e8a5b600 push 0xb6a5e8
+00741799: 6a01 push 1
+0074179b: e820fb2c00 call 0xa112c0
+007417a0: 68a9000000 push 0xa9
+007417a5: 8d85c0feffff lea eax, [ebp - 0x140]
+007417ab: 6a00 push 0
+007417ad: 50 push eax
+007417ae: e832ee3a00 call 0xaf05e5
+007417b3: 8b157816c700 mov edx, dword ptr [0xc71678]
+007417b9: 83c414 add esp, 0x14
+007417bc: 8b8284650200 mov eax, dword ptr [edx + 0x26584]
+007417c2: 8985e4fbffff mov dword ptr [ebp - 0x41c], eax
+007417c8: 85c0 test eax, eax
+007417ca: 7508 jne 0x7417d4
+007417cc: 398230660200 cmp dword ptr [edx + 0x26630], eax
+007417d2: 766a jbe 0x74183e
+007417d4: 83ba3066020000 cmp dword ptr [edx + 0x26630], 0
+007417db: 7608 jbe 0x7417e5
+007417dd: 8d8240660200 lea eax, [edx + 0x26640]
+007417e3: eb49 jmp 0x74182e
+007417e5: 8b0d9c16c700 mov ecx, dword ptr [0xc7169c]
+007417eb: b83f06e763 mov eax, 0x63e7063f
+007417f0: 8bb164a60200 mov esi, dword ptr [ecx + 0x2a664]
+007417f6: 8b8968a60200 mov ecx, dword ptr [ecx + 0x2a668]
+007417fc: 2bce sub ecx, esi
+007417fe: f7e9 imul ecx
+00741800: 33c0 xor eax, eax
+00741802: c1fa06 sar edx, 6
+00741805: 8bca mov ecx, edx
+00741807: 4a dec edx
+00741808: c1e91f shr ecx, 0x1f
+0074180b: 03ca add ecx, edx
+0074180d: 3b85e4fbffff cmp eax, dword ptr [ebp - 0x41c]
+00741813: 8b157816c700 mov edx, dword ptr [0xc71678]
+00741819: 1bc0 sbb eax, eax
+0074181b: 2385e4fbffff and eax, dword ptr [ebp - 0x41c]
+00741821: 3bc1 cmp eax, ecx
+00741823: 0f43c1 cmovae eax, ecx
+00741826: 69c0a4000000 imul eax, eax, 0xa4
+0074182c: 03c6 add eax, esi
+0074182e: 83b88000000003 cmp dword ptr [eax + 0x80], 3
+00741835: c685fbfbffff00 mov byte ptr [ebp - 0x405], 0
+0074183c: 7507 jne 0x741845
+0074183e: c685fbfbffff01 mov byte ptr [ebp - 0x405], 1
+00741845: 8b82c8690200 mov eax, dword ptr [edx + 0x269c8]
+0074184b: 83f802 cmp eax, 2

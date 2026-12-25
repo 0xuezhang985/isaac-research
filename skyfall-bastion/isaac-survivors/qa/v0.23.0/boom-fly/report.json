@@ -1,0 +1,377 @@
+{
+  "passed": 19,
+  "failed": 0,
+  "checks": [
+    "version 0.23.0",
+    {
+      "name": "all eight kinds have imported original animations",
+      "detail": [
+        [
+          "redBoomFly",
+          true
+        ],
+        [
+          "drownedBoomFly",
+          true
+        ],
+        [
+          "dragonFly",
+          true
+        ],
+        [
+          "dragonFlyX",
+          true
+        ],
+        [
+          "boneFly",
+          true
+        ],
+        [
+          "sickBoomFly",
+          true
+        ],
+        [
+          "taintedBoomFly",
+          true
+        ],
+        [
+          "drownedCharger",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "variant sprites drawn over the floor",
+      "detail": [
+        [
+          "redBoomFly",
+          [
+            115,
+            65,
+            54,
+            255
+          ]
+        ],
+        [
+          "drownedBoomFly",
+          [
+            115,
+            65,
+            54,
+            255
+          ]
+        ],
+        [
+          "dragonFly",
+          [
+            95,
+            61,
+            49,
+            255
+          ]
+        ],
+        [
+          "dragonFlyX",
+          [
+            207,
+            156,
+            155,
+            255
+          ]
+        ],
+        [
+          "boneFly",
+          [
+            115,
+            65,
+            54,
+            255
+          ]
+        ],
+        [
+          "sickBoomFly",
+          [
+            115,
+            65,
+            54,
+            255
+          ]
+        ],
+        [
+          "taintedBoomFly",
+          [
+            0,
+            0,
+            0,
+            255
+          ]
+        ],
+        [
+          "drownedCharger",
+          [
+            54,
+            65,
+            78,
+            255
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "real tear kill: Red Boom Fly ring of six at native 8 (192 px/s)",
+      "detail": [
+        {
+          "x": 313.2,
+          "y": 157.6,
+          "vx": 69.2,
+          "vy": 179.1,
+          "height": -22.9,
+          "variant": 0,
+          "scale": 1
+        },
+        {
+          "x": 303.8,
+          "y": 156.1,
+          "vx": -120.5,
+          "vy": 149.5,
+          "height": -22.85,
+          "variant": 0,
+          "scale": 1
+        },
+        {
+          "x": 300.3,
+          "y": 147.1,
+          "vx": -189.7,
+          "vy": -29.6,
+          "height": -22.93,
+          "variant": 0,
+          "scale": 1
+        },
+        {
+          "x": 306.3,
+          "y": 139.7,
+          "vx": -69.2,
+          "vy": -179.1,
+          "height": -22.86,
+          "variant": 0,
+          "scale": 1
+        },
+        {
+          "x": 315.8,
+          "y": 141.1,
+          "vx": 120.5,
+          "vy": -149.5,
+          "height": -22.9,
+          "variant": 0,
+          "scale": 1
+        },
+        {
+          "x": 319.3,
+          "y": 150.1,
+          "vx": 189.7,
+          "vy": 29.6,
+          "height": -22.94,
+          "variant": 0,
+          "scale": 1
+        }
+      ]
+    },
+    "native projectiles carry height (start -23, land above -5)",
+    "ring projectiles land after their native flight (about 27 ticks)",
+    {
+      "name": "Dragon Fly death starts four fire waves of fire jets",
+      "detail": [
+        {
+          "kind": "fireWave",
+          "x": 333.8,
+          "y": 156.6
+        },
+        {
+          "kind": "fireWave",
+          "x": 309.8,
+          "y": 180.6
+        },
+        {
+          "kind": "fireWave",
+          "x": 285.8,
+          "y": 156.6
+        },
+        {
+          "kind": "fireWave",
+          "x": 309.8,
+          "y": 132.6
+        },
+        {
+          "kind": "fireJet",
+          "x": 333.8,
+          "y": 156.6
+        },
+        {
+          "kind": "fireJet",
+          "x": 309.8,
+          "y": 180.6
+        },
+        {
+          "kind": "fireJet",
+          "x": 285.8,
+          "y": 156.6
+        },
+        {
+          "kind": "fireJet",
+          "x": 309.8,
+          "y": 132.6
+        }
+      ]
+    },
+    {
+      "name": "walking into a fire jet with real input costs one half heart",
+      "detail": {
+        "before": 6,
+        "after": 5
+      }
+    },
+    {
+      "name": "Bone Fly fires a native bone shot at speed 10 toward the player",
+      "detail": [
+        {
+          "x": 367,
+          "y": 149.7,
+          "vx": -239.6,
+          "vy": -14.6,
+          "height": -23,
+          "variant": 1,
+          "scale": 1
+        }
+      ]
+    },
+    "Tainted Boom Fly enters Explode at 0 HP instead of dying",
+    {
+      "name": "four explosion waves after the Explode animation",
+      "detail": 4
+    },
+    {
+      "name": "the rightward explosion wave destroyed the rock in its path",
+      "detail": [
+        [
+          150,
+          60
+        ]
+      ]
+    },
+    "explosion waves stop at the room walls",
+    "Sick Boom Fly leaves smoke clouds",
+    "Sick Boom Fly death: six shots and eight clouds",
+    "Drowned Charger death: four diagonal shots",
+    {
+      "name": "natural floor-2 waves spawn the new kinds",
+      "detail": [
+        "redBoomFly",
+        "pooter",
+        "sickBoomFly",
+        "hopper",
+        "dragonFly",
+        "boneFly",
+        "gaper",
+        "dragonFlyX",
+        "drownedBoomFly",
+        "drownedCharger",
+        "taintedBoomFly",
+        "boomFly",
+        "host",
+        "horf",
+        "fly",
+        "charger",
+        "clotty"
+      ]
+    },
+    {
+      "name": "offline single file 0.23.0 with no network",
+      "detail": {
+        "offlineState": {
+          "version": "0.23.0"
+        },
+        "http": []
+      }
+    },
+    "all new sheets are embedded as data URLs"
+  ],
+  "failures": [],
+  "errors": [],
+  "samples": {
+    "redRing": [
+      {
+        "x": 313.2,
+        "y": 157.6,
+        "vx": 69.2,
+        "vy": 179.1,
+        "height": -22.9,
+        "variant": 0,
+        "scale": 1
+      },
+      {
+        "x": 303.8,
+        "y": 156.1,
+        "vx": -120.5,
+        "vy": 149.5,
+        "height": -22.85,
+        "variant": 0,
+        "scale": 1
+      },
+      {
+        "x": 300.3,
+        "y": 147.1,
+        "vx": -189.7,
+        "vy": -29.6,
+        "height": -22.93,
+        "variant": 0,
+        "scale": 1
+      },
+      {
+        "x": 306.3,
+        "y": 139.7,
+        "vx": -69.2,
+        "vy": -179.1,
+        "height": -22.86,
+        "variant": 0,
+        "scale": 1
+      },
+      {
+        "x": 315.8,
+        "y": 141.1,
+        "vx": 120.5,
+        "vy": -149.5,
+        "height": -22.9,
+        "variant": 0,
+        "scale": 1
+      },
+      {
+        "x": 319.3,
+        "y": 150.1,
+        "vx": 189.7,
+        "vy": 29.6,
+        "height": -22.94,
+        "variant": 0,
+        "scale": 1
+      }
+    ],
+    "cavesKinds": [
+      "redBoomFly",
+      "pooter",
+      "sickBoomFly",
+      "hopper",
+      "dragonFly",
+      "boneFly",
+      "gaper",
+      "dragonFlyX",
+      "drownedBoomFly",
+      "drownedCharger",
+      "taintedBoomFly",
+      "boomFly",
+      "host",
+      "horf",
+      "fly",
+      "charger",
+      "clotty"
+    ]
+  }
+}

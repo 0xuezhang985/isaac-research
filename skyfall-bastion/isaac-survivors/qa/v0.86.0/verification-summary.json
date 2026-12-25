@@ -1,0 +1,86 @@
+{
+ "version": "0.86.0",
+ "verifiedAt": "2026-10-19T01:15:27.713Z",
+ "scope": "The player Pickup pose now plays. addItem is the single entry point for collectibles, so one flag covers both the passive and the active path; the timer ticks on the damage clock with the hurt flash.",
+ "ruleFiles": 117,
+ "ruleTests": 42793,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/player-086.test.mjs": 4
+ },
+ "change": {
+  "entry": "Game.addItem",
+  "bothPaths": [
+   "active",
+   "passive"
+  ],
+  "poseSeconds": 0.45,
+  "rendererOrder": [
+   "Pickup",
+   "Hit",
+   "Walk"
+  ]
+ },
+ "evidence": "qa/v0.86.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "player actor carries Pickup",
+  "evidenceSha256": "2ae00d72f81c90e7c56dc30dcfe185f71aa673317536eeb8f23011c5a43ae47c",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9174555,
+  "sha256": "82144634d41225f09006433b8cc03ca22eb5153da26f5fb56c860e42eaaebaed",
+  "offlineRequests": 0,
+  "healthVersion": "0.86.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.86.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "PickupWalk<face> variants stay unused: the single Pickup pose is enough for a 0.45 s beat",
+  "The pose does not pause movement",
+  "Milestones remain 0/5"
+ ]
+}

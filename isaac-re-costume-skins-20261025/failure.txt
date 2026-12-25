@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-costume-skins-20261025\probe.py", line 61, in <module>
+    try:main()
+        ^^^^^^
+  File "F:\xuhuohua\isaac-re-costume-skins-20261025\probe.py", line 57, in main
+    q=dict(path='gfx/characters/costumes/item.png',characterPath='',playerType=-1,skin=skin,existing=[],flags=True);cases.append(h.run(q))
+                                                                                                                                 ^^^^^^^^
+  File "F:\xuhuohua\isaac-re-costume-skins-20261025\probe.py", line 48, in run
+    immutable=bytes(self.u.mem_read(inp,24));self.execute(0x75b540,STOP,'skin-path')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 94, in execute
+    self.done=False;self.stop=stop;self.phase=phase;self.u.emu_start(start,stop+1 if stop>start else 0xffffffff,count=3000000)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1077, in __hook_mem_access_cb
+    callback(uc, access, address, size, value, user_data)
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 50, in guard
+    raise RuntimeError(f'Unpermitted {self.phase} write {a:#x}+{n}')
+RuntimeError: Unpermitted skin-path write 0x1502a97c+4

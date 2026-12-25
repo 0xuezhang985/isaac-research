@@ -1,0 +1,13 @@
+00665b00: mov eax, dword ptr [ecx + 0x3c8]
+00665b06: test eax, eax
+00665b08: je 0x665b1c
+00665b0a: nop word ptr [eax + eax]
+00665b10: mov ecx, eax
+00665b12: mov eax, dword ptr [ecx + 0x3c8]
+00665b18: test eax, eax
+00665b1a: jne 0x665b10
+00665b1c: xor eax, eax
+00665b1e: cmp dword ptr [ecx + 0x28], 1
+00665b22: cmovne ecx, eax
+00665b25: mov eax, ecx
+00665b27: ret 

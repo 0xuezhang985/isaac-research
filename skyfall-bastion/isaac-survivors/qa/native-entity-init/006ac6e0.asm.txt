@@ -1,0 +1,13 @@
+006ac6e0: lea eax, [ecx + 0x1b8]
+006ac6e6: add ecx, 0xf0
+006ac6ec: cmp ecx, eax
+006ac6ee: je 0x6ac70e
+006ac6f0: movups xmm0, xmmword ptr [eax]
+006ac6f3: movups xmmword ptr [ecx], xmm0
+006ac6f6: movups xmm0, xmmword ptr [eax + 0x10]
+006ac6fa: movups xmmword ptr [ecx + 0x10], xmm0
+006ac6fe: movq xmm0, qword ptr [eax + 0x20]
+006ac703: movq qword ptr [ecx + 0x20], xmm0
+006ac708: mov eax, dword ptr [eax + 0x28]
+006ac70b: mov dword ptr [ecx + 0x28], eax
+006ac70e: ret 

@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-tear-trail-20261025\probe-splat.py", line 89, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\isaac-re-tear-trail-20261025\probe-splat.py", line 84, in main
+    initial['postCaller']=h.snapshot();row=h.tick()
+                                           ^^^^^^^^
+  File "F:\xuhuohua\isaac-re-tear-trail-20261025\probe-splat.py", line 71, in tick
+    self.u.emu_start(0x5d4380,0xffffffff,count=600000)
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1063, in __hook_code_cb
+    callback(uc, address, size, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-construction.py", line 50, in hook
+    before=self.instructions;r=super().hook(u,a,size,_)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 70, in hook
+    before=self.instructions;r=super().hook(u,a,size,_);self.goreInstructions+=self.instructions-before;return r
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 46, in hook
+    if not self.worldActive:return super().hook(u,a,size,_)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 52, in hook
+    if not self.imageActive:return super().hook(u,a,size,_)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 65, in hook
+    if not self.effectActive:return super().hook(u,a,size,_)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 115, in hook
+    if a not in self.pc:raise RuntimeError(f'Unrecovered bind instruction {a:#x}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unrecovered bind instruction 0x30002000

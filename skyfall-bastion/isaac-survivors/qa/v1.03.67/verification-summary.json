@@ -1,0 +1,182 @@
+{
+  "version": "1.03.67",
+  "workUnit": "random-resources-10367",
+  "status": "local development build; not milestone delivery",
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": [],
+  "nativeComplete": false,
+  "naturalWinVerified": false,
+  "ledgerAtRelease": 567,
+  "assets": {
+    "items": 187,
+    "actors": 560,
+    "sounds": 45
+  },
+  "portable": {
+    "bytes": 30380922,
+    "sha256": "2c978eca60b040f59c564b2cc9ef078fd2f69c1af36ec064f2d4ef0d2256b37f"
+  },
+  "shippedAuditDir": "qa/random-resources-10367/shipped/",
+  "itemAudit": {
+    "runtime": "qa/random-resources-10367/item-runtime/runtime.json",
+    "browser": "qa/random-resources-10367/release-item-browser/report.json",
+    "browserRows": 195,
+    "boundary": "Pickup/render/activation wiring only. No claim that expected item effects succeeded.",
+    "scope": {
+      "collectibles": 187,
+      "passives": 122,
+      "actives": 26,
+      "familiars": 39,
+      "trinkets": 8,
+      "characters": 5,
+      "enemyRegistered": 374
+    }
+  },
+  "nativeEvidence": {
+    "pe": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "rea": "ev_f93bd7b7517cbcdfa77db6078eb1fdcd848939304839e9134cecc8aa6f2c7ad6",
+    "pairs": {
+      "verified": "6ffb53a149b369c61c9df36ad100aad6bc06dfba5b805bab669befbffd218760",
+      "joined": "b6f9c65adcb1eecd147440a7d70b429917d672cd5122188bc6285054861b49a1"
+    },
+    "profiles": 9,
+    "selectorCases": 4080,
+    "joinedSourceCases": 8,
+    "offlineRoutes": [
+      [
+        24,
+        "eternal"
+      ],
+      [
+        175,
+        "live-bomb"
+      ],
+      [
+        251,
+        "blended"
+      ],
+      [
+        1107,
+        "gold-key"
+      ]
+    ],
+    "portableSha256": "2c978eca60b040f59c564b2cc9ef078fd2f69c1af36ec064f2d4ef0d2256b37f",
+    "privateIndexSha256": "eb603e7f69f12902a96bb0de2194d09c03d708db0557253cf61b7a2195d5f21b",
+    "report": "qa/random-resources-10367/pipeline-final/verification.json",
+    "sourceComparisons": 102
+  },
+  "consumerBrowser": {
+    "report": "qa/random-resources-10367/browser.json",
+    "routes": [
+      [
+        24,
+        "eternal"
+      ],
+      [
+        175,
+        "live-bomb"
+      ],
+      [
+        251,
+        "blended"
+      ],
+      [
+        1107,
+        "gold-key"
+      ]
+    ],
+    "paint": {
+      "key": "pickupBlendedHeart",
+      "animation": "Idle",
+      "frame": 7,
+      "blits": 1
+    },
+    "setup": "selected ground pedestal for Lipstick; seeded Deck of Cards drop; Isaac starts missing half a red heart"
+  },
+  "normalClock": {
+    "wallSeconds": 45.089,
+    "seed": 17,
+    "debug": false,
+    "kind": "normal RAF expedition; not a completion gate",
+    "start": {
+      "floor": 1
+    },
+    "end": {
+      "mode": "playing",
+      "time": 45.23,
+      "kills": 3,
+      "floor": 1,
+      "autonomy": true
+    },
+    "errors": [],
+    "net": []
+  },
+  "dashboard": {
+    "report": "qa/random-resources-10367/dashboard.json",
+    "checks": [
+      [
+        "en",
+        "pockets:9@9"
+      ],
+      [
+        "en",
+        "passives:collectible:31@30"
+      ],
+      [
+        "zh",
+        "pockets:9@9"
+      ],
+      [
+        "zh",
+        "passives:collectible:31@30"
+      ]
+    ],
+    "boundary": "in-process browser request fixture; not a localhost service check"
+  },
+  "standardClient": "qa/random-resources-10367/standard/state-0.json",
+  "family": {
+    "active": [
+      94,
+      96,
+      98,
+      131,
+      271
+    ],
+    "blocked": [
+      362,
+      389,
+      500
+    ],
+    "originalCases": 2118,
+    "joinedProfiles": 444,
+    "selectorCases": 6278
+  },
+  "sourceCheck": {
+    "actor": "pickupBlendedHeart",
+    "source": "afterbirthp/resources/gfx/005.019_blended heart.anm2",
+    "sha256": "aec9f7a131ccfe867b4b401510fbdb4d54ec5a910ec4eb8c7f648d5c4e0af080",
+    "layers": 6,
+    "dataSha256": "7cdd50c73d142eff82aa457721c4e233bde47693cbac5cda8153642e1164f023",
+    "sheetManifestCount": 824,
+    "allManifestHashesMatch": true,
+    "sheets": {
+      "0": "assets/bb5e0d228037-pickup_001_heart.png"
+    }
+  },
+  "screenshots": [
+    "qa/random-resources-10367/visual-resources-idle.jpg",
+    "qa/random-resources-10367/dashboard-en.png",
+    "qa/random-resources-10367/dashboard-zh.png",
+    "qa/random-resources-10367/normal.png"
+  ],
+  "fullRegression": {
+    "tests": 91686,
+    "pass": 91686,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report": "qa/random-resources-10367/regression-final.log"
+  }
+}

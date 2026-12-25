@@ -1,0 +1,13 @@
+00a23260: push ebp
+00a23261: mov ebp, esp
+00a23263: mov eax, dword ptr [ecx + 8]
+00a23266: mov eax, dword ptr [eax]
+00a23268: mov ecx, dword ptr [eax + 0x10]
+00a2326b: mov eax, dword ptr [ebp + 0xc]
+00a2326e: mov dword ptr [eax], ecx
+00a23270: mov eax, dword ptr [ebp + 0x10]
+00a23273: mov dword ptr [eax], 1
+00a23279: mov eax, dword ptr [ebp + 0x14]
+00a2327c: mov byte ptr [eax], 0
+00a2327f: pop ebp
+00a23280: ret 0x10

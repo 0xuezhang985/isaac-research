@@ -1,0 +1,167 @@
+{
+  "checks": [
+    "exact original PNG identity",
+    "explicit pre-allocation boundary",
+    "no execution fault in fresh prefix",
+    "no invented ready, pixels or complete Init",
+    "heap remains explicitly uninitialized",
+    "bounded RGBA8 noninterlaced source case",
+    "native IHDR agrees with independent bytes",
+    "gamma and target gamma values",
+    "eight native float32 chromaticities",
+    "native physical density",
+    "actual host capability query",
+    "hidden owned GL context cleaned up",
+    "host measurement is not original game runtime evidence",
+    "native size query uses measured API result",
+    "native logical dimensions and power-of-two storage",
+    "native RGBA row workspaces",
+    "native pending pixel allocation arguments",
+    "exact sequential native fread 1",
+    "exact sequential native fread 2",
+    "exact sequential native fread 3",
+    "exact sequential native fread 4",
+    "exact sequential native fread 5",
+    "exact sequential native fread 6",
+    "exact sequential native fread 7",
+    "exact sequential native fread 8",
+    "exact sequential native fread 9",
+    "exact sequential native fread 10",
+    "exact sequential native fread 11",
+    "exact sequential native fread 12",
+    "exact sequential native fread 13",
+    "exact sequential native fread 14",
+    "exact sequential native fread 15",
+    "exact sequential native fread 16",
+    "exact sequential native fread 17",
+    "exact sequential native fread 18",
+    "exact sequential native fread 19",
+    "exact sequential native fread 20",
+    "exact sequential native fread 21",
+    "exact sequential native fread 22",
+    "exact sequential native fread 23",
+    "exact sequential native fread 24",
+    "exact sequential native fread 25",
+    "exact sequential native fread 26",
+    "exact sequential native fread 27",
+    "exact sequential native fread 28",
+    "exact sequential native fread 29",
+    "exact sequential native fread 30",
+    "stops before reading or inflating IDAT payload",
+    "only observed large zlib workspaces allocated"
+  ],
+  "sourceChunks": [
+    {
+      "tag": "IHDR",
+      "offset": 8,
+      "bytes": 13
+    },
+    {
+      "tag": "gAMA",
+      "offset": 33,
+      "bytes": 4
+    },
+    {
+      "tag": "cHRM",
+      "offset": 49,
+      "bytes": 32
+    },
+    {
+      "tag": "iCCP",
+      "offset": 93,
+      "bytes": 2607
+    },
+    {
+      "tag": "pHYs",
+      "offset": 2712,
+      "bytes": 9
+    },
+    {
+      "tag": "IDAT",
+      "offset": 2733,
+      "bytes": 3021
+    },
+    {
+      "tag": "IEND",
+      "offset": 5766,
+      "bytes": 0
+    }
+  ],
+  "nativeReadCalls": 30,
+  "nativeReadBytes": 2741,
+  "nativePngPixelsProduced": 0,
+  "verifiedAt": "2026-10-16T09:14:07.856621+00:00",
+  "nativeInstructions": 35027,
+  "codeSpans": 33,
+  "constantSpans": 21,
+  "readOnlySourceFiles": 337,
+  "rejectedMutations": [
+    "invented ready",
+    "invented decode",
+    "wrong image width",
+    "wrong chromaticity",
+    "wrong pixel allocation",
+    "wrong read bytes",
+    "invented GPU origin",
+    "unclean context",
+    "unhandled fault",
+    "changed source CRC"
+  ],
+  "probe": "qa\\native-animation-png\\probe-6",
+  "inputSources": [
+    {
+      "path": "png-delete-adapter.py",
+      "bytes": 912,
+      "sha256": "d07864e2a2698536f564a4d8fb1efa08b7b514f793f71d39d22011cdb2ed9552"
+    },
+    {
+      "path": "png-gl-capability.py",
+      "bytes": 1542,
+      "sha256": "066a91ac39bb78f0962d34a16236b7d2fb4152a1a110828a059f5eb3a818eec3"
+    },
+    {
+      "path": "png-setjmp-runtime.py",
+      "bytes": 404,
+      "sha256": "a4805b7a104b6fe7ef4f3d0598b23c2ed5a4f9ef3c44a0ac1ce6c92a06ed8371"
+    },
+    {
+      "path": "png-work-buffers.py",
+      "bytes": 1341,
+      "sha256": "0a5e5305051f987742707dbd27c5bb1bb9cf5fe8ef18695f05024f8623509ad3"
+    },
+    {
+      "path": "probe-animation-png.py",
+      "bytes": 11272,
+      "sha256": "e1be3df235371c8877a6eaaa3c06b385e025ce23f4797657177dd62a2dd7c35b"
+    },
+    {
+      "path": "query-hidden-opengl.py",
+      "bytes": 4809,
+      "sha256": "d2e2841988c501ecb1cc8e4a292ca1531f9acfbce2d47e4879f33216cc379e44"
+    }
+  ],
+  "currentHostCapability": {
+    "queriedAt": "2026-10-16T09:11:29.763384+00:00",
+    "processId": 18100,
+    "query": "glGetIntegerv(GL_MAX_TEXTURE_SIZE)",
+    "enum": "0x0d33",
+    "value": 32768,
+    "glError": 0,
+    "windowVisible": false,
+    "pixelFormat": 9,
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 5070 Ti/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 576.88",
+    "originalGameRunCapabilityKnown": false,
+    "gameExecutableLaunched": false,
+    "cleanup": {
+      "contextUnbound": true,
+      "contextDeleted": true,
+      "dcReleased": true,
+      "windowDestroyed": true
+    }
+  },
+  "completePngDecode": false,
+  "completePlayerInit": false,
+  "acceptedMilestonesAdded": 0
+}

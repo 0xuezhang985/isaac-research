@@ -1,0 +1,40 @@
+0040a550: push ebp
+0040a551: mov ebp, esp
+0040a553: mov eax, dword ptr [ecx + 0x34]
+0040a556: test eax, eax
+0040a558: jne 0x40a562
+0040a55a: mov eax, dword ptr [ebp + 8]
+0040a55d: cmp byte ptr [eax], 0
+0040a560: jmp 0x40a59f
+0040a562: cmp byte ptr [ecx + 0x44], 0
+0040a566: jne 0x40a5a7
+0040a568: mov ecx, dword ptr [ebp + 8]
+0040a56b: cmp byte ptr [ecx], 0
+0040a56e: je 0x40a5a1
+0040a570: cmp dword ptr [eax + 0x14], 0x10
+0040a574: jb 0x40a578
+0040a576: mov eax, dword ptr [eax]
+0040a578: mov dl, byte ptr [eax]
+0040a57a: cmp dl, byte ptr [ecx]
+0040a57c: jne 0x40a598
+0040a57e: test dl, dl
+0040a580: je 0x40a594
+0040a582: mov dl, byte ptr [eax + 1]
+0040a585: cmp dl, byte ptr [ecx + 1]
+0040a588: jne 0x40a598
+0040a58a: add eax, 2
+0040a58d: add ecx, 2
+0040a590: test dl, dl
+0040a592: jne 0x40a578
+0040a594: xor eax, eax
+0040a596: jmp 0x40a59d
+0040a598: sbb eax, eax
+0040a59a: or eax, 1
+0040a59d: test eax, eax
+0040a59f: jne 0x40a5a7
+0040a5a1: mov al, 1
+0040a5a3: pop ebp
+0040a5a4: ret 4
+0040a5a7: xor al, al
+0040a5a9: pop ebp
+0040a5aa: ret 4

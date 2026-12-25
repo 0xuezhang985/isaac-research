@@ -1,0 +1,76 @@
+004074c0: push ebp
+004074c1: mov ebp, esp
+004074c3: push -1
+004074c5: push 0xaf094e
+004074ca: mov eax, dword ptr fs:[0]
+004074d0: push eax
+004074d1: push ecx
+004074d2: push esi
+004074d3: mov eax, dword ptr [0xbf93b4]
+004074d8: xor eax, ebp
+004074da: push eax
+004074db: lea eax, [ebp - 0xc]
+004074de: mov dword ptr fs:[0], eax
+004074e4: mov esi, ecx
+004074e6: mov dword ptr [ebp - 0x10], esi
+004074e9: mov dword ptr [esi], 0
+004074ef: mov dword ptr [esi + 0x10], 0
+004074f6: mov dword ptr [esi + 0x14], 0xf
+004074fd: mov byte ptr [esi], 0
+00407500: mov dword ptr [ebp - 4], 0
+00407507: mov dword ptr [esi + 0x18], 0
+0040750e: mov dword ptr [esi + 0x28], 0
+00407515: mov dword ptr [esi + 0x2c], 0xf
+0040751c: mov byte ptr [esi + 0x18], 0
+00407520: lea ecx, [esi + 0x30]
+00407523: mov byte ptr [ebp - 4], 1
+00407527: push 0
+00407529: mov dword ptr [ecx], esi
+0040752b: mov dword ptr [ecx + 8], 0
+00407532: mov dword ptr [ecx + 0xc], 0
+00407539: call 0x408830
+0040753e: lea ecx, [esi + 0x50]
+00407541: mov byte ptr [ebp - 4], 2
+00407545: push 0
+00407547: mov dword ptr [ecx], esi
+00407549: mov dword ptr [ecx + 8], 0
+00407550: mov dword ptr [ecx + 0xc], 0
+00407557: call 0x408830
+0040755c: mov byte ptr [ebp - 4], 3
+00407560: mov ecx, esi
+00407562: mov dword ptr [esi + 0x98], 0
+0040756c: mov dword ptr [esi + 0x94], 0
+00407576: mov dword ptr [esi + 0xa0], 0
+00407580: mov dword ptr [esi + 0x9c], 0
+0040758a: mov dword ptr [esi + 0xa8], 0x3f800000
+00407594: mov dword ptr [esi + 0xac], 0x3f800000
+0040759e: mov dword ptr [esi + 0xb0], 0x3f800000
+004075a8: mov dword ptr [esi + 0xb4], 0x3f800000
+004075b2: mov dword ptr [esi + 0xb8], 0
+004075bc: mov dword ptr [esi + 0xbc], 0
+004075c6: mov dword ptr [esi + 0xc0], 0
+004075d0: mov dword ptr [esi + 0xc4], 0
+004075da: mov dword ptr [esi + 0xc8], 0
+004075e4: mov dword ptr [esi + 0xcc], 0
+004075ee: mov dword ptr [esi + 0xd0], 0
+004075f8: mov dword ptr [esi + 0xd4], 0x3f800000
+00407602: mov dword ptr [esi + 0xd8], 0x3f800000
+0040760c: mov dword ptr [esi + 0xdc], 0x3f800000
+00407616: mov dword ptr [esi + 0xe0], 0x3f800000
+00407620: mov dword ptr [esi + 0xe4], 0
+0040762a: mov dword ptr [esi + 0xe8], 0
+00407634: mov dword ptr [esi + 0xec], 0
+0040763e: mov dword ptr [esi + 0xf0], 0
+00407648: mov dword ptr [esi + 0x7c], 0
+0040764f: mov dword ptr [esi + 0xf4], 0
+00407659: mov dword ptr [esi + 0xf8], 0
+00407663: mov dword ptr [esi + 0xfc], 0
+0040766d: call 0x407f10
+00407672: mov eax, esi
+00407674: mov ecx, dword ptr [ebp - 0xc]
+00407677: mov dword ptr fs:[0], ecx
+0040767e: pop ecx
+0040767f: pop esi
+00407680: mov esp, ebp
+00407682: pop ebp
+00407683: ret 

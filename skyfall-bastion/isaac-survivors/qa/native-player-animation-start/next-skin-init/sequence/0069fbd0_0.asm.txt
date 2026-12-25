@@ -1,0 +1,14 @@
+0069fbd0: push ebp
+0069fbd1: mov ebp, esp
+0069fbd3: mov edx, dword ptr [ebp + 0xc]
+0069fbd6: mov ecx, dword ptr [ebp + 8]
+0069fbd9: test edx, edx
+0069fbdb: je 0x69fbf0
+0069fbdd: nop dword ptr [eax]
+0069fbe0: call 0x694490
+0069fbe5: add ecx, 0x148
+0069fbeb: sub edx, 1
+0069fbee: jne 0x69fbe0
+0069fbf0: mov eax, ecx
+0069fbf2: pop ebp
+0069fbf3: ret 0xc

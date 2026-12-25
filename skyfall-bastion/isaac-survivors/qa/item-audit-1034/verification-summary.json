@@ -1,0 +1,70 @@
+{
+  "version": "1.03.4",
+  "at": "2026-10-22T14:22:40.266757+00:00",
+  "status": "audit-complete-bounded-not-gameplay-fixed",
+  "scope": {
+    "collectibles": 164,
+    "passives": 110,
+    "actives": 24,
+    "familiars": 30,
+    "trinkets": 8,
+    "characters": 5,
+    "enemyRegistered": 365
+  },
+  "counts": {
+    "inert": 5,
+    "confirmed-gap": 72,
+    "limited-adapter": 23,
+    "observed-subset": 72
+  },
+  "tests": {
+    "rules": 43922,
+    "failures": 0,
+    "skipped": 0,
+    "newAuditIntegrityGuards": 6,
+    "meaning": "Audit integrity and existing regression only; NOT evidence all item effects work."
+  },
+  "browser": {
+    "collectibles": 164,
+    "trinkets": 8,
+    "activeQUses": 24,
+    "errors": [],
+    "manualClock": true,
+    "visualInspection": "Selected screenshots reviewed, not all animations or full visual fidelity."
+  },
+  "dashboard": {
+    "checks": 23,
+    "auditDetailChecks": 3
+  },
+  "httpSmokeChecks": 10,
+  "productionHashesUnchanged": {
+    "autonomy.js": true,
+    "game.js": true,
+    "content.js": true,
+    "index.html": true,
+    "package.json": true,
+    "server.mjs": true
+  },
+  "portableUnchanged": {
+    "sha256": "a3ba3ab3fad1a3b7d44491c7b2f149bcc1623e40e230ce04e975652f4bec91fd",
+    "bytes": 21024185
+  },
+  "acceptedMilestonesAdded": 0,
+  "automation": "PAUSED",
+  "limitations": [
+    "No gameplay fix in this audit.",
+    "5 characters startup only; 365 enemy/Boss registrations not individually behavior-audited.",
+    "No natural completion, native engine fidelity, all character interactions or exhaustive pairwise synergy verification."
+  ],
+  "evidenceHashes": {
+    "qa/item-audit-1034/audit.json": "f1cb9c2c39c19d84f50d7c1479119abda005358c5138639b1afd5786a527efeb",
+    "qa/item-audit-1034/runtime.json": "0c54f89e70a7e0ee953ddbdd64b6152e7e6f5798d58931bbfcbc67b5e0787d24",
+    "qa/item-audit-1034/review-notes.json": "0b281d567b1636e5acdd42aa98a2133e2dc41831d005ba3e59d78cd8d85f89d4",
+    "qa/item-audit-1034/beam-producer.json": "18c149fb64d7c15dc1d8ca139176b8ebe595b85eca522f2f17bfbae169490928",
+    "qa/item-audit-1034/browser/report.json": "38344b75fc4a7e31c4ace7883695b0292e4bce444c6d7dd9a47030c0a5941ee7",
+    "qa/item-audit-1034/dashboard/browser-report.json": "a2e85a11c304e1ac0111ba117e9956366b9f15c9acac2a9dfe8c9a3e677a608b",
+    "qa/item-audit-1034/dashboard/audit-details.json": "3b23b7aba4788ec45fd19e9267d208258e328a61ea31741c575d45768a4316b8",
+    "qa/item-audit-1034/rules.log": "4c939d0fec5fbd38b952c4799728e23c0d5e6892fe96aec1fa3424811659ecea",
+    "qa/item-audit-1034/references/manifest.json": "37b5b26cef9d3218e171bbf122df059ace20c8cb6ed20eddb45aeed8df67583a"
+  }
+}

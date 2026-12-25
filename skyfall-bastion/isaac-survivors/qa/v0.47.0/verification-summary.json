@@ -1,0 +1,282 @@
+{
+ "version": "0.47.0",
+ "verifiedAt": "2026-10-18T16:02:09.563Z",
+ "scope": "Two actives on existing state: The Nail (83) grants room flight and a temporary damage bonus through the demo effect channel; The Book of Sin (97) drops one pickup (coins are the only pickup kind the demo models). 104 imported items.",
+ "ruleFiles": 100,
+ "ruleTests": 42567,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/game.test.mjs": "mechanical-effect loop covers 83/97; item total 102 -> 104"
+ },
+ "updatedExpectations": [
+  "data.items 102 -> 104; treasure 54 -> 55, devil 13 -> 15",
+  "migration-dashboard partial items 102 -> 104",
+  "trial menu 105 -> 107 options"
+ ],
+ "evidence": "qa/v0.47.0/status-actives/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "items.xml (#THE_NAIL_DESCRIPTION \"Temporary demon form\"; #THE_BOOK_OF_SIN_DESCRIPTION \"Reusable item generator\")",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 104,
+  "demoEntities": 50,
+  "ordinaryEnemies": 47,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 495,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "enemies6/report.json": 16,
+  "enemies7/report.json": 16,
+  "enemies8/report.json": 17,
+  "enemies9/report.json": 14,
+  "enemies10/report.json": 15,
+  "enemies11/report.json": 16,
+  "status-actives/report.json": 41,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 3268,
+ "browserScripts": 47,
+ "browserSuiteSummary": "qa/v0.47.0/browser-suite-summary.json (all 47 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 10,
+ "naturalDeaths": 20,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0 (104 items, 47 ordinary enemies)",
+  "method": "production AI, default difficulty/spawns, 5 seeds x 5 characters x 3 routes = 75 runs, 10-minute cap",
+  "runs": 75,
+  "wins": 28,
+  "deaths": 47,
+  "timeouts": 0,
+  "winRate": 37.3,
+  "standardErrorPercentagePoints": 5.6,
+  "confidenceInterval95": [
+   26,
+   49
+  ],
+  "bySeed": {
+   "1": {
+    "runs": 15,
+    "wins": 7,
+    "winRate": 46.7,
+    "medianTime": 113
+   },
+   "3": {
+    "runs": 15,
+    "wins": 3,
+    "winRate": 20,
+    "medianTime": 136.8
+   },
+   "5": {
+    "runs": 15,
+    "wins": 8,
+    "winRate": 53.3,
+    "medianTime": 114.5
+   },
+   "7": {
+    "runs": 15,
+    "wins": 3,
+    "winRate": 20,
+    "medianTime": 100.3
+   },
+   "11": {
+    "runs": 15,
+    "wins": 7,
+    "winRate": 46.7,
+    "medianTime": 121.9
+   }
+  },
+  "byRoute": {
+   "balanced": {
+    "runs": 25,
+    "wins": 12,
+    "winRate": 48,
+    "medianTime": 158.6
+   },
+   "explore": {
+    "runs": 25,
+    "wins": 14,
+    "winRate": 56,
+    "medianTime": 114.5
+   },
+   "rush": {
+    "runs": 25,
+    "wins": 2,
+    "winRate": 8,
+    "medianTime": 79.6
+   }
+  },
+  "byHero": {
+   "isaac": {
+    "runs": 15,
+    "wins": 7,
+    "winRate": 46.7,
+    "medianTime": 114.5
+   },
+   "cain": {
+    "runs": 15,
+    "wins": 4,
+    "winRate": 26.7,
+    "medianTime": 109.1
+   },
+   "magdalene": {
+    "runs": 15,
+    "wins": 9,
+    "winRate": 60,
+    "medianTime": 123.9
+   },
+   "judas": {
+    "runs": 15,
+    "wins": 3,
+    "winRate": 20,
+    "medianTime": 112.3
+   },
+   "samson": {
+    "runs": 15,
+    "wins": 5,
+    "winRate": 33.3,
+    "medianTime": 114.7
+   }
+  },
+  "previous": {
+   "0.23.0": 64,
+   "0.31.0": 36,
+   "0.32.0": 42.7,
+   "0.42.0": 40
+  },
+  "evidence": "qa/v0.47.0/variance-results.json",
+  "doc": "docs/NATURAL-RUN-VARIANCE.md"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 135.4,
+   "tried": [
+    {
+     "character": "magdalena",
+     "screen": "won",
+     "time": 158.67
+    },
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 135.4
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.65,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.65,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6619263,
+  "sha256": "88194be70e5391795a9a1e0b7e717d507010c46e3092493e3b6160f3db3ff60a",
+  "offlineRequests": 0,
+  "healthVersion": "0.47.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.47.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 104,
+  "ordinaryEnemies": 47,
+  "bosses": 3,
+  "actors": 92,
+  "layerTracks": 1485,
+  "backup": "qa/v0.46.0/backup-pre-0.47"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.47.0/status-actives/09-nail-sin.png"
+ ],
+ "visualFindings": [
+  "The Nail turns on room flight and raises the damage stat in the same frame.",
+  "The Book of Sin leaves exactly one coin pickup next to the player."
+ ],
+ "limits": [
+  "The Nail reuses the Belial damage channel instead of a separate demon-form effect",
+  "The Book of Sin can only drop coins because the demo models no other pickup kind",
+  "The 30-run natural sample (10/30) is existence evidence only"
+ ]
+}

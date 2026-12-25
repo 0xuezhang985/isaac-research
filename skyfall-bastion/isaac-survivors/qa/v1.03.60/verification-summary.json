@@ -1,0 +1,62 @@
+{
+  "version": "1.03.60",
+  "workUnit": "expedition-arrival-10360",
+  "status": "verified-bounded",
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "newPlayableItems": 0,
+  "nativeComplete": false,
+  "ledgerAtRelease": 558,
+  "assets": {
+    "items": 185,
+    "actors": 524,
+    "sounds": 38
+  },
+  "portable": {
+    "bytes": 26905840,
+    "sha256": "ce7bc984b126f582dd36eebbf037713d295fcf0f843ea67458b0cb40ea1ed98b"
+  },
+  "itemAudit": {
+    "runtime": "qa/expedition-arrival-10360/release-item-audit/runtime.json",
+    "browser": "qa/expedition-arrival-10360/release-item-browser/report.json"
+  },
+  "fullRegression": {
+    "tests": 87427,
+    "pass": 87427,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "report": "qa/expedition-arrival-10360/regression-final.log"
+  },
+  "batch": {
+    "groups": {
+      "item": 185,
+      "card": 26,
+      "trinket": 8
+    },
+    "report": "qa/expedition-arrival-10360/batch.json",
+    "scope": "Prepared open room, one eligible ground pickup, empty slot and recorded high speed. Pickup and credit only, not item effect or native parity."
+  },
+  "browser": {
+    "casesPerEntry": 221,
+    "report": "qa/expedition-arrival-10360/browser.json",
+    "scope": "Real rendered pickup and credit in prepared rooms; not per-effect fidelity or natural run."
+  },
+  "offlineIsolation": "qa/expedition-arrival-10360/isolated/report.json",
+  "dashboard": "qa/expedition-arrival-10360/dashboard/browser-report.json",
+  "fixedStepCohort": "qa/expedition-arrival-10360/cohort.json",
+  "normalClock": {
+    "seed": 11,
+    "wallSeconds": 636.488,
+    "reason": "dead",
+    "naturalCompletion": false,
+    "floor": 6,
+    "kills": 255,
+    "screen": "dead",
+    "report": "qa/expedition-arrival-10360/natural-long.json"
+  },
+  "nativeEvidence": "Skyfall-specific AI repair. Isaac pickup, health, item and movement producers unchanged. No new original-engine equivalence claim.",
+  "dashboardDetail": "qa/expedition-arrival-10360/detail.json",
+  "inputComparison": "qa/expedition-arrival-10360/input-comparison.json"
+}

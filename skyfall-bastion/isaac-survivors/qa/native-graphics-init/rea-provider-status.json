@@ -1,0 +1,23 @@
+{
+  "scope": "Provider availability diagnostic only; native evidence uses retained exports and PE/Unicorn, not new REA analysis",
+  "providers": [
+    {
+      "provider": "ghidra",
+      "status": "unavailable",
+      "code": "not_configured",
+      "reason": "Set GHIDRA_INSTALL_DIR to an extracted Ghidra 12.1.x release directory."
+    },
+    {
+      "provider": "hopper",
+      "status": "unavailable",
+      "code": "unsupported_host",
+      "reason": "Hopper integration is not supported on win32."
+    },
+    {
+      "provider": "ida",
+      "status": "unavailable",
+      "code": "not_configured",
+      "reason": "Set REA_IDA_MCP_CONFIG to an upstream IDA MCP JSON registration; see docs/ida-provider.md."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+ "version": "0.77.0",
+ "verifiedAt": "2026-10-19T00:05:09.853Z",
+ "scope": "holyBony joins the bony axis behaviour. It ships AttackDown/Up/Right/Left (Left/Right, not Hori), so the axis choice moved into one helper that both the renderer and the tests read. pooter/Attack and maw/Shoot turned out to be wired already; the audit that found them is part of this round.",
+ "ruleFiles": 110,
+ "ruleTests": 42765,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-077.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/enemies-076.test.mjs": "set now includes holyBony and checks its Left/Right frames"
+ },
+ "system": {
+  "helper": "bonyAxisAnim(kind, dirY, face, state) in enemy-behaviors.js",
+  "members": [
+   "bony",
+   "blackBony",
+   "holyBony"
+  ],
+  "horizontal": [
+   "Hori",
+   "Left/Right"
+  ]
+ },
+ "finding": "pooter/superPooter already render Attack on the attack state and maw/redMaw already render Shoot; no change was needed there, and the audit is recorded so the next round does not re-check it",
+ "evidence": "qa/v0.77.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "animation sets: holyBony carries Walk/Attack with Left/Right",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9171451,
+  "sha256": "466c17939a3dcdc655ddcdca78a96755a8b8e2d7e8ae1d4f257ebb01ac9481b7",
+  "offlineRequests": 0,
+  "healthVersion": "0.77.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.77.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "holyBony shares the lunge timing of the bony family",
+  "Milestones remain 0/5"
+ ]
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 237, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 200, in main
+    q=fixture();q['entry']=entry;q['caches'][0]['refs']=refs;add(q,'direct '+entry+' with reference boundary/wrap')
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 194, in add
+    try:cases.append(dict(label=label,**h.run_bind(q)))
+                                        ^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 179, in run_bind
+    assert self.u.reg_read(X.UC_X86_REG_ESP)==expected,(hex(self.u.reg_read(X.UC_X86_REG_ESP)),hex(expected))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('0x20018008', '0x20018004')

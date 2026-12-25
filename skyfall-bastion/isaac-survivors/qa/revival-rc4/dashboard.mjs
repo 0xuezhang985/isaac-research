@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const out=path.resolve(process.argv[2]),base='http://127.0.0.1:8162';fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
+try{const p=await b.newPage({viewport:{width:1360,height:900}}),errors=[],checks=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/migration.html');await p.locator('#rows tr').first().waitFor();
+for(const lang of ['en','zh']){if(lang==='zh')await p.locator('#language').click();assert.equal(await p.locator('html').getAttribute('lang'),lang);
+ for(const id of ['familiars:collectible:11@10','familiars:collectible:81@78','passives:collectible:161@158','passives:collectible:212@209','passives:collectible:311@307','passives:collectible:332@328','passives:collectible:619@613','passives:collectible:688@677']){
+  await p.locator('[data-category="'+id.split(':')[0]+'"]').click();await p.locator('#search').fill(id);await p.locator('.task-open[data-id="'+id+'"]').click();await p.locator('#detail').getByText(lang==='en'?'not in the playable pool':'未进入可玩池',{exact:false}).first().waitFor();
+  assert.ok(await p.locator('#detail a').evaluateAll(xs=>xs.some(x=>x.getAttribute('href')==='qa/revival-rc4/receipt.json')));if(id.includes(':81@'))await p.screenshot({path:path.join(out,lang+'.png')});await p.keyboard.press('Escape');checks.push([lang,id]);}
+ await p.locator('[data-category="work"]').click();await p.locator('#search').fill('revival-family-rc4');await p.locator('.task-open[data-id="work:revival-family-rc4"]').click();assert.ok((await p.locator('#detail').textContent()).includes('自然败北'));await p.keyboard.press('Escape');}
+assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({checks,errors}));}finally{await b.close();}

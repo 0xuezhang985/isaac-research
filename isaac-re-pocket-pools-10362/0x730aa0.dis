@@ -1,0 +1,140 @@
+730aa0 push esi
+730aa1 mov esi, dword ptr [0xc71678]
+730aa7 push edi
+730aa8 mov edi, ecx
+730aaa test esi, esi
+730aac je 0x730afb
+730aae cmp byte ptr [edi + 0x50], 0
+730ab2 jne 0x730ac4
+730ab4 mov eax, dword ptr [esi + 0x269c8]
+730aba cmp eax, 2
+730abd je 0x730af6
+730abf cmp eax, 3
+730ac2 je 0x730af6
+730ac4 cmp dword ptr [edi], 0x2e
+730ac7 jne 0x730ada
+730ac9 push 0x13
+730acb lea ecx, [esi + 0x1baa8]
+730ad1 call 0x9be630
+730ad6 test eax, eax
+730ad8 jne 0x730af6
+730ada cmp dword ptr [esi + 0x26614], 2
+730ae1 jl 0x730afb
+730ae3 mov ecx, dword ptr [esi + 0x26620]
+730ae9 push dword ptr [edi]
+730aeb mov eax, dword ptr [ecx]
+730aed mov eax, dword ptr [eax + 0x24]
+730af0 call eax
+730af2 test al, al
+730af4 je 0x730afb
+730af6 pop edi
+730af7 xor al, al
+730af9 pop esi
+730afa ret 
+730afb mov eax, dword ptr [edi + 4]
+730afe test eax, eax
+730b00 js 0x730b14
+730b02 push eax
+730b03 mov eax, dword ptr [0xc7169c]
+730b08 lea ecx, [eax + 0x14]
+730b0b call 0x929aa0
+730b10 test al, al
+730b12 je 0x730af6
+730b14 pop edi
+730b15 mov al, 1
+730b17 pop esi
+730b18 ret 
+730b19 int3 
+730b1a int3 
+730b1b int3 
+730b1c int3 
+730b1d int3 
+730b1e int3 
+730b1f int3 
+730b20 push esi
+730b21 mov esi, ecx
+730b23 mov ecx, dword ptr [0xc71678]
+730b29 test ecx, ecx
+730b2b je 0x730b63
+730b2d cmp byte ptr [esi + 0x38], 0
+730b31 jne 0x730b43
+730b33 mov eax, dword ptr [ecx + 0x269c8]
+730b39 cmp eax, 2
+730b3c je 0x730b5f
+730b3e cmp eax, 3
+730b41 je 0x730b5f
+730b43 cmp dword ptr [ecx + 0x26614], 2
+730b4a jl 0x730b63
+730b4c mov ecx, dword ptr [ecx + 0x26620]
+730b52 push dword ptr [esi]
+730b54 mov eax, dword ptr [ecx]
+730b56 mov eax, dword ptr [eax + 0x28]
+730b59 call eax
+730b5b test al, al
+730b5d je 0x730b63
+730b5f xor al, al
+730b61 pop esi
+730b62 ret 
+730b63 mov eax, dword ptr [esi + 4]
+730b66 test eax, eax
+730b68 js 0x730b7c
+730b6a push eax
+730b6b mov eax, dword ptr [0xc7169c]
+730b70 lea ecx, [eax + 0x14]
+730b73 call 0x929aa0
+730b78 test al, al
+730b7a je 0x730b5f
+730b7c mov al, 1
+730b7e pop esi
+730b7f ret 
+730b80 push ebp
+730b81 mov ebp, esp
+730b83 and esp, 0xfffffff8
+730b86 mov eax, dword ptr fs:[0x2c]
+730b8c sub esp, 0xc
+730b8f mov edx, dword ptr [eax]
+730b91 mov eax, dword ptr [0xc8101c]
+730b96 push ebx
+730b97 push esi
+730b98 mov ebx, ecx
+730b9a push edi
+730b9b cmp eax, dword ptr [edx + 0xc]
+730ba1 jg 0x730da0
+730ba7 mov eax, dword ptr [0xc81020]
+730bac mov ecx, dword ptr [ebp + 8]
+730baf mov edi, dword ptr [ebp + 0xc]
+730bb2 mov dword ptr [0xc81024], eax
+730bb7 mov eax, ecx
+730bb9 or eax, edi
+730bbb jne 0x730bcb
+730bbd mov eax, 0xc81020
+730bc2 pop edi
+730bc3 pop esi
+730bc4 pop ebx
+730bc5 mov esp, ebp
+730bc7 pop ebp
+730bc8 ret 8
+730bcb mov eax, dword ptr [ebp + 8]
+730bce mov esi, 1
+730bd3 or eax, 0
+730bd6 mov edx, edi
+730bd8 jne 0x730be1
+730bda lea esi, [eax + 0x21]
+730bdd mov ecx, edi
+730bdf xor edx, edx
+730be1 movzx eax, cx
+730be4 or eax, 0
+730be7 jne 0x730bf3
+730be9 shrd ecx, edx, 0x10
+730bed add esi, 0x10
+730bf0 shr edx, 0x10
+730bf3 movzx eax, cl
+730bf6 or eax, 0
+730bf9 jne 0x730c05
+730bfb shrd ecx, edx, 8
+730bff add esi, 8
+730c02 shr edx, 8
+730c05 mov eax, ecx
+730c07 and eax, 0xf
+730c0a or eax, 0
+730c0d jne 0x730c19

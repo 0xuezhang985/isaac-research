@@ -1,0 +1,49 @@
+0x7e9020: push ebp
+0x7e9021: mov ebp, esp
+0x7e9023: push esi
+0x7e9024: mov esi, ecx
+0x7e9026: mov edx, dword ptr [esi]
+0x7e9028: test edx, edx
+0x7e902a: jne 0x7e9042
+0x7e902c: push 0xb6bf54
+0x7e9031: push 0x10
+0x7e9033: call 0xa112c0
+0x7e9038: mov edx, dword ptr [esi]
+0x7e903a: add esp, 8
+0x7e903d: test edx, edx
+0x7e903f: jne 0x7e9042
+0x7e9041: int3 
+0x7e9042: mov ecx, dword ptr [esi + 4]
+0x7e9045: mov eax, edx
+0x7e9047: shr eax, cl
+0x7e9049: mov ecx, dword ptr [esi + 8]
+0x7e904c: xor eax, edx
+0x7e904e: mov edx, eax
+0x7e9050: shl edx, cl
+0x7e9052: mov ecx, dword ptr [esi + 0xc]
+0x7e9055: xor edx, eax
+0x7e9057: mov eax, edx
+0x7e9059: shr eax, cl
+0x7e905b: mov ecx, dword ptr [ebp + 8]
+0x7e905e: xor eax, edx
+0x7e9060: mov dword ptr [esi], eax
+0x7e9062: test ecx, ecx
+0x7e9064: jne 0x7e906d
+0x7e9066: xor eax, eax
+0x7e9068: pop esi
+0x7e9069: pop ebp
+0x7e906a: ret 4
+0x7e906d: xor edx, edx
+0x7e906f: div ecx
+0x7e9071: pop esi
+0x7e9072: mov eax, edx
+0x7e9074: pop ebp
+0x7e9075: ret 4
+0x7e9078: int3 
+0x7e9079: int3 
+0x7e907a: int3 
+0x7e907b: int3 
+0x7e907c: int3 
+0x7e907d: int3 
+0x7e907e: int3 
+0x7e907f: int3 

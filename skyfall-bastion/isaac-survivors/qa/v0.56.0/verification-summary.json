@@ -1,0 +1,184 @@
+{
+ "version": "0.56.0",
+ "verifiedAt": "2026-10-18T20:34:28.752Z",
+ "scope": "Contact telemetry plus a re-measured auto-play set. The worry from 0.55.0 (\"flyers made it harder\") is not supported: new kinds account for ~12% of 155 hurt contacts while Chub alone is 51%, and the 30% -> 13.3% win difference is 1.6 SE at n=30.",
+ "ruleFiles": 100,
+ "ruleTests": 42624,
+ "ruleFailures": 0,
+ "telemetry": {
+  "field": "game.hurtBy",
+  "semantics": "kinds overlapping the player within e.r+player.r+8 during a hurt frame; heuristic, because hurt() carries no source argument; read-only, damage unchanged"
+ },
+ "updatedRuleFiles": {},
+ "updatedExpectations": [],
+ "attribution": {
+  "runs": 30,
+  "hurtContacts": 155,
+  "top": [
+   [
+    "chub",
+    79
+   ],
+   [
+    "charger",
+    13
+   ],
+   [
+    "gaper",
+    6
+   ],
+   [
+    "spit",
+    4
+   ],
+   [
+    "level2Gaper",
+    3
+   ],
+   [
+    "soulSucker",
+    3
+   ],
+   [
+    "rockSpider",
+    3
+   ],
+   [
+    "tintedSpider",
+    3
+   ],
+   [
+    "rotty",
+    2
+   ],
+   [
+    "boomFly",
+    2
+   ],
+   [
+    "nulls",
+    2
+   ]
+  ]
+ },
+ "winRate": {
+  "0.53.0": 9,
+  "0.54.0": 6,
+  "0.55.0": 4,
+  "0.56.0": 4,
+  "runsEach": 30,
+  "seOfDifferencePp": 10.4,
+  "differencePp": 16.7,
+  "reading": "within noise"
+ },
+ "evidence": "qa/v0.56.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 66,
+  "ordinaryEnemies": 63,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.56.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 4,
+ "naturalDeaths": 26,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 155.5,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 155.5
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 160.15,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 160.15,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6952256,
+  "sha256": "27920b62f7cdd2e6bfe25957d4ee141fd97b538c942f77107a0ba8b4e2f78a1a",
+  "offlineRequests": 0,
+  "healthVersion": "0.56.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.56.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 63,
+  "bosses": 3,
+  "actors": 108,
+  "layerTracks": 1542,
+  "backup": "qa/v0.55.0/backup-pre-telemetry"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "hurtBy is a proximity heuristic, not a damage-source trace; a ranged hit lands with the shooter far away and is missed",
+  "n=30 cannot resolve differences under ~20pp, so no balance conclusion is drawn from it",
+  "No balance change was made: Chub contact share is reported, not tuned",
+  "Milestones remain 0/5"
+ ]
+}

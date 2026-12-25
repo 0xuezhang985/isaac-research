@@ -1,0 +1,229 @@
+{
+  "at": "2026-10-25T04:59:53.539383+00:00",
+  "version": "1.03.44",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 0,
+  "newPlayableCards": 1,
+  "acceptedMilestones": 0,
+  "nativeComplete": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "native": {
+    "healthCases": 241,
+    "healthStates": 849,
+    "statCases": 150,
+    "doubleRunEqual": true,
+    "statInstructionsPerRun": 1556313,
+    "modelDifferences": 0,
+    "statTolerance": "max(0.00002, abs(native rounded stat)*0.000002); health state comparison exact. Not bit-exact scalar arithmetic or whole-engine parity.",
+    "source": "qa/strength-runtime-10344/native-provenance.json"
+  },
+  "tests": {
+    "targeted": {
+      "tests": 941,
+      "passed": 941,
+      "failed": 0,
+      "log": "qa/strength-runtime-10344/targeted-final.log"
+    },
+    "full": {
+      "tests": 80559,
+      "passed": 80559,
+      "failed": 0,
+      "log": "qa/strength-runtime-10344/full-verified.log",
+      "concurrency": 4,
+      "reporter": "tap"
+    },
+    "strength-http": {
+      "checks": 18,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/strength-http/report.json"
+    },
+    "strength-offline": {
+      "checks": 18,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/strength-offline/report.json"
+    },
+    "size-http": {
+      "checks": 18,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/size-http/report.json"
+    },
+    "size-offline": {
+      "checks": 18,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/size-offline/report.json"
+    },
+    "babylon-http": {
+      "checks": 14,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/babylon-http/report.json"
+    },
+    "babylon-offline": {
+      "checks": 14,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/babylon-offline/report.json"
+    },
+    "number-one-http": {
+      "checks": 13,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/number-one-http/report.json"
+    },
+    "number-one-offline": {
+      "checks": 13,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/number-one-offline/report.json"
+    },
+    "lil-monstro-http": {
+      "checks": 16,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/lil-monstro-http/report.json"
+    },
+    "lil-monstro-offline": {
+      "checks": 16,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/lil-monstro-offline/report.json"
+    },
+    "mascara-http": {
+      "checks": 11,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/mascara-http/report.json"
+    },
+    "mascara-offline": {
+      "checks": 11,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/mascara-offline/report.json"
+    },
+    "http": {
+      "checks": 7,
+      "offline": false,
+      "report": "qa/strength-runtime-10344/http/report.json"
+    },
+    "offline": {
+      "checks": 7,
+      "offline": true,
+      "report": "qa/strength-runtime-10344/offline/report.json"
+    },
+    "allItemsWiring": {
+      "rows": 176,
+      "scope": "Contact/use/render smoke, not complete item behavior acceptance.",
+      "report": "qa/strength-runtime-10344/browser/report.json"
+    },
+    "dashboard": {
+      "checks": 23,
+      "report": "qa/strength-runtime-10344/dashboard/browser-report.json",
+      "finalCatalogRetest": "qa/strength-runtime-10344/dashboard-final/browser-report.json"
+    },
+    "runtimeAudit": {
+      "scope": {
+        "collectibles": 168,
+        "passives": 113,
+        "actives": 25,
+        "familiars": 30,
+        "trinkets": 8,
+        "characters": 5,
+        "enemyRegistered": 374
+      },
+      "report": "qa/strength-runtime-10344/audit/runtime.json"
+    },
+    "normalClock": {
+      "wallSeconds": 45.181,
+      "manualTime": false,
+      "errors": 0,
+      "report": "qa/strength-runtime-10344/normal-clock-final.json"
+    },
+    "natural": {
+      "wallSeconds": 600.515,
+      "reason": "wall-limit-600s",
+      "naturalCompletion": false,
+      "floor": 8,
+      "kills": 151,
+      "report": "qa/strength-runtime-10344/natural-reviewed-run.json"
+    },
+    "standardClient": {
+      "iterations": 2,
+      "screenshotsReviewed": true,
+      "directory": "qa/strength-runtime-10344/standard-client"
+    },
+    "fullPostRecord": {
+      "tests": 80559,
+      "passed": 80559,
+      "failed": 0,
+      "log": "qa/strength-runtime-10344/full-release-record.log"
+    },
+    "strengthDashboard": {
+      "state": "partial",
+      "checkedCriteria": "3 / 7",
+      "report": "qa/strength-runtime-10344/card-dashboard-verified.txt",
+      "note": "UI merges status overlay; base catalog deliberately retains source-only state. Initial test expected a Markdown link, but UI deliberately links JSON evidence only; corrected assertion and retained failed log."
+    }
+  },
+  "nextWork": "道具/跟班接入优先：力量牌12的普通临时属性、体型、容器信用、拾取/交易/Abaddon/永恒心共享容量变更与换房清理已接入，不重复241生命场景或150属性组合取证。下一单元优先核对现有主动道具77的原使用、临时效果/接触伤害及到期清理共享消费者，先代表闭环再接同类；保持时间充能模式。原卡牌表现/播报、特殊生命、完整时钟/碰撞与全联动仍未知。敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "externalClaudeReview": false,
+  "acceptedMilestonesAdded": 0,
+  "naturalCompletion": false,
+  "allReleaseChecksPassed": false,
+  "ledgerAtRelease": 534,
+  "freshReaAnalysisSucceeded": false,
+  "reaProviderBoundary": "Previously verified Ghidra unavailable; retained static sources plus pinned native-byte replay only.",
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24662102,
+    "sha256": "79394155c3e7294d971871a90b966678ce7b8bc495afb136d06189517bc22536",
+    "httpNetworkBlocked": true,
+    "localOnly": true
+  },
+  "assets": {
+    "items": 168,
+    "actors": 500,
+    "manifestFiles": 740
+  },
+  "integrity": {
+    "at": "2026-10-25T04:55:10.453557+00:00",
+    "priorFiles": 896,
+    "unchanged": 870,
+    "changedWorkspaceFiles": [
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\content.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\floor-features.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\game.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-effects.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-stat-model.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-temporary-item-effects.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\pocket-cards.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\index.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-coverage-235.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-runtime-audit.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\literal-asset-audit-177.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-frontier-255.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pocket-cards.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\temporary-item-effects.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\package.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\AGENTS.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\CHANGELOG.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.md"
+    ],
+    "changedProtectedFiles": []
+  },
+  "remainingGates": [
+    "Original complete input/clock/collision and engine unrecovered",
+    "Natural clear not demonstrated",
+    "External Claude review not performed",
+    "Existing HTTP health version mismatch remains failed"
+  ],
+  "screenshotsReviewed": [
+    "strength-http/strength-active.png",
+    "strength-offline/preview-zh.png",
+    "strength-offline/responsive.png",
+    "standard-client/shot-1.png",
+    "natural-reviewed-run.png",
+    "dashboard-final/desktop.png"
+  ]
+}

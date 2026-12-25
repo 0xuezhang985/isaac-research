@@ -1,0 +1,100 @@
+{
+  "version": "0.16.0",
+  "verifiedAt": "2026-10-17T23:30:22.646Z",
+  "scope": "Items 48/115/336 via shared pierce/spectral traits with native-derived Ouija T+0.5 and Dead Onion ShotSpeed/TearRange; ordinary Boom Fly 25:0 with native drive/friction and death blast damage 40. Not full native item/NPC parity.",
+  "ruleFiles": 92,
+  "ruleTests": 42182,
+  "newRuleTests": {
+    "test/tear-traits.test.mjs": 9,
+    "test/boom-fly.test.mjs": 14
+  },
+  "updatedCountAssertions": [
+    "test/game.test.mjs items 29->32",
+    "test/animation-timeline.test.mjs tracks 1105->1107",
+    "test/migration-dashboard.test.mjs partial items 29->32, enemies/bosses 11->12"
+  ],
+  "browserChecks": {
+    "timeline-results.json": 12,
+    "browser-results.json": 35,
+    "color-browser-results.json": 40,
+    "homing-browser-results.json": 15,
+    "runtime-offline-results.json": 11,
+    "multibeam-results.json": 27,
+    "active-time/report.json": 68,
+    "chub/results.json": 22,
+    "contact-corridors/report.json": 23,
+    "continuous/report.json": 23,
+    "damage-clock/report.json": 15,
+    "enemies/results.json": 21,
+    "health/report.json": 19,
+    "horf/report.json": 18,
+    "item-stats/report.json": 632,
+    "pyromaniac/report.json": 19,
+    "samson/report.json": 23,
+    "shadows/report.json": 32,
+    "trial/report.json": 175,
+    "dashboard/browser-report.json": 23,
+    "content-browser-results.json": 34
+  },
+  "totalBrowserChecks": 1287,
+  "qaScriptChanges": [
+    "qa/check-v0160-trial-browser.mjs: menu options 32->35 (32 items + 3 combos)",
+    "qa/v0.16.0/browser.mjs: natural-loss sample seed 1 Isaac -> seed 1 Cain (Isaac now wins after RNG change; Cain dies at 132.8 s in both Node autoplay and browser); no state grants"
+  ],
+  "naturalRuns": 30,
+  "naturalWins": 15,
+  "naturalDeaths": 15,
+  "naturalTimedOut": 0,
+  "naturalBoomFlyExplosions": 64,
+  "naturalRunsWithNewItems": 7,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3911617,
+    "sha256": "01b56940f72c7a100f31fb9a2f25b6173d421e3d8751f4afe77607364aac3629",
+    "deterministicRebuild": true,
+    "offlineRequests": 0
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.16.0"
+  },
+  "assets": {
+    "actors": 37,
+    "items": 32,
+    "layerTracks": 1107,
+    "previousContentUnchanged": true,
+    "backup": "qa/v0.16.0/backup-from-0.15.4",
+    "backupHashes": "qa/v0.16.0/backup-0.15.4-sha256.txt"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "acceptedMilestonesAdded": 0,
+  "externalClaudeReview": false,
+  "visualReview": [
+    "content/preview-336-en.png",
+    "content/spectral-over-rock.png",
+    "content/boom-fly-flight.png",
+    "content/boom-fly-blast.png",
+    "content/offline-dead-onion.png",
+    "dashboard/desktop.png"
+  ],
+  "limits": [
+    "Native tear colors / tear variant appearance for 48/115/336 not implemented (branches located at 0x76a737 / 0x76aac4; precedence vs Spoon Bender unverified)",
+    "Ouija tears bonus is mapped through the native curve ratio onto demo fire rate, not the full native MaxFireDelay pipeline",
+    "Boom Fly wall bounce is a demo collision adapter; blast radii and player damage reuse demo bomb values; confusion/fear/slow branches and variants 1-6 not ported",
+    "Numbers come from static instruction reading and PE constants, not new emulated differential traces"
+  ]
+}

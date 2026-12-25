@@ -1,0 +1,38 @@
+{
+ "schema": "native-stat-batch-attempt@1",
+ "attemptedIds": [
+  107,
+  126,
+  130,
+  181,
+  192,
+  298,
+  325,
+  357,
+  439,
+  488,
+  504,
+  516,
+  555,
+  577,
+  582,
+  605,
+  625,
+  635,
+  655,
+  704,
+  705,
+  714,
+  729
+ ],
+ "result": "reverted; the workspace is green again",
+ "whatBroke": [
+  "the JS stat model reproduces every native combo (3000 inventories)",
+  "the held-out validation covers sampled and extrapolated copy counts",
+  "the snapshot matches the live content",
+  "26 stat items + 15 pickup items are exactly the generator classification",
+  "evidence is locked to the analysed PE, generator, runner and shipped data"
+ ],
+ "why": "adding these 23 ids widened the sampled item set, and the widened set exposes a speed-model gap: with several speed items native speed reaches 2.0 while the model reports 1.5, so 31 of 3000 combos mismatch",
+ "nextStep": "fix the speed pipeline (item speed contributions plus the 5-copy cap) before widening the batch again; the mismatch cases are recorded in the extractor output and can be replayed with the same seed"
+}

@@ -1,0 +1,183 @@
+{
+ "version": "0.55.0",
+ "passed": 16,
+ "checks": [
+  "version 0.55.0",
+  "a real run is under way",
+  {
+   "name": "Big Spider: native baseHP 20, radius 13x0.8",
+   "detail": {
+    "kind": "bigSpider",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Ticking Spider: native baseHP 13, radius 13x0.8",
+   "detail": {
+    "kind": "tickingSpider",
+    "hp": 13.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Coal Spider: native baseHP 15, radius 13x0.8",
+   "detail": {
+    "kind": "coalSpider",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "bigSpider",
+     "hp": 20.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "tickingSpider",
+     "hp": 13.01,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "coalSpider",
+     "hp": 15.02,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "Big Spider carries Walk/Death",
+   "detail": [
+    "Idle",
+    "Walk",
+    "Appear",
+    "Death"
+   ]
+  },
+  {
+   "name": "Ticking Spider carries InAir/Walk",
+   "detail": [
+    "Walk",
+    "Jump",
+    "InAir",
+    "Idle"
+   ]
+  },
+  {
+   "name": "Coal Spider carries Walk",
+   "detail": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ]
+  },
+  "Ticking Spider hops through the hopper branch",
+  {
+   "name": "the walking spiders chase",
+   "detail": [
+    110.19511904761895,
+    100.17738095238084
+   ]
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.55.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "bigSpider": 20,
+    "tickingSpider": 13,
+    "coalSpider": 15
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "bigSpider",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "tickingSpider",
+    "hp": 13.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "coalSpider",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "bigSpider": [
+    "Idle",
+    "Walk",
+    "Appear",
+    "Death"
+   ],
+   "tickingSpider": [
+    "Walk",
+    "Jump",
+    "InAir",
+    "Idle"
+   ],
+   "coalSpider": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ]
+  },
+  "behaviour": {
+   "jumped": true
+  },
+  "moved": [
+   110.19511904761895,
+   100.17738095238084
+  ],
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "bigSpider": 20,
+   "tickingSpider": 13,
+   "coalSpider": 15
+  }
+ },
+ "screenshots": [
+  "01-three-spiders.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

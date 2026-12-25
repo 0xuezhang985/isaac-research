@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-pool.py", line 178, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-pool.py", line 159, in main
+    q=fixture();q.update(entry='factory',type=ty);q['factory']['variant']=variant;add(q,'public factory reaches actual per-type Init with unchanged pool active flag')
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-pool.py", line 133, in add
+    try:cases.append(dict(label=label,**h.run_entity(q)))
+                                        ^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-pool.py", line 119, in run_entity
+    self.poolActive=True;before=self.instructions;self.u.emu_start(start,0xffffffff,count=300000);self.poolInstructions+=self.instructions-before;self.poolRuns+=1;self.poolActive=False
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1063, in __hook_code_cb
+    callback(uc, address, size, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-pool.py", line 68, in hook
+    return super().hook(u,a,size,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-sound-submit.py", line 80, in hook
+    return super().hook(u,a,size,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 76, in hook
+    return super().hook(u,a,size,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 64, in hook
+    return super().hook(u,a,size,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-poison-tick.py", line 45, in hook
+    super().hook(u,a,size,_)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-add-poison.py", line 53, in hook
+    return super().hook(u,a,size,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-poison-cloud.py", line 91, in hook
+    if a not in self.pc:raise RuntimeError(f'Unrecovered poison-cloud execution {a:#x}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unrecovered poison-cloud execution 0x864abf

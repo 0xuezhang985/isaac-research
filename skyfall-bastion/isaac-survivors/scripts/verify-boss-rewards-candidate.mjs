@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';import path from 'node:path';import {execFileSync} from 'node:child_process';
+const [raw,out]=process.argv.slice(2,4),html=process.env.ISAAC_BATCH_HTML,st=path.join(path.dirname(html),'stage');fs.mkdirSync(out);
+const read=f=>JSON.parse(fs.readFileSync(f)),sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),run=(f,...args)=>execFileSync(process.execPath,[f,...args],{encoding:'utf8',timeout:280000}),json=(f,...args)=>JSON.parse(run(f,...args));
+const diff=json('qa/boss-rewards-rc18/compare.mjs',raw,st),live=json('qa/boss-rewards-rc18/live.mjs',st);
+const prior={arrival:json('qa/arrival-options-rc17/compare.mjs','F:/xuhuohua/isaac-re-batch-arrival-proof01/native',st),inventory:json('qa/arrival-options-rc17/inventory.mjs',st),transitions:json('qa/arrival-options-rc17/transition-regression.mjs','F:/xuhuohua/isaac-re-batch-transitions-proof02/native',st)};
+run('qa/boss-rewards-rc18/browser.mjs',html,path.join(out,'browser'));const browser=read(path.join(out,'browser/browser.json'));
+const rareLive=json('qa/boss-rewards-rc18/rare-live.mjs',st);run('qa/boss-rewards-rc18/ordinary.mjs',html,path.join(out,'ordinary'));const ordinary=read(path.join(out,'ordinary/result.json'));
+const captures=Object.fromEntries(['rules','programs'].map(n=>{assert.equal(sha(path.join(raw,n+'-a.json')),sha(path.join(raw,n+'-b.json')));return [n,sha(path.join(raw,n+'-a.json'))];}));
+const evidence=read(path.join(raw,'ghidra.json'));assert.ok(evidence.evidence_id);
+const ver={version:'1.03.70-bone.rc18',rea:evidence.evidence_id,source:read(path.join(raw,'rules-a.json')).source,portableSha256:sha(html),captures,diff,live,rareLive,prior,browser,ordinary,ordinaryScreenshotSha256:sha(path.join(out,'ordinary/ordinary.png')),screenshots:['offered','chosen'].map(n=>sha(path.join(out,'browser',n+'.png'))),acceptedAdded:0,naturalVictoryTested:false};
+fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(ver,null,2)+'\n');console.log(JSON.stringify(diff));

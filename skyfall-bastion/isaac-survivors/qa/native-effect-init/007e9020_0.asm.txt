@@ -1,0 +1,41 @@
+007e9020: push ebp
+007e9021: mov ebp, esp
+007e9023: push esi
+007e9024: mov esi, ecx
+007e9026: mov edx, dword ptr [esi]
+007e9028: test edx, edx
+007e902a: jne 0x7e9042
+007e902c: push 0xb6bf54
+007e9031: push 0x10
+007e9033: call 0xa112c0
+007e9038: mov edx, dword ptr [esi]
+007e903a: add esp, 8
+007e903d: test edx, edx
+007e903f: jne 0x7e9042
+007e9041: int3 
+007e9042: mov ecx, dword ptr [esi + 4]
+007e9045: mov eax, edx
+007e9047: shr eax, cl
+007e9049: mov ecx, dword ptr [esi + 8]
+007e904c: xor eax, edx
+007e904e: mov edx, eax
+007e9050: shl edx, cl
+007e9052: mov ecx, dword ptr [esi + 0xc]
+007e9055: xor edx, eax
+007e9057: mov eax, edx
+007e9059: shr eax, cl
+007e905b: mov ecx, dword ptr [ebp + 8]
+007e905e: xor eax, edx
+007e9060: mov dword ptr [esi], eax
+007e9062: test ecx, ecx
+007e9064: jne 0x7e906d
+007e9066: xor eax, eax
+007e9068: pop esi
+007e9069: pop ebp
+007e906a: ret 4
+007e906d: xor edx, edx
+007e906f: div ecx
+007e9071: pop esi
+007e9072: mov eax, edx
+007e9074: pop ebp
+007e9075: ret 4

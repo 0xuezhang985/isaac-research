@@ -1,0 +1,38 @@
+program=isaac-ng.exe sha256=3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b language=x86:LE:32:default
+0061ddc3 MOV EAX,dword ptr [EDI + 0x2c]
+0061ddc6 MOVSS XMM1,dword ptr [0x00baa3a4]
+0061ddce CMP EAX,0x384
+0061ddd3 JA 0x006241fa
+0061ddd9 JZ 0x00623e8e
+0061dddf DEC EAX
+0061dde0 CMP EAX,0xf3
+0061dde5 JA 0x006241fa
+0061ddeb MOVZX EAX,byte ptr [EAX + 0x624984]
+0061ddf2 JMP dword ptr [EAX*0x4 + 0x6247ec]
+0061ec0c MOV ECX,dword ptr [EDI + 0x410]
+0061ec12 LEA EAX,[EBP + 0xfffffeb8]
+0061ec18 PUSH EAX
+0061ec19 CALL 0x00417290
+0061ec1e PUSH EAX
+0061ec1f LEA EAX,[EBP + 0xfffffe9c]
+0061ec25 MOV ECX,EDI
+0061ec27 PUSH EAX
+0061ec28 CALL 0x006139b0
+0061ec2d LEA ECX,[EDI + 0x33c]
+0061ec33 PUSH ECX
+0061ec34 LEA ECX,[EBP + 0xfffffe8c]
+0061ec3a PUSH ECX
+0061ec3b MOV ECX,EAX
+0061ec3d CALL 0x00a10480
+0061ec42 PUSH EAX
+0061ec43 LEA ECX,[EDI + 0x360]
+0061ec49 CALL 0x007dd3b0
+0060e713 ADD ESI,-0x1e
+0060e716 CMP ESI,0xcf
+0060e71c JA 0x0060e7d5
+0060e722 MOVZX EAX,byte ptr [ESI + 0x61025c]
+0060e729 JMP dword ptr [EAX*0x4 + 0x610230]
+decompiled 00612440 true
+decompiled 006139b0 true
+decompiled 0060d6a0 true
+decompiled 0060dc40 true

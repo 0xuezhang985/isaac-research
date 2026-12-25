@@ -1,0 +1,20 @@
+{
+ "schema": "active-charge-semantics@1",
+ "nativeRule": "charges refill when the current room is cleared; there is no time-based recharge",
+ "demoMapping": {
+  "refillPoints": [
+   "room transition (updateRoom)",
+   "floor change (newFloor)"
+  ],
+  "timing": "charges decide readiness; the demo cooldown still decays so the HUD progress field means something, but it no longer blocks use",
+  "why": "demo rooms are continuous, so a cleared-room event does not exist and the transition is the closest equivalent"
+ },
+ "zeroChargeItems": [
+  {
+   "id": 40,
+   "name": "#KAMIKAZE_NAME"
+  }
+ ],
+ "shippedActives": 22,
+ "openWork": "the time cooldown is display-only now; the remaining work is the 23 cache actives, which need the native stat table extended"
+}

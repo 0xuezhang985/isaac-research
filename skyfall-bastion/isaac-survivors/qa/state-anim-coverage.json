@@ -1,0 +1,73 @@
+{
+ "schema": "state-anim-coverage@2",
+ "namesWritten": 9,
+ "covered": 9,
+ "uncovered": 0,
+ "uncoveredNames": [],
+ "table": [
+  {
+   "name": "Attack",
+   "writes": 2,
+   "literalInRender": false,
+   "helper": "shakeFamilyAnim | moveFamilyAnim | hopFamilyAnim",
+   "covered": true
+  },
+  {
+   "name": "Bombed",
+   "writes": 1,
+   "literalInRender": false,
+   "helper": "host animation (no render branch)",
+   "covered": true
+  },
+  {
+   "name": "Down",
+   "writes": 1,
+   "literalInRender": true,
+   "helper": null,
+   "covered": true
+  },
+  {
+   "name": "Fly",
+   "writes": 2,
+   "literalInRender": false,
+   "helper": "flyer literal in game (no render literal)",
+   "covered": true
+  },
+  {
+   "name": "Idle",
+   "writes": 3,
+   "literalInRender": true,
+   "helper": "hopFamilyAnim | idleFamily",
+   "covered": true
+  },
+  {
+   "name": "Move Down",
+   "writes": 1,
+   "literalInRender": false,
+   "helper": "moveFamilyAnim",
+   "covered": true
+  },
+  {
+   "name": "Shake",
+   "writes": 2,
+   "literalInRender": false,
+   "helper": "shakeFamilyAnim",
+   "covered": true
+  },
+  {
+   "name": "Shoot",
+   "writes": 1,
+   "literalInRender": true,
+   "helper": null,
+   "covered": true
+  },
+  {
+   "name": "Up",
+   "writes": 1,
+   "literalInRender": true,
+   "helper": null,
+   "covered": true
+  }
+ ],
+ "reading": "covered means a render literal or a derived helper can produce the name; uncovered names rely on resolveEnemyAnim alone and should get an explicit branch"
+}

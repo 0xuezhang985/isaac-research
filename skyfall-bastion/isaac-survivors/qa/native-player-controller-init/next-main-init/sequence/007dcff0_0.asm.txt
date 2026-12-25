@@ -1,0 +1,49 @@
+007dcff0: push ebp
+007dcff1: mov ebp, esp
+007dcff3: push -1
+007dcff5: push 0xb00630
+007dcffa: mov eax, dword ptr fs:[0]
+007dd000: push eax
+007dd001: sub esp, 8
+007dd004: push ebx
+007dd005: push esi
+007dd006: push edi
+007dd007: mov eax, dword ptr [0xbf93b4]
+007dd00c: xor eax, ebp
+007dd00e: push eax
+007dd00f: lea eax, [ebp - 0xc]
+007dd012: mov dword ptr fs:[0], eax
+007dd018: mov dword ptr [ebp - 0x10], esp
+007dd01b: mov esi, ecx
+007dd01d: mov edx, dword ptr [esi + 4]
+007dd020: mov eax, 0x6bca1af3
+007dd025: sub edx, dword ptr [esi]
+007dd027: mov ecx, 0x2600
+007dd02c: imul edx
+007dd02e: sar edx, 7
+007dd031: mov ebx, edx
+007dd033: shr ebx, 0x1f
+007dd036: add ebx, edx
+007dd038: call 0x40cf00
+007dd03d: mov edi, eax
+007dd03f: mov dword ptr [ebp - 4], 0
+007dd046: push edi
+007dd047: push dword ptr [esi + 4]
+007dd04a: mov ecx, esi
+007dd04c: mov dword ptr [ebp - 0x14], edi
+007dd04f: push dword ptr [esi]
+007dd051: call 0x7dd240
+007dd056: push 0x20
+007dd058: push ebx
+007dd059: push edi
+007dd05a: mov ecx, esi
+007dd05c: call 0x7dd1b0
+007dd061: mov ecx, dword ptr [ebp - 0xc]
+007dd064: mov dword ptr fs:[0], ecx
+007dd06b: pop ecx
+007dd06c: pop edi
+007dd06d: pop esi
+007dd06e: pop ebx
+007dd06f: mov esp, ebp
+007dd071: pop ebp
+007dd072: ret 4

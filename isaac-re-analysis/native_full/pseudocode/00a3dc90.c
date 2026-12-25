@@ -1,0 +1,12 @@
+/* Static decompiler output; not original source. Address 0x00a3dc90 */
+
+void FUN_00a3dc90(void)
+
+{
+  epoxy_glInvalidateTexImage = (undefined *)FUN_00a2ca10(&DAT_00b2aa08);
+                    /* WARNING: Could not recover jumptable at 0x00a3dcb0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)epoxy_glInvalidateTexImage)();
+  return;
+}
+

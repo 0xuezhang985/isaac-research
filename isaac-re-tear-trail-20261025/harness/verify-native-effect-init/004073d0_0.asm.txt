@@ -1,0 +1,16 @@
+004073d0: push ebp
+004073d1: mov ebp, esp
+004073d3: mov eax, dword ptr [ebp + 8]
+004073d6: add ecx, 0xa8
+004073dc: cmp ecx, eax
+004073de: je 0x4073fe
+004073e0: movups xmm0, xmmword ptr [eax]
+004073e3: movups xmmword ptr [ecx], xmm0
+004073e6: movups xmm0, xmmword ptr [eax + 0x10]
+004073ea: movups xmmword ptr [ecx + 0x10], xmm0
+004073ee: movq xmm0, qword ptr [eax + 0x20]
+004073f3: movq qword ptr [ecx + 0x20], xmm0
+004073f8: mov eax, dword ptr [eax + 0x28]
+004073fb: mov dword ptr [ecx + 0x28], eax
+004073fe: pop ebp
+004073ff: ret 4

@@ -1,0 +1,176 @@
+{
+  "version": "1.03.64",
+  "workUnit": "pill-stats-10364",
+  "status": "local development build, not milestone delivery",
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": [],
+  "nativeComplete": false,
+  "ledgerAtRelease": 564,
+  "assets": {
+    "items": 187,
+    "actors": 559,
+    "sounds": 45
+  },
+  "portable": {
+    "bytes": 30354857,
+    "sha256": "bcf8ffc08e83550e833fd49b86ce50b338a97edfa08531b05a72187a6f21ca4b"
+  },
+  "shippedAuditDir": "qa/pill-stats-10364/shipped/",
+  "itemAudit": {
+    "runtime": "qa/pill-stats-10364/item-runtime/runtime.json",
+    "browser": "qa/pill-stats-10364/release-item-browser/report.json",
+    "scope": {
+      "collectibles": 187,
+      "passives": 122,
+      "actives": 26,
+      "familiars": 39,
+      "trinkets": 8,
+      "characters": 5,
+      "enemyRegistered": 374
+    },
+    "browserPickupRows": 195,
+    "boundary": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+  },
+  "pills": {
+    "mapped": 50,
+    "usable": 15,
+    "unimplemented": 35,
+    "new": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      47,
+      48
+    ]
+  },
+  "qa": "qa/pill-stats-10364/",
+  "nativeEvidence": {
+    "pairs": {
+      "counts": {
+        "path": "qa/pill-stats-10364/counts.json",
+        "sha256": "ad908b9279fbe199190be4e71bf5f01c9adbe42a2a316b8d3c2681ad609c435a",
+        "cases": 60
+      },
+      "native": {
+        "path": "qa/pill-stats-10364/native.json",
+        "sha256": "03e078a4b796b3261b4755c4e66ceb5d7b97c8ee4f047b91cb8094f96d145674",
+        "cases": 425
+      },
+      "catalog": {
+        "path": "qa/pill-stats-10364/catalog.json",
+        "sha256": "ec1a59aa5a7f8c2ca92cb2cf3180590577c85f7162142743b5d15e72cc99b7d1",
+        "cases": 374
+      }
+    },
+    "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "rawManifestSha256": "8365fe79edf9edcddd138b224b0186ed4f007b126273a95ce6e2b021cbdf31b1",
+    "reaEvidenceId": "ev_79bb71b8a67006ece636b081fded1dedcf99cbd37d5b32bc1ae0a42f19cdc48c",
+    "relevantGhidraEntries": [
+      "0x7c4180",
+      "0x7abd30",
+      "0x7abd90"
+    ],
+    "excludedMisaddress": "0x432810 is not the vector accessor; 0x42c810 is executed by the native stat replay.",
+    "fullUsePillVerified": false
+  },
+  "offlineIsolation": {
+    "report": "qa/pill-stats-10364/browser.json",
+    "previousConsumersAndRejection": "qa/pill-stats-10364/previous-pockets.json",
+    "newPillsUsed": 10,
+    "previousPillsUsed": 5,
+    "negativeControls": 1,
+    "networkRequests": 0,
+    "browserErrors": 0
+  },
+  "family": {
+    "report": "qa/pill-stats-10364/family/verification.json",
+    "active": [
+      94,
+      96,
+      98,
+      131,
+      271
+    ],
+    "blocked": [
+      362,
+      389,
+      500
+    ]
+  },
+  "scopeDashboard": {
+    "report": "qa/pill-stats-10364/dashboard.json",
+    "checks": [
+      [
+        "en",
+        "pockets:16@114"
+      ],
+      [
+        "en",
+        "pockets:0@98"
+      ],
+      [
+        "zh",
+        "pockets:16@114"
+      ],
+      [
+        "zh",
+        "pockets:0@98"
+      ]
+    ],
+    "boundary": "in-process browser request fixture; not a localhost service check"
+  },
+  "normalClock": {
+    "wallSeconds": 45.375,
+    "seed": 17,
+    "debug": false,
+    "kind": "normal RAF expedition; not a completion gate",
+    "start": {
+      "floor": 1
+    },
+    "end": {
+      "mode": "playing",
+      "time": 45.53,
+      "kills": 3,
+      "floor": 1,
+      "autonomy": true
+    },
+    "errors": [],
+    "net": []
+  },
+  "naturalWinVerified": false,
+  "fullRegression": {
+    "tests": 88691,
+    "pass": 88691,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report": "qa/pill-stats-10364/regression.log"
+  },
+  "targeted": {
+    "tests": 864,
+    "pass": 864,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report": "qa/pill-stats-10364/targeted.log"
+  },
+  "sourceCheck": {
+    "assetRecords": 824,
+    "allMatchTheirLocalSources": true,
+    "dataSHA256": "3f4e923e2b75175713a917e21ecc0690b4c0b23a09d820fc1ba2dc8325dd15a6",
+    "newAssets": 0
+  },
+  "screenshotReview": [
+    "offline-held.png",
+    "offline-used.png",
+    "dashboard-zh.png"
+  ]
+}

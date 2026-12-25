@@ -1,0 +1,6773 @@
+{
+  "peSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "scope": "Reached on-hit uint16 counter and effect requests; prepared EvaluateItems post-curve damage with real SSE clamp; reached reset store only. HasCollectible and effect allocator intercepted. Does not execute full TakeDamage, EvaluateItems, Level::Init, saves, costumes, weapon pipeline or outer timing. Birthright/BloodyGust/BloodRights are numeric evidence only, not playable content.",
+  "counterCases": [
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 1,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 1,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 2,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 5,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 5,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 5,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 6,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 6,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 7,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 10,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 10,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 10,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 11,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32767,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32767,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32767,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32768,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 32769,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 65535,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 65535,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": false,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 65535,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": false
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": []
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": false,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": false,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBloodyGust": true,
+        "hasBloodRights": true
+      },
+      "expected": {
+        "hits": 0,
+        "effects": [
+          {
+            "id": 157,
+            "addCostume": true,
+            "count": 1
+          },
+          {
+            "id": 695,
+            "addCostume": true,
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "damageCases": [
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 0,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.5
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.0
+    },
+    {
+      "input": {
+        "hits": 1,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.270000457763672
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 1.2000000476837158
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 4.699999809265137
+    },
+    {
+      "input": {
+        "hits": 2,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 8.970000267028809
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 2.1000001430511475
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 5.600000381469727
+    },
+    {
+      "input": {
+        "hits": 3,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 9.869999885559082
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 3.200000047683716
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 6.699999809265137
+    },
+    {
+      "input": {
+        "hits": 4,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 10.970000267028809
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 4.5
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 8.0
+    },
+    {
+      "input": {
+        "hits": 5,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 12.270000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 7.699999809265137
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 11.199999809265137
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 15.469999313354492
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 7,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 11.700000762939453
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 15.200000762939453
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 19.470001220703125
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 9,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 14.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 17.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 21.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 10,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 14.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 17.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 21.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 11,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 14.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 17.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 21.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 14,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 14.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 17.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 21.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 6.0
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 9.5
+    },
+    {
+      "input": {
+        "hits": 32767,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 13.770000457763672
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 32768,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 0,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": false,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 0
+      },
+      "expected": 0.0
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 65535,
+        "playerType": 27,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 7.77
+      },
+      "expected": 7.769999980926514
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBirthright": true,
+        "excluded": false,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": false,
+        "hasBirthright": true,
+        "excluded": true,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    },
+    {
+      "input": {
+        "hits": 6,
+        "playerType": 6,
+        "hasLust": true,
+        "hasBirthright": true,
+        "excluded": true,
+        "damage": 3.5
+      },
+      "expected": 3.5
+    }
+  ],
+  "resetCases": [
+    {
+      "input": 0,
+      "expected": 0
+    },
+    {
+      "input": 1,
+      "expected": 0
+    },
+    {
+      "input": 6,
+      "expected": 0
+    },
+    {
+      "input": 32767,
+      "expected": 0
+    },
+    {
+      "input": 65535,
+      "expected": 0
+    }
+  ],
+  "executedInstructions": 15618,
+  "snippets": [
+    {
+      "start": "0x775a21",
+      "endExclusive": "0x775ab4",
+      "sha256": "3ee369fd344f27e16b1a08459891e2d23d1c2c561ac83364eadcc36730b90613"
+    },
+    {
+      "start": "0x766c3c",
+      "endExclusive": "0x766cc9",
+      "sha256": "3e5481fbb542ada1a36e8641f9e50ddecd7acd274529250a499a4eeb2ca4461f"
+    },
+    {
+      "start": "0x42f2a0",
+      "endExclusive": "0x42f2ac",
+      "sha256": "11edc650b661d5d6f35a91e02d1791b8a6cb5af2902de4c2ad60cdf3682754b2"
+    },
+    {
+      "start": "0x7a61db",
+      "endExclusive": "0x7a61e4",
+      "sha256": "99ef7feb0ff40910d0b44a905bc7b754451e46d518af4e584ed6d222a01e00d3"
+    }
+  ],
+  "constants": {
+    "0xbaa81c": {
+      "bits": 1092616192,
+      "value": 10.0
+    },
+    "0xbaa7a4": {
+      "bits": 1086324736,
+      "value": 6.0
+    },
+    "0xbaa120": {
+      "bits": 1036831949,
+      "value": 0.10000000149011612
+    },
+    "0xbaa280": {
+      "bits": 1053609165,
+      "value": 0.4000000059604645
+    },
+    "0xb6bd00": {
+      "bits": 0,
+      "value": 0.0
+    },
+    "0xc5c3c8": {
+      "bits": 1036831949,
+      "value": 0.10000000149011612
+    },
+    "0xbaa200": {
+      "bits": 1050589266,
+      "value": 0.3100000023841858
+    },
+    "0xbaa950": {
+      "bits": 1114636288,
+      "value": 60.0
+    }
+  },
+  "adapterCalls": {
+    "0x7706e0": 1215,
+    "0x9302e0": 192
+  },
+  "sourceFiles": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007729d0.c",
+      "sha256": "ef501cc61f07d97617e17c6f97ff2accedbf7ff08e43b852f4ecb0a01418e622"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007a4ba0.c",
+      "sha256": "5d4840a8b4dad7f8efdf4a3299af3d8c946c75fea0e4d9b6377663e0dfd3d9d8"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\009bb960.c",
+      "sha256": "2297ca56e5277b3cd3c6f0ca742be9f5501f7e74d9e1ded6c8afe7cf2d56f48f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00744940.c",
+      "sha256": "a8993f5be9c8592f4658daa09d0c666efdde3e284edbe1ee89ec8aeca492204c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007475b0.c",
+      "sha256": "78aeee4bbf3616822d1c8a485eaef34d87fe85707283e51b87cbbedd88932a8f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00782af0.c",
+      "sha256": "ab48f695a31778fc8f2caaf1e0219b5e6344772727a559e2390c47baa63749a3"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00866960.c",
+      "sha256": "294e0f08d6e1def3edd83fdb41d4248ea92659ccf9e6eb405c58977f72941493"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007b0be0.c",
+      "sha256": "00d265e991d934370e71cbd2891aba2734f2ea815f1fe109c12b9c961042a53c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007ae4b0.c",
+      "sha256": "34e8aa71df5e0f7191a7c5ae927715810eacc1e138b06f18823c916e5a8ea042"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_retry\\pseudocode\\00763570.c",
+      "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\repentance\\resources-dlc3\\players.xml",
+      "sha256": "d9bd5db8a1ea970f77a5f5cdec7809fc047aebfd6ccf9088921f5bf2faef3edd"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\repentance\\resources-dlc3\\items.xml",
+      "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\repentance\\resources-dlc3\\costumes2.xml",
+      "sha256": "eb76a025f3f7d73b936eec1d4d84723ab20bcf16f787cf111a36131bd7d44c1b"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\character_007_samsonhead.anm2",
+      "sha256": "0be8ceb97efdc07eaed0716184de49a80ff0d0ea6d7cd15556b73c970d93b060"
+    }
+  ],
+  "samson": {
+    "id": "6",
+    "name": "#SAMSON_NAME",
+    "skin": "Character_007_Samson.png",
+    "costume": "13",
+    "hp": "6",
+    "items": "157",
+    "achievement": "67",
+    "nameimage": "PlayerName_07_Samson.png",
+    "portrait": "PlayerPortrait_Samson.png",
+    "skinColor": "-1",
+    "birthright": "#SAMSON_BIRTHRIGHT"
+  },
+  "lust": {
+    "achievement": "54",
+    "cache": "damage color",
+    "description": "#BLOODY_LUST_DESCRIPTION",
+    "gfx": "Collectibles_157_BloodyLust.png",
+    "id": "157",
+    "name": "#BLOODY_LUST_NAME"
+  }
+}

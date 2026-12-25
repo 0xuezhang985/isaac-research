@@ -1,0 +1,122 @@
+{
+  "at": "2026-10-24T17:12:02.028996+00:00",
+  "version": "1.03.31",
+  "status": "verified-bounded-evidence-runtime-gap",
+  "newGameplayFix": false,
+  "runtimeIntegrated": false,
+  "runtimeFixed": false,
+  "originalBoundedParityPassed": true,
+  "fullOriginalEngineParity": false,
+  "acceptedMilestonesAdded": 0,
+  "ledgerWorkUnits": 515,
+  "native": {
+    "capturedCases": 47,
+    "modeledCases": 46,
+    "modeledSteps": 603,
+    "diagnosticCases": [
+      {
+        "label": "6-full-achievement-locked",
+        "boundary": {
+          "address": "0x929a20",
+          "reason": "achievement-unlock-not-executed",
+          "receiver": "0x15000014",
+          "id": 80
+        }
+      }
+    ],
+    "assertions": 28787,
+    "differences": 0,
+    "firstDifferences": [],
+    "soundCalls": 32,
+    "deviceCommands": 545,
+    "wrongModelsRejected": {
+      "allRedAreTwo": 2,
+      "rejectFullBlack": 26,
+      "blendOnlyRed": 3,
+      "sameSound": 16,
+      "ignoreWait": 16,
+      "removeImmediately": 347,
+      "keepVisible": 31,
+      "keepCollectGrid": 378,
+      "ignorePanic": 30
+    },
+    "repeatByteIdentical": true,
+    "instructions": 9948865,
+    "crtInstructions": 6425,
+    "ucrtInstructions": 214361,
+    "sha256": "b1a93a039a6561a25b6ffddda8bcd48dedcfdafd3da0dc6a327e7937bb11d9b8",
+    "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "scope": "Prepared ordinary player, empty inventory, disabled Lua, zero-price stationary hearts; actual health/cache/stat/Play/SFX/Remove code. Does not verify broadphase, full Player.Init, enabled save achievements, special hearts/characters, audio-file decode or world unlink.",
+    "differenceFields": {}
+  },
+  "rea": {
+    "address": "0x6e8ae0",
+    "evidenceId": "ev_1478fe3d4d4b0887777d83d77cca869131846b572d6dea95fb5dcc6917c690b0",
+    "sha256": "2cabf12a387d6b0da9e69a20d541a54b3bf3dbcad6bbcb2873a1ff9d560d53bb",
+    "mcpOpenSucceeded": false,
+    "existingCliSucceeded": true
+  },
+  "fullRules": {
+    "passed": 65826,
+    "failed": 0,
+    "log": "qa/pickup-collect-10331/full-rules.txt"
+  },
+  "browser": {
+    "casesPerMode": 6,
+    "newBlackHeartMismatchesPerMode": 2,
+    "fullBlackCounterexamplePassed": true,
+    "appearanceAndCollectStillMissing": true,
+    "online": "qa/pickup-collect-10331/online-visible/report.json",
+    "offline": "qa/pickup-collect-10331/offline-visible/report.json",
+    "visualOnlySeparationAfterContact": true
+  },
+  "standardClient": {
+    "iterations": 2,
+    "output": "qa/pickup-collect-10331/standard"
+  },
+  "dashboard": {
+    "pending": false,
+    "rulesPassed": 22,
+    "browserChecks": 23,
+    "errors": [],
+    "report": "qa/pickup-collect-10331/dashboard/browser-report.json"
+  },
+  "readOnlyOriginalAssetFilesVerified": 712,
+  "priorEvidenceArtifactsUnchanged": 61,
+  "portable": {
+    "bytes": 23373235,
+    "sha256": "afe717a067581db8445e64165ff51b053fcda02a3ac9af89a7774c40f759d770"
+  },
+  "runtimeSourceFilesChanged": [],
+  "service": {
+    "reused": true,
+    "port": 8162,
+    "pid": 22192,
+    "restarted": false
+  },
+  "naturalCompletion": false,
+  "normalRafAcceptance": false,
+  "externalClaudeReview": false,
+  "releaseDelivered": false,
+  "releaseHealthGate": "Inherited stale HTTP health version failure; not restarted, not reclassified as passed, not re-tested this unit",
+  "remaining": [
+    "Native collision broadphase and outer clock",
+    "Full Player.Init, all special health/characters/items and enabled Lua/achievements",
+    "World-list cleanup after Remove",
+    "Full pickup families and resource mount priority",
+    "NPC.Update death caller/source/batch and Bandage4 HP_DROP",
+    "1000:7 meat/rotten FX, all remaining familiars and Boss states",
+    "All five sequential milestones"
+  ],
+  "screenshotsInspected": [
+    "online/item-31-birth.png",
+    "online/black-full-0.png",
+    "offline/black-full-256.png",
+    "online-visible/black-full-0.png",
+    "offline-visible/black-full-256.png",
+    "standard/shot-1.png",
+    "dashboard/desktop.png",
+    "dashboard/chinese-detail.png"
+  ],
+  "screenshotLimit": "Original close-contact black-heart images were occluded by player; post-case separated captures are visualization-only, not altered behavioral results."
+}

@@ -1,0 +1,16 @@
+00a15590: push esi
+00a15591: mov esi, ecx
+00a15593: mov ecx, 1
+00a15598: mov eax, esi
+00a1559a: shr eax, 1
+00a1559c: lea edx, [esi - 1]
+00a1559f: je 0xa155ac
+00a155a1: or edx, eax
+00a155a3: inc ecx
+00a155a4: mov eax, esi
+00a155a6: shr eax, cl
+00a155a8: test eax, eax
+00a155aa: jne 0xa155a1
+00a155ac: lea eax, [edx + 1]
+00a155af: pop esi
+00a155b0: ret 

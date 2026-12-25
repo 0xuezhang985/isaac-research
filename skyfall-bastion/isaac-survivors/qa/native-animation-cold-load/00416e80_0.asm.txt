@@ -1,0 +1,140 @@
+00416e80: push ebp
+00416e81: mov ebp, esp
+00416e83: push ecx
+00416e84: push ebx
+00416e85: push esi
+00416e86: push edi
+00416e87: mov edi, ecx
+00416e89: mov esi, dword ptr [edi]
+00416e8b: movzx eax, byte ptr [esi]
+00416e8e: cmp byte ptr [eax + 0xb1a760], 0
+00416e95: je 0x416eae
+00416e97: nop word ptr [eax + eax]
+00416ea0: movzx eax, byte ptr [esi + 1]
+00416ea4: inc esi
+00416ea5: cmp byte ptr [eax + 0xb1a760], 0
+00416eac: jne 0x416ea0
+00416eae: mov dword ptr [edi], esi
+00416eb0: mov edx, esi
+00416eb2: mov bl, byte ptr [esi]
+00416eb4: movzx eax, bl
+00416eb7: mov dword ptr [ebp - 4], edx
+00416eba: cmp byte ptr [eax + 0xb1aa60], 0
+00416ec1: je 0x417051
+00416ec7: cmp bl, 0x26
+00416eca: jne 0x417036
+00416ed0: movsx eax, byte ptr [esi + 1]
+00416ed4: add eax, -0x23
+00416ed7: cmp eax, 0x4e
+00416eda: ja 0x417036
+00416ee0: movzx eax, byte ptr [eax + 0x417074]
+00416ee7: jmp dword ptr [eax*4 + 0x41705c]
+00416eee: mov al, byte ptr [esi + 2]
+00416ef1: cmp al, 0x6d
+00416ef3: jne 0x416f15
+00416ef5: cmp byte ptr [esi + 3], 0x70
+00416ef9: jne 0x417036
+00416eff: cmp byte ptr [esi + 4], 0x3b
+00416f03: jne 0x417036
+00416f09: mov byte ptr [edx], 0x26
+00416f0c: inc edx
+00416f0d: add esi, 5
+00416f10: jmp 0x41703c
+00416f15: cmp al, 0x70
+00416f17: jne 0x417036
+00416f1d: cmp byte ptr [esi + 3], 0x6f
+00416f21: jne 0x417036
+00416f27: cmp byte ptr [esi + 4], 0x73
+00416f2b: jne 0x417036
+00416f31: cmp byte ptr [esi + 5], 0x3b
+00416f35: jne 0x417036
+00416f3b: mov byte ptr [edx], 0x27
+00416f3e: inc edx
+00416f3f: add esi, 6
+00416f42: jmp 0x41703c
+00416f47: cmp byte ptr [esi + 2], 0x75
+00416f4b: jne 0x417036
+00416f51: cmp byte ptr [esi + 3], 0x6f
+00416f55: jne 0x417036
+00416f5b: cmp byte ptr [esi + 4], 0x74
+00416f5f: jne 0x417036
+00416f65: cmp byte ptr [esi + 5], 0x3b
+00416f69: jne 0x417036
+00416f6f: mov byte ptr [edx], 0x22
+00416f72: inc edx
+00416f73: add esi, 6
+00416f76: jmp 0x41703c
+00416f7b: cmp byte ptr [esi + 2], 0x74
+00416f7f: jne 0x417036
+00416f85: cmp byte ptr [esi + 3], 0x3b
+00416f89: jne 0x417036
+00416f8f: mov byte ptr [edx], 0x3e
+00416f92: inc edx
+00416f93: add esi, 4
+00416f96: jmp 0x41703c
+00416f9b: cmp byte ptr [esi + 2], 0x74
+00416f9f: jne 0x417036
+00416fa5: cmp byte ptr [esi + 3], 0x3b
+00416fa9: jne 0x417036
+00416faf: mov byte ptr [edx], 0x3c
+00416fb2: inc edx
+00416fb3: add esi, 4
+00416fb6: jmp 0x41703c
+00416fbb: mov cl, byte ptr [esi + 2]
+00416fbe: xor edx, edx
+00416fc0: cmp cl, 0x78
+00416fc3: jne 0x416fee
+00416fc5: movzx eax, byte ptr [esi + 3]
+00416fc9: add esi, 3
+00416fcc: mov al, byte ptr [eax + 0xb1ad60]
+00416fd2: cmp al, 0xff
+00416fd4: je 0x417017
+00416fd6: inc esi
+00416fd7: movzx eax, al
+00416fda: shl edx, 4
+00416fdd: add edx, eax
+00416fdf: movzx eax, byte ptr [esi]
+00416fe2: mov al, byte ptr [eax + 0xb1ad60]
+00416fe8: cmp al, 0xff
+00416fea: jne 0x416fd6
+00416fec: jmp 0x417017
+00416fee: movzx eax, cl
+00416ff1: add esi, 2
+00416ff4: mov al, byte ptr [eax + 0xb1ad60]
+00416ffa: cmp al, 0xff
+00416ffc: je 0x417017
+00416ffe: nop 
+00417000: movzx eax, al
+00417003: lea ecx, [edx + edx*4]
+00417006: inc esi
+00417007: lea edx, [eax + ecx*2]
+0041700a: movzx eax, byte ptr [esi]
+0041700d: mov al, byte ptr [eax + 0xb1ad60]
+00417013: cmp al, 0xff
+00417015: jne 0x417000
+00417017: lea ecx, [ebp - 4]
+0041701a: call 0x416dc0
+0041701f: cmp byte ptr [esi], 0x3b
+00417022: mov edx, dword ptr [ebp - 4]
+00417025: jne 0x41702a
+00417027: inc esi
+00417028: jmp 0x41703f
+0041702a: mov dword ptr [0xc7de4c], 0xb1b6f8
+00417034: jmp 0x41703f
+00417036: mov al, byte ptr [esi]
+00417038: inc esi
+00417039: mov byte ptr [edx], al
+0041703b: inc edx
+0041703c: mov dword ptr [ebp - 4], edx
+0041703f: mov bl, byte ptr [esi]
+00417041: movzx ecx, bl
+00417044: cmp byte ptr [ecx + 0xb1aa60], 0
+0041704b: jne 0x416ec7
+00417051: mov dword ptr [edi], esi
+00417053: mov eax, edx
+00417055: pop edi
+00417056: pop esi
+00417057: pop ebx
+00417058: mov esp, ebp
+0041705a: pop ebp
+0041705b: ret 

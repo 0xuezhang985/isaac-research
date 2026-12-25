@@ -1,0 +1,18 @@
+{
+  "status": "failed-no-procedure",
+  "issue": [
+    {
+      "path": [],
+      "reason": "invalid_value",
+      "message": "No procedure exists at the requested address: 0x653070; Ghidra image base: 0x400000. Choose an observed analysis address. CLI: rea search <path> . --kind procedures --mode regex --provider ghidra --json; MCP: list_procedures. Inspect the loaded base and source mappings with CLI rea analyze <path> --provider ghidra --json and rea inspect-native-load-image <path> --provider ghidra --json, or MCP binary_overview and inspect_native_load_image. Repeat the original target options. For decompile, select source coordinates explicitly with --file-offset=0x... or MCP procedure file-offset:0x...."
+    }
+  ],
+  "runId": "e3e72c60-191f-479b-905d-bb07df76415a",
+  "targetSha": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "boundedPEExecutionSucceeded": true,
+  "rawWindowAttempt": {
+    "code": "capability_unavailable",
+    "reason": "Windows Ghidra P0 accepts native PE and explicitly selected raw 6502 targets only."
+  },
+  "scope": "Bounded original PE execution is valid independent evidence, not successful REA Evidence or recovered complete source."
+}

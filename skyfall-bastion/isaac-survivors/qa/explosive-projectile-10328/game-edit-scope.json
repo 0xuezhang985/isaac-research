@@ -1,0 +1,46 @@
+{
+  "before": "cf68c91251102261357ca67a60e2745a508e65363cd120bb9357594e0c5ead08",
+  "after": "17ba927110b8268c83a0fd601e2c4319c642d5982f9c8382157787142491b571",
+  "pairs": [
+    {
+      "offsetBefore": 0,
+      "before": "import {nativeRangeFallingCache}",
+      "after": "import {explodeNativeProjectile} from './projectile-explosion-runtime.js';\nimport {gasDwarfDeathVelocity,GAS_DWARF_PROJECTILE_COLOR} from './native-projectile-death.js';\nimport {nativeRangeFallingCache}"
+    },
+    {
+      "offsetBefore": 48686,
+      "before": "if(b.height===undefined)return;\n    const angles=fireWaveAngles",
+      "after": "if(b.height===undefined||b.deathConsumed)return;\n    b.deathConsumed=true;\n    if((b.entityFlagsLo??0)&0x20)return;\n    explodeNativeProjectile(this,b);\n    const angles=fireWaveAngles"
+    },
+    {
+      "offsetBefore": 50082,
+      "before": "case 'boomFly':this.blasts.push({...at,damage:40});break;",
+      "after": "case 'gasDwarf':{\n        // 0x5621b6..0x562265 ordinary death; proximity self-explosion is separate.\n        if((e.entityFlagsLo??0)&0x1000000)break;\n        const [x,y]=gasDwarfDeathVelocity([e.nvx??0,e.nvy??0]);\n        this.fireNative(e,{x,y},0,{fallingSpeedModifier:-5,fallingAccelModifier:.3,flags:[1],color:[...GAS_DWARF_PROJECTILE_COLOR]});break;\n      }\n      case 'boomFly':this.blasts.push({...at,damage:40});break;"
+    },
+    {
+      "offsetBefore": 67171,
+      "before": "if(e.appearT>0){e.appearT-=enemyDt;continue;}",
+      "after": "if(e.appearT>0){e.appearT-=enemyDt;if(e.kind==='gasDwarf')e.nvx=e.nvy=0;continue;}"
+    },
+    {
+      "offsetBefore": 67597,
+      "before": "this.move(e,Math.cos(a)*e.speed*enemyDt,Math.sin(a)*e.speed*enemyDt,this.flyers.has(e.kind));",
+      "after": "const oldX=e.x,oldY=e.y;this.move(e,Math.cos(a)*e.speed*enemyDt,Math.sin(a)*e.speed*enemyDt,this.flyers.has(e.kind));\n        if(e.kind==='gasDwarf'&&enemyDt>0){e.nvx=(e.x-oldX)/(NATIVE_VELOCITY*enemyDt);e.nvy=(e.y-oldY)/(NATIVE_VELOCITY*enemyDt);}"
+    },
+    {
+      "offsetBefore": 86067,
+      "before": "e.face=dir.x<0?-1:1;e.dirY=dir.y;this.move(e,dir.x*speed*(e.speedFactor??1)*enemyDt,dir.y*speed*(e.speedFactor??1)*enemyDt,this.flyers.has(e.kind));",
+      "after": "e.face=dir.x<0?-1:1;e.dirY=dir.y;const oldX=e.x,oldY=e.y;this.move(e,dir.x*speed*(e.speedFactor??1)*enemyDt,dir.y*speed*(e.speedFactor??1)*enemyDt,this.flyers.has(e.kind));\n      // Mode velocity bridge only; this does not claim original Gas Dwarf AI.\n      if(e.kind==='gasDwarf'&&enemyDt>0){e.nvx=(e.x-oldX)/(NATIVE_VELOCITY*enemyDt);e.nvy=(e.y-oldY)/(NATIVE_VELOCITY*enemyDt);}"
+    },
+    {
+      "offsetBefore": 83,
+      "before": "gasDwarfDeathVelocity,GAS_DWARF_PROJECTILE_COLOR",
+      "after": "gasDwarfDeathVelocity,gasDwarfDeathParams"
+    },
+    {
+      "offsetBefore": 50298,
+      "before": "this.fireNative(e,{x,y},0,{fallingSpeedModifier:-5,fallingAccelModifier:.3,flags:[1],color:[...GAS_DWARF_PROJECTILE_COLOR]});break;",
+      "after": "// The parameter constructor consumes one original global draw. Full\n        // FireProjectiles/Init RNG and owner lifecycle are still pending.\n        const params=projectileParams(()=>0,gasDwarfDeathParams(this.tearRng.next()));\n        this.fireNativeParams(e,{x,y},0,params);break;"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "at": "2026-10-25T05:48:13.044629+00:00",
+  "version": "1.03.45",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "contactReceiverIntegrated": false,
+  "nativeComplete": false,
+  "newPlayableItems": 0,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "ledgerAtRelease": 536,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24730259,
+    "sha256": "a1d4c08e2a83e67f4fd44f8b2edb7f5868322ab4e33906845c28dbd82a2cfb2d"
+  },
+  "assets": {
+    "items": 168,
+    "actors": 501,
+    "files": 747,
+    "dataSHA256": "86b28ccae8b87ff7ea2d396dc43865aad595613f934dacc1323f715c89c3397b"
+  },
+  "native": {
+    "lifecycleSequences": 24,
+    "lifecycleStates": 96,
+    "statCases": 90,
+    "expiryRequests": 6,
+    "shootCases": 156,
+    "speedCases": 260,
+    "doubleRunEqual": true,
+    "statInstructionsPerRun": 976188,
+    "statTolerance": "max(0.00002, abs(native)*0.000002); exact lifecycle/gate/stage tests, not full engine equivalence"
+  },
+  "tests": {
+    "full": {
+      "passed": 81101,
+      "failed": 0,
+      "log": "qa/unicorn-runtime-10345/full-final.log"
+    },
+    "targeted": {
+      "passed": 1027,
+      "failed": 0,
+      "log": "qa/unicorn-runtime-10345/targeted-second.log"
+    },
+    "wiringSmoke": {
+      "rows": 176,
+      "report": "qa/unicorn-runtime-10345/browser/report.json",
+      "scope": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+    },
+    "browserRegressions": [
+      {
+        "report": "qa/unicorn-runtime-10345/babylon-http/report.json",
+        "checks": 14,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/babylon-offline/report.json",
+        "checks": 14,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/http/report.json",
+        "checks": 7,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/lil-monstro-http/report.json",
+        "checks": 16,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/lil-monstro-offline/report.json",
+        "checks": 16,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/mascara-http/report.json",
+        "checks": 11,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/mascara-offline/report.json",
+        "checks": 11,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/number-one-http/report.json",
+        "checks": 13,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/number-one-offline/report.json",
+        "checks": 13,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/offline/report.json",
+        "checks": 7,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/size-http/report.json",
+        "checks": 18,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/size-offline/report.json",
+        "checks": 18,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/strength-http/report.json",
+        "checks": 18,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/strength-offline/report.json",
+        "checks": 18,
+        "offline": true
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/unicorn-http/report.json",
+        "checks": 24,
+        "offline": false
+      },
+      {
+        "report": "qa/unicorn-runtime-10345/unicorn-offline/report.json",
+        "checks": 24,
+        "offline": true
+      }
+    ],
+    "dashboard": {
+      "checks": 23,
+      "report": "qa/unicorn-runtime-10345/dashboard/browser-report.json"
+    },
+    "dashboardFinal": {
+      "checks": 23,
+      "report": "qa/unicorn-runtime-10345/dashboard-final/browser-report.json"
+    },
+    "metadataFinal": {
+      "passed": 39,
+      "failed": 0,
+      "log": "qa/unicorn-runtime-10345/metadata-final.log"
+    }
+  },
+  "allReleaseChecksPassed": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": "not performed",
+  "freshReaAnalysisSucceeded": false,
+  "nextWork": "道具/跟班优先：77的原效果记录、叠加/离房/到期清理、共享无敌、原速度阶段、射击封锁及普通原服装已实际接入；不重复24生命周期、90属性组合或旧门控/速度隔离回放。下一单元追踪玩家非零EntityRef的NPC接触接收链、源实体回调/队列和15tick目标冷却，覆盖77及13/30/393/276/503共享消费者；不得置零来源绕过防护，也不能只改20/40数值就宣称完整。保持时间充能，原特殊姿态/颜色、外层时钟/碰撞和全部联动仍未知；敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "evidenceDirectory": "F:\\xuhuohua\\isaac-re-unicorn-runtime-20261025",
+  "verifiedAt": "2026-10-25T05:56:54.577592+00:00",
+  "naturalRun": {
+    "report": "qa/unicorn-runtime-10345/natural-reviewed-run.json",
+    "wallSeconds": 600.707,
+    "reason": "wall-limit-600s",
+    "lastSample": {
+      "wall": 600.652,
+      "time": 600.75,
+      "floor": 8,
+      "screen": "playing",
+      "mode": "playing",
+      "hp": 24,
+      "kills": 151
+    },
+    "defaultSpawning": true,
+    "manualTime": false,
+    "debugHooks": false,
+    "preparedInventory": false,
+    "forcedDamageOrWin": false
+  },
+  "normalClock": {
+    "report": "qa/unicorn-runtime-10345/normal-clock-final.json",
+    "wallSeconds": 45.189,
+    "lastSample": {
+      "version": "1.03.45",
+      "time": 45.23,
+      "floor": 1,
+      "mode": "playing",
+      "screen": "playing",
+      "hp": 6,
+      "errors": 0
+    },
+    "errors": 0,
+    "originalNativeClockParity": false
+  },
+  "standardClient": {
+    "iterations": 2,
+    "directory": "qa/unicorn-runtime-10345/standard",
+    "errors": 0
+  },
+  "nativeProvenance": "F:\\xuhuohua\\isaac-re-unicorn-runtime-20261025\\native-provenance.json",
+  "integrity": {
+    "previousSealFiles": 2033,
+    "runtimeBaselineFiles": 171,
+    "plannedChanges": [
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\AGENTS.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\CHANGELOG.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\assets\\SOURCE-MANIFEST.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\assets\\data.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\content.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\game.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\index.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-costume-runtime.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-effects.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-stat-model.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-temporary-item-effects.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\package.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\animation-timeline.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-fixes-1035.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-fixes-1036.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-runtime-audit.test.mjs"
+    ],
+    "unexpectedChanges": [],
+    "assetsVerified": 747,
+    "oldAssetContentsUnchanged": 740,
+    "originalSourceIdentitiesVerified": 14,
+    "oldAssetUniquePathsUnchanged": 725
+  },
+  "screenshotsReviewed": [
+    "unicorn-http/active.png",
+    "unicorn-offline/hero-magdalene.png",
+    "unicorn-http/direction-Up.png",
+    "unicorn-offline/cleared.png",
+    "standard/shot-1.png",
+    "dashboard/chinese-detail.png",
+    "normal-clock-final.png",
+    "natural-reviewed-run.png",
+    "dashboard-final/chinese-detail.png"
+  ],
+  "remainingGates": [
+    "Original contact receiver with nonzero player EntityRef, source callbacks and 15-tick target cooldown not integrated; old approximation remains",
+    "Complete UseItem, special poses, colors, original outer clock/collision and all interactions unverified",
+    "Natural completion not achieved: normal-clock default run ended at 600-second observation limit",
+    "Existing health-version mismatch remains; service not restarted",
+    "External Claude review not performed; no consecutive milestone accepted"
+  ]
+}

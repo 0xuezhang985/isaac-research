@@ -1,0 +1,30 @@
+0060abb0: push esi
+0060abb1: mov esi, ecx
+0060abb3: mov eax, dword ptr [esi + 0x2c]
+0060abb6: cmp eax, 0xb3
+0060abbb: jne 0x60abd7
+0060abbd: mov ecx, dword ptr [esi + 0x3c4]
+0060abc3: test ecx, ecx
+0060abc5: je 0x60ac03
+0060abc7: cmp dword ptr [ecx + 0x28], 1
+0060abcb: jne 0x60ac03
+0060abcd: push 1
+0060abcf: call 0x7d3480
+0060abd4: mov eax, dword ptr [esi + 0x2c]
+0060abd7: cmp eax, 0xc1
+0060abdc: jne 0x60ac03
+0060abde: cmp dword ptr [esi + 0x30], 0
+0060abe2: jne 0x60ac03
+0060abe4: cmp byte ptr [esi + 0x171], 0
+0060abeb: jne 0x60ac03
+0060abed: mov ecx, dword ptr [0xc7169c]
+0060abf3: push 0x1f7
+0060abf8: lea ecx, [ecx + 0x2a324]
+0060abfe: call 0x92e230
+0060ac03: mov ecx, esi
+0060ac05: call 0x6acb60
+0060ac0a: push 0
+0060ac0c: lea ecx, [esi + 0x4b4]
+0060ac12: call 0x60c620
+0060ac17: pop esi
+0060ac18: ret 

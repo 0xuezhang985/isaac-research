@@ -1,0 +1,166 @@
+{
+ "version": "0.56.0",
+ "passed": 14,
+ "checks": [
+  "version 0.56.0",
+  "a real run is under way",
+  {
+   "name": "Flaming Gaper: native baseHP 9, radius 13x0.8",
+   "detail": {
+    "kind": "flamingGaper",
+    "hp": 9.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Rotten Gaper: native baseHP 24, radius 13x0.8",
+   "detail": {
+    "kind": "rottenGaper",
+    "hp": 24.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Holy Bony: native baseHP 60 and radius 20x0.8",
+   "detail": {
+    "kind": "holyBony",
+    "hp": 60.06,
+    "r": 16,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Flaming Gaper WalkHori/Head",
+   "detail": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ]
+  },
+  {
+   "name": "Rotten Gaper WalkHori/Head",
+   "detail": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ]
+  },
+  {
+   "name": "Holy Bony directional walk",
+   "detail": [
+    "Glow",
+    "WalkDown",
+    "WalkUp",
+    "WalkRight",
+    "WalkLeft",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackRight",
+    "AttackLeft"
+   ]
+  },
+  {
+   "name": "all three walk toward the player",
+   "detail": {
+    "flamingGaper": 90,
+    "rottenGaper": 90.1,
+    "holyBony": 80.1
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.56.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "flamingGaper": 9,
+    "rottenGaper": 24,
+    "holyBony": 60
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "flamingGaper",
+    "hp": 9.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "rottenGaper",
+    "hp": 24.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "holyBony",
+    "hp": 60.06,
+    "r": 16,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "flamingGaper": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ],
+   "rottenGaper": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ],
+   "holyBony": [
+    "Glow",
+    "WalkDown",
+    "WalkUp",
+    "WalkRight",
+    "WalkLeft",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackRight",
+    "AttackLeft"
+   ]
+  },
+  "walked": {
+   "flamingGaper": 90,
+   "rottenGaper": 90.1,
+   "holyBony": 80.1
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "flamingGaper": 9,
+   "rottenGaper": 24,
+   "holyBony": 60
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

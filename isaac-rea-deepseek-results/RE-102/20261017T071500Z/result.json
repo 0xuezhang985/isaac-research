@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-102",
+  "subjectKey": "passives:collectible:115@112",
+  "taskStatus": "answered-static",
+  "scopeStatement": "collectible:115 通灵板在 0x00763570 内的三条独立生产线：TearFlags(player+0x1488) bit0 TEAR_SPECTRAL、两个 ColorMod(player+0x1498 / player+0x14c4) 的乘算颜色、以及 tears 统计量 T 的 +0.5/份。含条件链、覆盖优先级、份数语义、T->曲线->MaxFireDelay 的进入点与钳位。不含碰撞消费点、不含武器类型分流细节、不含 UI 面板换算。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386, SizeOfImage 0x92c000",
+    "sourceVersion": "J460 baseline (hash re-verified this run); resource XML is repentance/resources-dlc3"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "WorkBuddy (no REA MCP tool directory in this session)",
+    "reaVersion": "6.4.0 (C:/Users/PC/AppData/Roaming/npm/rea.cmd)",
+    "provider": "ghidra 12.1.4 + JDK 21.0.12.1 (health check recorded in RE-000); provider open=false, no target opened this card",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA MCP tools absent from this host session (tool search returned no rea_* / open_binary)",
+      "open_binary not used on purpose: a Ghidra project/database would be created outside the mandated results directory",
+      "no new decompilation, no game launch, no prepared-execution experiment"
+    ],
+    "evidenceOrigin": "existing-ghidra-export + native-bytes + resource-record + existing-native-docs"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "VA 0x00c34bb0 len 16 -> file offset 0x00832bb0 (.data); VA 0x00c34ba0 len 16; VA 0x00baa528/0x00baa630/0x00baa2d0/0x00baa244/0x00baa4cc/0x00baa7a4/0x00baa85c/0x00baa8d0/0x00baa454 len 8-16 (.rdata); VA 0x00b1f490 len 4"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "function 00763570 (12793 instructions) full read; whole-stream scan for 0xc34bb0/0xc34ba0/0xc34b90 and [+0x1574]"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+      "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9",
+      "range": "navigation only (169906 bytes); all arithmetic claims use S2"
+    },
+    {
+      "id": "S4",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/004238f0.c",
+      "sha256": "c10a2349e6622dead5706e856b244c70b8c229e9127dad662bbbe4b39d7c7bc9",
+      "range": "whole file (Color/ColorMod ctor: [0]=XMM1,[1]=XMM2,[2]=XMM3,[3]=stack)"
+    },
+    {
+      "id": "S5",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006831c0.c",
+      "sha256": "a6cf1c9b77613c9007f7298da24a0ef09e5ddc0630146e0a0f29774a3c90d8db",
+      "range": "whole file (ColorMod *= Color: per-dword multiply, colorize average, offset add)"
+    },
+    {
+      "id": "S6",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682f20.c",
+      "sha256": "28aec2c6ff04ecb8e0aa67751d8742ea13f85f1d4502ee00733138de0fa320f3",
+      "range": "whole file (writes in_ECX[0..3] = base RGBA)"
+    },
+    {
+      "id": "S7",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fb0.c",
+      "sha256": "a0ae547c7cb938f44b39c883a61a5e100927c534f815d95d2159dd1061447144",
+      "range": "whole file (writes in_ECX[0x10..0x1c] = colorize RGBA)"
+    },
+    {
+      "id": "S8",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fe0.c",
+      "sha256": "859e374e28020e40c496ef62a227c36cce452b60ba476ff6445cd29c8975ad34",
+      "range": "whole file (writes in_ECX[0x20..0x28] = offset RGB)"
+    },
+    {
+      "id": "S9",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00407170.c",
+      "sha256": "9523f4dd8aa50d39c6b145f473e507dae550124401e06ec1e68afba9be5ce7c3",
+      "range": "whole file (default ColorMod: 1,1,1,1 + zero colorize/offset)"
+    },
+    {
+      "id": "S10",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/004071f0.c",
+      "sha256": "1ed9b1e663051627f7ddbe7ef6ac838bb3373390583b97cea23cbb25fd364008",
+      "range": "whole file (11-dword copy assign)"
+    },
+    {
+      "id": "S11",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00407280.c",
+      "sha256": "8eb17a82d18123c2f0d513bce772ab27a71a4afc93a5b5a7098a5f34968d1621",
+      "range": "whole file (writes +0xc only = alpha)"
+    },
+    {
+      "id": "S12",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00770ca0.c",
+      "sha256": "851ab61f8e7f278becea5b20e4b8bfdce2c172b0627c9607ecb1552bfaacbfdf",
+      "range": "whole file (GetCollectibleNum(id, ignoreModifiers): per-id count vector + duplicate sources)"
+    },
+    {
+      "id": "S13",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007db700.c",
+      "sha256": "d8792acf1abe9250f515d7d58e7984f12c5b1046720f138caeafbf6e31b02458",
+      "range": "whole file (alpha-0.1 predicate; reads +0x172,+0x13c0,+0x1e68,+0x161c)"
+    },
+    {
+      "id": "S14",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00753da0.c",
+      "sha256": "5a82053632f4a97beb56ae04d455c41aab27c446a00dae8b332e47a4c0a296ac",
+      "range": "ctor: 0x1498..0x14c0 = (1,1,1,1,0,0,0,0,0,0,0); 0x14c4.. = (1,1,1,1,...)"
+    },
+    {
+      "id": "S15",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00763370.c",
+      "sha256": "not-hashed-this-run",
+      "range": "169 instructions, Entity_Familiar dynamic cast, writes piVar3[0x3ba]; zero refs to 0x1488/0x1498/0x14c4/0x1574/0x1460"
+    },
+    {
+      "id": "S16",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+      "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "range": "id=115 <passive cache=\"tearflag tearcolor firedelay\" name=\"#OUIJA_BOARD_NAME\">"
+    },
+    {
+      "id": "S17",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+      "sha256": "9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0",
+      "range": "TearFlags table (TEAR_SPECTRAL=TEARFLAG(0), TEAR_PIERCING=1, TEAR_HOMING=2); CacheFlag (0x2/0x20/0x40)"
+    },
+    {
+      "id": "S18",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-RATE.md",
+      "sha256": "e786b38cd4568888fbb1003c7e56e2b28b475dca6e8c44f3f69c4134f6e06c65",
+      "range": "line 76 (0.5*(669+564+255+115+72)), lines 71-79 (T producers), line 85-96 (post-curve rate)"
+    },
+    {
+      "id": "S19",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-DELAY-FINALIZE.md",
+      "sha256": "4118dbb018db96e7a258e932da19eded4323c79f95055d844f7a00226efe1fa6",
+      "range": "line 32/44 (-0.75 final clamp), line 25 (0x7656d7 write to +0x1460)"
+    },
+    {
+      "id": "S20",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+      "sha256": "a9b869296049105d74dad84995622e28a784b261b16073ae248d2073df6b33d6",
+      "range": "cross-check only: key \"00763570\" instruction text agrees with S2"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "查 115 实际标志与颜色字段、覆盖优先级、条件和重复份数，不按名称猜颜色。",
+      "status": "answered",
+      "findingIds": ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
+    },
+    {
+      "qid": "Q2",
+      "question": "射速变化进入 tears T、baseRate 还是最终 MaxFireDelay？给原常量位模式、单位、上下限和运算顺序。",
+      "status": "answered",
+      "findingIds": ["F8", "F9"]
+    },
+    {
+      "qid": "Q3",
+      "question": "接到既有曲线/最终延迟证据，列无道具/一份/重复/与追踪颜色共存向量；版本与特殊武器例外分别标明。",
+      "status": "answered",
+      "findingIds": ["F9", "F10"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "115 在原生有三条互不相同的写入线，分别被 player+0x1574 的三个缓存位门控：0x20=CACHE_TEARFLAG 写 player+0x1488，0x40=CACHE_TEARCOLOR 写 player+0x1498/0x14c4，0x2=CACHE_FIREDELAY 写 T 小计。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S17"],
+      "instructionAddresses": ["0x007692bd", "0x00769c83", "0x00764103"],
+      "preconditions": "ECX(this) 为 Entity_Player；三个位独立置位时三段各自运行",
+      "limitations": "缓存位清除点未在本卡定位（见 U5）",
+      "inferences": "三段顺序固定：firedelay(0x764103) -> tearflag(0x7692bd) -> tearcolor(0x769c83)"
+    },
+    {
+      "id": "F2",
+      "claim": "115 的标志写入是 0x007695f1 `PUSH 0xc34bb0` + 0x007695f6 `CALL 0x00435bf0`，ECX 取自 [EBP-0x460]，该槽在 0x0076943b 被赋为 player+0x1488；FUN_00435bf0 是 128 位 operator|=。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S4"],
+      "instructionAddresses": ["0x00769426", "0x0076943b", "0x007695eb", "0x007695f1", "0x007695f6"],
+      "preconditions": "HasCollectible(0x73) 或容器扫描(0x73) 或同组其它条件成立",
+      "limitations": "无",
+      "inferences": "写入原地修改玩家字段，不经临时副本回写"
+    },
+    {
+      "id": "F3",
+      "claim": "常量 0x00c34bb0 实测字节 01 00 00 00 + 12x00，即 BitSet128(1,0,0,0)=dword0 bit0；enums.lua 中 TEAR_SPECTRAL=TEARFLAG(0)。相邻 0x00c34ba0=0x00000004(bit2,TEAR_HOMING) 与 0x00c34b50=0x00000002(bit1,TEAR_PIERCING) 交叉印证位序。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S17"],
+      "instructionAddresses": ["0x00c34bb0 (VA)", "0x00c34ba0 (VA)", "0x00c34b50 (VA)"],
+      "preconditions": "image base 0x00400000；.data 文件偏移 0x00832bb0 由 PE 节表映射",
+      "limitations": "常量内容是文件字节，不是运行期内存快照",
+      "inferences": "位序与 enums.lua 的 TEARFLAG(n) 宏一致（n<64 -> dword0 bit n）"
+    },
+    {
+      "id": "F4",
+      "claim": "灵体置位块 0x007695eb 共 17 个入口：115、159、容器115、形态8、336、379、358、容器358、玩家类型{0xa,0x1f,0x27}、主玩家子类型0x3b、类型0x11、子类型0x3a、byte[+0x20a9]、677份数==1、饰品66/101/112。115 走布尔路径，无份数判断。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2"],
+      "instructionAddresses": ["0x007694d2", "0x007694ec", "0x007694fd", "0x0076950e", "0x00769524", "0x0076953a", "0x00769550", "0x00769564", "0x00769571", "0x0076958e", "0x0076959a", "0x007695a1", "0x007695aa", "0x007695bf", "0x007695cf", "0x007695dc", "0x007695e9"],
+      "preconditions": "无",
+      "limitations": "0x00930680 的饰品查询语义（HasTrinket vs 其它）未逐分支展开，仅按调用形态记录",
+      "inferences": "任一条件成立即 OR 同一常量，OR 幂等，因此这些来源互相不可区分"
+    },
+    {
+      "id": "F5",
+      "claim": "player+0x1498 与 player+0x14c4 各是一个 44 字节（11 float）ColorMod：[0..3]=基础RGBA，[4..7]=colorize RGBA，[8..10]=offset RGB；构造器 0x00753f1e..0x00753f82 连续写 0x1498..0x14c0，随后 0x00753f8c 起写 0x14c4。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S14"],
+      "instructionAddresses": ["0x00753f1e", "0x00753f8c", "0x00682f20", "0x00682fb0", "0x00682fe0", "0x006831c0"],
+      "preconditions": "无",
+      "limitations": "两个 ColorMod 的正式字段名（TearColor / TearColorMod 等）未定名",
+      "inferences": "0x14c4 是发射时被整份拷入调用参数的字段（0x007a0f7b），0x1498 的基础 RGBA 被 0x009f3db0 以 MOVUPS 读取"
+    },
+    {
+      "id": "F6",
+      "claim": "115 的颜色写入是把两个 ColorMod 各乘一次 Color(1.5, 2.0, 2.0, 0.5)：0x0076abc6 乘 0x1498、0x0076abfa 乘 0x14c4；常量 0x00baa528=0x3fc00000(1.5)、0x00baa630=0x40000000(2.0)、栈参 0x3f000000(0.5)。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S4", "S5"],
+      "instructionAddresses": ["0x0076ab99", "0x0076aba1", "0x0076abb3", "0x0076abc6", "0x0076abf1", "0x0076abfa"],
+      "preconditions": "HasCollectible(0x73) 或容器扫描(0x73) 或灵体组其它条件成立",
+      "limitations": "alpha 之后可能被 0x007db700 谓词改写为 0.1（F7）",
+      "inferences": "因为传入 Color 的 colorize/offset 为 0，其他道具设的 colorize/offset 不被 115 覆盖"
+    },
+    {
+      "id": "F7",
+      "claim": "颜色段是两遍结构：第一遍命中者写 0x14c4 的 colorize 并在 0x0076a3bd 后重置 0x1498；第二遍命中者写 0x1498 基础 RGBA 且全部收敛到 0x0076aac4（115 的判定点），因此 115 是在已有结果上乘算（compose）而不是覆盖。之后 0x0076ac09 的 FUN_007db700 成立时把两个 ColorMod 的 alpha 强制成 0.1。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S11", "S13"],
+      "instructionAddresses": ["0x0076a3bd", "0x0076a3d4", "0x0076aac4", "0x0076ab99", "0x0076ac09", "0x0076ac20", "0x0076ac2f"],
+      "preconditions": "CACHE_TEARCOLOR(0x40) 置位；0x007db700 依赖 +0x172/+0x13c0∈{0x1d,0x26}/+0x1e68/+0x161c",
+      "limitations": "FUN_007db700 的语义未定名",
+      "inferences": "组内 159/185 与 115 共用同一颜色块，组内先后不影响结果"
+    },
+    {
+      "id": "F8",
+      "claim": "115 的射速贡献是 0x007643ed 的 count(0x73)，与 669/564/255/72 求和后 0x00764411 乘 0.5f、0x00764419 加入 T 小计 [EBP-0x45c]；即每份 +0.5，按份数线性叠加。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S12"],
+      "instructionAddresses": ["0x007643c0", "0x007643d0", "0x007643e0", "0x007643ed", "0x007643fa", "0x007643ff", "0x00764411", "0x00764419"],
+      "preconditions": "CACHE_FIREDELAY(0x2) 置位",
+      "limitations": "count 是 GetCollectibleNum 的有效份数（含复制/借用等来源），不是简单背包计数",
+      "inferences": "五者先整数求和再乘 0.5，float32 在 2^24 内精确，故 115 的边际贡献恒为 0.5/份"
+    },
+    {
+      "id": "F9",
+      "claim": "T 小计在 0x007645a6 加上 0.35*count(101) 后写入 [EBP-0x474] 作为 T；曲线 D=max(5,16-6*sqrt(1.3T+1)-6*min(T,0))，R=30/(D+1)，最终 0x00770554 写回 player+0x1460 且下限 -0.75。115 因此只经由 T 影响 MaxFireDelay，不直接写 baseRate 或 0x1460。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S18", "S19"],
+      "instructionAddresses": ["0x0076459e", "0x007645a6", "0x007645ae", "0x0076484f", "0x00764864", "0x00764882", "0x00764897", "0x00764939", "0x0077053a", "0x0077054d", "0x00770554"],
+      "preconditions": "无",
+      "limitations": "0x00764945 之后还有 rate 直接加数/武器倍率/回调/Libra 等，不在本卡范围；本卡只闭合到 T 与末端钳位",
+      "inferences": "曲线后各倍率会改变最终 MaxFireDelay，但 115 的 +0.5 在任何倍率之前已进入 T"
+    },
+    {
+      "id": "F10",
+      "claim": "有界否定：全函数 6 处 PUSH 0x73 中只有 0x007643e7 在 firedelay 段内；0x0076e2df 的 FUN_00763370 是使魔侧记录（169 条指令，对 0x1488/0x1498/0x14c4/0x1574/0x1460 零引用），不改本卡三个字段；firedelay 段内唯一 PUSH 0x3 在 0x00765033 且是 HasPlayerForm 参数，item 3 不参与射速。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S15"],
+      "instructionAddresses": ["0x007643e7", "0x007694d2", "0x007694f9", "0x0076aac6", "0x0076aad7", "0x0076e2df", "0x00765033"],
+      "preconditions": "搜索范围限定函数 00763570 与 FUN_00763370",
+      "limitations": "FUN_00763370 的用途未定名；不排除它通过间接写入影响其它字段",
+      "inferences": "115 没有第二条射速路径"
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "player.HasCollectible(115) : bool",
+      "player item-list entry (type in {1,3,4}, id 115) : bool",
+      "player.GetCollectibleNum(115) : int (effective copy count)",
+      "player._cacheFlags (player+0x1574) : uint32, bits 0x2 / 0x20 / 0x40"
+    ],
+    "persistentState": [
+      "player+0x1488 : TearFlags BitSet128, 16 bytes",
+      "player+0x1498 : ColorMod, 44 bytes (11 float: RGBA, colorize RGBA, offset RGB)",
+      "player+0x14c4 : ColorMod, 44 bytes (same layout)",
+      "player+0x1574 : uint32 _cacheFlags",
+      "player+0x1460 : MaxFireDelay (float), written only at 0x00770554 in this function"
+    ],
+    "outputs": [
+      "player+0x1488 dword0 bit0 = 0x00000001 (TEAR_SPECTRAL) when any spectral-group condition is true",
+      "player+0x1498 and player+0x14c4 base RGBA each multiplied by (1.5, 2.0, 2.0, 0.5)",
+      "alpha of both ColorMods forced to 0.1 when FUN_007db700(player) is true",
+      "T accumulator += 0.5 * count(115)",
+      "Lua cache notifications: FUN_00863e90(lua, player, 0x2 / 0x20 / 0x40)"
+    ],
+    "units": [
+      "TearFlags bit index within 128-bit BitSet128; dword = index/32, bit = index%32",
+      "ColorMod components are float32 RGBA, not clamped in these instructions (1.5 and 2.0 are stored as-is)",
+      "T is a dimensionless tears statistic; D and player+0x1460 share the native MaxFireDelay unit; 30/(D+1) is the derived rate; no second/frame conversion claimed"
+    ],
+    "updateOrder": [
+      "1. firedelay section gated by (player+0x1574 & 0x2) at 0x00764103",
+      "2. accumulate 0.5*(count669+count564+count255+count115+count72) into [EBP-0x45c] at 0x00764419",
+      "3. T = [EBP-0x45c] + 0.35*count101 at 0x007645a6 -> [EBP-0x474]",
+      "4. curve: T(+1 if signed +0x18c4>0) -> sqrt(1.3T+1) -> D=max(5,16-6S-6min(T,0)) -> R=30/(D+1)",
+      "5. tearflag section gated by 0x20 at 0x007692bd: clear 16 bytes at 0x007692d6, then OR per-item constants; 115 -> 0xc34bb0 at 0x007695f6",
+      "6. tearcolor section gated by 0x40 at 0x00769c83: reset 0x14c4 (0x00769c9e), pass1 colorize, reset 0x1498 (0x0076a3da), pass2 base RGBA, 115 multiply (0x0076abc6/0x0076abfa), optional alpha 0.1 (0x0076ac20/0x0076ac2f)",
+      "7. final clamp player+0x1460 >= -0.75 at 0x0077054d and writeback at 0x00770554"
+    ],
+    "rngEffects": [
+      "no RNG in any of the three item-115 paths",
+      "FUN_007db700 reads only fields; no random draw observed in its instructions"
+    ]
+  },
+  "vectors": [
+    {
+      "id": "V1",
+      "inputs": { "has115": false, "count115": 0, "cacheTearflagDirty": true, "cacheTearcolorDirty": true, "cacheFiredelayDirty": true },
+      "expected": { "T": 0.0, "D": 10.0, "R": 2.7272727, "R_bits": "0x402e8ba3", "color1498": [1.0, 1.0, 1.0, 1.0], "tearflag_bit0": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x007692d6 clears TearFlags then no 0xc34bb0 OR; 0x0076a3da resets 0x1498 to default; no firedelay term -> T=0 -> D=16-6*1=10 -> R=30/11"
+    },
+    {
+      "id": "V2",
+      "inputs": { "has115": true, "count115": 1, "cacheTearflagDirty": true, "cacheTearcolorDirty": true, "cacheFiredelayDirty": true },
+      "expected": { "T": 0.5, "D": 8.29286, "R": 3.2282848, "R_bits": "0x404e9c38", "color1498": [1.5, 2.0, 2.0, 0.5], "color14c4_base": [1.5, 2.0, 2.0, 0.5], "tearflag_bit0": 1 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0.5*count(115)=0.5 into T; 0x0076abc6 and 0x0076abfa multiply both ColorMods by (1.5,2.0,2.0,0.5); 0x007695f6 ORs 0x00000001"
+    },
+    {
+      "id": "V3",
+      "inputs": { "has115": true, "count115": 2, "cacheTearflagDirty": true, "cacheTearcolorDirty": true, "cacheFiredelayDirty": true },
+      "expected": { "T": 1.0, "D": 6.9005489, "R": 3.7972045, "R_bits": "0x40730566", "color1498": [1.5, 2.0, 2.0, 0.5], "color_identical_to_V2": true, "tearflag_bit0": 1 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S12"],
+      "calculation": "count-based term doubles (1.0) but flag and color are boolean -> identical to V2 on those fields"
+    },
+    {
+      "id": "V4",
+      "inputs": { "has115": true, "count115": 1, "has3_spoonBender": true, "cacheTearcolorDirty": true, "cacheFiredelayDirty": true },
+      "expected": { "T": 0.5, "D": 8.29286, "R": 3.2282848, "color1498": [0.6, 0.3, 0.76, 0.5], "color14c4_colorize": [3.0, 1.0, 3.5, 1.0], "color14c4_base": [1.5, 2.0, 2.0, 0.5], "tearflag_bit0": 1 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "item3 pass2 0x0076a922 sets 0x1498=(0.4,0.15,0.38,1.0); 115 multiplies -> (0.6,0.3,0.76,0.5). item3 pass1 0x0076a2e1 sets 0x14c4 colorize=(3.0,1.0,3.5,1.0); 115 leaves colorize untouched. item3 has no firedelay term (only PUSH 0x3 in the section is 0x00765033 = HasPlayerForm arg)"
+    },
+    {
+      "id": "V5",
+      "inputs": { "had115": true, "has115": false, "cacheTearflagDirty": true, "cacheTearcolorDirty": true, "cacheFiredelayDirty": true },
+      "expected": { "T": 0.0, "D": 10.0, "R": 2.7272727, "color1498": [1.0, 1.0, 1.0, 1.0], "tearflag_bit0": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "removal only takes effect when the three cache bits are dirty: TearFlags is fully cleared first, 0x1498/0x14c4 are reset to default at the section head"
+    },
+    {
+      "id": "V6",
+      "inputs": { "has115": true, "count115": 1, "weaponType": 2, "cacheFiredelayDirty": true },
+      "expected": { "T": 0.5, "note": "115's +0.5 enters T before any weapon-type multiplier; weaponType 2 divides the post-curve rate at 0x007651c6, so the final MaxFireDelay differs from V2 even though the T contribution is identical" },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S18"],
+      "calculation": "T accumulation happens at 0x00764419..0x007645ae, weapon-type rate division at 0x007651c6+; no ordering ambiguity"
+    }
+  ],
+  "checks": [
+    { "name": "target sha256 matches card", "status": "passed", "evidenceFile": "report.md header" },
+    { "name": "constant 0x00c34bb0 byte-verified (bit0)", "status": "passed", "evidenceFile": "evidence/constants-RE102.txt" },
+    { "name": "constant 0x00baa528=1.5 / 0x00baa630=2.0 / 0x00baa2d0=0.5 byte-verified", "status": "passed", "evidenceFile": "evidence/constants-RE102.txt" },
+    { "name": "115 flag OR site instruction-verified", "status": "passed", "evidenceFile": "evidence/instruction-excerpts.txt §B" },
+    { "name": "115 color multiply sites instruction-verified", "status": "passed", "evidenceFile": "evidence/instruction-excerpts.txt §D §E" },
+    { "name": "115 fire-delay term instruction-verified and T handoff traced", "status": "passed", "evidenceFile": "evidence/instruction-excerpts.txt §F §G" },
+    { "name": "curve constants and final clamp re-verified against PE", "status": "passed", "evidenceFile": "evidence/instruction-excerpts.txt §H §I" },
+    { "name": "no second fire-delay path for 115 (bounded negative)", "status": "passed", "evidenceFile": "report.md §4" },
+    { "name": "0x0076e2df familiar site proven not to touch the three fields", "status": "passed", "evidenceFile": "report.md §4" },
+    { "name": "ColorMod field naming (TearColor vs TearColorMod)", "status": "failed", "evidenceFile": "report.md §4 U1", "limitation": "no symbol/RTTI evidence for these two offsets; addresses and byte layout only" },
+    { "name": "FUN_007db700 semantic name", "status": "failed", "evidenceFile": "report.md §4 U2", "limitation": "predicate fields known, purpose unnamed" },
+    { "name": "cache-bit clear sites for 0x2/0x20/0x40", "status": "not-run", "evidenceFile": "report.md §4 U5", "limitation": "needs caller analysis; same open item as RE-101 U1" },
+    { "name": "natural runtime / game launch", "status": "not-run", "evidenceFile": null, "limitation": "not authorized by the task package" },
+    { "name": "prepared-execution experiment", "status": "not-run", "evidenceFile": null, "limitation": "not required for a static answer; no isolated harness built" }
+  ],
+  "unknowns": [
+    {
+      "question": "player+0x1498 与 player+0x14c4 的正式字段名与渲染分工",
+      "searched": "全库 +0x1498 引用 34 条（25 条在 0x00763570 内为 LEA）、+0x14c4 引用 33 条；0x007a0f50 把 0x14c4 整份拷入虚调用参数；0x009f3db0 用 MOVUPS 读 0x1498 基础 RGBA",
+      "dependsOn": "Entity_Player 的 RTTI/调试符号或渲染侧消费者",
+      "nextQuery": "查 0x007a0f50 的 vtable+0x3c 目标与 0x009f3db0 的调用者，确认哪个字段进泪弹、哪个进玩家自身渲染"
+    },
+    {
+      "question": "FUN_007db700 的语义（决定 alpha 0.1 覆盖何时发生）",
+      "searched": "伪代码全读：byte[+0x172]!=0 && +0x13c0∈{0x1d,0x26} && +0x1e68!=0 && 另一实体+0x161c!=-1 且 < player+0x161c 且 !=player",
+      "dependsOn": "player+0x1e68 / +0x161c 的字段语义",
+      "nextQuery": "追 +0x1e68 与 +0x161c 的写入者，确认是否为分身/影子玩家"
+    },
+    {
+      "question": "0x0076e2df 的 FUN_00763370(0x73, count(0x1f8), …, -1) 用途",
+      "searched": "伪代码：按 Entity_Familiar 动态转型并写 piVar3[0x3ba]；169 条指令对本卡字段零引用",
+      "dependsOn": "Entity_Familiar+0xee8 字段语义",
+      "nextQuery": "查 +0xee8 的读取方，确认是否为使魔的目标道具记录"
+    },
+    {
+      "question": "面板 Tears 显示值与 T 的换算",
+      "searched": "本卡只闭合 T->D->R；未定位 UI 取值函数",
+      "dependsOn": "HUD/属性面板绘制路径",
+      "nextQuery": "另开卡追 stat 面板的取值，不要用 T 直接冒充显示值"
+    },
+    {
+      "question": "缓存位 0x2 / 0x20 / 0x40 的清除点",
+      "searched": "全库 [+0x1574] 访问 201 条；未见对这三位的 AND/NOT 清除",
+      "dependsOn": "0x00763570 的调用方",
+      "nextQuery": "查 0x00763570 的 callers，逐个检查进入前的 cache 位处理（与 RE-101 U1 同源）"
+    }
+  ],
+  "integrationNotes": [
+    "115 必须实现为三条独立效果，不能只加 TEAR_SPECTRAL：漏掉 tearcolor 会丢半透明灵体外观，漏掉 T+0.5 会丢射速。",
+    "标志用 tearFlags |= 1n（bit0）；颜色用 ColorMod 乘算而不是赋值，否则会抹掉其他道具的 colorize。",
+    "射速贡献是 T += 0.5 * count，且必须发生在曲线之前；不要在最终 MaxFireDelay 上加减。",
+    "重复持有 115：T 线性叠加，标志与颜色不叠（布尔）。",
+    "alpha 0.5 是 115 颜色的一部分，但 FUN_007db700 成立时会被改成 0.1；未定名该谓词前不要实现该分支。",
+    "本卡不给秒/帧换算，也不给面板显示值；这些需另卡闭合。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

@@ -1,0 +1,60 @@
+{
+  "procedure": {
+    "address": "0x7e90f0",
+    "name": "FUN_007e90f0",
+    "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+    },
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x7e90f0",
+          "end": "0x7e9104"
+        },
+        {
+          "start": "0x7e910f",
+          "end": "0x7e912d"
+        }
+      ],
+      "total_bytes": 52,
+      "span_bytes": 62,
+      "non_contiguous": true,
+      "contains_entry": true
+    }
+  },
+  "instructions": [
+    "0x7e90f0: PUSH ESI",
+    "0x7e90f1: MOV ESI, ECX",
+    "0x7e90f3: MOV EDX, dword ptr [ESI]",
+    "0x7e90f5: TEST EDX, EDX",
+    "0x7e90f7: JNZ 0x007e910f",
+    "0x7e90f9: PUSH 0xb6bf54",
+    "0x7e90fe: PUSH 0x10",
+    "0x7e9100: CALL 0x00a112c0",
+    "0x7e910f: MOV ECX, dword ptr [ESI + 0x4]",
+    "0x7e9112: MOV EAX, EDX",
+    "0x7e9114: SHR EAX, CL",
+    "0x7e9116: MOV ECX, dword ptr [ESI + 0x8]",
+    "0x7e9119: XOR EAX, EDX",
+    "0x7e911b: MOV EDX, EAX",
+    "0x7e911d: SHL EDX, CL",
+    "0x7e911f: MOV ECX, dword ptr [ESI + 0xc]",
+    "0x7e9122: XOR EDX, EAX",
+    "0x7e9124: MOV EAX, EDX",
+    "0x7e9126: SHR EAX, CL",
+    "0x7e9128: XOR EAX, EDX",
+    "0x7e912a: MOV dword ptr [ESI], EAX",
+    "0x7e912c: POP ESI",
+    "0x7e912d: RET"
+  ],
+  "limitations": [
+    "Instruction text and ordering are Ghidra-specific representations.",
+    "The fast path does not invoke the decompiler or scan whole-program names and strings.",
+    "Ghidra Listing reports a terminal call at 0x7e9100 to 0xa112c0 FUN_00a112c0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return."
+  ]
+}

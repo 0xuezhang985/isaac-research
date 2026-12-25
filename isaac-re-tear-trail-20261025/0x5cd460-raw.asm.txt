@@ -1,0 +1,221 @@
+005cd460 push ebp
+005cd461 mov ebp, esp
+005cd463 mov eax, dword ptr [ebp + 8]
+005cd466 or dword ptr [ecx + 0x110], eax
+005cd46c pop ebp
+005cd46d ret 4
+005cd470 imul eax, dword ptr [ecx + 0x150], 0x13c
+005cd47a add eax, 0x154
+005cd47f add eax, ecx
+005cd481 ret 
+005cd482 int3 
+005cd483 int3 
+005cd484 int3 
+005cd485 int3 
+005cd486 int3 
+005cd487 int3 
+005cd488 int3 
+005cd489 int3 
+005cd48a int3 
+005cd48b int3 
+005cd48c int3 
+005cd48d int3 
+005cd48e int3 
+005cd48f int3 
+005cd490 push ebp
+005cd491 mov ebp, esp
+005cd493 imul eax, dword ptr [ebp + 8], 0x13c
+005cd49a add eax, 0x154
+005cd49f add eax, ecx
+005cd4a1 pop ebp
+005cd4a2 ret 4
+005cd4a5 int3 
+005cd4a6 int3 
+005cd4a7 int3 
+005cd4a8 int3 
+005cd4a9 int3 
+005cd4aa int3 
+005cd4ab int3 
+005cd4ac int3 
+005cd4ad int3 
+005cd4ae int3 
+005cd4af int3 
+005cd4b0 push ebp
+005cd4b1 mov ebp, esp
+005cd4b3 mov eax, dword ptr [ebp + 8]
+005cd4b6 movss xmm0, dword ptr [ebp + 0x14]
+005cd4bb mov dword ptr [ecx], eax
+005cd4bd mov eax, dword ptr [ebp + 0xc]
+005cd4c0 mov dword ptr [ecx + 4], eax
+005cd4c3 mov eax, dword ptr [ebp + 0x10]
+005cd4c6 movss dword ptr [ecx + 0xc], xmm0
+005cd4cb movss xmm0, dword ptr [ebp + 0x18]
+005cd4d0 mov dword ptr [ecx + 8], eax
+005cd4d3 mov eax, ecx
+005cd4d5 movss dword ptr [ecx + 0x10], xmm0
+005cd4da pop ebp
+005cd4db ret 0x14
+005cd4de int3 
+005cd4df int3 
+005cd4e0 lea eax, [ecx + 0x38]
+005cd4e3 ret 
+005cd4e4 int3 
+005cd4e5 int3 
+005cd4e6 int3 
+005cd4e7 int3 
+005cd4e8 int3 
+005cd4e9 int3 
+005cd4ea int3 
+005cd4eb int3 
+005cd4ec int3 
+005cd4ed int3 
+005cd4ee int3 
+005cd4ef int3 
+005cd4f0 mov dword ptr [ecx], 0
+005cd4f6 mov eax, ecx
+005cd4f8 mov dword ptr [ecx + 4], 0
+005cd4ff mov dword ptr [ecx + 8], 0
+005cd506 mov dword ptr [ecx + 0xc], 0xffffffff
+005cd50d mov dword ptr [ecx + 0x10], 0
+005cd514 mov dword ptr [ecx + 0x14], 0
+005cd51b mov byte ptr [ecx + 0x18], 0
+005cd51f ret 
+005cd520 mov dword ptr [ecx], 0xb63c50
+005cd526 ret 
+005cd527 int3 
+005cd528 int3 
+005cd529 int3 
+005cd52a int3 
+005cd52b int3 
+005cd52c int3 
+005cd52d int3 
+005cd52e int3 
+005cd52f int3 
+005cd530 push ebp
+005cd531 mov ebp, esp
+005cd533 test byte ptr [ebp + 8], 1
+005cd537 push esi
+005cd538 mov esi, ecx
+005cd53a mov dword ptr [esi], 0xb63c50
+005cd540 je 0x5cd54d
+005cd542 push 4
+005cd544 push esi
+005cd545 call 0xaef15c
+005cd54a add esp, 8
+005cd54d mov eax, esi
+005cd54f pop esi
+005cd550 pop ebp
+005cd551 ret 4
+005cd554 int3 
+005cd555 int3 
+005cd556 int3 
+005cd557 int3 
+005cd558 int3 
+005cd559 int3 
+005cd55a int3 
+005cd55b int3 
+005cd55c int3 
+005cd55d int3 
+005cd55e int3 
+005cd55f int3 
+005cd560 push ebp
+005cd561 mov ebp, esp
+005cd563 mov eax, dword ptr [ebp + 8]
+005cd566 movups xmm0, xmmword ptr [ecx + 0x438]
+005cd56d movups xmmword ptr [eax], xmm0
+005cd570 pop ebp
+005cd571 ret 4
+005cd574 int3 
+005cd575 int3 
+005cd576 int3 
+005cd577 int3 
+005cd578 int3 
+005cd579 int3 
+005cd57a int3 
+005cd57b int3 
+005cd57c int3 
+005cd57d int3 
+005cd57e int3 
+005cd57f int3 
+005cd580 push ebp
+005cd581 mov ebp, esp
+005cd583 mov al, byte ptr [ebp + 8]
+005cd586 mov byte ptr [ecx + 0x515], al
+005cd58c pop ebp
+005cd58d ret 4
+005cd590 push ebp
+005cd591 mov ebp, esp
+005cd593 mov al, byte ptr [ebp + 8]
+005cd596 mov byte ptr [ecx + 0x500], al
+005cd59c pop ebp
+005cd59d ret 4
+005cd5a0 push ebp
+005cd5a1 mov ebp, esp
+005cd5a3 mov al, byte ptr [ebp + 8]
+005cd5a6 mov byte ptr [ecx + 0x514], al
+005cd5ac pop ebp
+005cd5ad ret 4
+005cd5b0 push ebp
+005cd5b1 mov ebp, esp
+005cd5b3 add ecx, 0x520
+005cd5b9 pop ebp
+005cd5ba jmp 0x431570
+005cd5bf int3 
+005cd5c0 push ebp
+005cd5c1 mov ebp, esp
+005cd5c3 movups xmm0, xmmword ptr [ebp + 8]
+005cd5c7 movups xmmword ptr [ecx + 0x410], xmm0
+005cd5ce pop ebp
+005cd5cf ret 0x10
+005cd5d2 int3 
+005cd5d3 int3 
+005cd5d4 int3 
+005cd5d5 int3 
+005cd5d6 int3 
+005cd5d7 int3 
+005cd5d8 int3 
+005cd5d9 int3 
+005cd5da int3 
+005cd5db int3 
+005cd5dc int3 
+005cd5dd int3 
+005cd5de int3 
+005cd5df int3 
+005cd5e0 mov eax, dword ptr [ecx + 0x164]
+005cd5e6 ret 
+005cd5e7 int3 
+005cd5e8 int3 
+005cd5e9 int3 
+005cd5ea int3 
+005cd5eb int3 
+005cd5ec int3 
+005cd5ed int3 
+005cd5ee int3 
+005cd5ef int3 
+005cd5f0 push ebp
+005cd5f1 mov ebp, esp
+005cd5f3 mov eax, dword ptr [ebp + 8]
+005cd5f6 cmp dword ptr [ecx + 0x15c], eax
+005cd5fc je 0x5cd60c
+005cd5fe cmp dword ptr [ecx + 0x160], eax
+005cd604 je 0x5cd60c
+005cd606 xor al, al
+005cd608 pop ebp
+005cd609 ret 4
+005cd60c mov al, 1
+005cd60e pop ebp
+005cd60f ret 4
+005cd612 int3 
+005cd613 int3 
+005cd614 int3 
+005cd615 int3 
+005cd616 int3 
+005cd617 int3 
+005cd618 int3 
+005cd619 int3 
+005cd61a int3 
+005cd61b int3 
+005cd61c int3 
+005cd61d int3 
+005cd61e int3 
+005cd61f int3 

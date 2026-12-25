@@ -1,0 +1,19 @@
+/* Static decompiler output; not original source. Address 0x00acb6c0 */
+
+void FUN_00acb6c0(undefined4 param_1,undefined4 param_2,int *param_3,int *param_4,uint *param_5,
+                 int param_6)
+
+{
+  uint uVar1;
+  
+  uVar1 = *param_3 + *param_4 & 0xffff;
+  *param_5 = uVar1;
+  while (param_6 = param_6 + -1, param_6 != 0) {
+    param_5 = param_5 + 1;
+    param_3 = param_3 + 1;
+    uVar1 = *param_3 + uVar1 & 0xffff;
+    *param_5 = uVar1;
+  }
+  return;
+}
+

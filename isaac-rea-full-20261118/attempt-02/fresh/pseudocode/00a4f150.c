@@ -1,0 +1,12 @@
+/* Static decompiler output; not original source. Address 0x00a4f150 */
+
+void FUN_00a4f150(void)
+
+{
+  epoxy_glVertexAttribL1i64vNV = (undefined *)FUN_00a308f0();
+                    /* WARNING: Could not recover jumptable at 0x00a4f168. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)epoxy_glVertexAttribL1i64vNV)();
+  return;
+}
+

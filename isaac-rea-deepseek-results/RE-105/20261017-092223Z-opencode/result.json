@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-105",
+  "subjectKey": "enemies:25:0:0@317",
+  "taskStatus": "partial",
+  "scopeStatement": "单次 25:0:0（普通爆炸苍蝇）死亡事件及其爆炸调用。范围=死亡判定字节 +0x173 / 抑制 flag（+0x168 位 24=0x1000000）/ 死亡分支的调用时机与防重复 / 0x00700060 的参数按 x86 thiscall 调用约定逐槽定位（证明 0x42200000=40 落在 param_2）/ 爆炸伤害-半径-缩放-owner-flags 的解析与 NPC-玩家-地形分流 / 即刻或排队结算 / 连锁爆炸与爆炸源自身移除的证据与反例。不做动态实验：未启动原 EXE、未插桩、未读写进程内存、未做新反编译。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386 (.text@VA 0x00001000 / raw 0x00000400; .rdata@VA 0x00718000 / raw 0x00716600; .data@VA 0x007f8000 / raw 0x007f6000)",
+    "sourceVersion": "J460 baseline (hash re-verified this run); resource XML = repentance/resources-dlc3"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "OpenCode",
+    "reaVersion": "REA MCP tools ARE exposed in this session (catalog refreshed mid-run); tools.rea.binary_session reports open=false and the only native analysis provider (ghidra) is availability=unavailable / code=not_configured (GHIDRA_INSTALL_DIR unset, java.exe missing), with host=win32 while several REA capabilities are macOS-only. open_binary on this PE32 target would therefore not yield a decompiler/instruction listing. Installing Java/Ghidra or setting env vars is forbidden by the card, so NO REA decompilation was performed.",
+    "provider": "existing Ghidra exports (native_full/pseudocode/*.c, instructions.jsonl.gz, symbols/callers) consumed read-only + read-only PE byte reader + raw byte reads; REA open_binary NOT called",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA native decompilation unavailable: provider ghidra not_configured (GHIDRA_INSTALL_DIR unset; java.exe missing); configuring it would violate the card's no-tool-install / no-global-config rule",
+      "open_binary deliberately not called (no usable provider for this PE32 target in this session; also risks artifacts outside the mandated results dir)",
+      "no original EXE launch, no dynamic/prepared execution, no memory patch, no instrumentation"
+    ],
+    "helpersUsed": [
+      "dump_va.py (new this run: prints every exported instruction whose VA is in [lo,hi) regardless of which function record owns it; read-only over instructions.jsonl.gz)",
+      "dump_range.py / scan_refs.py / pe_rva_read.py / decode_dispatch.py (copied unchanged from the RE-104 run dir; originals untouched)"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "本卡新读的字节（evidence/constants-pe_rva_read.txt，VA 0x00baa900+0x180）：0x00baa904=0x42200000(40.0)；0x00baa9b0=0x42a00000(80.0)；0x00baa98c=0x42960000(75.0)；0x00baa9b4=0x42b40000(90.0)；0x00baa9e4=0x42d20000(105.0)；0x00baaa1c=0x43020000(130.0)；0x00baaa30=0x430c0000(140.0)；0x00baaa68=0x43260000(166.0)；0x00baaa6c=0x432f0000(175.0)；0x00baa9ac=0x42aa0000(85.0)。damage-flag 掩码与连锁方向表（evidence/damageflag-masks-and-dirtable.txt）：0x00c34560..6c=(0x20000000,0,0,0)；0x00c34590..9c=(0,0x00002000,0,0)；0x00c34620..2c=(0,0,0x00000800,0)；0x00c347d0..dc=(0,0,0,0x00800000)；0x00c34990..9c=(0,0x00000008,0,0)；0x00c34b90..9c=(0x10000000,0,0,0)；0x00c34bd0..dc=(0x00000010,0,0,0x00000020)；0x00c5d01c={-50.0,0.0,+50.0,0.0,0.0,-50.0,0.0,+50.0}"
+    },
+    {
+      "id": "S2",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0050f280.c",
+      "sha256": "227b998794da175a58fda3c86daafe2591b53e63911db758ad1dafcbe0136f36",
+      "range": "Boom Fly AI（type 25 各 variant 共用）。关键行：L381-393（+0xf1c 目标存在且 FUN_009561e0(9,target,self,0) 非零 → 调用自身虚表 +0x24=Die）；L394-395（variant=in_ECX[0xb]；+0x173 判活/判死）；L424-430（死 + variant 0 + (flags&0x1000000)==0 → FUN_00700060(pos,0x42200000,0,0,0,0,entity+0x6e,entity,0x3f800000,1,4,0,0) 并立即 return）；L432-462（variant 2 同 40.0 + 追加效果）；L337-345 与 L464+（variant 5 及 0x510533 分支）；L172（state 9 → 0x42a00000=80.0 且 param_9=0x3fc00000=1.5）"
+    },
+    {
+      "id": "S3",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00700060.c",
+      "sha256": "ed3a40482d5accee0fcb99b984cabdada8bbf5e47c0f1c457e4fd411646d6aee",
+      "range": "爆炸生成/伤害入口。L5-7 形参表（13 个栈参 + ECX=this）；L76-84 半径档表（75/90/105 由 param_2 与 140/175 比较选择）；L86-118 flag 命中路径（Effect 1000/0x77 + 回调 FUN_007008b0 + owner 写 [0xef]=+0x3bc）；L119-124（flag 命中 → param_2*=0.75）；L125-135（radiusMultiplier 缩放；fStack_fc=fStack_fc*param_9）；L136-137（调用 FUN_006ff2a0）；L139-140（无条件 1 次 RNG + Effect 1000/1）；L144-175/L178-192（flag 命中的血雾爆发）；L219-225（type4/variant0xf 特例 + Effect 1000/0x68 且置 +0x173=1）；L226-258（flag 门控的连锁子爆炸环）；L259（FUN_007009a0）"
+    },
+    {
+      "id": "S4",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ff2a0.c",
+      "sha256": "e7b6e31032e5b4c969f0f4dc61729638c552308ab2a4d8ba5c4df1c1c81c98db",
+      "range": "伤害应用。L3-5 形参表(param_1 位置, param_2 伤害, param_3 半径, param_4 ?, param_5 来源实体, param_6..9 = 4 dword damage flags, param_10, param_11, param_12)；L69-81 联机半径缩放；L83-89 大爆炸 RNG/震屏门；L93-95 房间实体查询(FUN_0041a790, radius 走 XMM3)；L98-114 逐实体门槛与距离；L103-105 skip 条件；L125-135 来源是 Bomb(type4) 时继承 +0x438..+0x444 flags；L136-213 击退块；L214-250 玩家(1)/随从(3)分支；L251-349 Effect(1000) 分支；L350-403 通用 NPC 分支(除以 2^count)；L410-513 地形/网格实体分支(class3 → 0x42200000)；L514-517 收尾"
+    },
+    {
+      "id": "S5",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ac920.c",
+      "sha256": "2b027c992202e2af51a0224ad19d823f481ff537a728e6ad75465cd1c9fe0677",
+      "range": "Entity::Die（vtable 索引 9 / +0x24）。L17-18 防重入：if(*(char*)(this+0x173)==0){ this[0x173]=1; ... }；L19-43 type 0x21 相关的 0x700060(20.0) 特殊分支（需 param_1+0x24 非 0）；L44-47 虚表 +0x4c 判定后 0x6b45c0（type!=3）；L48 FUN_00866140"
+    },
+    {
+      "id": "S6",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ace60.c",
+      "sha256": "759c51af3610317962dbbd6dc348d5ab2401854d9880da02c5246aaf4d7b732e",
+      "range": "Entity::TakeDamage（vtable 索引 8 / +0x20）签名：undefined4 FUN_006ace60(float param_1 /*伤害*/, uint param_2 /*flags*/, uint param_3, int param_4 /*source*/, int param_5)。L23-25 玩家不可走此路径的断言；L26-28 flags&0x2000 例外；L29 伤害<=0 直接跳走"
+    },
+    {
+      "id": "S7",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006fe410.c",
+      "sha256": "d0d5a837fdbef6829d1e6994aaab2dfd1804c230d12ac3d339c6369f90a7a57d",
+      "range": "实体构造/生成（FUN_006fe410(type,subtype,pos,...)）。其内部 0x006fe984 处 `OR dword ptr [ESI+0x168],0x1000000`（前置条件 0x6fe975 `CMP dword ptr [ESI+0x23c],0` / `JLE`）→ 新实体在 +0x23c>0 时以 FLAG_SHRINK 出生"
+    },
+    {
+      "id": "S8",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007008b0.c",
+      "sha256": "83c6e7f0f08ea9b2fc37fb3aaecb2351906b52a662094dd0b5bdc8a05b7a21ff",
+      "range": "Effect 1000/0x77（119）的伤害回调（被写进该实体 +0x108*4=+0x420）。L13-16 无 owner 则走虚表 +0x28；L35-37 用实体自身存的 伤害(+0xe2*4=+0x388) / 半径(+0x11e*4=+0x478) / owner(+0xef*4=+0x3bc) 再次调用 FUN_006ff2a0"
+    },
+    {
+      "id": "S9",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006b5f40.c",
+      "sha256": "09bc1922812e906f68c4868ce9b3ca477a66b1c2d1222ef49afc802c35e63968",
+      "range": "清除 FLAG_SHRINK 并把尺寸恢复为配置尺寸：L9 `this[0x168] &= 0xfeffffff`；L11-13 FUN_006ac2a0(碰撞点环, ±DAT_00c3793c, ±DAT_00c37940, -1)；L14 `this[0x3b8]=1.0f`"
+    },
+    {
+      "id": "S10",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006a98b0.c",
+      "sha256": "57f5b43420e6f6f127d000b7ceab3732e9c21fd418eefc39c228bc6a264bf669",
+      "range": "config 的 gridCollision 字符串 → +0x184 映射（none=0/walls=3/ground=5/nopits=6）；用于解释爆炸门槛里的 `piVar12[0x61] != 4`（=网格碰撞模式，不是 4）"
+    },
+    {
+      "id": "S11",
+      "kind": "rea-artifact",
+      "path": "F:/xuhuohua/isaac-re-analysis/damage_save_work/rtti-vtables.json",
+      "sha256": "f1bea980411a8d9d7e331ac46f0009b8338e770912f3e9131d1be103230ba822",
+      "range": "既有 RTTI/vtable 导出（2 条，本卡只读）。第 2 条 vtable=0xb6730c：索引 3(+0x0c)=0x6ae820(Update)、索引 8(+0x20)=0x6ace60(TakeDamage)、索引 9(+0x24)=0x6ac920(Die)。第 1 条 vtable=0xb6bdd0 的索引 9 同为 0x6ac920"
+    },
+    {
+      "id": "S12",
+      "kind": "ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "所有反汇编清单与调用点扫描的一手来源（本卡新 dump 的地址见 evidence/*.txt）"
+    },
+    {
+      "id": "S13",
+      "kind": "resource-xml",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+      "sha256": "81204e8ed292f7039a4ffcfdc9b3487915d2ed439fd29a9cb28ce1d8063cad75",
+      "range": "id 25 variant 0 配置：gridCollision=\"walls\"；gibs/blood 等数量字段为 0（本卡据此不把血雾/血块当成原生已证行为）"
+    },
+    {
+      "id": "S14",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-NPC-DEATH.md",
+      "sha256": "a7412aa846d80c8661d4b5c5e14afffc77108b785281a7b32d22cb2b4c50d8dc",
+      "range": "既有取证文档：原始死亡链 `NPC.Die 0x6be6f0 → 0x4aab30 → 0x4aac80/0x4aaaf0 → Entity.Die 0x6ac920`；`+0x173` 语义；0x6b45c0 首音效选择；0xc3d 与 +0x2c 两个不同的 Boss 输入"
+    },
+    {
+      "id": "S15",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-QUEUE.md",
+      "sha256": "431f9991ccb83c096683bf2182625d81cfe2f278e3cf32605b95241ea2df282f",
+      "range": "既有取证文档：TakeDamage 接受≠立即扣血；0x6ad281..0x6ad2c8 追加 0x38 字节记录并累加 +0x14 / OR +0x18,+0x1c，此时 +0x380 HP 不变；下一次 Entity.Update 0x6ae820 才扣血并清队列"
+    },
+    {
+      "id": "S16",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-STATE.md",
+      "sha256": "c90b9c4307b06c76066f08776309f89c659322231f1dfa4fd89ca7e57e48ce84",
+      "range": "既有取证文档：纵火狂行 0x7730a7..0x773176（火焰优先拦截；爆炸有红心缺口时 AddHearts(1)，无缺口仍免伤），240 样本。本卡未复核这些字节，只作为“已有证据”引用"
+    },
+    {
+      "id": "S17",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHUB-RUNTIME-SOURCE.md",
+      "sha256": "372403837cd1d5fa1cb3ecc2207dab089ffd2711b578ba659774c081cd0ac84f",
+      "range": "既有取证文档两处独立佐证：L106 低位标志命名 CONFUSION(0x200)/FEAR(0x800)/SHRINK(0x1000000)；L177 “00700060.c:L76-84,L135-137 普通 damage100 下爆炸半径 75 再乘 radiusMultiplier”"
+    },
+    {
+      "id": "S18",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-MECHANICS-NEXT.md",
+      "sha256": "d8b923e94dd1571989fb99a496db400faea20faf94487ac754ab8c487df8d8dc",
+      "range": "既有取证文档：flagsLo/flagsHi = +0x168/+0x16c 为 64 位实体标志的低/高 32 位；低位 0x80=FLAG_SLOW、0x4000=FLAG_INTERPOLATION_UPDATE、0x8000=FLAG_APPLY_GRAVITY、0x4000000=FLAG_THROWN"
+    },
+    {
+      "id": "S19",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-WORLD-STEP.md",
+      "sha256": "1623c9c340ba8a24195cde07877054679b2a0bef1f456a377cdbaa1c51aa8e68",
+      "range": "既有取证文档 L19：过滤返回路径中实体从 ordinary/updates/sorted 三列表摘除、执行虚表 +0x44=0x60abb0（返回 0x4195a8）、清 active 字节 +0x170、保留 removed 字节 +0x173=1。注意该行描述的是过滤模式夹具，不是自然世界帧"
+    },
+    {
+      "id": "S20",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-death-510060.txt",
+      "sha256": "6e22da037c2c17148917958d0ed1b63634633545fd8ba2604a6f55d291fd7f52",
+      "range": "0x510060-0x510110：CALL [EAX+0x24]（自毁 Die，0x510086）→ CMP byte [EDI+0x173],0（0x510089）→ variant 分流 → flags&0x1000000 → PUSH 序列（0x5100b1..0x5100fd）"
+    },
+    {
+      "id": "S21",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-death-510100.txt",
+      "sha256": "1575ed7dd1a36f544e278a3066857147548f8c544b621ebefcd99269ccb5ec9b",
+      "range": "0x510100-0x5101a0：CALL 0x00700060（0x5100fe）与其后返回；variant 2 路径（0x510181）与 FUN_0043ef30/FUN_006cb2e0/FUN_007f0780"
+    },
+    {
+      "id": "S22",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-510ab4.txt",
+      "sha256": "a727599ae32d48f97da65a6d94805b66cd4077dfe8087e621dbc005c23e744ea",
+      "range": "0x510ab4 起：抑制命中后的函数尾（MOV ECX,[ESP+0x134] → POP EDI/POP ESI → 栈 cookie → RET），证明 flags&0x1000000 时直接返回、不爆炸"
+    },
+    {
+      "id": "S23",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-callsite-50f83e.txt",
+      "sha256": "86fa43d353d6a5453f7385e00dda93751925d047b0a985ca8bbfe1bb60766afd",
+      "range": "0x50f7f0-0x50f850：state 9 的 0x700060 调用，MOV [ESP],0x42a00000(80.0) 且 scale=0x3fc00000(1.5)，随后 CALL 0x00703670"
+    },
+    {
+      "id": "S24",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-callsite-510533.txt",
+      "sha256": "c63b771ec1bc090cf61e26b81675ce8cb2b32ff636eec8fc658f13679ae016c",
+      "range": "0x5104e0-0x510560：第三个 0x700060 站点（0x510533），MOV [ESP],0x42200000(40.0)，param_7 为栈上 16 字节块 &local_e4"
+    },
+    {
+      "id": "S25",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ac920-die-callsite.txt",
+      "sha256": "8891c7f07b07a1595026bca91ba9c7d9eddeecd62d81c6fd9ea49b96ddb0815a",
+      "range": "0x6aca80-0x6acb00：Entity::Die 内 CALL 0x00700060，MOV [ESP],0x41a00000(20.0)，随后 CALL 0x6b45c0 与 CALL 0x866140"
+    },
+    {
+      "id": "S26",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006c4b30-room-callsite.txt",
+      "sha256": "f75a774fb4710aabd33fc6aeac3cb729d67e1dabe9922eaa0ebc38ae2f8d0472",
+      "range": "0x6c5d80-0x6c5e00：房间更新里 type==0x393 + 动画事件(字符串 0xb1a4ec) + +0x173!=0 → CALL 0x00700060(80.0, scale 1.5)"
+    },
+    {
+      "id": "S27",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ff2a0-takedamage-sites.txt",
+      "sha256": "a9315f6942ebd4f8c2ec7ce24ec77659045dc3f18bbae34903ba9ba5ca850efb",
+      "range": "0x6ffb90-0x6ffbe5 与 0x6ffd00-0x6ffd48：两处 `CALL [reg+0x20]`（TakeDamage）的实参槽；MOVSS XMM0,[EBP-0x2c]（通用分支=param_2/2^count、玩家分支=[EBP-0x14]=local_24）作为第一栈参"
+    },
+    {
+      "id": "S28",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-00700060-call-6ff2a0.txt",
+      "sha256": "dabdd5a73f8afa7ad9b9682dbefbd7c1bd552a6d6a43f7eb8abb2c9822c07026",
+      "range": "0x700300-0x700345：0x700060 内调用 FUN_006ff2a0 的实参：MOVSS XMM0,[EBP+0xc](=param_2=40.0)、MULSS XMM1,XMM0 → [ESP+4](=半径=fStack_fc*param_9=75.0)、[ESP]=40.0、PUSH EDI(=param_1 位置指针)"
+    },
+    {
+      "id": "S29",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-00700060-prologue.txt",
+      "sha256": "0f8407e80524d01375cbb43a3a274ca17c90f1bd7e764419827071683eb7c998",
+      "range": "0x700060-0x700150：PUSH EBP/MOV EBP,ESP/SUB ESP,0xf8；MOVSS XMM0,[EBP+0xc] 与 COMISS [0x00baaa6c]；MOV EAX,[EBP+0x20]、MOV ESI,[EBP+0x24]、MOV EDI,[EBP+0x8] → 确立 [EBP+8]=param_1(位置指针)、[EBP+0xc]=param_2(浮点)、[EBP+0x24]=param_8(source/owner)"
+    },
+    {
+      "id": "S30",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/damageflag-masks-and-dirtable.txt",
+      "sha256": "626d1360445793a3cf0d309978346891d5ec8998a6910a6f1678bc5913a08248",
+      "range": "逐字节读取的 4 dword damage-flag 掩码组与连锁方向表（0x00c34560/90/…/0x00c34bd0/0x00c5d01c）"
+    },
+    {
+      "id": "S31",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/constants-pe_rva_read.txt",
+      "sha256": "693d53342276b70e479f08b3f0f7ec61b633bcaa78c3805aabe2c2cc78e5d06a",
+      "range": "VA 0x00baa900+0x180 的 .rdata 浮点池逐字节读取：39/40/42/…/75/80/85/90/105/130/140/166/175 等"
+    },
+    {
+      "id": "S32",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ff2a0-query-41a790.txt",
+      "sha256": "770f35bebfcc065585c84e1020f8313f82973cbc5d518eb1a99d5479b0761b6c",
+      "range": "0x6ff3a0-0x6ff3e5：FUN_0041a790 实参（ECX=room+0x1218、XMM3=半径、PUSH -1、PUSH [EBX+8]、PUSH 输出向量）与随后的逐实体循环"
+    },
+    {
+      "id": "S33",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/callsites-00700060.txt",
+      "sha256": "262cbb027e36e131a9d46e4b067e469211a0fdc9bafac353cde212269ed0d3de",
+      "range": "全部 `CALL 0x00700060` 站点清单（含 0x50f83e/0x5100fe/0x510181/0x510533/0x6acac1/0x6c5dea 等）"
+    },
+    {
+      "id": "S34",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/callers-00700060.txt",
+      "sha256": "8b707268252b0683dc02376dc6dc7df4d0d0aaa4971e712e7616f2906ebd7375",
+      "range": "query_analysis.py callers 00700060 的原始输出（每条含 instruction 与所属 function）"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "核死亡判定/抑制flag、调用时机和防重复；40 对应什么参数必须按调用约定证明。",
+      "status": "answered-static",
+      "findingIds": ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
+    },
+    {
+      "qid": "Q2",
+      "question": "解析爆炸伤害/半径/缩放/来源owner/flags，跟踪 NPC、玩家、地形分流与即刻或排队结算。",
+      "status": "partial",
+      "findingIds": ["F8", "F9", "F10", "F11", "F12", "F13", "F14", "F15", "F16"]
+    },
+    {
+      "qid": "Q3",
+      "question": "连锁爆炸、纵火狂、闭盖Host、分段Boss和爆炸源自身移除有哪些证据？返回死亡→爆炸→消费链与反例，未知保留。",
+      "status": "partial",
+      "findingIds": ["F17", "F18", "F19", "F20", "F21", "F22"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "死亡判定字节是 +0x173，且防重入写在 Entity::Die 自己身上：0x6ac920 开头 `if (*(char*)(this+0x173) == 0) { this[0x173] = 1; ...全过程... }`，已置位时整个函数体（音效/Lua 派发/随机/移除回调）都不再执行。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S5", "S14", "S12"],
+      "instructionAddresses": ["0x006ac920"],
+      "recordKey": "006ac920.c:L17-18 `if (*(char *)((int)in_ECX + 0x173) == '\\0') { *(undefined1 *)((int)in_ECX + 0x173) = 1;`",
+      "preconditions": ["同一 EXE hash", "in_ECX = 实体基址"],
+      "limitations": ["本轮只读反编译文本与既有文档，未 dump 0x6ac920 的原始 asm，也未运行时验证"],
+      "inferences": ["+0x173 是幂等的 removed/killed 标记（既有文档 NATIVE-WORLD-STEP L19 也称其为 removed 字节）；重复调用 Die 不会产生第二次死亡副作用"]
+    },
+    {
+      "id": "F2",
+      "claim": "AI 的死亡分支在 0x510089 处读 `CMP byte ptr [EDI+0x173],0`，JZ 跳到活体尾部（0x51092c）；死亡时按 variant(EAX=[EDI+0x2c]) 分流，且 variant 0 分支执行完爆炸后立即 return。同一帧里 0x510086 还会先做一次自毁判断（见 F20）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S20", "S12"],
+      "instructionAddresses": ["0x00510089", "0x00510093", "0x00510099", "0x0051009b", "0x00510103"],
+      "recordKey": "asm-0050f280-death-510060.txt: `00510089 80bf7301000000 CMP byte ptr [EDI+0x173],0x0` / `00510093 0f8493080000 JZ 0x0051092c`",
+      "preconditions": ["实体已在实体列表中且 0x006c2990 本轮分派到 0x0050f280"],
+      "limitations": ["被外部杀死（TakeDamage 队列结算）后到下次 AI 运行之间的具体帧序未运行时观测；本轮不断言“恰好晚一帧”"],
+      "inferences": ["调用时机 = 死亡被置位后的下一次 0x0050f280 执行；若死亡由 0x0050f280 自己的自毁路径造成，则爆炸与死亡在同一帧同一次调用内完成"]
+    },
+    {
+      "id": "F3",
+      "claim": "抑制 flag = 实体 64 位标志低位 dword（+0x168）的 bit24 = 0x1000000，既有文档命名为 FLAG_SHRINK；AI 只在 `(flags & 0x1000000) == 0` 时才爆炸（0x5100a3 `AND EAX,0x1000000` → 0x5100ab `JNZ 0x510ab4`），命中时直接走到函数尾 RET（不爆炸、不生成任何实体）。该位在实体构造时由 0x006fe410@0x006fe984（前置 `+0x23c > 0`）置位，在 0x006b5f40@0x006b5f5e 清除（同时恢复尺寸）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S20", "S22", "S7", "S9", "S17", "S18", "S12"],
+      "instructionAddresses": ["0x005100a3", "0x005100ab", "0x00510ab4", "0x006fe984", "0x006b5f5e", "0x006b5f40"],
+      "recordKey": "CHUB-RUNTIME-SOURCE.md:L106 `0x1000a00 对应低位 CONFUSION(0x200)、FEAR(0x800)、SHRINK(0x1000000)`；asm-0050f280-510ab4.txt 显示命中后直接 RET",
+      "preconditions": ["+0x168 低位标志语义与既有文档一致"],
+      "limitations": ["0x1000000 的写入者共有 9 处（0x468180/0x4878a0/0x50a8a0/0x535280/0x5442a0/0x584140/0x6b5de0/0x6bf120/0x6fe410）、清除者 2 处（0x6b5f40/0x6bf120），本卡只逐字节读了构造处与 0x6b5f40，未逐个读其余写入者的前置条件", "“缩小/出场动画进行中”这一语义来自命名与“Construct 时 +0x23c>0、结束时恢复尺寸”的组合推断，不是运行时观测"],
+      "inferences": ["抑制语义 = 实体仍处于缩小/出场状态时不得触发死亡爆炸"]
+    },
+    {
+      "id": "F4",
+      "claim": "40 落在 param_2：按 x86 thiscall（ECX=this，随后 13 个栈参）逐槽展开 0x5100b1..0x5100fd 的 PUSH 序列后，栈顶起依次为 [ESP+0]=&(entity+0x33c)=位置指针(→param_1)、[ESP+4]=0x42200000=40.0f(→param_2，`MOV dword ptr [ESP],0x42200000` 覆盖 0x5100ce 的占位 PUSH)、[ESP+8..0x14]=16 字节全 0(→param_3..param_6)、[ESP+0x18]=&(entity+0x1b8)(→param_7)、[ESP+0x1c]=EDI=实体指针(→param_8=owner)、[ESP+0x20]=0x3f800000=1.0f(param_9)、[ESP+0x24]=1(param_10)、[ESP+0x28]=4(param_11)、[ESP+0x2c]=0(param_12)、[ESP+0x30]=0(param_13)。被调方 0x700060 的 [EBP+0xc] 正是它拿去做 `COMISS [0x00baaa6c]=175.0` 比较并送入半径档表的那个浮点。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S8", "S20", "S29", "S1", "S12"],
+      "instructionAddresses": ["0x005100b1", "0x005100b9", "0x005100ba", "0x005100c7", "0x005100c9", "0x005100ce", "0x005100f0", "0x005100f6", "0x005100fd", "0x005100fe", "0x0070007a"],
+      "recordKey": "0050f280.c:L427 `FUN_00700060(in_ECX + 0xcf,0x42200000,0,0,0,0,in_ECX + 0x6e,in_ECX,0x3f800000,1,4,0,0)`；`in_ECX+0xcf`=+0x33c 位置、`in_ECX+0x6e`=+0x1b8",
+      "preconditions": ["调用点与 callee 属于同一 EXE hash", "栈参数顺序未被编译器内联改写（0x700060 是真 CALL，不是内联）"],
+      "limitations": ["param_3..param_6 是“16 字节全 0”的判定依据是 `SUB ESP,0x10` + 4 条 `MOV dword ptr [EAX+n],0x0`（0x5100d5..0x5100e9）"],
+      "inferences": ["param_2 = 伤害/威力（决定半径档与给玩家的伤害上限判定）；不是半径本身、不是缩放、不是 owner"]
+    },
+    {
+      "id": "F5",
+      "claim": "同一函数/同族里的 4 个 0x700060 站点必须分开：①0x50f83e = state 9（V 分支）0x42a00000=80.0 且 param_9=0x3fc00000=1.5；②0x5100fe = 死+variant0 0x42200000=40.0、param_9=1.0、param_10=1、param_11=4、param_12=param_13=0（本卡目标）；③0x510181 = 死+variant2 40.0（同参数，之后追加 FUN_0043ef30/FUN_006cb2e0 与 1 次 RNG%3 的附加效果）；④0x510533 = 另一 variant 分支 40.0 且 param_7 换成栈上 16 字节块。另有 0x6ac920@0x6acab9 的通用 20.0 与 0x6c4b30@0x6c5dea 的 type 0x393 房间侧 80.0。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S23", "S24", "S25", "S26", "S33", "S12"],
+      "instructionAddresses": ["0x0050f83e", "0x005100fe", "0x00510181", "0x00510533", "0x006acac1", "0x006c5dea"],
+      "recordKey": "0050f280.c:L172/L427/L436/L545 四处调用点字面量",
+      "preconditions": ["按 variant/state 进入对应分支"],
+      "limitations": ["0x510533 所属 variant 的 C 行上下文本卡未逐行读完（只读了它的 asm 实参）"],
+      "inferences": ["“前部 80 是另一分支”成立：80+1.5 属于 state 9 与房间侧 type 0x393，不属于普通死亡分支"]
+    },
+    {
+      "id": "F6",
+      "claim": "0x700060 内部把 param_2 当“伤害/威力”，半径由档表给出：fStack_fc=75.0；若 140.0<param_2<175.0 → 90.0；若 param_2>=175.0 → 105.0（L76-84，比较常量 0x00baaa30=140.0、0x00baaa6c=175.0 已逐字节读取）；随后 `fStack_fc = fStack_fc * param_9`（L135）作为真正半径传给 FUN_006ff2a0。asm 亦证实：`MOVSS XMM0,[EBP+0xc]`(=40.0) 与 `MULSS XMM1,XMM0` 的结果分别进 [ESP]=40.0、[ESP+4]=75.0。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S28", "S1", "S17", "S12"],
+      "instructionAddresses": ["0x0070007a", "0x0070007f", "0x00700308", "0x00700325", "0x0070032a", "0x00700330", "0x00700336"],
+      "recordKey": "00700060.c:L76-84 档表 + L135；CHUB-RUNTIME-SOURCE.md:L177 独立同结论",
+      "preconditions": ["同一 EXE hash"],
+      "limitations": ["75/90/105 的 .rdata 地址已读到（0x00baa98c/0x00baa9b4/0x00baa9e4），但 0.33（L98）、15.0（L149）、1.8/0.1 等仍是反编译字面值，未读地址"],
+      "inferences": ["对 25:0:0 的死亡爆炸：param_2=40 → 档=75 → 实际半径=75*1.0=75 原生单位（≈1.9 格）"]
+    },
+    {
+      "id": "F7",
+      "claim": "普通死亡爆炸（param_3..param_6 全 0）在 0x700060 内会跳过所有 flag 门控分支：不生成 Effect 1000/0x77(119) 及其伤害回调 FUN_007008b0、不做 param_2*=0.75、不做血雾/大手效果、不生成连锁子爆炸。它必然执行的是：FUN_006ff2a0（同帧伤害）、FUN_00703190、1 次 RNG、生成 Effect 1000/1 并 `(**(*e+0x3c))(param_7,-1,0xff,0)`、FUN_007009a0、FUN_008207a0。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S1", "S30", "S12"],
+      "instructionAddresses": ["0x00700086", "0x00700092", "0x0070011e", "0x00700336", "0x0070034d", "0x0070035c", "0x007005fe"],
+      "recordKey": "00700060.c:L86-118（`if (param_8 != 0)` 且内层 flag 命中才生成）、L119-124、L136-143、L226-258 均以 param_3..6 掩码为条件；调用点 L427 传入的 4 个 dword 全 0",
+      "preconditions": ["param_3..param_6 = 0（本卡从栈布局与 C 行双重确认）"],
+      "limitations": ["flag 命中路径的完整行为（Effect 119 生命周期）本卡只读到回调入口与存参语义，未追踪其存活期"],
+      "inferences": ["config 的 gibs/blood=0 与“无血雾”在代码上一致：血雾分支本来就只在 flag 命中时才会走"]
+    },
+    {
+      "id": "F8",
+      "claim": "owner/来源链路：0x700060 的 param_8 在 flag 命中路径被写入新 Effect 的 +0x3bc（`piStack_100[0xef] = param_8`）并做 EntityRef 注册（FUN_004cdcf0）；同一次调用又把 param_8 作为 FUN_006ff2a0 的 param_5，用于“跳过来源自身”（L102）与“来源是否为玩家 type==1 / FUN_006a9140()”判定（L69-71、L126）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S4", "S8", "S28", "S12"],
+      "instructionAddresses": ["0x00700106", "0x0070010b", "0x00700111", "0x0070031b", "0x006ff2a0:106", "0x007008b0:35"],
+      "recordKey": "00700060.c:L106-112 与 L136-137；006ff2a0.c:L69-71、L102、L126；007008b0.c:L35 取 param_1[0xef] 作为 owner 回传",
+      "preconditions": ["param_8 = 实体基址指针（调用点传 EDI）"],
+      "limitations": ["FUN_004cdcf0（EntityRef 注册）与 FUN_006a9140（来源查询）的函数体本卡未读"],
+      "inferences": ["owner 不参与伤害数值，只决定“谁打的”与自我排除"]
+    },
+    {
+      "id": "F9",
+      "claim": "0x6ff2a0 的形参语义（由签名与用例共同确定）：param_1=爆炸中心位置指针、param_2=伤害、param_3=半径、param_4=布尔（是否附加伤害）、param_5=来源实体、param_6..param_9=4 dword damage flags、param_10/param_11/param_12=附加量。半径用 `local_44 = param_3` 保存，随后与目标自身半径相加：`local_38 = local_44 + (float)piVar12[0xdc]`（+0x370），再减去 distSq（L109-114、L148）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S3", "S28", "S12"],
+      "instructionAddresses": ["0x006ff2a0:83", "0x006ff2a0:109", "0x006ff2a0:112", "0x006ff2a0:148", "0x00700336"],
+      "recordKey": "006ff2a0.c:L83 `local_44 = param_3;` / L109 `local_38 = local_44 + (float)piVar12[0xdc];`；调用点 00700060.c:L136-137",
+      "preconditions": ["piVar12[0xdc] = 目标半径 +0x370（RE-104 已独立确认该偏移为半径）"],
+      "limitations": ["命中筛选同时依赖 FUN_0041a790 的查询半径（XMM3 来自与半径同源的局部），本卡未把该局部的确切来源逐指令钉死"],
+      "inferences": ["有效命中半径 = 爆炸半径 + 目标半径"]
+    },
+    {
+      "id": "F10",
+      "claim": "半径的联机（多人）缩放有且只有一处生效：0x6ff2a0 L69-81——当 param_5 为空、或来源不是玩家且 FUN_006a9140()==0 时，玩家数==2 → param_3*=0.75，玩家数>2 → param_3*=0.5（FUN_009bea80()）。0x700060 L125-134 有形状相同的第二处缩放，但它写在随后未参与传参的局部上，不改变真正传给 0x6ff2a0 的 fStack_fc。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S3", "S28"],
+      "instructionAddresses": ["0x006ff2a0:69", "0x006ff2a0:73", "0x006ff2a0:76", "0x006ff2a0:79", "0x0070007d", "0x00700085", "0x0070032a"],
+      "recordKey": "006ff2a0.c:L69-81；00700060.c:L125-134 与 L135（传参用的是 L135 的 fStack_fc）",
+      "preconditions": ["单键/多人计数由 FUN_009bea80 提供"],
+      "limitations": ["FUN_009bea80 的返回值语义（玩家数还是家长数）与调用参数 0x3f 的含义本卡未闭合"],
+      "inferences": ["单人游戏下 25:0:0 的爆炸半径不被缩放"]
+    },
+    {
+      "id": "F11",
+      "claim": "NPC 分支的实际扣血调用是 `CALL [reg+0x20]`，即 Entity::TakeDamage（0x6ace60）；其第一实参（XMM0）在通用分支是 `local_3c = param_2 / (1 << count)`，count 来自 L355-373 对房间实体表 / 0x38 大小记录的遍历计数，因此源列表为空/自爆时 count=0 → 伤害=param_2=40。rtti-vtables.json 第 2 条把 +0x20 钉为 0x6ace60（同表 +0x0c=0x6ae820 Update、+0x24=0x6ac920 Die）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S11", "S27", "S6", "S12"],
+      "instructionAddresses": ["0x006ffbcc", "0x006ffba5", "0x006ffbb0", "0x006ffbc7", "0x006ace60"],
+      "recordKey": "asm-006ff2a0-takedamage-sites.txt: `006ffba5 8b7020 MOV ESI,dword ptr [EAX + 0x20]` / `006ffbb0 f30f1045d4 MOVSS XMM0,dword ptr [EBP + -0x2c]` / `006ffbc7 f30f110424 MOVSS dword ptr [ESP],XMM0` / `006ffbcc ffd6 CALL ESI`",
+      "preconditions": ["目标类型既不是 1/3（玩家/随从）也不是 1000（Effect）"],
+      "limitations": ["L355-373 的计数循环语义（到底数的是什么“配对/槽位”）未闭合，只能说 count=0 时伤害不被除"],
+      "inferences": ["通用 NPC 分支：TakeDamage(40.0, param_10, param_11, ...) —— 伤害来自 param_2"]
+    },
+    {
+      "id": "F12",
+      "claim": "玩家(type1)/随从(type3) 分支的伤害不是 40：`local_24` = 1.0f（param_2<85.0）、2.0f（param_2>=85.0）、被 `param_10 & 0x10000000` 强制回 1.0f、多人（全局 +0x26614>1）时改为 param_2*0.2；玩家另有额外门槛（RTDynamicCast 后 +0x37c == 1000.0 则跳过，或 FUN_007dba30 返回非 0 则跳过）。asm 证实该值经 XMM0 作为第一栈参进入 `CALL [EAX+0x20]`。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S27", "S1", "S12"],
+      "instructionAddresses": ["0x006ff216", "0x006ff225", "0x006ff228", "0x006ffd2a", "0x006ffd3b", "0x006ffd40"],
+      "recordKey": "006ff2a0.c:L216-248；asm: `006ffd2a f30f1045ec MOVSS XMM0,dword ptr [EBP + -0x14]` → `006ffd3b f30f110424 MOVSS dword ptr [ESP],XMM0` → `006ffd40 ff5020 CALL dword ptr [EAX + 0x20]`",
+      "preconditions": ["param_2=40 → 走 <85.0 支线"],
+      "limitations": ["1.0/2.0 的生命单位（半心/整心）本卡不当结论；85.0 常量地址 0x00baa9ac 已读", "param_10 在本调用里恒为 4（0x700060 的 param_11），所以 0x10000000 强制支线对本用例不生效"],
+      "inferences": ["同一爆炸对 NPC 与玩家使用不同伤害量：NPC=param_2，玩家=1心/2心档"]
+    },
+    {
+      "id": "F13",
+      "claim": "结算是“同帧提交、下一帧扣血”：爆炸在同一帧直接调用 Entity::TakeDamage（0x6ace60），而既有取证文档已证明 TakeDamage 只把 0x38 字节记录追加到待处理队列（0x6ad281..0x6ad2c8）并累计 +0x14 / OR +0x18,+0x1c，此时 +0x380 HP 不变；HP 在下一次 Entity.Update 0x6ae820 才被扣。0x6ace60 自身开头还有 `伤害<=0 直接跳走` 与 flags&0x2000 例外。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S6", "S15", "S27", "S12"],
+      "instructionAddresses": ["0x006ace60", "0x006ace83", "0x006ffbcc", "0x006ffd40"],
+      "recordKey": "NATIVE-DAMAGE-QUEUE.md 表格行 `TakeDamage 接受不等于立即扣血 | 0x6ad281..0x6ad2c8 追加 0x38 字节记录…此时 +0x380 HP 不变`",
+      "preconditions": ["0x6ace60 的入队段与文档描述的是同一函数路径"],
+      "limitations": ["0x6ad281..0x6ad2c8 属 ApplyDamage/队列写入段，本卡未逐指令复核（引用既有文档）"],
+      "inferences": ["“即刻或排队”的答案是两者兼具：爆炸即刻调用、HP 结算排队到下一次 Update"]
+    },
+    {
+      "id": "F14",
+      "claim": "地形分流：FUN_006ff2a0 末尾会对半径内的网格实体做一次独立遍历，若 `FUN_007f0800()` 类别 == 3 则硬编码 `local_28 = 0x42200000`(40.0) 走 `FUN_00a104e0/FUN_00a10420/FUN_00812c90/FUN_0081e6e0`（即破坏类 3 的网格实体），与爆炸自身 param_2 无关。另有 Effect(1000) 分支：变体 0x15/0x21/0x3f/0x40/0x9f/0x9e 被直接置 +0x173=1（被爆炸“杀死”）；变体 0x4a 在空(类别<1)格子上生成 GridEntity_Stairs(0x12) 或 GridEntity_TrapDoor(0x11) 并写 [0xc]=1000。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S3", "S12"],
+      "instructionAddresses": ["0x006ff2a0:255", "0x006ff2a0:280", "0x006ff2a0:328", "0x006ff2a0:342", "0x006ff2a0:348", "0x006ff2a0:475", "0x006ff2a0:491", "0x006ff2a0:495"],
+      "recordKey": "006ff2a0.c:L491 `if (local_28 == (int *)0x3) { … local_28 = (int *)0x42200000; … }`；L253-259 effect 变体表；L280/L328 `FUN_007f0800() < 1` + vftable GridEntity_Stairs/TrapDoor",
+      "preconditions": ["目标在半径内且通过 L472 FUN_007f0df0 过滤"],
+      "limitations": ["网格类别 3 对应的“岩石/障碍”文本名仍未闭合（RE-104 的同一未决项）；类别 0xb 的分支（FUN_00711fd0）语义未读"],
+      "inferences": ["地形破坏用的是固定 40.0，不是爆炸的 param_2；这条也解释了为何“爆炸清石头”与“爆炸打怪”数值不同源"]
+    },
+    {
+      "id": "F15",
+      "claim": "flags 通道：0x700060 与 0x6ff2a0 的 4 个 dword 就是 128 位 damage-flag 集合（低 32 位在前）。本卡逐字节读到 6 组掩码：0x00c34560..6c=(0x20000000,0,0,0)、0x00c34590..9c=(0,0x2000,0,0)、0x00c34620..2c=(0,0,0x800,0)、0x00c347d0..dc=(0,0,0,0x00800000)、0x00c34990..9c=(0,8,0,0)、0x00c34b90..9c=(0x10000000,0,0,0)、0x00c34bd0..dc=(0x10,0,0,0x20)。25:0:0 的死亡爆炸把 4 个 dword 全传 0，因此这些掩码在本用例中一律不成立。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S30", "S3", "S4"],
+      "instructionAddresses": ["0x00700057", "0x0070005b", "0x00700079", "0x0070007d", "0x007000c1", "0x007000e2", "0x0070014a"],
+      "preconditions": ["掩码地址即 .data 中该 DWORD（已逐字节读取，见 evidence/damageflag-masks-and-dirtable.txt）"],
+      "limitations": ["每个 bit 的语义名（除 0x1000000=SHRINK 来自既有文档外）本卡不作命名；只给数值"],
+      "inferences": ["“flags”在本用例没有贡献；它不是 owner、不是半径"]
+    },
+    {
+      "id": "F16",
+      "claim": "逐实体门槛（决定谁被爆炸忽略）：①自身来源跳过（piVar12 != param_5，param_12!=0 时例外）；②+0x173!=0（已死）跳过；③`piVar12[0x62] != 0 && piVar12[0x61] != 4` 且 +0x37c(mass?)!=0.0 才参与；④类型 2 与 9 跳过；⑤type 0x112 且来源同为 0x112 时跳过，例外是全局 +0x26584 == 0x17；⑥来源是 Bomb(type4) 时把 +0x438..+0x444 的 flags OR 进来。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S10", "S12"],
+      "instructionAddresses": ["0x006ff2a0:102", "0x006ff2a0:103", "0x006ff2a0:104", "0x006ff2a0:105", "0x006ff2a0:107", "0x006ff2a0:125", "0x006ff2a0:131"],
+      "recordKey": "006ff2a0.c:L102-108、L125-135",
+      "preconditions": ["piVar12[0x61]=+0x184（网格碰撞模式，见 006a98b0 的字符串映射）；piVar12[0x62]=+0x188"],
+      "limitations": ["+0x188 的字段名未闭合", "全局 +0x26584==0x17 的含义未闭合"],
+      "inferences": ["是否存在“爆炸免疫/闭盖”完全由这些通用门槛决定，代码里没有按具体敌人类名的分支"]
+    },
+    {
+      "id": "F17",
+      "claim": "连锁爆炸存在，但被 flag 门控：0x700060 L226-258 仅当 param_3..6 命中 0x00c34590..9c(dword1 bit13) 或 0x00c34560..6c(dword0 bit29) 时，才在 2 个半径环（索引 1、2）×4 个方向（方向表 0x00c5d01c/0x00c5d020 = ±50.0 与 ±50.0）上以 `pos + dir*50*param_9*ringIndex` 生成子爆炸；每个候选点先过 FUN_00812f50 夹取，只有“未被夹动”（仍在房间内）才调用 FUN_00700060(param_2 不变、半径 fStack_fc、缩放 fStack_108*param_9，flags 先被 ~(若干掩码) 剥离)。25:0:0 的死亡爆炸 flags 全 0 → 不产生连锁（反例）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S1", "S30", "S12"],
+      "instructionAddresses": ["0x0070039e", "0x007003a4", "0x007003ae", "0x007003b4", "0x007003bb", "0x00700403", "0x0070040a", "0x007003c2"],
+      "preconditions": ["param_3..param_6 命中上述掩码之一"],
+      "limitations": ["fStack_108 的初值来源本卡未读到（只在 L238 看见被条件改成 0.45），因此子爆炸的缩放值只知 = fStack_108*param_9，fStack_108 的默认值未闭合"],
+      "inferences": ["连锁是“同一次爆炸朝 4+8 个方向撒子爆炸”的扩散，不是“被打的炸弹再自爆”那种链式反应"]
+    },
+    {
+      "id": "F18",
+      "claim": "纵火狂（Pyromaniac）在本卡内没有新证据。可用的只有既有取证文档 NATIVE-DAMAGE-STATE.md 的行：0x7730a7..0x773176（240 样本）——持有查询结果准备好后火焰优先拦截，爆炸在红心缺口时 AddHearts(1)、无缺口仍免伤。本卡未复核这些字节，也未在爆炸路径里找到对应的“火焰/纵火狂”分支。",
+      "evidenceLevel": "prior-doc-only",
+      "sourceIds": ["S16"],
+      "instructionAddresses": ["0x007730a7", "0x00773176"],
+      "recordKey": "NATIVE-DAMAGE-STATE.md 表格行「纵火狂 | 0x7730a7..0x773176 | 240 | …」",
+      "preconditions": ["该文档所述范围与当前 EXE 同 hash"],
+      "limitations": ["本卡为静态只读，没有重放/复核这些字节；不能把文档结论当作本卡的新发现"],
+      "inferences": ["纵火狂的拦截点位于玩家侧伤害处理，而不是爆炸生成处（0x700060/0x6ff2a0 内无相应分支）"]
+    },
+    {
+      "id": "F19",
+      "claim": "闭盖 Host、分段 Boss 在本卡内没有找到专门分支：0x700060 与 0x6ff2a0 通篇按“类型(1/3 玩家随从、1000 Effect、2/9 跳过、其余通用)”和通用门槛（F16）处理，没有任何按 Host 的闭盖状态的判断，也没有“同一 Boss 的多个体节只吃一次伤害”的去重逻辑——每个体节作为独立实体各自走一遍。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S3", "S12"],
+      "instructionAddresses": ["0x006ff2a0:105", "0x006ff2a0:142", "0x006ff2a0:214", "0x006ff2a0:251", "0x006ff2a0:350"],
+      "recordKey": "006ff2a0.c 类型分派只有 1/3、1000、else 三支；无按类型名的白名单",
+      "preconditions": ["闭盖/分段状态落在通用门槛字段（+0x173/+0x184/+0x188/+0x168 位 26(0x4000000=FLAG_THROWN 命名来自既有文档)）上"],
+      "limitations": ["没有读过 Host/分段 Boss 各自的 AI，因此“闭盖时是否置这些位”未验证；本条只是“爆炸侧没有专门分支”的负结论"],
+      "inferences": ["要证明闭盖免疫，必须去读对应敌人的 AI/状态写位，而不是在爆炸侧找"]
+    },
+    {
+      "id": "F20",
+      "claim": "爆炸源自身移除的证据有两层：①爆炸不会打自己——0x6ff2a0 L102 明确排除 param_5（来源）自身，除非 param_12!=0；②25:0:0 有一条自毁路径：0x0050f280 L381-393，当 +0xf1c(目标 id) != -1 且 FUN_009561e0(9, 目标id, 自身, 0) 返回非 0 时，构造 16 字节局部（x=y=0、+0x10/+0x14/+0x18/+0x1c 取 DAT_00c7b640/644、+0x20/+0x24=0）并调用自身虚表 +0x24 = Entity::Die；此调用发生在 0x510089 的死亡判定之前，所以同一次 AI 调用会紧接着走死亡分支并爆炸。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S11", "S20", "S4", "S12"],
+      "instructionAddresses": ["0x00510086", "0x0051017e", "0x0050f280:381", "0x0050f280:392", "0x006ff2a0:102"],
+      "recordKey": "0050f280.c:L381-393 与 asm `00510086 ff5024 CALL dword ptr [EAX + 0x24]`；0x3c7*4=+0xf1c 为目标 id（RE-104 已独立确认 +0xf1c = target id, -1=无）",
+      "preconditions": ["ECX/EAX 指向自身实体虚表（[reg+0x24]=0x6ac920，见 rtti-vtables.json 两处均如此）"],
+      "limitations": ["FUN_009561e0 的判据未读（第一个参数常量 9 的含义未知）", "本轮未 dump 0x5100xx 附近该 CALL 之前 EAX 的装载指令，EAX 即自身虚表这一点的直接字节证据是 [reg+0x24] 与实体虚表映射的一致"],
+      "inferences": ["“爆炸源自身移除”= Die 置 +0x173 + 房间摘除；爆炸本身不负责移除源"]
+    },
+    {
+      "id": "F21",
+      "claim": "反例/旁证：房间更新里另有一处爆炸触发（0x006c4b30@0x006c5dea），条件是实体类型 == 0x393、动画组件事件（字符串 0xb1a4ec）已结束、且 +0x173 != 0，参数为 80.0 + 缩放 1.5；Entity::Die 自身也总会在 +0x173 首次置位时调用 0x700060(20.0)（并有 type 0x21 且 param_1+0x24!=0 时改走 20.0 的额外分支）。这三处都不是 25:0:0 的死亡分支，混用会得到错误的值。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S26", "S25", "S5", "S12"],
+      "instructionAddresses": ["0x006c5d81", "0x006c5d9d", "0x006c5dea", "0x006acab9", "0x006ac920"],
+      "preconditions": ["各自类型/动画条件成立"],
+      "limitations": ["类型 0x393 的实体名、动画事件 0xb1a4ec 的名称未闭合；Entity::Die 的 20.0 在 param_1+0x24==0 时被跳过（0050f280 传的局部 +0x24 恰好为 0）"],
+      "inferences": ["25:0:0 的死亡爆炸值应为 40.0；20.0 属通用 Die、80.0 属 state9/房间侧 0x393"]
+    },
+    {
+      "id": "F22",
+      "claim": "持续性伤害场（仅 flag 命中时）：0x700060 在 flag 命中路径生成 Effect 1000/0x77(119) 并把回调 FUN_007008b0 写进 +0x420，同时把 伤害=param_2*? 与半径参数分别存入该实体的 +0x478(`(int)(param_9*130.0)`) 等字段；回调被调用时用实体自身存的 伤害(+0x388)/半径(+0x478)/owner(+0x3bc) 再次调用 FUN_006ff2a0 造成第二段伤害。25:0:0 的死亡爆炸 flags 全 0 → 不生成该 Effect。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S8", "S12"],
+      "instructionAddresses": ["0x00700092", "0x00700093", "0x00700098", "0x007000a0", "0x007008b0", "0x0070098b"],
+      "recordKey": "00700060.c:L92-101 与 007008b0.c:L35-37",
+      "preconditions": ["param_8!=0 且 4 dword flags 命中 0x00c347d0..dc(dword3 0x00800000)"],
+      "limitations": ["+0x388（伤害源字段）的写入者本卡未定位，因此回调那次 FUN_006ff2a0 的准确伤害值未闭合"],
+      "inferences": ["“即刻伤害 + 可选持续伤害场”是同一次爆炸里的两段，不是二选一"]
+    }
+  ],
+  "interface": {
+    "inputs": [
+      { "field": "_entity", "offset": "+0x28", "width": "int32", "unit": "EntityType", "note": "25=BOOM_FLY；分派由 0x006c2990 完成（RE-104 已证）" },
+      { "field": "variant", "offset": "+0x2c", "width": "int32", "unit": "enum", "note": "本卡只覆盖 0；死亡分支按 variant 分流（0→40.0 并 return；2→40.0+附加；其它走 0x510533/0x510117 等）" },
+      { "field": "removed/killed byte", "offset": "+0x173", "width": "uint8", "unit": "flag", "note": "唯一置位者是 Entity::Die 0x6ac920（自带 if==0 守卫）；被爆炸杀死的 Effect 也会置位" },
+      { "field": "flagsLo", "offset": "+0x168", "width": "uint32", "unit": "bitfield(低 32 位)", "note": "bit24(0x1000000)=FLAG_SHRINK → 抑制死亡爆炸；bit26(0x4000000)=FLAG_THROWN(命名来自既有文档) → 跳过击退" },
+      { "field": "target id", "offset": "+0xf1c", "width": "int32", "unit": "entity id", "note": "-1=无目标；非 -1 时可能触发自毁 Die（需 FUN_009561e0(9,…)）" },
+      { "field": "damage flags", "unit": "128-bit (4 x uint32)", "note": "来自调用点；25:0:0 死亡分支固定传 0,0,0,0" },
+      { "field": "RNG", "width": "uint32", "unit": "draw", "note": "0x006eef60；本用例 1 次（0x0070034d）" }
+    ],
+    "persistentState": [
+      { "field": "+0x173", "width": "uint8", "unit": "flag", "note": "幂等；跨帧保留直到实体被摘除" },
+      { "field": "flags +0x168/+0x16c", "width": "uint32 x2", "unit": "64-bit bitfield", "note": "FLAG_SHRINK 由构造(0x6fe410)置位、0x6b5f40 清除" },
+      { "field": "pending damage queue", "width": "0x38 bytes/record", "unit": "record", "note": "由 Entity::TakeDamage 追加；下一次 Entity::Update 0x6ae820 消费（既有文档）" },
+      { "field": "room entity list", "unit": "list", "note": "被摘除时清 active +0x170、保留 +0x173=1（既有文档 NATIVE-WORLD-STEP L19）" }
+    ],
+    "outputs": [
+      { "name": "world damage submission", "via": "Entity::TakeDamage 0x6ace60 (vtable +0x20)", "unit": "float 伤害 + 4 dword flags + source(EntityRef/int)", "note": "同帧调用、下一帧结算" },
+      { "name": "knockback write", "via": "直接写目标 +0x360/+0x364", "unit": "native units/step", "note": "v' = 0.5*v + dir*min(15, (radius+targetRadius)-distSq)*massFactor（玩家分支上限 10.0）" },
+      { "name": "spawned entities", "via": "FUN_006fe410", "note": "必然 1 个 Effect(1000,1)；flag 命中时另有 Effect(1000,0x77=119) 与 Effect(1000,0x68=104)；variant2 另有 (0x17,1)" },
+      { "name": "grid destruction", "note": "对半径内网格实体，类别==3 时以固定 40.0 触发破坏；Effect 变体 0x4a 可在空格生成楼梯/活板门" }
+    ],
+    "units": "位置/半径/距离均为原生单位，40 单位 = 1 格（格心 x=col*40+40, y=row*40+120）；速度单位 = 原生单位/逻辑步（q=1）；伤害单位 = TakeDamage 的 float（对玩家 1.0/2.0 档，对 NPC 直接是 param_2 数值）；时间单位 = 逻辑帧/步",
+    "updateOrder": "①死亡由外部（NPC::TakeDamage 队列结算）或自身（0x510086）调用 Entity::Die → +0x173=1；②同帧或下一帧 0x006c4b30 → 0x006c2990 分派 → 0x0050f280：先（可能）自毁 Die，再读 +0x173 → variant0 且 FLAG_SHRINK 清 → 0x00700060(40.0,…)；③0x00700060：可选 Effect119 → FUN_006ff2a0（立即逐实体 TakeDamage + 击退 + 地形）→ FUN_00703190 → 1 次 RNG → Effect(1000,1) → 可选血雾/连锁 → FUN_007009a0 → FUN_008207a0；④下一次 Entity::Update 0x6ae820 消费伤害队列扣 HP；⑤实体的摘除发生在后续清理趟（active +0x170 清 0、+0x173 保留）",
+    "rngEffects": "0x00700060 内无条件 1 次（0x0070034d，位于 FUN_00703190 之后、生成 Effect(1000,1) 之前）；flag 命中路径另有 0x0070011e 与 0x007005fe；0x006ff2a0 内的 RNG 只在 param_2>=166（或某条件且 >=125）走 0x006ff376，本用例 param_2=40 不触发。Entity::Die → 0x6b45c0 的音效选择是否消耗全局 RNG 未在本卡测量"
+  },
+  "vectors": [
+    {
+      "id": "V1-death-entry",
+      "inputs": { "removedByte_0x173": 1, "variant_0x2c": 0, "flags_0x168_bit24": "clear" },
+      "expected": { "branch": "0x5100a3 → (flags&0x1000000)==0 → 0x5100fe", "explosionParam2": 40.0, "explosionParam9": 1.0, "returnsImmediatelyAfter": true },
+      "basis": "static-prediction",
+      "sourceIds": ["S2", "S20", "S22"],
+      "calculation": "0x510089 CMP byte [EDI+0x173],0 → JZ 活体；0x510090 MOV EAX,[EDI+0x2c]；0x510099 TEST/JNZ variant≠0；0x5100a3 AND EAX,0x1000000；0x5100ab JNZ 0x510ab4（函数尾 RET）；否则 0x5100b1.. 建栈并 CALL 0x00700060",
+      "limitations": "不验证 +0x173 的来源（外部杀死 vs 自毁），只验证分支条件"
+    },
+    {
+      "id": "V2-argslot-40",
+      "inputs": { "callSite": "0x5100fe", "pushSequence": "0x0,0x0,0x4,0x1,[1.0f],EDI,&(EDI+0x1b8),[16B zeros],[40.0f],&(EDI+0x33c)" },
+      "expected": { "param_1": "&(entity+0x33c) 位置", "param_2": "40.0f", "param_3..param_6": "0,0,0,0", "param_7": "&(entity+0x1b8)", "param_8": "entity(owner)", "param_9": "1.0f", "param_10": 1, "param_11": 4, "param_12": 0, "param_13": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S2", "S20", "S29"],
+      "calculation": "thiscall 参数从右到左压栈 → 最后压入的最低地址是 param_1；0x5100ba 与 0x5100f6 用 `MOV dword ptr [ESP],imm` 覆盖前一占位 PUSH，故 1.0f 属 param_9、40.0f 属 param_2；被调方 [EBP+0xc] 即 param_2 = 与 175.0 比较的浮点",
+      "limitations": "若 0x5100ce 的 PUSH ECX 与 0x5100f6 的覆盖之间存在编译器重排，则槽位映射需以 0x700060 的 [EBP+n] 读取为准（本 vector 两者已互相印证）"
+    },
+    {
+      "id": "V3-radius-tiers",
+      "inputs": { "param_2": 40.0, "param_9": 1.0, "players": 1 },
+      "expected": { "fStack_fc": 75.0, "radius_to_0x6ff2a0": 75.0, "effectiveHitRadius": "75.0 + target+0x370" },
+      "basis": "static-prediction",
+      "sourceIds": ["S3", "S28", "S1", "S17"],
+      "calculation": "L77 `param_2 < 175.0` 真、L78 `140.0 < param_2` 假 → fStack_fc 保持 75.0；L135 `fStack_fc = fStack_fc * param_9` = 75.0；asm `MULSS XMM1,XMM0` 的结果进 [ESP+4]；0x6ff2a0 侧 L109 `local_44 + target+0x370`",
+      "limitations": "75/90/105 的 .rdata 地址已逐字节读到，但档表选择比较用的是口味相同的三对常量；多人缩放见 V8"
+    },
+    {
+      "id": "V4-npc-damage",
+      "inputs": { "targetType": "非 1/3/1000", "param_2": 40.0, "count": 0 },
+      "expected": { "amount": 40.0, "call": "CALL [vtable+0x20] = Entity::TakeDamage 0x6ace60", "flagsArg": "param_10 = 4", "sourceArg": "param_11 = 0" },
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S27", "S11", "S6"],
+      "calculation": "L352-376 `local_3c = param_2 / (1<<count)`；XMM0=[EBP-0x2c]=local_3c 进 [ESP]；`CALL ESI`，ESI=[EAX+0x20]",
+      "limitations": "count 的语义未闭合，只在 count=0 时可得 40.0（本调用来源为自身、参数 0 的来源指针不进入计数循环）"
+    },
+    {
+      "id": "V5-player-damage",
+      "inputs": { "targetType": 1, "param_2": 40.0, "players": 1, "param_10": 4 },
+      "expected": { "amount": 1.0, "why": "param_2 < 85.0 → 1.0f；param_10&0x10000000==0 不强制；players<=1 不替换" },
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S27", "S1"],
+      "calculation": "L219 `if ((float)piVar7 < 85.0) local_24 = 0x3f800000`；L228 `if (1 < *(int*)(DAT_00c71678+0x26614)) local_24 = param_2*0.2`；asm XMM0=[EBP-0x14] → [ESP] → CALL [EAX+0x20]",
+      "limitations": "1.0/2.0 的生命单位不作结论；多人分支的实际玩家计数全局未运行时验证"
+    },
+    {
+      "id": "V6-knockback",
+      "inputs": { "v_before": "(vx,vy)", "d": "target-center 向量", "distSq": "|d|^2", "targetRadius": "+0x370", "mass_at_0x37c": "m" },
+      "expected": { "impulseDir": "d/distSq * f", "f": "min(15.0, (radius+targetRadius)-distSq)（玩家分支 min(10.0, ...)）", "massFactor": "m<=20→1.0; m<=30→0.5; m<=50→0.2; m<=150→0.015; m>150→0.005", "v_after": "0.5*v + impulse（非玩家）；玩家走 LAB_006ff827 的 10.0 上限路径" },
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "L147-174 求 fVar18；L179-211 写 +0x360/+0x364（[0xd8]/[0xd9]）；L173 fVar14=0.5",
+      "limitations": "+0x37c 的字段名未闭合（本卡按“质量档”描述其数值分支）"
+    },
+    {
+      "id": "V7-chain-geometry",
+      "inputs": { "flagsHit": false, "param_9": 1.0, "center": "(x,y)" },
+      "expected": { "subExplosions": 0, "ifFlagsHit": "8 个候选点 = (x±50*1*1, y), (x, y±50*1*1), 再乘 ringIndex=2 → ±100；子爆炸 param_2 与 fStack_fc 保持、缩放 = fStack_108*param_9" },
+      "basis": "static-prediction",
+      "sourceIds": ["S3", "S30"],
+      "calculation": "L226-258；方向表 0x00c5d01c = {-50,0,+50,0,0,-50,0,+50}；每点先 FUN_00812f50 夹取，未被夹动才递归",
+      "limitations": "fStack_108 的默认值未读到（仅见条件赋值 0.45）"
+    },
+    {
+      "id": "V8-coop-radius-scale",
+      "inputs": { "sourceIsPlayerType1": false, "players": 2 },
+      "expected": { "radius_to_0x6ff2a0": "param_3 * 0.75 = 56.25", "players>2": "param_3 * 0.5 = 37.5" },
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S3"],
+      "calculation": "0x6ff2a0 L69-80（来源非玩家时生效）；0x700060 L125-134 的同形缩写在传参之后、不影响半径",
+      "limitations": "FUN_009bea80 的计数语义未闭合"
+    },
+    {
+      "id": "V9-rng-budget",
+      "inputs": { "path": "死+FLAG_SHRINK 清+无 flag 命中+variant0" },
+      "expected": { "rng_total_in_0x700060": 1, "rng_instruction": "0x0070034d", "rng_in_0x6ff2a0": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S12", "S3", "S4"],
+      "calculation": "scan_refs CALL 0x006eef60：00700061 组内 3 处（0x70011e/0x70034d/0x7005fe），前两处分别在 flag 命中路径（L91 与 L221）；0x70034d 位于 L139。0x6ff2a0 的三处（0x6ff376/0x6ff781/0x6ff971）对应用例 param_2>=166、0x4a 分支、另一分支——本用例均不成立",
+      "limitations": "Entity::Die 内部 0x6b45c0/0x866140 是否消耗 RNG 未测"
+    },
+    {
+      "id": "V10-grid-destruction",
+      "inputs": { "gridClass": 3, "inRadius": true },
+      "expected": { "action": "以固定 0x42200000(40.0) 触发破坏（FUN_00a104e0/FUN_00a10420/FUN_00812c90/FUN_0081e6e0）", "independentOf": "爆炸自己的 param_2" },
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "L491 `if (local_28 == (int *)0x3) { … local_28 = (int *)0x42200000; … }`",
+      "limitations": "类别 3 的文本名（岩石/障碍）未闭合"
+    }
+  ],
+  "checks": [
+    { "name": "目标 EXE 与卡片声明 hash 一致", "status": "passed", "evidenceFile": "native_target/isaac-ng.exe (certutil SHA256)", "limitation": "只比对 hash；未启动、未加载、未插桩" },
+    { "name": "40 的参数槽位（调用约定）", "status": "passed", "evidenceFile": "evidence/asm-0050f280-death-510060.txt + evidence/asm-00700060-prologue.txt", "limitation": "两侧（调用点压栈顺序与 callee 的 [EBP+0xc] 读取）互相印证；未运行时观测" },
+    { "name": "半径档常量 .rdata 逐字节", "status": "passed", "evidenceFile": "evidence/constants-pe_rva_read.txt", "limitation": "读的是 0x00baa900+0x180 浮点池；0.33/15.0/1.8/0.1 未读地址" },
+    { "name": "vtable 槽 +0x20/+0x24 映射", "status": "passed", "evidenceFile": "damage_save_work/rtti-vtables.json", "limitation": "该导出只有 2 条 vtable（既有产物）；本卡只读不新增" },
+    { "name": "Entity::Die 防重入守卫", "status": "passed", "evidenceFile": "pseudocode/006ac920.c L17-18", "limitation": "未 dump 0x6ac920 原始 asm" },
+    { "name": "TakeDamage 入队而非立即扣血", "status": "passed-with-limitation", "evidenceFile": "docs/NATIVE-DAMAGE-QUEUE.md + evidence/asm-006ff2a0-takedamage-sites.txt", "limitation": "调用点是本卡新证；0x6ad281..0x6ad2c8 的入队段引用既有文档，未复核" },
+    { "name": "FLAG_SHRINK(0x1000000) 抑制门", "status": "passed-with-limitation", "evidenceFile": "evidence/asm-0050f280-510ab4.txt + 0x006fe984 + 0x006b5f5e + docs/CHUB-RUNTIME-SOURCE.md L106", "limitation": "命名取自既有文档；其余 8 个写入者未逐个读前置条件" },
+    { "name": "damage-flag 掩码与连锁方向表逐字节", "status": "passed", "evidenceFile": "evidence/damageflag-masks-and-dirtable.txt", "limitation": "只给数值，未命名每个 bit" },
+    { "name": "运行时验证（自然运行/准备执行/原字节执行）", "status": "not-run", "evidenceFile": null, "limitation": "按规则本卡不做动态实验：不启动原 EXE、不插桩、不读写进程内存、不做补丁；因此 taskStatus 不能升到 verified-bounded" },
+    { "name": "纵火狂字节复核（0x7730a7..0x773176）", "status": "not-run", "evidenceFile": null, "limitation": "本卡只引用既有文档结论，未重放/复核该范围" },
+    { "name": "闭盖 Host / 分段 Boss 的专门分支", "status": "failed", "evidenceFile": null, "limitation": "在 0x700060/0x6ff2a0 内没有找到按敌人类名的分支；无法据此证明闭盖免疫或分段去重" },
+    { "name": "死亡→摘除时序（是否可能同帧/跨帧重复爆炸）", "status": "not-run", "evidenceFile": null, "limitation": "摘除趟（active +0x170 清 0、保留 +0x173=1）只有既有文档记录，且其描述来自过滤模式夹具；本卡未验证自然帧中 0x0050f280 是否会因实体仍在列表而死后再跑一次" }
+  ],
+  "unknowns": [
+    { "question": "FLAG_SHRINK(0x1000000) 的完整生命周期：另外 8 个置位点（0x468180/0x4878a0/0x50a8a0/0x535280/0x5442a0/0x584140/0x6b5de0/0x6bf120）的前置条件，以及“缩小/出场”何时结束", "searched": "全库扫 `0x1000000` 与 +0x168/+0x16c 的组合写入（得到 9 置位 + 2 清除）；读了构造处 0x6fe984 与清除处 0x6b5f5e", "dependsOn": "实体出场/缩小动画系统（0x6b5f40 附近）与各 AI 的置位条件", "nextQuery": "逐个 dump 那 9 个置位点的上下文（前 20 条指令 + 所属函数的前置 CMP），判定哪些是“出场动画”“boss 变身”“道具缩小”" },
+    { "question": "+0x188 是什么字段（爆炸参与门的第二个条件 `piVar12[0x62] != 0`）", "searched": "0x6ff2a0 L103-104；RE-104 已确认 +0x184=网格碰撞模式（0x6a98b0 映射）", "dependsOn": "实体字段表（+0x178/+0x17c 环、+0x184 模式之后的字段）", "nextQuery": "扫 `+0x188` 的读写点；优先看 0x6a98b0/0x6ac2a0 附近与 CHARGER-HOST-RUNTIME-SOURCE.md 的字段表是否有对应行" },
+    { "question": "类型 0x112 的自/同类排除 + 全局 `DAT_00c71678+0x26584 == 0x17` 的含义", "searched": "0x6ff2a0 L107", "dependsOn": "实体类型 0x112（274）与该全局（挑战/种子/阶段）的语义", "nextQuery": "查 0x112 的 AI/资源名；查 +0x26584 的写入者（是否为挑战编号或阶段编号）" },
+    { "question": "param_10（0x6ff2a0 第 10 参，本用例=4）的字段名与 `param_10 & 0x10000000` 的含义；同时 NPC::TakeDamage 0x6d62c5 会把 0x10000000 OR 进来源 +0x168", "searched": "0x6ff2a0 L225；scan_refs `0x1000000` 时顺带看到 0x6d60a0@0x6d62c5 的 0x10000000", "dependsOn": "TakeDamage 的第 3/4 实参语义（0x6ace60 签名里 param_3 未用名）", "nextQuery": "读 0x6ace60 里 param_3 的用法，再回看 0x6ff2a0 的三处 `param_10` 传入值（0/1/4 之类）分别来自哪个调用者" },
+    { "question": "128 位 damage-flag 各 bit 的名称（本卡只读到数值掩码）", "searched": "逐字节读 6 组掩码 + 反编译里的 `param_3 & DAT_xxxx` 用法", "dependsOn": "DamageFlag 枚举表（.data 里成组出现的 4 dword 常数）", "nextQuery": "把 .data 0x00c34xxx 区按 4 dword 步长整片 dump，用“每个 flag 名对应一组”的规律反推位号，再与既有文档的命名（0x200 CONFUSION/0x800 FEAR/0x1000000 SHRINK）对齐" },
+    { "question": "FUN_009bea80(0x3f) 的返回值语义（玩家数？关系数？）与参数 0x3f 的含义", "searched": "0x700060 L127、0x6ff2a0 L73", "dependsOn": "该函数体", "nextQuery": "读 009bea80.c 全文，确认计数对象与 0x3f 的筛选含义" },
+    { "question": "FUN_009561e0(9, targetId, self, 0) 的判据——决定 25:0:0 何时自毁", "searched": "0x0050f280 L381 的调用点（唯一命中点）", "dependsOn": "该函数体与第一个常量参数 9 的含义", "nextQuery": "读 009561e0.c；对照 RE-104 里 +0xf1c 的 seek 项（FUN_006d82d0）确认“目标”是否就是玩家" },
+    { "question": "param_7（0x700060 第 7 参，调用点传 &(entity+0x1b8)）指向的 16 字节结构语义；+0x1b8 的字段名", "searched": "0x700060 L74/L141-150（4 次 dword 复制）与 L143 的 `(**(*e+0x3c))(param_7,-1,0xff,0)`", "dependsOn": "实体 +0x1b8 的写入者与调用方（0x5100c8 的 LEA）", "nextQuery": "扫 `+0x1b8` 的写入点，确认是否为“伤害源/传染/颜色四元组”" },
+    { "question": "死亡→摘除的帧内时序：实体已死但仍留在更新列表时，0x0050f280 是否会在后续帧重复触发 40.0 爆炸", "searched": "0x510089 的分支 + 既有文档 NATIVE-WORLD-STEP L19（摘除趟清 active +0x170、保留 +0x173=1）", "dependsOn": "0x4195a8 摘除趟与 0x6c4b30 的先后顺序", "nextQuery": "读 0x4195a8 的调用者与它在帧序中相对 0x6c4b30 的位置；再用既有文档里“每帧一次”的证据确认" },
+    { "question": "类型 0x393（房间侧 80.0 分支）的实体名与动画事件 0xb1a4ec 的名称", "searched": "0x6c5d81 的类型比较与 0x0040a550 的事件名参数", "dependsOn": "实体类型表与 anm2 事件名表", "nextQuery": "在资源 XML 里查 id 915；在 strings.jsonl 里查 0xb1a4ec 处的字符串" }
+  ],
+  "integrationNotes": [
+    "与 RE-104 的衔接：RE-104 的未知项“+0xf1c 的消费者”在本卡得到部分答案——0x0050f280 L381 用它做自毁判定（目标存在且 FUN_009561e0(9,…) 为真 → 调用自身 Die），且 L395 之后紧接着就是本卡的死亡分支；因此“死亡爆炸”可能由“追到目标后自毁”触发，而不只是被玩家打死。",
+    "与 RE-104 的衔接：RE-104 记录的“+0x168/+0x16c flags”在本卡被具体化为 64 位实体标志，且 bit24=FLAG_SHRINK 直接决定死亡爆炸是否发生——移植实现若只照抄 0x42200000/75 而不检查该位，会把“出场动画中死亡”的苍蝇也炸一遍。",
+    "与玩家的区别：玩家/随从走 1.0/2.0 档而不是 param_2；因此同一个 40 在不同目标上数值不同，移植时不要用同一个伤害常量。",
+    "地形破坏用的是固定 40.0（网格类别 3），与打怪的 param_2 不同源；把两者合并会改掉“清石头”的数值。",
+    "血雾/血块：config 的 gibs/blood 为 0，且代码里血雾只在 flag 命中时才走；本卡不把任何血雾表现当成原生已证行为。",
+    "本卡所有结论均为静态（反编译文本 + 原始字节 + 既有取证文档），没有任何运行时观测；凡未闭合项已列入 unknowns，未用“应该/大概”填补。",
+    "输出仅写入本次新建的 RE-105 运行目录；未修改/移动/重命名/删除任何原始文件，未安装/升级工具，未改全局配置，未启动原 EXE。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

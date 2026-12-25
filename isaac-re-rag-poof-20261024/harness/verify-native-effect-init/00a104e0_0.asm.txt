@@ -1,0 +1,12 @@
+00a104e0: push ebp
+00a104e1: mov ebp, esp
+00a104e3: mov eax, dword ptr [ebp + 0xc]
+00a104e6: movss xmm1, dword ptr [eax]
+00a104ea: mov eax, dword ptr [ebp + 8]
+00a104ed: movaps xmm0, xmm1
+00a104f0: mulss xmm0, dword ptr [ecx]
+00a104f4: mulss xmm1, dword ptr [ecx + 4]
+00a104f9: movss dword ptr [eax], xmm0
+00a104fd: movss dword ptr [eax + 4], xmm1
+00a10502: pop ebp
+00a10503: ret 8

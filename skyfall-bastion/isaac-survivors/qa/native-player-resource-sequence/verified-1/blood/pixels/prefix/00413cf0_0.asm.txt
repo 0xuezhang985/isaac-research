@@ -1,0 +1,97 @@
+00413cf0: push ebp
+00413cf1: mov ebp, esp
+00413cf3: and esp, 0xfffffff8
+00413cf6: sub esp, 0x14
+00413cf9: push ebx
+00413cfa: mov ebx, dword ptr [ebp + 0x18]
+00413cfd: push esi
+00413cfe: mov esi, ecx
+00413d00: push edi
+00413d01: mov edi, dword ptr [ebp + 0x14]
+00413d04: add edi, dword ptr [ebp + 0xc]
+00413d07: mov eax, dword ptr [esi + 0x1c]
+00413d0a: adc ebx, dword ptr [ebp + 0x10]
+00413d0d: test byte ptr [esi + 0x3c], 2
+00413d11: mov eax, dword ptr [eax]
+00413d13: mov dword ptr [esp + 0x10], eax
+00413d17: je 0x413d1d
+00413d19: xor ecx, ecx
+00413d1b: jmp 0x413d2e
+00413d1d: mov eax, dword ptr [esi + 0x20]
+00413d20: mov ecx, dword ptr [eax]
+00413d22: test ecx, ecx
+00413d24: je 0x413d2e
+00413d26: cmp dword ptr [esi + 0x38], ecx
+00413d29: jae 0x413d2e
+00413d2b: mov dword ptr [esi + 0x38], ecx
+00413d2e: mov eax, dword ptr [esi + 0xc]
+00413d31: mov edx, dword ptr [eax]
+00413d33: mov eax, dword ptr [esi + 0x38]
+00413d36: mov dword ptr [esp + 0x18], eax
+00413d3a: sub eax, edx
+00413d3c: mov dword ptr [esp + 0xc], edx
+00413d40: cdq 
+00413d41: cmp ebx, edx
+00413d43: ja 0x413dc2
+00413d45: jb 0x413d4b
+00413d47: cmp edi, eax
+00413d49: ja 0x413dc2
+00413d4b: mov edx, dword ptr [ebp + 0x24]
+00413d4e: mov eax, edi
+00413d50: or eax, ebx
+00413d52: je 0x413d69
+00413d54: test dl, 1
+00413d57: je 0x413d60
+00413d59: cmp dword ptr [esp + 0x10], 0
+00413d5e: je 0x413dc2
+00413d60: test dl, 2
+00413d63: je 0x413d69
+00413d65: test ecx, ecx
+00413d67: je 0x413dc2
+00413d69: mov eax, dword ptr [esp + 0xc]
+00413d6d: add eax, edi
+00413d6f: test dl, 1
+00413d72: je 0x413d8e
+00413d74: cmp dword ptr [esp + 0x10], 0
+00413d79: je 0x413d8e
+00413d7b: mov edx, dword ptr [esi + 0x1c]
+00413d7e: mov dword ptr [edx], eax
+00413d80: mov edx, dword ptr [esp + 0x18]
+00413d84: sub edx, eax
+00413d86: mov eax, dword ptr [esi + 0x2c]
+00413d89: mov dword ptr [eax], edx
+00413d8b: mov edx, dword ptr [ebp + 0x24]
+00413d8e: test dl, 2
+00413d91: je 0x413db8
+00413d93: test ecx, ecx
+00413d95: je 0x413db8
+00413d97: mov eax, dword ptr [esi + 0x20]
+00413d9a: mov ecx, dword ptr [esi + 0x30]
+00413d9d: mov edx, dword ptr [eax]
+00413d9f: mov eax, dword ptr [esi + 0x10]
+00413da2: add edx, dword ptr [ecx]
+00413da4: mov ecx, dword ptr [esp + 0xc]
+00413da8: mov dword ptr [eax], ecx
+00413daa: add ecx, edi
+00413dac: mov eax, dword ptr [esi + 0x20]
+00413daf: sub edx, ecx
+00413db1: mov dword ptr [eax], ecx
+00413db3: mov eax, dword ptr [esi + 0x30]
+00413db6: mov dword ptr [eax], edx
+00413db8: mov eax, dword ptr [ebp + 8]
+00413dbb: mov dword ptr [eax], edi
+00413dbd: mov dword ptr [eax + 4], ebx
+00413dc0: jmp 0x413dd2
+00413dc2: mov eax, dword ptr [ebp + 8]
+00413dc5: mov dword ptr [eax], 0xffffffff
+00413dcb: mov dword ptr [eax + 4], 0xffffffff
+00413dd2: pop edi
+00413dd3: xorps xmm0, xmm0
+00413dd6: mov dword ptr [eax + 8], 0
+00413ddd: pop esi
+00413dde: mov dword ptr [eax + 0xc], 0
+00413de5: movq qword ptr [eax + 0x10], xmm0
+00413dea: pop ebx
+00413deb: mov esp, ebp
+00413ded: pop ebp
+00413dee: ret 0x20

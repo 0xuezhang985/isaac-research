@@ -1,0 +1,198 @@
+{
+ "version": "0.45.0",
+ "passed": 16,
+ "checks": [
+  "version 0.45.0",
+  "a real run is under way",
+  {
+   "name": "Clot: native baseHP 15, radius 13x0.8",
+   "detail": {
+    "kind": "clot",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Leaper: native baseHP 25, radius 13x0.8",
+   "detail": {
+    "kind": "leaper",
+    "hp": 25.03,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Super Pooter: native baseHP 8, radius 17x0.8",
+   "detail": {
+    "kind": "superPooter",
+    "hp": 8.01,
+    "r": 13.6,
+    "damage": 0
+   }
+  },
+  {
+   "name": "Super Pooter keeps native collisionDamage 0",
+   "detail": {
+    "kind": "superPooter",
+    "hp": 8.01,
+    "r": 13.6,
+    "damage": 0
+   }
+  },
+  {
+   "name": "Clot carries Hop/Idle/Attack",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ]
+  },
+  {
+   "name": "Leaper carries Hop/Idle plus the BigJump pair",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "BigJumpUp",
+    "BigJumpDown"
+   ]
+  },
+  {
+   "name": "Super Pooter carries Fly/Attack",
+   "detail": [
+    "Fly",
+    "Attack",
+    "Appear"
+   ]
+  },
+  {
+   "name": "both hop through the hopper branch",
+   "detail": {
+    "clot": true,
+    "leaper": true
+   }
+  },
+  {
+   "name": "Super Pooter fires through the pooter branch",
+   "detail": {
+    "seen": {
+     "clot": true,
+     "leaper": true
+    },
+    "hostileBefore": 0,
+    "hostileAfter": 1
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.45.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "clot": {
+     "hp": 15,
+     "want": 15
+    },
+    "leaper": {
+     "hp": 25,
+     "want": 25
+    },
+    "superPooter": {
+     "hp": 8,
+     "want": 8
+    }
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "clot",
+    "hp": 15.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "leaper",
+    "hp": 25.03,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "superPooter",
+    "hp": 8.01,
+    "r": 13.6,
+    "damage": 0
+   }
+  ],
+  "anims": {
+   "clot": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ],
+   "leaper": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "BigJumpUp",
+    "BigJumpDown"
+   ],
+   "superPooter": [
+    "Fly",
+    "Attack",
+    "Appear"
+   ]
+  },
+  "behaviour": {
+   "seen": {
+    "clot": true,
+    "leaper": true
+   },
+   "hostileBefore": 0,
+   "hostileAfter": 1
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "clot": {
+    "hp": 15,
+    "want": 15
+   },
+   "leaper": {
+    "hp": 25,
+    "want": 25
+   },
+   "superPooter": {
+    "hp": 8,
+    "want": 8
+   }
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

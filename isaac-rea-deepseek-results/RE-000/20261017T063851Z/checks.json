@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-000",
+  "runId": "20261017T063851Z",
+  "checks": [
+    {
+      "name": "target sha256",
+      "status": "passed",
+      "evidenceFile": "report.md Q2"
+    },
+    {
+      "name": "PE section table read",
+      "status": "passed",
+      "evidenceFile": "report.md Q2"
+    },
+    {
+      "name": "rea --version",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-version.txt"
+    },
+    {
+      "name": "rea doctor with Isaac toolchain",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-doctor.txt",
+      "limitation": "overall healthy=false due to hopper/ida only"
+    },
+    {
+      "name": "rea providers",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-providers.txt",
+      "limitation": "open=false, no target bound"
+    },
+    {
+      "name": "REA MCP tool directory available",
+      "status": "failed",
+      "evidenceFile": "report.md Q1",
+      "limitation": "no rea_* tools in this host session"
+    },
+    {
+      "name": "open_binary on the analysis copy",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "would create a Ghidra database outside the mandated results directory"
+    },
+    {
+      "name": "persistent REA/global config modified",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden by the task package"
+    },
+    {
+      "name": "tool install/upgrade",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden; none needed"
+    },
+    {
+      "name": "original EXE launched",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden"
+    },
+    {
+      "name": "no write outside the results directory",
+      "status": "failed",
+      "evidenceFile": "report.md 偏差章节",
+      "limitation": "rea doctor 的原生反编译器探测使 Ghidra 把编译缓存 x86-64.sla 写回安装目录（sha256 c836cab8c74f7794d1ca8c85b520287f4455800c5c28305962938ececb8b4bd9）；源 .slaspec 未改，未做任何恢复操作"
+    }
+  ]
+}

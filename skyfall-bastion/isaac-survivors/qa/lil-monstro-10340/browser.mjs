@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const url=process.env.TELEPATHY_QA_URL||'http://127.0.0.1:8162/?test&seed=7',offline=url.startsWith('file:');
+const out=new URL(offline?'./offline/':'./http/',import.meta.url);fs.mkdirSync(out,{recursive:true});
+const browser=await chromium.launch(),errors=[],network=[],checks=[];
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.route(/^https?:/,r=>{if(offline||!r.request().url().startsWith('http://127.0.0.1:8162/')){network.push(r.request().url());return r.abort();}return r.continue();});
+ await page.goto(url);await page.waitForFunction(()=>window.__test);
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await page.selectOption('#trial-item','192');await page.click('#trial-start');
+ await page.evaluate(()=>{const g=window.__test.game;g.setSpawning({rate:0,cap:0});g.autoAim=false;});
+ await page.screenshot({path:fileURLToPath(new URL('preview-en.png',out)),fullPage:true});
+ await page.keyboard.down('d');await page.evaluate(()=>window.advanceTime(700));await page.keyboard.up('d');
+ assert.equal(await page.evaluate(()=>window.__test.game.activeSlot?.id),192);assert.equal(await page.evaluate(()=>window.__test.game.stats.homing),false);checks.push('real-trial-wasd-pickup-no-passive-effect');
+ await page.waitForFunction(()=>window.__test.audio.buffers.telepathyUse);
+ await page.keyboard.press('q');await page.evaluate(()=>window.advanceTime(100));
+ const used=await page.evaluate(()=>{const g=window.__test.game,a=window.__test.audio;return {homing:g.stats.homing,height:g.stats.nativeFlightCache.height,color:g.stats.projectileColor,effects:g.temporaryEffects,cooldown:g.activeSlot.remaining,audioPlayed:a.last.telepathyUse>=0,audioSeconds:a.buffers.telepathyUse.duration,version:JSON.parse(window.render_game_to_text()).version};});
+ assert.equal(used.homing,true);assert.equal(used.height,-47.5);assert.equal(used.color,'purple');assert.equal(used.effects[0].count,1);assert.ok(used.cooldown>19);assert.equal(used.audioPlayed,true);assert.ok(used.audioSeconds>0);assert.equal(used.version,'1.03.40');checks.push('q-native-effect-and-original-decoded-sound');
+ await page.evaluate(()=>{window.__test.game.shoot(0);window.advanceTime(200);});await page.screenshot({path:fileURLToPath(new URL('used-tears.png',out)),fullPage:true});
+ await page.keyboard.press('q');assert.equal(await page.evaluate(()=>window.__test.game.temporaryEffects[0].count),1);checks.push('cooldown-rejects-repeat');
+ await page.click('#pause');const before=await page.evaluate(()=>window.__test.game.activeSlot.remaining);await page.keyboard.press('q');await page.evaluate(()=>window.advanceTime(1000));assert.equal(await page.evaluate(()=>window.__test.game.activeSlot.remaining),before);await page.click('#pause');checks.push('pause-freezes-cooldown');
+ await page.evaluate(()=>{const g=window.__test.game;g.addItem(118);g.shoot(0);window.advanceTime(200);});
+ assert.ok(await page.evaluate(()=>window.__test.game.beams.some(b=>b.homing&&b.color==='purple')));await page.screenshot({path:fileURLToPath(new URL('used-beam.png',out)),fullPage:true});checks.push('shared-brimstone-homing-color');
+ await page.click('#language');await page.evaluate(()=>{const g=window.__test.game;g.room.pickups=[{kind:'item',id:192,x:g.player.x+25,y:g.player.y,age:0}];window.__test.draw();});
+ const zh=await page.evaluate(()=>JSON.parse(window.render_game_to_text()));assert.equal(zh.language,'zh');assert.match(zh.hud.item.description,/20 秒/);await page.screenshot({path:fileURLToPath(new URL('preview-zh.png',out)),fullPage:true});checks.push('chinese-description');
+ await page.evaluate(()=>{const g=window.__test.game;g.room.pickups=[];const r=g.rooms.find(r=>r.kind==='combat');g.player.x=r.cx;g.player.y=r.cy;g.updateRoom();window.__test.draw();});assert.equal(await page.evaluate(()=>window.__test.game.stats.homing),false);assert.ok(await page.evaluate(()=>window.__test.game.activeSlot.remaining>0));checks.push('room-clears-effect-without-cooldown-refill');
+ assert.deepEqual(errors,[]);assert.deepEqual(network,[]);
+ fs.writeFileSync(new URL('report.json',out),JSON.stringify({version:'1.03.40',offline,checks,used,errors,network},null,2)+'\n');console.log(JSON.stringify({offline,checks:checks.length,errors}));
+}finally{await browser.close();}

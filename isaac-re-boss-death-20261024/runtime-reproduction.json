@@ -1,0 +1,163 @@
+{
+  "status": "confirmed-existing-runtime-defect-not-fixed",
+  "runtimeVersion": "1.03.26",
+  "preparedCases": [
+    {
+      "kind": "monstro",
+      "scheduledAt": 2.566666666666667,
+      "ticks": 77,
+      "requests": [
+        {
+          "x": 384.54986717257924,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 2.85,
+      "deathAge": 2.5666666666666673
+    },
+    {
+      "kind": "duke",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    },
+    {
+      "kind": "wrath",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    },
+    {
+      "kind": "famine",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    },
+    {
+      "kind": "pestilence",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    },
+    {
+      "kind": "war",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    },
+    {
+      "kind": "death",
+      "scheduledAt": 0,
+      "ticks": 1,
+      "requests": [
+        {
+          "x": 380,
+          "y": 144,
+          "damage": 40,
+          "tint": "death"
+        }
+      ],
+      "targetHpBefore": 10000,
+      "targetHpAfter": 9960,
+      "damageObserved": 40,
+      "deathDuration": 0.9,
+      "deathAge": 0.03333333333333333
+    }
+  ],
+  "derivedExploderKinds": [
+    "wrath",
+    "lilHaunt",
+    "redskull",
+    "brimstoneDeathHead",
+    "cursedDeathHead",
+    "dukie",
+    "fleshdeathshead",
+    "dankDeathshead",
+    "deathshead",
+    "gasDwarf",
+    "ragmega",
+    "stoney",
+    "gurgling",
+    "crossStoney",
+    "monstro",
+    "duke",
+    "momsHeart",
+    "famine",
+    "pestilence",
+    "war",
+    "death",
+    "ragmegaPillar"
+  ],
+  "limits": [
+    "Prepared direct finishEnemyDeath calls; not natural kills, not full Boss AI acceptance.",
+    "Native death window requests visual 1000:2. Shared emitter and finalizer internals still require execution; event names alone never authorize BombExplosionEffects.",
+    "Rag Mega is excluded from this runtime repro: direct finishEnemyDeath does not set familyFinalized, so its family damage/update lifecycle needs a separate actual kill fixture.",
+    "Other mapped NPCs are inventory only and need their own source classification."
+  ],
+  "runtimeFilesChanged": false
+}

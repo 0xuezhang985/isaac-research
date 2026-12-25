@@ -1,0 +1,24 @@
+009568e0: push ebp
+009568e1: mov ebp, esp
+009568e3: sub esp, 0xc
+009568e6: push esi
+009568e7: mov esi, dword ptr [0xc7169c]
+009568ed: lea ecx, [ebp + 8]
+009568f0: movss dword ptr [ebp - 4], xmm2
+009568f5: call 0x956780
+009568fa: movss xmm0, dword ptr [ebp + 0x14]
+009568ff: sub esp, 8
+00956902: mov dword ptr [esp + 4], 0
+0095690a: movss dword ptr [esp], xmm0
+0095690f: push dword ptr [ebp + 0x10]
+00956912: movss xmm0, dword ptr [ebp - 4]
+00956917: push dword ptr [ebp + 0xc]
+0095691a: push ecx
+0095691b: movss dword ptr [esp], xmm0
+00956920: lea ecx, [esi + 0x2a324]
+00956926: push dword ptr [ebp + 8]
+00956929: call 0x92dc30
+0095692e: pop esi
+0095692f: mov esp, ebp
+00956931: pop ebp
+00956932: ret 0x10

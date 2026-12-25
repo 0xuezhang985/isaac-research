@@ -1,0 +1,50 @@
+00414330: push ebp
+00414331: mov ebp, esp
+00414333: push -1
+00414335: push 0xaf124e
+0041433a: mov eax, dword ptr fs:[0]
+00414340: push eax
+00414341: sub esp, 8
+00414344: push esi
+00414345: push edi
+00414346: mov eax, dword ptr [0xbf93b4]
+0041434b: xor eax, ebp
+0041434d: push eax
+0041434e: lea eax, [ebp - 0xc]
+00414351: mov dword ptr fs:[0], eax
+00414357: mov edi, ecx
+00414359: mov dword ptr [ebp - 0x14], edi
+0041435c: mov dword ptr [ebp - 0x10], 0
+00414363: lea ecx, [edi + 0x68]
+00414366: mov dword ptr [edi], 0xb1b17c
+0041436c: mov dword ptr [edi + 0x10], 0xb1b174
+00414373: call dword ptr [0xb184a8]
+00414379: push 0
+0041437b: lea esi, [edi + 0x18]
+0041437e: mov dword ptr [ebp - 4], 0
+00414385: push esi
+00414386: mov ecx, edi
+00414388: mov dword ptr [ebp - 0x10], 1
+0041438f: call dword ptr [0xb184a4]
+00414395: mov dword ptr [ebp - 4], 1
+0041439c: mov eax, dword ptr [edi]
+0041439e: mov eax, dword ptr [eax + 4]
+004143a1: mov dword ptr [edi + eax], 0xb1b188
+004143a8: mov eax, dword ptr [edi]
+004143aa: mov ecx, dword ptr [eax + 4]
+004143ad: lea eax, [ecx - 0x68]
+004143b0: mov dword ptr [ecx + edi - 4], eax
+004143b4: mov ecx, esi
+004143b6: call dword ptr [0xb184bc]
+004143bc: mov dword ptr [esi], 0xb1b190
+004143c2: mov eax, edi
+004143c4: mov dword ptr [esi + 0x38], 0
+004143cb: mov dword ptr [esi + 0x3c], 0
+004143d2: mov ecx, dword ptr [ebp - 0xc]
+004143d5: mov dword ptr fs:[0], ecx
+004143dc: pop ecx
+004143dd: pop edi
+004143de: pop esi
+004143df: mov esp, ebp
+004143e1: pop ebp
+004143e2: ret 4

@@ -1,0 +1,43 @@
+00a52410: push ebp
+00a52411: mov ebp, esp
+00a52413: push -1
+00a52415: push 0xb12420
+00a5241a: mov eax, dword ptr fs:[0]
+00a52420: push eax
+00a52421: push esi
+00a52422: mov eax, dword ptr [0xbf93b4]
+00a52427: xor eax, ebp
+00a52429: push eax
+00a5242a: lea eax, [ebp - 0xc]
+00a5242d: mov dword ptr fs:[0], eax
+00a52433: mov esi, ecx
+00a52435: mov eax, dword ptr [esi + 0xc]
+00a52438: mov dword ptr [esi], 0xb9e940
+00a5243e: test eax, eax
+00a52440: je 0xa52453
+00a52442: push eax
+00a52443: call dword ptr [0xb1890c]
+00a52449: add esp, 4
+00a5244c: mov dword ptr [esi + 0xc], 0
+00a52453: mov edx, dword ptr [esi + 8]
+00a52456: mov dword ptr [esi + 4], 2
+00a5245d: test edx, edx
+00a5245f: je 0xa52486
+00a52461: push 0
+00a52463: push 0
+00a52465: mov cl, 1
+00a52467: mov dword ptr [ebp - 4], 0
+00a5246e: call 0xa648b0
+00a52473: add esp, 8
+00a52476: mov dword ptr [esi + 8], 0
+00a5247d: mov dword ptr [esi + 4], 2
+00a52484: jmp 0xa5248c
+00a52486: mov dword ptr [esi], 0xb833d8
+00a5248c: mov dword ptr [esi], 0xb9c15c
+00a52492: mov ecx, dword ptr [ebp - 0xc]
+00a52495: mov dword ptr fs:[0], ecx
+00a5249c: pop ecx
+00a5249d: pop esi
+00a5249e: mov esp, ebp
+00a524a0: pop ebp
+00a524a1: ret 

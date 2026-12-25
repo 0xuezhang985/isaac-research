@@ -1,0 +1,263 @@
+{
+  "version": "1.03.8",
+  "status": "verified-bounded",
+  "portable": {
+    "bytes": 22752163,
+    "sha256": "c5e8c39317bdd0c08b0c74e224f5b0f375fcf39a3083f2d2a9e7dff80de712b4",
+    "networkDependencies": 0,
+    "distribution": "local-only"
+  },
+  "assets": {
+    "items": 164,
+    "actors": 490
+  },
+  "acceptedMilestonesAdded": 0,
+  "ledgerAtRelease": 478,
+  "at": "2026-10-23T22:41:21.682661+00:00",
+  "scope": {
+    "cardIdentities": 97,
+    "connectedCards": 22,
+    "remainingCards": 75,
+    "nativeComplete": 0
+  },
+  "tests": {
+    "rules": 44180,
+    "targeted": 51,
+    "failed": 0,
+    "nativeReplayCases": 300,
+    "nativeReplayMismatches": 0,
+    "browserCardsEach": 22,
+    "browserInteractionChecksEach": 7,
+    "itemAcquisitions": 172,
+    "normalClockSeconds": 45.191,
+    "dashboardChecks": 23,
+    "naturalCompletionAccepted": false
+  },
+  "nativeEvidence": {
+    "rea": {
+      "evidence_id": "ev_2eb7a526cc14de17ba1262508eae0fec19121b05876c20d2421829db4e1f6016",
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "application",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v5",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86",
+          "available_architectures": [
+            "x86"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "disabled-windows-p0",
+          "process_launch": "official-headless-script-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "3de5374fadd78e0d56219c4afc6b4f2efac7101ff92b72faf375fb0070bbc896"
+      },
+      "subject": {
+        "name": "isaac-ng.exe",
+        "digest": {
+          "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b"
+        },
+        "local_path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+        "format": "pe",
+        "architecture": "x86"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "relationship_coverage": {
+        "status": "partial",
+        "limitations": [
+          "Ghidra's caller inventory omits sources of 3 call reference(s) into this function's body.",
+          "Ghidra's callee inventory omits targets of 31 call reference(s) or decoded call(s) without destinations."
+        ],
+        "limited_directions": [
+          "callers",
+          "callees"
+        ],
+        "diagnostics": [
+          "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+        ]
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Ghidra Listing reports a terminal call at 0x7b8974 to 0xa112c0 FUN_00a112c0 (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Ghidra Listing reports a terminal call at 0x7b89f9 to 0xaef86f FUN_00aef86f (external=false, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+        "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+        "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+        "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+        "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion."
+      ],
+      "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\use-card-rea.json",
+      "sha256": "8a208d3926fd4cce8bb1c773e49f44523a4896d83fa4111d1b85547182c8fed7",
+      "nativeRuntimeExecuted": false
+    },
+    "evidenceDirectory": "F:\\xuhuohua\\isaac-re-cards-20261024",
+    "files": {
+      "00759400.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\00759400.c.txt",
+        "sha256": "769928ec463b135744cbbd9e7e917d3b9dcd18c4ecbc8ff74fc237a95d1028bd",
+        "bytes": 1303
+      },
+      "00759500.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\00759500.c.txt",
+        "sha256": "e4a875c5fb27dc1ae81c3f435b59802f93dc5b262964f380f1785dddd5cf3f05",
+        "bytes": 968
+      },
+      "007595b0.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\007595b0.c.txt",
+        "sha256": "2f8fb9da35e411cbc1a5d948aeb1e5eb39bc565f291e1b781e6b8a3578707953",
+        "bytes": 681
+      },
+      "007ab6b0.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\007ab6b0.c.txt",
+        "sha256": "0f363b5676ed29c5f07bf4e7ebda881bfe0bfb8cb9c8c3d07dd3648cf2405773",
+        "bytes": 6830
+      },
+      "008d42a0.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\008d42a0.c.txt",
+        "sha256": "3b20067d0fe4aebf80b3bc136bc0085b03e371c898d5c1d59533f08e64da307b",
+        "bytes": 7374
+      },
+      "card-contract.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\card-contract.json",
+        "sha256": "cb577c8913ab104291a4f9f7c1f1d8a313033abfb85f07cf75d927d8137197c1",
+        "bytes": 43873
+      },
+      "case-index.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\case-index.json",
+        "sha256": "5f00770f7fadd2adef7fa29e26b698d9e6b4f2c882ed652a495377835bf112b1",
+        "bytes": 114248
+      },
+      "pocket-source.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\pocket-source.json",
+        "sha256": "41a606b4363d23814e5a945dbd1566bc010d675164f54247a5722fd736d6556c",
+        "bytes": 39628
+      },
+      "rea-summary.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\rea-summary.json",
+        "sha256": "a7ddfc6b507ccfd658980fa6535ca223b86e0e70ad640ea48d575ef06fd538f4",
+        "bytes": 6506
+      },
+      "resource-replay.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\resource-replay.json",
+        "sha256": "6413cba057e846c1e699f0b13f6d16fa803408e46fe76ceab807a8fffe590376",
+        "bytes": 75770
+      },
+      "use-card-fresh.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\use-card-fresh.c.txt",
+        "sha256": "f5c5088e6d75c5a85715d7587c350fcee68c28f7956a2c2b7c3b07df940b0ef4",
+        "bytes": 104197
+      },
+      "use-card-historical.c.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\use-card-historical.c.txt",
+        "sha256": "d322ca0e672b8251514300a546784a8dba001216f245a4652c08cb0bd1a8d3b6",
+        "bytes": 114973
+      },
+      "use-card-rea.json": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\use-card-rea.json",
+        "sha256": "8a208d3926fd4cce8bb1c773e49f44523a4896d83fa4111d1b85547182c8fed7",
+        "bytes": 11516133
+      },
+      "use-card-rea.stderr.txt": {
+        "path": "F:\\xuhuohua\\isaac-re-cards-20261024\\use-card-rea.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "resourceReplay": {
+      "cases": 300,
+      "mismatches": 0,
+      "codeBytes": 680,
+      "wholeEngineExecuted": false,
+      "osCalls": 0
+    },
+    "cardScope": {
+      "nativeIds": 97,
+      "connected": 22,
+      "remaining": 75
+    },
+    "sourceReadOnly": true
+  },
+  "review": {
+    "diff": "qa/cards-1038/source.diff",
+    "changes": "qa/cards-1038/change-audit.json"
+  },
+  "limits": [
+    "75 of 97 card consumers remain unconnected.",
+    "Native dispatcher call graph is partial with 31 unresolved calls.",
+    "Ordinary resource arithmetic verified, not whole game execution or 1:1 feel.",
+    "Uniform supported card pool and continuous-world placement/teleport are adapters.",
+    "Special characters, pills, Tarot Cloth, double pockets, native presentation and many consumers incomplete.",
+    "Existing /health cached at 1.03.5, static demo at 1.03.8."
+  ],
+  "sources": {
+    "autonomy.js": "648e36976e7394655175f371ad0bf35a9d7a9ddc2aed1742a3f29961bb4c5a0b",
+    "CHANGELOG.md": "a44a248e0028f6a0997fcd134477742c4efb449b401c0aa36a819d05c9d25c88",
+    "content.js": "2123f5fccfc46bd5b4be498480fc44ee8570b6dca88f6c4dec7fbff77c5e4b1b",
+    "game.js": "bee2e00910e3e3def1171ef77e533b54da122f390e3ad2a5602a7a73c982b57e",
+    "hud-canvas.js": "37dee2803eeec252d369d21e2be1c3d29f7d1aa4c260bbb20acdfdac0073a09c",
+    "hud.js": "e2023a3325a39c26f6e7c3b8754ff67c058547e8642e44f009edd6a616e0cef5",
+    "index.html": "c8ffba7500de98d5a8ab3d47b85600e2b071393f89c3d88a9ff7bfa9b83ae8c1",
+    "item-effects.js": "69eab0162506aa8cbf2d1d797594be0d83d3497fe4add4df77b3f10748f11923",
+    "main.js": "abcb3e1ead76133e9d628b52164cd284acbd7860be2ebc381e5a3af20d87508f",
+    "migration-progress.json": "07abcd5c05da5264e6eee3d54e19331a542d0826ce8590f5060305e9f6380323",
+    "original-item-visuals.js": "d93d901afd234d1634ff20174325f0f7ed1334b07c3c59fb1c2f5a60e94b55ad",
+    "package.json": "1ec14dc5f32bcb475f5dfda0eaa2a523a72be34e3ed58d3e871ffa3d35f3f58c",
+    "progress.md": "b7ac553b59a1a5184312de329a5e6509285f7ccf0e3358464f75466dd22a53d2",
+    "render.js": "7b294a001b37b173e58308bf113d131a8f90f3c26e2f4367a0e5b9f446aee59d",
+    "server.mjs": "59da1a5c65161d7ae2451dc2ef6e646e72476fca5c2d84cd0860ea044836a7b7",
+    "SKYFALL-DESCENT.html": "c5e8c39317bdd0c08b0c74e224f5b0f375fcf39a3083f2d2a9e7dff80de712b4",
+    "style.css": "fa706f7fb15ba4d0d2383483c9948274fdcd976bdfeef5a35b3cf57df24a7c69",
+    "test/animation-timeline.test.mjs": "558abd0c447620fc2605797fbb603add48715ed019575385a3579580350ec20e",
+    "docs/HANDOFF-2026-10-21.md": "6cdbb0b2d89f2a5b3940b72c0b6159737c36efbfd4574c88d7bc53e1c2ed6c93",
+    "pocket-cards.js": "8b088c9030155303950921cf4b189165dcc2121d67565b2c93cb07579c79edf9",
+    "card-catalog.js": "6eb4690dbf22bade0e36a383778dc13d3e4c2aec264252a9151bf5a440ad6ab9",
+    "scripts/import-original-cards.py": "20d6c1fe177e07a32bba59cc961b2ba90aed6bbdcb94a0b7eac81d47c0f86b32",
+    "scripts/verify-native-card-resources.py": "6418fd44132d1fb06f42d47e2495cc0a8b5978ca32186924484d7bf5122cc444",
+    "test/pocket-cards.test.mjs": "6286d2523edd0b3d3b2fea87d4ce3a7845b82ee2ad5c324d7ad0987873303f44",
+    "assets/data.json": "5c71ecfaab3f16db44dca685048e9bdb8588daaf48183836f347b4ce71eca212",
+    "assets/SOURCE-MANIFEST.json": "cd5699c7b087616ea40eef19e9692d6e4faef1b912e9f708193d9f639dc79fe0",
+    "docs/ORIGINAL-CARDS-1.03.8.md": "f9560aedc7487541cd76dbee586014df22ee773f9592941fbf2faf637c6d771f"
+  }
+}

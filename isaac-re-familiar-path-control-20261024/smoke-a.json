@@ -1,0 +1,660 @@
+{
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generatorSha256": "bbaff73695d9493fec7fc35fba38c12a5bdb383ad78a786c1232f66e19a42f0b",
+  "dependencies": {
+    "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\verify-native-fire-rate.py": "707f18c1c2113ba302a833d310a448fcbc679cfa7b89e3a6608a8c909429cfe5",
+    "F:\\xuhuohua\\isaac-re-analysis\\native_full\\functions.jsonl": "83f99f62a8721cc5caeecaa15a957d9022659f0e2cd367c1bd1e3180ea1ac6be",
+    "F:\\xuhuohua\\isaac-re-familiar-targeting-20261024\\probe-search-v2.py": "d5fc30d7936bf66b646600d1f05a353da2215e1e619d967bd77ca3a225ee5ff8"
+  },
+  "snippets": [
+    {
+      "name": "search",
+      "start": "0x615030",
+      "endExclusive": "0x615870",
+      "sha256": "4df53c598e06177e76bfc55fa5ca20222fac47eea6303d2cc81f856b890e8997"
+    },
+    {
+      "name": "sqrt",
+      "start": "0x435a50",
+      "endExclusive": "0x435a80",
+      "sha256": "44e4ca5a4e987e94e73f9ec30393ded61184440de02795cc7656f992173a5d0f"
+    },
+    {
+      "name": "emptyTreeLookup",
+      "start": "0x416440",
+      "endExclusive": "0x4164c0",
+      "sha256": "4b85bf4cfb676b38bb5e45aa2d7b0b3db880e251c6cb5b2aff64493d420bce7c"
+    },
+    {
+      "name": "flags",
+      "start": "0x417430",
+      "endExclusive": "0x417470",
+      "sha256": "95429f09218ce331992b91acf47726f4da131aea996d0963cc8c52e1febac7b1"
+    },
+    {
+      "name": "vulnerable",
+      "start": "0x6ac560",
+      "endExclusive": "0x6ac700",
+      "sha256": "21d863579ac51abcb711a578d7bf32af840b85af680d05a43700f2f35fdb02ac"
+    },
+    {
+      "name": "ancestryZero",
+      "start": "0x6a8fa0",
+      "endExclusive": "0x6a9190",
+      "sha256": "57f2f2f75037ec0222c7843c550d90af0ddaa7c46b531fae40d87070ddfa3445"
+    },
+    {
+      "name": "cadence",
+      "start": "0x6ac710",
+      "endExclusive": "0x6ac760",
+      "sha256": "45cdb71adf71eb167ea3a5f026ccf010f8a0dca4e367b16d0d9a6cd2cfbdcdaf"
+    },
+    {
+      "name": "position",
+      "start": "0x6aeb95",
+      "endExclusive": "0x6aec36",
+      "sha256": "60a72790414931fbea101cf43e906b5713ed44c9dbdb5daf9a85ca3cce32f8f5"
+    },
+    {
+      "name": "0x616db0",
+      "start": "0x616db0",
+      "endExclusive": "0x6174b5",
+      "sha256": "eb61fc0ebc681a6b8fe0e4974c4822d234deeb9962918467c115452fe71c1c9c"
+    },
+    {
+      "name": "0x7e33c0",
+      "start": "0x7e33c0",
+      "endExclusive": "0x7e485b",
+      "sha256": "17fce7a2890106271f355840cad00fe4f17bced6cdc7d7616d19f1fdae0e2406"
+    },
+    {
+      "name": "0x7e3340",
+      "start": "0x7e3340",
+      "endExclusive": "0x7e33b1",
+      "sha256": "8bef8e0eac9e94f428852a50d7aac0b7d8f525f23a754ce3cca8b4b3128af9f2"
+    },
+    {
+      "name": "0x499d20",
+      "start": "0x499d20",
+      "endExclusive": "0x499d59",
+      "sha256": "21b15e3c3fe59b2f7019b01a44d54105440507fa761784495e551e20031509ff"
+    },
+    {
+      "name": "0x6eef60",
+      "start": "0x6eef60",
+      "endExclusive": "0x6ef1e5",
+      "sha256": "19b9d5a4bf3e6f7e05c003c5a4a713f244b0a95b3ab089984346636a63787ed7"
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "chase",
+      "initial": {
+        "variant": 71,
+        "id": 3,
+        "x": 240.0,
+        "y": 240.0,
+        "vx": 0.0,
+        "vy": 0.0,
+        "friction": 1.0,
+        "baseFriction": 1.0,
+        "step": 1.0,
+        "seed": 1,
+        "animation": "Idle",
+        "playing": true,
+        "flip": false
+      },
+      "ticks": [
+        {
+          "input": {
+            "frame": 0,
+            "owner": [
+              240.0,
+              240.0
+            ],
+            "entries": [
+              {
+                "id": 11,
+                "x": 340.0,
+                "y": 240.0,
+                "hp": 20.0,
+                "dead": false
+              }
+            ],
+            "paused": false
+          },
+          "output": {
+            "control": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 0.8500000238418579,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            },
+            "calls": [
+              {
+                "kind": "search",
+                "range": 140.0,
+                "interval": 8,
+                "options": 0,
+                "direction": [
+                  0.0,
+                  0.0
+                ],
+                "cone": 15.0
+              }
+            ],
+            "motion": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 1.0,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            }
+          }
+        },
+        {
+          "input": {
+            "frame": 1,
+            "owner": [
+              240.0,
+              240.0
+            ],
+            "entries": [
+              {
+                "id": 11,
+                "x": 340.0,
+                "y": 240.0,
+                "hp": 20.0,
+                "dead": false
+              }
+            ],
+            "paused": false
+          },
+          "output": {
+            "control": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 0.8500000238418579,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            },
+            "calls": [
+              {
+                "kind": "search",
+                "range": 140.0,
+                "interval": 8,
+                "options": 0,
+                "direction": [
+                  0.0,
+                  0.0
+                ],
+                "cone": 15.0
+              }
+            ],
+            "motion": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 1.0,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            }
+          }
+        },
+        {
+          "input": {
+            "frame": 2,
+            "owner": [
+              240.0,
+              240.0
+            ],
+            "entries": [
+              {
+                "id": 11,
+                "x": 340.0,
+                "y": 240.0,
+                "hp": 20.0,
+                "dead": false
+              }
+            ],
+            "paused": false
+          },
+          "output": {
+            "control": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 0.8500000238418579,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            },
+            "calls": [
+              {
+                "kind": "search",
+                "range": 140.0,
+                "interval": 8,
+                "options": 0,
+                "direction": [
+                  0.0,
+                  0.0
+                ],
+                "cone": 15.0
+              }
+            ],
+            "motion": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 1.0,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            }
+          }
+        },
+        {
+          "input": {
+            "frame": 3,
+            "owner": [
+              240.0,
+              240.0
+            ],
+            "entries": [
+              {
+                "id": 11,
+                "x": 340.0,
+                "y": 240.0,
+                "hp": 20.0,
+                "dead": false
+              }
+            ],
+            "paused": false
+          },
+          "output": {
+            "control": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 0.8500000238418579,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            },
+            "calls": [
+              {
+                "kind": "search",
+                "range": 140.0,
+                "interval": 8,
+                "options": 0,
+                "direction": [
+                  0.0,
+                  0.0
+                ],
+                "cone": 15.0
+              }
+            ],
+            "motion": {
+              "x": 240.0,
+              "y": 240.0,
+              "vx": 0.0,
+              "vy": 0.0,
+              "friction": 1.0,
+              "baseFriction": 1.0,
+              "step": 1.0,
+              "targetId": null,
+              "flip": false,
+              "animation": "Idle",
+              "playing": true,
+              "pathIndex": 44,
+              "pathDelay": 0,
+              "pathCooldown": 0
+            }
+          }
+        }
+      ],
+      "rng": {
+        "index": 624,
+        "stateSha256": "1c58a76d4e060ff3f915bd2a252cbec8301e47193429c62d112b86f52ed6a117",
+        "logged": 0
+      }
+    }
+  ],
+  "caseCount": 1,
+  "ticks": 4,
+  "instructions": 1132,
+  "externalCalls": {
+    "0x6fd350": 4
+  },
+  "visited": [
+    "0x435a50",
+    "0x435a51",
+    "0x435a53",
+    "0x435a56",
+    "0x435a5a",
+    "0x435a5d",
+    "0x435a61",
+    "0x435a63",
+    "0x435a67",
+    "0x435a6b",
+    "0x435a6d",
+    "0x435a6e",
+    "0x615030",
+    "0x615031",
+    "0x615033",
+    "0x615035",
+    "0x61503a",
+    "0x615040",
+    "0x615041",
+    "0x615044",
+    "0x615045",
+    "0x615046",
+    "0x615047",
+    "0x61504c",
+    "0x61504e",
+    "0x61504f",
+    "0x615052",
+    "0x615058",
+    "0x61505a",
+    "0x61505f",
+    "0x615065",
+    "0x61506c",
+    "0x6150aa",
+    "0x6150ad",
+    "0x6150af",
+    "0x6150b1",
+    "0x6150b3",
+    "0x6150b5",
+    "0x6150b7",
+    "0x6150bd",
+    "0x6150c0",
+    "0x6150c3",
+    "0x6150c5",
+    "0x6150c8",
+    "0x6150ce",
+    "0x6150d1",
+    "0x6150d3",
+    "0x6150d6",
+    "0x6150dc",
+    "0x6150df",
+    "0x6150e2",
+    "0x6150e5",
+    "0x6150e8",
+    "0x6150eb",
+    "0x6150ef",
+    "0x6150f6",
+    "0x6150f7",
+    "0x6150fa",
+    "0x6150fc",
+    "0x615101",
+    "0x615108",
+    "0x615109",
+    "0x61510c",
+    "0x61510e",
+    "0x615111",
+    "0x615115",
+    "0x61511a",
+    "0x61511f",
+    "0x6151a4",
+    "0x6151aa",
+    "0x6151af",
+    "0x6151b2",
+    "0x6151b7",
+    "0x6151be",
+    "0x6151c1",
+    "0x6151c4",
+    "0x6151ca",
+    "0x6151cd",
+    "0x6151cf",
+    "0x615250",
+    "0x615256",
+    "0x61525b",
+    "0x61525e",
+    "0x615379",
+    "0x61537b",
+    "0x61537d",
+    "0x615380",
+    "0x615383",
+    "0x615385",
+    "0x6153f5",
+    "0x6153f8",
+    "0x6153fa",
+    "0x6153fd",
+    "0x6153ff",
+    "0x615400",
+    "0x615405",
+    "0x615407",
+    "0x61584a",
+    "0x61584d",
+    "0x615854",
+    "0x615855",
+    "0x615856",
+    "0x615857",
+    "0x615858",
+    "0x61585a",
+    "0x61585b",
+    "0x616db0",
+    "0x616db1",
+    "0x616db3",
+    "0x616db5",
+    "0x616dba",
+    "0x616dc0",
+    "0x616dc1",
+    "0x616dc4",
+    "0x616dc5",
+    "0x616dc6",
+    "0x616dcb",
+    "0x616dcd",
+    "0x616dce",
+    "0x616dd1",
+    "0x616dd7",
+    "0x616dd9",
+    "0x616ddd",
+    "0x616de3",
+    "0x616deb",
+    "0x616df0",
+    "0x616df8",
+    "0x616dfd",
+    "0x616f70",
+    "0x616f75",
+    "0x616f7c",
+    "0x616fc6",
+    "0x616fce",
+    "0x616fd6",
+    "0x616fd7",
+    "0x616fde",
+    "0x616fe3",
+    "0x616feb",
+    "0x616fed",
+    "0x616fef",
+    "0x616ff0",
+    "0x616ff2",
+    "0x616ff7",
+    "0x616ffc",
+    "0x617002",
+    "0x617006",
+    "0x617008",
+    "0x617029",
+    "0x61702e",
+    "0x617033",
+    "0x61703b",
+    "0x617043",
+    "0x61704b",
+    "0x617051",
+    "0x617055",
+    "0x617059",
+    "0x61705d",
+    "0x617060",
+    "0x6170c8",
+    "0x6170cb",
+    "0x6170ce",
+    "0x6170d0",
+    "0x6170d3",
+    "0x61716d",
+    "0x617175",
+    "0x617178",
+    "0x617180",
+    "0x617183",
+    "0x617186",
+    "0x61718e",
+    "0x617196",
+    "0x61719e",
+    "0x6171a1",
+    "0x6171a5",
+    "0x6171a9",
+    "0x6171ad",
+    "0x6171b2",
+    "0x6171ba",
+    "0x6171bd",
+    "0x6171c3",
+    "0x6171c7",
+    "0x6171ef",
+    "0x6171f2",
+    "0x6171f4",
+    "0x6171f6",
+    "0x6171fa",
+    "0x6171fc",
+    "0x617200",
+    "0x617205",
+    "0x617207",
+    "0x617209",
+    "0x61720b",
+    "0x61720d",
+    "0x61720f",
+    "0x617212",
+    "0x617215",
+    "0x617217",
+    "0x61721a",
+    "0x61721d",
+    "0x61721f",
+    "0x617221",
+    "0x617223",
+    "0x61722a",
+    "0x61722c",
+    "0x61722e",
+    "0x617231",
+    "0x617237",
+    "0x61723a",
+    "0x6174a4",
+    "0x6174a7",
+    "0x6174ae",
+    "0x6174af",
+    "0x6174b0",
+    "0x6174b1",
+    "0x6174b3",
+    "0x6174b4",
+    "0x6ac710",
+    "0x6ac711",
+    "0x6ac713",
+    "0x6ac716",
+    "0x6ac717",
+    "0x6ac71d",
+    "0x6ac722",
+    "0x6ac725",
+    "0x6ac726",
+    "0x6ac728",
+    "0x6ac72e",
+    "0x6ac730",
+    "0x6ac735",
+    "0x6ac737",
+    "0x6ac739",
+    "0x6ac73f",
+    "0x6ac742",
+    "0x6ac743",
+    "0x6ac746",
+    "0x6ac748",
+    "0x6ac74b",
+    "0x6ac74c",
+    "0x6ac74e",
+    "0x6ac74f",
+    "0x6aeb95",
+    "0x6aeb9d",
+    "0x6aeba5",
+    "0x6aebad",
+    "0x6aebb0",
+    "0x6aebb1",
+    "0x6aebb4",
+    "0x6aebcc",
+    "0x6aebcf",
+    "0x6aebd5",
+    "0x6aebdd",
+    "0x6aebe1",
+    "0x6aebe9",
+    "0x6aebf1",
+    "0x6aebf9",
+    "0x6aec01",
+    "0x6aec04",
+    "0x6aec08",
+    "0x6aec0c",
+    "0x6aec11",
+    "0x6aec15",
+    "0x6aec1a",
+    "0x6aec1e",
+    "0x6aec24",
+    "0x6aec2a",
+    "0x6aec30"
+  ],
+  "limits": [
+    "Prepared13x7 empty room grid and line-of-sight query returns true; blocked path algorithm is NOT validated.",
+    "Real target search, control, path arithmetic and MT/logging instructions execute; Sprite.Play/reset, effect7 factory/RTTI/Update, allocator/memset/log stack capture are explicit host boundaries.",
+    "A separate original position slice runs after control; not the natural original scheduler, Entity.Update, collision or complete animation/effect lifecycle.",
+    "Four advanced variants, ordinary mode0, empty target blacklist, no confusion/fear/remote or connected variant56."
+  ]
+}

@@ -1,0 +1,13 @@
+00682a20: movaps xmm3, xmm0
+00682a23: subss xmm3, xmm1
+00682a27: andps xmm3, xmmword ptr [0xbacb40]
+00682a2e: comiss xmm2, xmm3
+00682a31: jb 0x682a37
+00682a33: movaps xmm0, xmm1
+00682a36: ret 
+00682a37: comiss xmm1, xmm0
+00682a3a: jbe 0x682a41
+00682a3c: addss xmm0, xmm2
+00682a40: ret 
+00682a41: subss xmm0, xmm2
+00682a45: ret 

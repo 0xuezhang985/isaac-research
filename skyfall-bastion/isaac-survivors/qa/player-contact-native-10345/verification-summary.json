@@ -1,0 +1,106 @@
+{
+  "at": "2026-10-31T23:41:40.606012+00:00",
+  "version": "1.03.45",
+  "status": "verified-bounded-native-not-integrated",
+  "priority": "items-first",
+  "goalStatus": "active",
+  "runtimeIntegrated": false,
+  "contactReceiverIntegrated": false,
+  "nativeComplete": false,
+  "newPlayableItems": 0,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "ledgerWorkUnits": 537,
+  "naturalRunThisUnit": false,
+  "normalClockRunThisUnit": false,
+  "allReleaseChecksPassed": false,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24730259,
+    "sha256": "a1d4c08e2a83e67f4fd44f8b2edb7f5868322ab4e33906845c28dbd82a2cfb2d",
+    "rebuilt": false
+  },
+  "native": {
+    "cases": 63,
+    "requests": 68,
+    "updates": 63,
+    "producerReceiverChains": 16,
+    "timelines": 2,
+    "targetFrames": 105,
+    "doubleOutputEqual": true,
+    "firstRunOriginalInstructionCount": 966285,
+    "includedPreparationInstructions": 486372,
+    "modelDifferences": 0,
+    "counterfactualsRejected": 8,
+    "limits": [
+      "Prepared ordinary NPC receiver and explicitly scheduled Update prefix; full NPC.Die stops at original entry with source preserved",
+      "Contact producer starts after collision eligibility and ends after return when its extra response flag is false; that flag is prepared zero",
+      "Player event trees are explicit fixtures of positive collectible keys; original dispatcher executes but negative custom handler programs are not recovered",
+      "CoopStats uses prepared local player IDs and offline app state, no network profile reconstruction",
+      "Original outer clock, complete collision, all special NPC overrides and real runtime integration not established"
+    ]
+  },
+  "tests": {
+    "targeted": {
+      "passed": 86,
+      "failed": 0,
+      "log": "qa/player-contact-native-10345/targeted-verified.log"
+    },
+    "full": {
+      "passed": 81187,
+      "failed": 0,
+      "log": "qa/player-contact-native-10345/full.log"
+    },
+    "browser": [
+      {
+        "mode": "http",
+        "checks": 9,
+        "gaps": 3,
+        "report": "qa/player-contact-native-10345/http/report.json",
+        "scope": "Controlled actual Game/UI gap reproduction completed before final service outage; not a runtime fix"
+      },
+      {
+        "mode": "offline",
+        "checks": 9,
+        "gaps": 3,
+        "report": "qa/player-contact-native-10345/offline/report.json",
+        "scope": "Controlled actual Game/UI gap reproduction completed before final service outage; not a runtime fix"
+      }
+    ],
+    "standardClient": {
+      "iterations": 2,
+      "directory": "qa/player-contact-native-10345/standard",
+      "scope": "Completed earlier in this evidence unit; no new natural-run or normal-clock claim"
+    }
+  },
+  "service": {
+    "observedAt": "2026-10-31T23:41:40.606012+00:00",
+    "listening8162": false,
+    "restart": "Tool policy rejected launch; no workaround attempted",
+    "currentOnlineValidated": false
+  },
+  "screenshotsReviewed": [
+    "http/contact-80.png",
+    "offline/two-targets.png",
+    "standard/shot-1.png"
+  ],
+  "externalClaudeReview": "not performed",
+  "freshReaAnalysisSucceeded": false,
+  "integrity": {
+    "previousSeal": "F:\\xuhuohua\\isaac-re-unicorn-runtime-20261025\\final-verification.json",
+    "previousSealFilesVerified": 2377,
+    "plannedChanges": [
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\AGENTS.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.md"
+    ]
+  },
+  "nextWork": "道具/跟班优先：非零玩家来源→原NPC接收/入队→Update扣血及目标独立15tick冷却已通过63场景、16原生产接收链和双目标时序；下一单元直接接入Game的共享来源身份、待处理伤害与目标冷却消费者，先77/30代表再扩13/393/276/503，不能置零来源或只改伤害数字。不重复本批隔离取证；保留时间充能等已批准模式。毒状态、特殊NPC/死亡、来源生命周期和原外层时钟仍partial；敌人/Boss专项暂缓，全量范围不减，accepted0/5。8162当前未监听，启动尝试被工具策略拦截，不绕过、不冒充在线服务已恢复。",
+  "evidenceDirectory": "F:\\xuhuohua\\isaac-re-player-contact-20261025"
+}

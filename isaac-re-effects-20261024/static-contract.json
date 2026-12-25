@@ -1,0 +1,43 @@
+{
+  "target": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+  "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "historicalStaticEvidence": {
+    "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005cdb20.c",
+    "sha256": "f0464b7f435f191e62d1a66b7f36e99796d34f55069f50ce08e7650ec2d4ca7f",
+    "function": "0x5cdb20",
+    "excerpts": [
+      {
+        "lines": [
+          98,
+          107
+        ],
+        "text": "  local_14 = uVar5;\n  FUN_0060c800(0);\n  FUN_006a93a0(param_1,param_2,param_3,param_4);\n  FUN_004e47c0(1);\n  in_ECX[0xe1] = 0;\n  if (in_ECX[0xcc] != 0) {\n    FUN_0040bd50(in_ECX[0xcc] + 0x74,0);\n    uVar6 = FUN_0040d0c0(uVar5);\n    FUN_0040a380(uVar6,0);\n  }"
+      },
+      {
+        "lines": [
+          335,
+          371
+        ],
+        "text": "  if (iVar7 == 0x22) {\n    if (in_ECX[0xc] == 1) {\n      FUN_0040c340(\"gfx/Effects/Effect_Fart_Red.png\");\n      local_8 = 0;\n      FUN_0040bf30(0,local_b4);\n      local_8 = 0xffffffff;\n      FUN_0040d040();\n      FUN_0040c000(0);\n    }\n    bVar3 = FUN_006eef60();\n    *(byte *)(in_ECX + 0x52) = (bVar3 ^ 0xff) & 1;\n    if (((uint)in_ECX[0xc] < 10) &&\n       ((in_ECX[0xf2] == 0 || (*(int *)(in_ECX[0xf2] + 0x28) != 0x108)))) {\n      local_2b4 = (int *)0x25;\n      FUN_00956780();\n      FUN_0092dc30(local_2b4,0x3f800000,0x14,0,0x3f800000,0);\n    }\n    in_ECX[0xd5] = 1000;\n    goto LAB_005d03cf;\n  }\n  if (iVar7 == 8) {\n    in_ECX[0xd6] = -0x3de00000;\n    goto LAB_005d03cf;\n  }\n  if (((iVar7 == 10) || (iVar7 == 0x34)) || (iVar7 == 0x33)) {\n    iVar7 = in_ECX[0xf2];\n    in_ECX[0x61] = 6;\n    if (((iVar7 != 0) && ((*(int *)(iVar7 + 0x28) == 2 || (*(int *)(iVar7 + 0x28) == 4)))) &&\n       (*(int *)(iVar7 + 0x3c8) != 0)) {\n      FUN_006a9360(*(int *)(iVar7 + 0x3c8));\n    }\n    if (in_ECX[0xb] != 10) {\n      in_ECX[0x11e] = 0x3f800000;\n      in_ECX[0x117] = 300;\n      in_ECX[0x118] = 300;\n    }\n    goto LAB_005d03dd;"
+      },
+      {
+        "lines": [
+          717,
+          723
+        ],
+        "text": "          else if (iVar7 == 0x1d) {\n            FUN_007dd3b0(&DAT_00c7b640);\n            in_ECX[0xe2] = 0x43960000;\n          }\n          else if (iVar7 == 0x13) {\n            in_ECX[0xe2] = 0x41a00000;\n          }"
+      }
+    ]
+  },
+  "observations": [
+    "Effect.Init binds metadata and plays the selected default animation (lines 98-107).",
+    "Blue flame variant 10 enters the shared flame branch without an explicit Appear override here.",
+    "Fart variant 34 has its own initialization branch, not proof of a persistent poison-head cloud mapping.",
+    "Spotlight ANM2: 24 frames at 30 fps; Hit and Sound at frame 4."
+  ],
+  "unknowns": [
+    "Complete Effect.Update unavailable in prior pseudocode export.",
+    "White Pony emission/damage consumer, Blue Flame movement/collision and pickup lifecycle remain unverified.",
+    "Asset import and static evidence do not establish original-engine runtime equivalence."
+  ]
+}

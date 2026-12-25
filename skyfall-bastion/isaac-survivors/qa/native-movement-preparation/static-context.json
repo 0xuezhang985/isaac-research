@@ -1,0 +1,42 @@
+{
+  "peSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceType": "Static disassembly only; no execution of these context slices by the preparation harness",
+  "sections": [
+    {
+      "name": "player-update-call",
+      "start": "0x785bc0",
+      "endExclusive": "0x785be5",
+      "sha256": "bc31a7d85f9ca42a06084aac96c795f569aeb43792afd13a71564bd6713237a0",
+      "assembly": "00785bc0 mov ecx, edi\n00785bc2 call 0x779b40\n00785bc7 mov ecx, edi\n00785bc9 call 0x780f40\n00785bce push 0\n00785bd0 mov ecx, edi\n00785bd2 call 0x791a40\n00785bd7 mov ecx, edi\n00785bd9 call 0x7a3d30\n00785bde mov ecx, edi\n00785be0 call 0x77b020"
+    },
+    {
+      "name": "excluded-angle-smoothing",
+      "start": "0x779f6a",
+      "endExclusive": "0x779fac",
+      "sha256": "2701d775d4c71eca08fe246bb6e244b0bcc4424caa1411817e69e056c1ed8ef3",
+      "assembly": "00779f6a cmp eax, -1\n00779f6d je 0x779fac\n00779f6f movaps xmm1, xmm5\n00779f72 movaps xmm0, xmm7\n00779f75 call 0x499d60\n00779f7a mulss xmm0, dword ptr [0xbaa948]\n00779f82 movss xmm2, dword ptr [0xbaa1f8]\n00779f8a movaps xmm1, xmm0\n00779f8d movss xmm0, dword ptr [edi + 0x1ae4]\n00779f95 call 0x6828b0\n00779f9a movss xmm5, dword ptr [ebp - 0x58]\n00779f9f movss xmm7, dword ptr [ebp - 0x64]\n00779fa4 movss dword ptr [edi + 0x1ae4], xmm0"
+    },
+    {
+      "name": "field1888-update-tail",
+      "start": "0x79a87e",
+      "endExclusive": "0x79a88f",
+      "sha256": "82937e0ee61540eaf7fc657ff10f65aa3e569ed6a2432006f86f8f81ddf304bc",
+      "assembly": "0079a87e mov eax, dword ptr [edi + 0x1888]\n0079a884 test eax, eax\n0079a886 jle 0x79a88f\n0079a888 dec eax\n0079a889 mov dword ptr [edi + 0x1888], eax"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00782af0.c",
+      "sha256": "ab48f695a31778fc8f2caaf1e0219b5e6344772727a559e2390c47baa63749a3"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_retry\\pseudocode\\00794e50.c",
+      "sha256": "3a89f5d34625fc53a48d484c3bfd9121ca011ab24079dad9aa3ab24565e56411"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078e1f0.c",
+      "sha256": "026caffaf31fc1e4cd0b93341da42ee1929a6f72debc231eb1cc27cabbedf363"
+    }
+  ],
+  "generatorSHA256": "9259f7af4d7f2b43e1a19d4828b90ab6c2b540224ddfec7172523c132c234343"
+}

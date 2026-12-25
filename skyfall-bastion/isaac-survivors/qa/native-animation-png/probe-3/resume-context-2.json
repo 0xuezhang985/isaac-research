@@ -1,0 +1,539 @@
+{
+  "boundary": "0xaaf7e0",
+  "instructions": 29,
+  "error": "Traceback (most recent call last):\n  File \"F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\probe-animation-png.py\", line 36, in resume\n    try:self.u.emu_start(self.u.reg_read(X.UC_X86_REG_EIP),0xffffffff,count=500000)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"F:\\xuhuohua\\isaac-re-analysis\\python_deps\\unicorn\\unicorn_py3\\unicorn.py\", line 766, in emu_start\n    raise UcError(status)\nunicorn.unicorn_py3.unicorn.UcError: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)\n",
+  "fault": {
+    "pc": "0xaaf7e0",
+    "address": "0xaaf7e0",
+    "size": 1,
+    "access": 21
+  },
+  "trace": [
+    {
+      "api": "_access",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/gfx/effects/effect_bloodgush.png",
+      "mode": 0,
+      "exists": true,
+      "result": 0,
+      "returnAddress": "0xa52504",
+      "adapter": "host filesystem exists on exact read-only source"
+    },
+    {
+      "api": "glDeleteTextures",
+      "count": 1,
+      "textures": [
+        4294967295
+      ],
+      "returnAddress": "0xa69a3f",
+      "adapter": "recorded device command only; no GPU execution"
+    },
+    {
+      "api": "_access",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/gfx/effects/effect_bloodgush.png",
+      "mode": 0,
+      "exists": true,
+      "result": 0,
+      "returnAddress": "0xa52504",
+      "adapter": "host filesystem exists on exact read-only source"
+    },
+    {
+      "api": "fopen",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/gfx/effects/effect_bloodgush.png",
+      "mode": "rb",
+      "bytes": 5778,
+      "sha256": "c1f09a64cceae4ce837299eb2f9c8434f8aaa7ac1bd337d62edeadb740768914",
+      "result": "0x31000010"
+    },
+    {
+      "api": "fread",
+      "handle": "0x31000010",
+      "returnAddress": "0xa52841",
+      "bytes": 8,
+      "destination": "0x20007ccc",
+      "sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+      "result": 8
+    }
+  ],
+  "calls": [
+    {
+      "pc": "0x30006040",
+      "returnAddress": "0xa52504",
+      "ecx": "0x12070629"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x120705b0"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x20007c00"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070600"
+    },
+    {
+      "pc": "0x30005000",
+      "returnAddress": "0xa1579e",
+      "ecx": "0x12070600"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0xc37990"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070500"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070670"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0xc37990"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x120704fc"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x120704fc"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x120704fc"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x120704fc"
+    },
+    {
+      "pc": "0x30005030",
+      "returnAddress": "0x40cb72",
+      "ecx": "0x120704f4"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070510"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x120704f0"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070530"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070400"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x30007020",
+      "returnAddress": "0xa11a3b",
+      "ecx": "0x75"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x20007d00"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070700"
+    },
+    {
+      "pc": "0x30005000",
+      "returnAddress": "0xa1579e",
+      "ecx": "0x12070700"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005010",
+      "returnAddress": "0xa1582b",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005020",
+      "returnAddress": "0xa159c6",
+      "ecx": "0x1207063c"
+    },
+    {
+      "pc": "0x30005030",
+      "returnAddress": "0x40cb72",
+      "ecx": "0x12070634"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070650"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070630"
+    },
+    {
+      "pc": "0xa69a30",
+      "returnAddress": "0xa11b7a",
+      "ecx": "0x12070774"
+    },
+    {
+      "pc": "0x34000000",
+      "returnAddress": "0xa69a3f",
+      "ecx": "0x12070774"
+    },
+    {
+      "pc": "0xa178d0",
+      "returnAddress": "0xa11b89",
+      "ecx": "0xc37a10"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070600"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070800"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x30006040",
+      "returnAddress": "0xa52504",
+      "ecx": "0x12070919"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x120708a0"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x9b409a00"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070800"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x3000a000",
+      "returnAddress": "0xa52589",
+      "ecx": "0x120709b9"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa6493a",
+      "ecx": "0x12070900"
+    },
+    {
+      "pc": "0x30006000",
+      "returnAddress": "0xa5a88d",
+      "ecx": "0x76"
+    },
+    {
+      "pc": "0x30006030",
+      "returnAddress": "0xa64906",
+      "ecx": "0x12070940"
+    },
+    {
+      "pc": "0xa64a50",
+      "returnAddress": "0xa11b98",
+      "ecx": "0x12070774"
+    },
+    {
+      "pc": "0x3000a040",
+      "returnAddress": "0xa52841",
+      "ecx": "0x12070924"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa96831",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0xaf05e5",
+      "returnAddress": "0xa96847",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0xaf08b7",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016040",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016044",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016046",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016049",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x5101604c",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x5101604f",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016052",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016055",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016058",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x5101605f",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016066",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x5101606c",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x5101606f",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016072",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016084",
+      "returnAddress": "0xa96859",
+      "ecx": "0x20007cd4"
+    },
+    {
+      "pc": "0x51016088",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x5101608a",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x5101609e",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x510160a1",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x510160a4",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x510160d2",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x510160d4",
+      "returnAddress": "0xa96859",
+      "ecx": "0x0"
+    },
+    {
+      "pc": "0x30006020",
+      "returnAddress": "0xa968b9",
+      "ecx": "0x0"
+    }
+  ],
+  "code": {
+    "00a69950_0": {
+      "address": "0xa69950",
+      "bytes": 156,
+      "sha256": "240a863dd2b1b4b8a7a37cb960d2d4d68d09e2c462b032299ef198b3cfdfccdf",
+      "pseudocode": "pseudocode/00a69950.c"
+    },
+    "00a69a30_0": {
+      "address": "0xa69a30",
+      "bytes": 23,
+      "sha256": "831f5399b90d71df932af14016b4098bf44641b84402e2dde387689bdce44e93",
+      "pseudocode": "pseudocode/00a69a30.c"
+    },
+    "00a12ad0_0": {
+      "address": "0xa12ad0",
+      "bytes": 161,
+      "sha256": "c58b5292692e9545c5b528eb0912b2871bc4dfffb0e6a2a3297a0f58b2063113",
+      "pseudocode": "pseudocode/00a12ad0.c"
+    },
+    "00a64a50_0": {
+      "address": "0xa64a50",
+      "bytes": 1507,
+      "sha256": "ea87b847368c991d90af0b40e95aab70890ba81e2ea613af4e3cf6ffadb75289",
+      "pseudocode": "pseudocode/00a64a50.c"
+    },
+    "00a96800_0": {
+      "address": "0xa96800",
+      "bytes": 382,
+      "sha256": "6e4d69e4b7da8d77b09d4e3332566ee085128ddafad335807c60f1ea172a1344",
+      "pseudocode": "pseudocode/00a96800.c"
+    },
+    "00af08b7_0": {
+      "address": "0xaf08b7",
+      "bytes": 6,
+      "sha256": "6ebbd5a81a7cf1ace27006aed31e17522f15e12a32ae28dfccb06211e1d18719",
+      "pseudocode": "pseudocode/00af08b7.c"
+    }
+  },
+  "bindPhase": "cold-animation-load",
+  "playerPhase": null
+}

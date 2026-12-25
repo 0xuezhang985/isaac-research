@@ -1,0 +1,283 @@
+008646e0: push ebx
+008646e1: mov ebx, esp
+008646e3: sub esp, 8
+008646e6: and esp, 0xfffffff8
+008646e9: add esp, 4
+008646ec: push ebp
+008646ed: mov ebp, dword ptr [ebx + 4]
+008646f0: mov dword ptr [esp + 4], ebp
+008646f4: mov ebp, esp
+008646f6: push -1
+008646f8: push 0xb042e0
+008646fd: mov eax, dword ptr fs:[0]
+00864703: push eax
+00864704: push ecx
+00864705: push ebx
+00864706: sub esp, 0x28
+00864709: push esi
+0086470a: push edi
+0086470b: mov eax, dword ptr [0xbf93b4]
+00864710: xor eax, ebp
+00864712: push eax
+00864713: lea eax, [ebp - 0xc]
+00864716: mov dword ptr fs:[0], eax
+0086471c: mov dword ptr [ebp - 0x10], esp
+0086471f: mov ecx, dword ptr [0xc71690]
+00864725: mov dword ptr [ebp - 0x2c], 0x18
+0086472c: mov dword ptr [ebp - 0x28], 0xffffffff
+00864733: mov eax, dword ptr [ecx + 0x10]
+00864736: mov dword ptr [ebp - 0x30], eax
+00864739: mov eax, dword ptr [ecx]
+0086473b: test dword ptr [eax], 0x1000000
+00864741: je 0x864abf
+00864747: mov eax, dword ptr [ebx + 0x14]
+0086474a: mov dword ptr [ebp - 4], 0
+00864751: push dword ptr [eax + 4]
+00864754: push dword ptr [eax]
+00864756: mov eax, dword ptr [ebx + 0x10]
+00864759: push dword ptr [eax + 4]
+0086475c: push dword ptr [eax]
+0086475e: mov eax, dword ptr [ebx + 0x20]
+00864761: push dword ptr [eax]
+00864763: mov eax, dword ptr [ebx + 0x1c]
+00864766: push dword ptr [ebx + 0x18]
+00864769: push dword ptr [eax]
+0086476b: mov eax, dword ptr [ebx + 0xc]
+0086476e: push dword ptr [eax]
+00864770: mov eax, dword ptr [ebx + 8]
+00864773: push dword ptr [eax]
+00864775: lea eax, [ebp - 0x20]
+00864778: push ecx
+00864779: push eax
+0086477a: lea ecx, [ebp - 0x30]
+0086477d: call 0x8746b0
+00864782: cmp dword ptr [ebp - 0x1c], -1
+00864786: mov edi, dword ptr [ebp - 0x20]
+00864789: je 0x864a56
+0086478f: push edi
+00864790: lea ecx, [ebp - 0x20]
+00864793: call 0x6a80f0
+00864798: push -1
+0086479a: push edi
+0086479b: call dword ptr [0xb18400]
+008647a1: push -2
+008647a3: push edi
+008647a4: mov esi, eax
+008647a6: call dword ptr [0xb18328]
+008647ac: add esp, 0x10
+008647af: cmp esi, 5
+008647b2: jne 0x864a56
+008647b8: lea edx, [esi - 4]
+008647bb: mov ecx, edi
+008647bd: call 0x85bfd0
+008647c2: mov eax, dword ptr [ebp - 0x1c]
+008647c5: push 0xfff0b9d8
+008647ca: push edi
+008647cb: mov dword ptr [ebp - 0x3c], edi
+008647ce: mov dword ptr [ebp - 0x38], eax
+008647d1: call dword ptr [0xb18314]
+008647d7: mov esi, dword ptr [ebp - 0x20]
+008647da: lea ecx, [ebp - 0x3c]
+008647dd: add esp, 8
+008647e0: mov edi, eax
+008647e2: mov dword ptr [ebp - 0x34], edi
+008647e5: push esi
+008647e6: call 0x85c270
+008647eb: push -1
+008647ed: push esi
+008647ee: call dword ptr [0xb18400]
+008647f4: push -2
+008647f6: push dword ptr [ebp - 0x20]
+008647f9: mov esi, eax
+008647fb: call dword ptr [0xb18328]
+00864801: push edi
+00864802: mov edi, dword ptr [ebp - 0x20]
+00864805: push 0xfff0b9d8
+0086480a: push edi
+0086480b: call dword ptr [0xb1831c]
+00864811: add esp, 0x1c
+00864814: test esi, esi
+00864816: je 0x86485e
+00864818: mov edx, 1
+0086481d: mov ecx, edi
+0086481f: call 0x85bfd0
+00864824: mov eax, dword ptr [ebp - 0x1c]
+00864827: push 0xfff0b9d8
+0086482c: push edi
+0086482d: mov dword ptr [ebp - 0x3c], edi
+00864830: mov dword ptr [ebp - 0x38], eax
+00864833: call dword ptr [0xb18314]
+00864839: add esp, 8
+0086483c: lea ecx, [ebp - 0x3c]
+0086483f: mov esi, eax
+00864841: mov dword ptr [ebp - 0x34], esi
+00864844: call 0x873f40
+00864849: mov ecx, dword ptr [ebx + 8]
+0086484c: push esi
+0086484d: push 0xfff0b9d8
+00864852: push edi
+00864853: mov dword ptr [ecx], eax
+00864855: call dword ptr [0xb1831c]
+0086485b: add esp, 0xc
+0086485e: mov edx, 2
+00864863: mov ecx, edi
+00864865: call 0x85bfd0
+0086486a: mov eax, dword ptr [ebp - 0x1c]
+0086486d: push 0xfff0b9d8
+00864872: push edi
+00864873: mov dword ptr [ebp - 0x3c], edi
+00864876: mov dword ptr [ebp - 0x38], eax
+00864879: call dword ptr [0xb18314]
+0086487f: mov esi, dword ptr [ebp - 0x20]
+00864882: lea ecx, [ebp - 0x3c]
+00864885: add esp, 8
+00864888: mov edi, eax
+0086488a: mov dword ptr [ebp - 0x34], edi
+0086488d: push esi
+0086488e: call 0x85c270
+00864893: push -1
+00864895: push esi
+00864896: call dword ptr [0xb18400]
+0086489c: push -2
+0086489e: push dword ptr [ebp - 0x20]
+008648a1: mov esi, eax
+008648a3: call dword ptr [0xb18328]
+008648a9: push edi
+008648aa: mov edi, dword ptr [ebp - 0x20]
+008648ad: push 0xfff0b9d8
+008648b2: push edi
+008648b3: call dword ptr [0xb1831c]
+008648b9: add esp, 0x1c
+008648bc: test esi, esi
+008648be: je 0x864906
+008648c0: mov edx, 2
+008648c5: mov ecx, edi
+008648c7: call 0x85bfd0
+008648cc: mov eax, dword ptr [ebp - 0x1c]
+008648cf: push 0xfff0b9d8
+008648d4: push edi
+008648d5: mov dword ptr [ebp - 0x3c], edi
+008648d8: mov dword ptr [ebp - 0x38], eax
+008648db: call dword ptr [0xb18314]
+008648e1: add esp, 8
+008648e4: lea ecx, [ebp - 0x3c]
+008648e7: mov esi, eax
+008648e9: mov dword ptr [ebp - 0x34], esi
+008648ec: call 0x873f40
+008648f1: mov ecx, dword ptr [ebx + 0xc]
+008648f4: push esi
+008648f5: push 0xfff0b9d8
+008648fa: push edi
+008648fb: mov dword ptr [ecx], eax
+008648fd: call dword ptr [0xb1831c]
+00864903: add esp, 0xc
+00864906: mov edx, 3
+0086490b: mov ecx, edi
+0086490d: call 0x85bfd0
+00864912: mov eax, dword ptr [ebp - 0x1c]
+00864915: push 0xfff0b9d8
+0086491a: push edi
+0086491b: mov dword ptr [ebp - 0x3c], edi
+0086491e: mov dword ptr [ebp - 0x38], eax
+00864921: call dword ptr [0xb18314]
+00864927: mov esi, dword ptr [ebp - 0x20]
+0086492a: lea ecx, [ebp - 0x3c]
+0086492d: add esp, 8
+00864930: mov edi, eax
+00864932: mov dword ptr [ebp - 0x34], edi
+00864935: push esi
+00864936: call 0x85c270
+0086493b: push -1
+0086493d: push esi
+0086493e: call dword ptr [0xb18400]
+00864944: push -2
+00864946: push dword ptr [ebp - 0x20]
+00864949: mov esi, eax
+0086494b: call dword ptr [0xb18328]
+00864951: push edi
+00864952: mov edi, dword ptr [ebp - 0x20]
+00864955: push 0xfff0b9d8
+0086495a: push edi
+0086495b: call dword ptr [0xb1831c]
+00864961: add esp, 0x1c
+00864964: test esi, esi
+00864966: je 0x8649ae
+00864968: mov edx, 3
+0086496d: mov ecx, edi
+0086496f: call 0x85bfd0
+00864974: mov eax, dword ptr [ebp - 0x1c]
+00864977: push 0xfff0b9d8
+0086497c: push edi
+0086497d: mov dword ptr [ebp - 0x3c], edi
+00864980: mov dword ptr [ebp - 0x38], eax
+00864983: call dword ptr [0xb18314]
+00864989: add esp, 8
+0086498c: lea ecx, [ebp - 0x3c]
+0086498f: mov esi, eax
+00864991: mov dword ptr [ebp - 0x34], esi
+00864994: call 0x873f40
+00864999: mov ecx, dword ptr [ebx + 0x1c]
+0086499c: push esi
+0086499d: push 0xfff0b9d8
+008649a2: push edi
+008649a3: mov dword ptr [ecx], eax
+008649a5: call dword ptr [0xb1831c]
+008649ab: add esp, 0xc
+008649ae: mov edx, 4
+008649b3: mov ecx, edi
+008649b5: call 0x85bfd0
+008649ba: mov eax, dword ptr [ebp - 0x1c]
+008649bd: push 0xfff0b9d8
+008649c2: push edi
+008649c3: mov dword ptr [ebp - 0x3c], edi
+008649c6: mov dword ptr [ebp - 0x38], eax
+008649c9: call dword ptr [0xb18314]
+008649cf: mov esi, dword ptr [ebp - 0x20]
+008649d2: lea ecx, [ebp - 0x3c]
+008649d5: add esp, 8
+008649d8: mov edi, eax
+008649da: mov dword ptr [ebp - 0x34], edi
+008649dd: push esi
+008649de: call 0x85c270
+008649e3: push -1
+008649e5: push esi
+008649e6: call dword ptr [0xb18400]
+008649ec: push -2
+008649ee: push dword ptr [ebp - 0x20]
+008649f1: mov esi, eax
+008649f3: call dword ptr [0xb18328]
+008649f9: push edi
+008649fa: mov edi, dword ptr [ebp - 0x20]
+008649fd: push 0xfff0b9d8
+00864a02: push edi
+00864a03: call dword ptr [0xb1831c]
+00864a09: add esp, 0x1c
+00864a0c: test esi, esi
+00864a0e: je 0x864a56
+00864a10: mov edx, 4
+00864a15: mov ecx, edi
+00864a17: call 0x85bfd0
+00864a1c: mov eax, dword ptr [ebp - 0x1c]
+00864a1f: push 0xfff0b9d8
+00864a24: push edi
+00864a25: mov dword ptr [ebp - 0x3c], edi
+00864a28: mov dword ptr [ebp - 0x38], eax
+00864a2b: call dword ptr [0xb18314]
+00864a31: add esp, 8
+00864a34: lea ecx, [ebp - 0x3c]
+00864a37: mov esi, eax
+00864a39: mov dword ptr [ebp - 0x34], esi
+00864a3c: call 0x873f40
+00864a41: mov ecx, dword ptr [ebx + 0x20]
+00864a44: push esi
+00864a45: push 0xfff0b9d8
+00864a4a: push edi
+00864a4b: mov dword ptr [ecx], eax
+00864a4d: call dword ptr [0xb1831c]
+00864a53: add esp, 0xc
+00864a56: push dword ptr [ebp - 0x1c]
+00864a59: push 0xfff0b9d8
+00864a5e: push edi
+00864a5f: call dword ptr [0xb1831c]
+00864a65: add esp, 0xc
+00864a68: jmp 0x864abf

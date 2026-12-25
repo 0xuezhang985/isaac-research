@@ -1,0 +1,48 @@
+00ab2580: push ebp
+00ab2581: mov ebp, esp
+00ab2583: mov dl, byte ptr [ecx + 0x114]
+00ab2589: lea eax, [edx - 0x29]
+00ab258c: cmp al, 0x51
+00ab258e: ja 0xab2608
+00ab2590: cmp dl, 0x5a
+00ab2593: jbe 0xab259a
+00ab2595: cmp dl, 0x61
+00ab2598: jb 0xab2608
+00ab259a: mov dl, byte ptr [ecx + 0x115]
+00ab25a0: lea eax, [edx - 0x29]
+00ab25a3: cmp al, 0x51
+00ab25a5: ja 0xab2608
+00ab25a7: cmp dl, 0x5a
+00ab25aa: jbe 0xab25b1
+00ab25ac: cmp dl, 0x61
+00ab25af: jb 0xab2608
+00ab25b1: mov dl, byte ptr [ecx + 0x116]
+00ab25b7: lea eax, [edx - 0x29]
+00ab25ba: cmp al, 0x51
+00ab25bc: ja 0xab2608
+00ab25be: cmp dl, 0x5a
+00ab25c1: jbe 0xab25c8
+00ab25c3: cmp dl, 0x61
+00ab25c6: jb 0xab2608
+00ab25c8: mov dl, byte ptr [ecx + 0x117]
+00ab25ce: lea eax, [edx - 0x29]
+00ab25d1: cmp al, 0x51
+00ab25d3: ja 0xab2608
+00ab25d5: cmp dl, 0x5a
+00ab25d8: jbe 0xab25df
+00ab25da: cmp dl, 0x61
+00ab25dd: jb 0xab2608
+00ab25df: test byte ptr [ecx + 0x114], 0x20
+00ab25e6: jne 0xab25f2
+00ab25e8: mov edx, 0xba9c98
+00ab25ed: jmp 0xa64710
+00ab25f2: mov eax, dword ptr [ecx + 0x60]
+00ab25f5: test al, 4
+00ab25f7: je 0xab25ff
+00ab25f9: or eax, 8
+00ab25fc: mov dword ptr [ecx + 0x60], eax
+00ab25ff: mov edx, dword ptr [ebp + 8]
+00ab2602: pop ebp
+00ab2603: jmp 0xaafed0
+00ab2608: mov edx, 0xba9cb0
+00ab260d: jmp 0xa64710

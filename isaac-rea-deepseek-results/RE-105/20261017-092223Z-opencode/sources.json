@@ -1,0 +1,246 @@
+{
+  "taskId": "RE-105",
+  "subjectKey": "enemies:25:0:0@317",
+  "note": "RE-105 引用源清单。S1 = 原生字节（本卡新读的 .rdata 常量池与 .data 掩码/方向表）；S2-S10 = 既有 Ghidra 反编译导出（只读）；S11 = 既有 RTTI/vtable 导出；S12 = 反汇编清单（所有 dump 的一手来源）；S13 = 资源 XML；S14-S19 = 既有取证文档（引用，非本卡新证）；S20-S34 = 本次运行目录内新生成的证据文件。",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "本卡新读的字节（evidence/constants-pe_rva_read.txt，VA 0x00baa900+0x180）：0x00baa904=0x42200000(40.0)；0x00baa9b0=0x42a00000(80.0)；0x00baa98c=0x42960000(75.0)；0x00baa9b4=0x42b40000(90.0)；0x00baa9e4=0x42d20000(105.0)；0x00baaa1c=0x43020000(130.0)；0x00baaa30=0x430c0000(140.0)；0x00baaa68=0x43260000(166.0)；0x00baaa6c=0x432f0000(175.0)；0x00baa9ac=0x42aa0000(85.0)。damage-flag 掩码与连锁方向表（evidence/damageflag-masks-and-dirtable.txt）：0x00c34560..6c=(0x20000000,0,0,0)；0x00c34590..9c=(0,0x00002000,0,0)；0x00c34620..2c=(0,0,0x00000800,0)；0x00c347d0..dc=(0,0,0,0x00800000)；0x00c34990..9c=(0,0x00000008,0,0)；0x00c34b90..9c=(0x10000000,0,0,0)；0x00c34bd0..dc=(0x00000010,0,0,0x00000020)；0x00c5d01c={-50.0,0.0,+50.0,0.0,0.0,-50.0,0.0,+50.0}"
+    },
+    {
+      "id": "S2",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0050f280.c",
+      "sha256": "227b998794da175a58fda3c86daafe2591b53e63911db758ad1dafcbe0136f36",
+      "range": "Boom Fly AI（type 25 各 variant 共用）。关键行：L381-393（+0xf1c 目标存在且 FUN_009561e0(9,target,self,0) 非零 → 调用自身虚表 +0x24=Die）；L394-395（variant=in_ECX[0xb]；+0x173 判活/判死）；L424-430（死 + variant 0 + (flags&0x1000000)==0 → FUN_00700060(pos,0x42200000,0,0,0,0,entity+0x6e,entity,0x3f800000,1,4,0,0) 并立即 return）；L432-462（variant 2 同 40.0 + 追加效果）；L337-345 与 L464+（variant 5 及 0x510533 分支）；L172（state 9 → 0x42a00000=80.0 且 param_9=0x3fc00000=1.5）"
+    },
+    {
+      "id": "S3",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00700060.c",
+      "sha256": "ed3a40482d5accee0fcb99b984cabdada8bbf5e47c0f1c457e4fd411646d6aee",
+      "range": "爆炸生成/伤害入口。L5-7 形参表（13 个栈参 + ECX=this）；L76-84 半径档表（75/90/105 由 param_2 与 140/175 比较选择）；L86-118 flag 命中路径（Effect 1000/0x77 + 回调 FUN_007008b0 + owner 写 [0xef]=+0x3bc）；L119-124（flag 命中 → param_2*=0.75）；L125-135（radiusMultiplier 缩放；fStack_fc=fStack_fc*param_9）；L136-137（调用 FUN_006ff2a0）；L139-140（无条件 1 次 RNG + Effect 1000/1）；L144-175/L178-192（flag 命中的血雾爆发）；L219-225（type4/variant0xf 特例 + Effect 1000/0x68 且置 +0x173=1）；L226-258（flag 门控的连锁子爆炸环）；L259（FUN_007009a0）"
+    },
+    {
+      "id": "S4",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ff2a0.c",
+      "sha256": "e7b6e31032e5b4c969f0f4dc61729638c552308ab2a4d8ba5c4df1c1c81c98db",
+      "range": "伤害应用。L3-5 形参表(param_1 位置, param_2 伤害, param_3 半径, param_4 ?, param_5 来源实体, param_6..9 = 4 dword damage flags, param_10, param_11, param_12)；L69-81 联机半径缩放；L83-89 大爆炸 RNG/震屏门；L93-95 房间实体查询(FUN_0041a790, radius 走 XMM3)；L98-114 逐实体门槛与距离；L103-105 skip 条件；L125-135 来源是 Bomb(type4) 时继承 +0x438..+0x444 flags；L136-213 击退块；L214-250 玩家(1)/随从(3)分支；L251-349 Effect(1000) 分支；L350-403 通用 NPC 分支(除以 2^count)；L410-513 地形/网格实体分支(class3 → 0x42200000)；L514-517 收尾"
+    },
+    {
+      "id": "S5",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ac920.c",
+      "sha256": "2b027c992202e2af51a0224ad19d823f481ff537a728e6ad75465cd1c9fe0677",
+      "range": "Entity::Die（vtable 索引 9 / +0x24）。L17-18 防重入：if(*(char*)(this+0x173)==0){ this[0x173]=1; ... }；L19-43 type 0x21 相关的 0x700060(20.0) 特殊分支（需 param_1+0x24 非 0）；L44-47 虚表 +0x4c 判定后 0x6b45c0（type!=3）；L48 FUN_00866140"
+    },
+    {
+      "id": "S6",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ace60.c",
+      "sha256": "759c51af3610317962dbbd6dc348d5ab2401854d9880da02c5246aaf4d7b732e",
+      "range": "Entity::TakeDamage（vtable 索引 8 / +0x20）签名：undefined4 FUN_006ace60(float param_1 /*伤害*/, uint param_2 /*flags*/, uint param_3, int param_4 /*source*/, int param_5)。L23-25 玩家不可走此路径的断言；L26-28 flags&0x2000 例外；L29 伤害<=0 直接跳走"
+    },
+    {
+      "id": "S7",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006fe410.c",
+      "sha256": "d0d5a837fdbef6829d1e6994aaab2dfd1804c230d12ac3d339c6369f90a7a57d",
+      "range": "实体构造/生成（FUN_006fe410(type,subtype,pos,...)）。其内部 0x006fe984 处 `OR dword ptr [ESI+0x168],0x1000000`（前置条件 0x6fe975 `CMP dword ptr [ESI+0x23c],0` / `JLE`）→ 新实体在 +0x23c>0 时以 FLAG_SHRINK 出生"
+    },
+    {
+      "id": "S8",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007008b0.c",
+      "sha256": "83c6e7f0f08ea9b2fc37fb3aaecb2351906b52a662094dd0b5bdc8a05b7a21ff",
+      "range": "Effect 1000/0x77（119）的伤害回调（被写进该实体 +0x108*4=+0x420）。L13-16 无 owner 则走虚表 +0x28；L35-37 用实体自身存的 伤害(+0xe2*4=+0x388) / 半径(+0x11e*4=+0x478) / owner(+0xef*4=+0x3bc) 再次调用 FUN_006ff2a0"
+    },
+    {
+      "id": "S9",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006b5f40.c",
+      "sha256": "09bc1922812e906f68c4868ce9b3ca477a66b1c2d1222ef49afc802c35e63968",
+      "range": "清除 FLAG_SHRINK 并把尺寸恢复为配置尺寸：L9 `this[0x168] &= 0xfeffffff`；L11-13 FUN_006ac2a0(碰撞点环, ±DAT_00c3793c, ±DAT_00c37940, -1)；L14 `this[0x3b8]=1.0f`"
+    },
+    {
+      "id": "S10",
+      "kind": "pseudocode-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006a98b0.c",
+      "sha256": "57f5b43420e6f6f127d000b7ceab3732e9c21fd418eefc39c228bc6a264bf669",
+      "range": "config 的 gridCollision 字符串 → +0x184 映射（none=0/walls=3/ground=5/nopits=6）；用于解释爆炸门槛里的 `piVar12[0x61] != 4`（=网格碰撞模式，不是 4）"
+    },
+    {
+      "id": "S11",
+      "kind": "rea-artifact",
+      "path": "F:/xuhuohua/isaac-re-analysis/damage_save_work/rtti-vtables.json",
+      "sha256": "f1bea980411a8d9d7e331ac46f0009b8338e770912f3e9131d1be103230ba822",
+      "range": "既有 RTTI/vtable 导出（2 条，本卡只读）。第 2 条 vtable=0xb6730c：索引 3(+0x0c)=0x6ae820(Update)、索引 8(+0x20)=0x6ace60(TakeDamage)、索引 9(+0x24)=0x6ac920(Die)。第 1 条 vtable=0xb6bdd0 的索引 9 同为 0x6ac920"
+    },
+    {
+      "id": "S12",
+      "kind": "ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "所有反汇编清单与调用点扫描的一手来源（本卡新 dump 的地址见 evidence/*.txt）"
+    },
+    {
+      "id": "S13",
+      "kind": "resource-xml",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+      "sha256": "81204e8ed292f7039a4ffcfdc9b3487915d2ed439fd29a9cb28ce1d8063cad75",
+      "range": "id 25 variant 0 配置：gridCollision=\"walls\"；gibs/blood 等数量字段为 0（本卡据此不把血雾/血块当成原生已证行为）"
+    },
+    {
+      "id": "S14",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-NPC-DEATH.md",
+      "sha256": "a7412aa846d80c8661d4b5c5e14afffc77108b785281a7b32d22cb2b4c50d8dc",
+      "range": "既有取证文档：原始死亡链 `NPC.Die 0x6be6f0 → 0x4aab30 → 0x4aac80/0x4aaaf0 → Entity.Die 0x6ac920`；`+0x173` 语义；0x6b45c0 首音效选择；0xc3d 与 +0x2c 两个不同的 Boss 输入"
+    },
+    {
+      "id": "S15",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-QUEUE.md",
+      "sha256": "431f9991ccb83c096683bf2182625d81cfe2f278e3cf32605b95241ea2df282f",
+      "range": "既有取证文档：TakeDamage 接受≠立即扣血；0x6ad281..0x6ad2c8 追加 0x38 字节记录并累加 +0x14 / OR +0x18,+0x1c，此时 +0x380 HP 不变；下一次 Entity.Update 0x6ae820 才扣血并清队列"
+    },
+    {
+      "id": "S16",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-STATE.md",
+      "sha256": "c90b9c4307b06c76066f08776309f89c659322231f1dfa4fd89ca7e57e48ce84",
+      "range": "既有取证文档：纵火狂行 0x7730a7..0x773176（火焰优先拦截；爆炸有红心缺口时 AddHearts(1)，无缺口仍免伤），240 样本。本卡未复核这些字节，只作为“已有证据”引用"
+    },
+    {
+      "id": "S17",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHUB-RUNTIME-SOURCE.md",
+      "sha256": "372403837cd1d5fa1cb3ecc2207dab089ffd2711b578ba659774c081cd0ac84f",
+      "range": "既有取证文档两处独立佐证：L106 低位标志命名 CONFUSION(0x200)/FEAR(0x800)/SHRINK(0x1000000)；L177 “00700060.c:L76-84,L135-137 普通 damage100 下爆炸半径 75 再乘 radiusMultiplier”"
+    },
+    {
+      "id": "S18",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-MECHANICS-NEXT.md",
+      "sha256": "d8b923e94dd1571989fb99a496db400faea20faf94487ac754ab8c487df8d8dc",
+      "range": "既有取证文档：flagsLo/flagsHi = +0x168/+0x16c 为 64 位实体标志的低/高 32 位；低位 0x80=FLAG_SLOW、0x4000=FLAG_INTERPOLATION_UPDATE、0x8000=FLAG_APPLY_GRAVITY、0x4000000=FLAG_THROWN"
+    },
+    {
+      "id": "S19",
+      "kind": "prior-verified-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-WORLD-STEP.md",
+      "sha256": "1623c9c340ba8a24195cde07877054679b2a0bef1f456a377cdbaa1c51aa8e68",
+      "range": "既有取证文档 L19：过滤返回路径中实体从 ordinary/updates/sorted 三列表摘除、执行虚表 +0x44=0x60abb0（返回 0x4195a8）、清 active 字节 +0x170、保留 removed 字节 +0x173=1。注意该行描述的是过滤模式夹具，不是自然世界帧"
+    },
+    {
+      "id": "S20",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-death-510060.txt",
+      "sha256": "6e22da037c2c17148917958d0ed1b63634633545fd8ba2604a6f55d291fd7f52",
+      "range": "0x510060-0x510110：CALL [EAX+0x24]（自毁 Die，0x510086）→ CMP byte [EDI+0x173],0（0x510089）→ variant 分流 → flags&0x1000000 → PUSH 序列（0x5100b1..0x5100fd）"
+    },
+    {
+      "id": "S21",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-death-510100.txt",
+      "sha256": "1575ed7dd1a36f544e278a3066857147548f8c544b621ebefcd99269ccb5ec9b",
+      "range": "0x510100-0x5101a0：CALL 0x00700060（0x5100fe）与其后返回；variant 2 路径（0x510181）与 FUN_0043ef30/FUN_006cb2e0/FUN_007f0780"
+    },
+    {
+      "id": "S22",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-510ab4.txt",
+      "sha256": "a727599ae32d48f97da65a6d94805b66cd4077dfe8087e621dbc005c23e744ea",
+      "range": "0x510ab4 起：抑制命中后的函数尾（MOV ECX,[ESP+0x134] → POP EDI/POP ESI → 栈 cookie → RET），证明 flags&0x1000000 时直接返回、不爆炸"
+    },
+    {
+      "id": "S23",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-callsite-50f83e.txt",
+      "sha256": "86fa43d353d6a5453f7385e00dda93751925d047b0a985ca8bbfe1bb60766afd",
+      "range": "0x50f7f0-0x50f850：state 9 的 0x700060 调用，MOV [ESP],0x42a00000(80.0) 且 scale=0x3fc00000(1.5)，随后 CALL 0x00703670"
+    },
+    {
+      "id": "S24",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-0050f280-callsite-510533.txt",
+      "sha256": "c63b771ec1bc090cf61e26b81675ce8cb2b32ff636eec8fc658f13679ae016c",
+      "range": "0x5104e0-0x510560：第三个 0x700060 站点（0x510533），MOV [ESP],0x42200000(40.0)，param_7 为栈上 16 字节块 &local_e4"
+    },
+    {
+      "id": "S25",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ac920-die-callsite.txt",
+      "sha256": "8891c7f07b07a1595026bca91ba9c7d9eddeecd62d81c6fd9ea49b96ddb0815a",
+      "range": "0x6aca80-0x6acb00：Entity::Die 内 CALL 0x00700060，MOV [ESP],0x41a00000(20.0)，随后 CALL 0x6b45c0 与 CALL 0x866140"
+    },
+    {
+      "id": "S26",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006c4b30-room-callsite.txt",
+      "sha256": "f75a774fb4710aabd33fc6aeac3cb729d67e1dabe9922eaa0ebc38ae2f8d0472",
+      "range": "0x6c5d80-0x6c5e00：房间更新里 type==0x393 + 动画事件(字符串 0xb1a4ec) + +0x173!=0 → CALL 0x00700060(80.0, scale 1.5)"
+    },
+    {
+      "id": "S27",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ff2a0-takedamage-sites.txt",
+      "sha256": "a9315f6942ebd4f8c2ec7ce24ec77659045dc3f18bbae34903ba9ba5ca850efb",
+      "range": "0x6ffb90-0x6ffbe5 与 0x6ffd00-0x6ffd48：两处 `CALL [reg+0x20]`（TakeDamage）的实参槽；MOVSS XMM0,[EBP-0x2c]（通用分支=param_2/2^count、玩家分支=[EBP-0x14]=local_24）作为第一栈参"
+    },
+    {
+      "id": "S28",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-00700060-call-6ff2a0.txt",
+      "sha256": "dabdd5a73f8afa7ad9b9682dbefbd7c1bd552a6d6a43f7eb8abb2c9822c07026",
+      "range": "0x700300-0x700345：0x700060 内调用 FUN_006ff2a0 的实参：MOVSS XMM0,[EBP+0xc](=param_2=40.0)、MULSS XMM1,XMM0 → [ESP+4](=半径=fStack_fc*param_9=75.0)、[ESP]=40.0、PUSH EDI(=param_1 位置指针)"
+    },
+    {
+      "id": "S29",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-00700060-prologue.txt",
+      "sha256": "0f8407e80524d01375cbb43a3a274ca17c90f1bd7e764419827071683eb7c998",
+      "range": "0x700060-0x700150：PUSH EBP/MOV EBP,ESP/SUB ESP,0xf8；MOVSS XMM0,[EBP+0xc] 与 COMISS [0x00baaa6c]；MOV EAX,[EBP+0x20]、MOV ESI,[EBP+0x24]、MOV EDI,[EBP+0x8] → 确立 [EBP+8]=param_1(位置指针)、[EBP+0xc]=param_2(浮点)、[EBP+0x24]=param_8(source/owner)"
+    },
+    {
+      "id": "S30",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/damageflag-masks-and-dirtable.txt",
+      "sha256": "626d1360445793a3cf0d309978346891d5ec8998a6910a6f1678bc5913a08248",
+      "range": "逐字节读取的 4 dword damage-flag 掩码组与连锁方向表（0x00c34560/90/…/0x00c34bd0/0x00c5d01c）"
+    },
+    {
+      "id": "S31",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/constants-pe_rva_read.txt",
+      "sha256": "693d53342276b70e479f08b3f0f7ec61b633bcaa78c3805aabe2c2cc78e5d06a",
+      "range": "VA 0x00baa900+0x180 的 .rdata 浮点池逐字节读取：39/40/42/…/75/80/85/90/105/130/140/166/175 等"
+    },
+    {
+      "id": "S32",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/asm-006ff2a0-query-41a790.txt",
+      "sha256": "770f35bebfcc065585c84e1020f8313f82973cbc5d518eb1a99d5479b0761b6c",
+      "range": "0x6ff3a0-0x6ff3e5：FUN_0041a790 实参（ECX=room+0x1218、XMM3=半径、PUSH -1、PUSH [EBX+8]、PUSH 输出向量）与随后的逐实体循环"
+    },
+    {
+      "id": "S33",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/callsites-00700060.txt",
+      "sha256": "262cbb027e36e131a9d46e4b067e469211a0fdc9bafac353cde212269ed0d3de",
+      "range": "全部 `CALL 0x00700060` 站点清单（含 0x50f83e/0x5100fe/0x510181/0x510533/0x6acac1/0x6c5dea 等）"
+    },
+    {
+      "id": "S34",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/20261017-092223Z-opencode/evidence/callers-00700060.txt",
+      "sha256": "8b707268252b0683dc02376dc6dc7df4d0d0aaa4971e712e7616f2906ebd7375",
+      "range": "query_analysis.py callers 00700060 的原始输出（每条含 instruction 与所属 function）"
+    }
+  ],
+  "hashDiscipline": "每个 path 的 sha256 均为本次运行内 certutil -hashfile SHA256 实测值；S11（rtti-vtables.json）与 S12（instructions.jsonl.gz）是本卡引用到的既有产物，未修改。S31 的 hash 在写入 result.json 时曾为占位符，已在交付前用实测值替换。没有任何 hash 由推断/记忆填入。"
+}

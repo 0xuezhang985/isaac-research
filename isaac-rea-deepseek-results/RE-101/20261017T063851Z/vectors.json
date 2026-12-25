@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-101",
+  "runId": "20261017T063851Z",
+  "note": "vectors are static predictions; no vector was executed against original bytes",
+  "vectors": [
+    {
+      "id": "V1",
+      "inputs": {
+        "has48": false,
+        "has237": false,
+        "has306": false,
+        "has336": false,
+        "form8": false,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "player+0x1488": "0x00000000 (dword0), other dwords determined by unrelated items",
+        "bit1": 0
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "0x007692d6 clears 16 bytes; no 0xc34b50 OR executes because all seven conditions at 0x007695fd..0x00769667 fail"
+    },
+    {
+      "id": "V2",
+      "inputs": {
+        "has48": true,
+        "count48": 1,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "player+0x1488": "0x00000002 (dword0)",
+        "bit1": 1
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "0x00769608 JNZ 0x0076966b -> OR with 0x00c34b50 = 0x00000002"
+    },
+    {
+      "id": "V3",
+      "inputs": {
+        "has48": true,
+        "count48": 2,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "player+0x1488": "0x00000002 (dword0)",
+        "identicalToV2": true
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S2"
+      ],
+      "calculation": "HasCollectible returns bool; the tearflag section contains no count getter for 48, so count 2 cannot differ from count 1"
+    },
+    {
+      "id": "V4",
+      "inputs": {
+        "had48": true,
+        "has48": false,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "bit1": 0,
+        "note": "cleared only when CACHE_TEARFLAG is dirty and the rebuild runs"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "full clear at 0x007692d6 then no OR -> bit1 stays 0"
+    },
+    {
+      "id": "V5",
+      "inputs": {
+        "has48": true,
+        "has237": true,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "player+0x1488": "0x00000002 (dword0)",
+        "identicalToV2": true
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "both conditions jump to the same OR of 0x00c34b50; OR is idempotent"
+    },
+    {
+      "id": "V6",
+      "inputs": {
+        "has336": true,
+        "has48": false,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "bit1": 1,
+        "note": "Dead Onion also sets TEAR_PIERCING through the same constant"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "0x0076965b HasCollectible(0x150) -> 0x0076966b OR 0xc34b50"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+ "version": "0.38.0",
+ "verifiedAt": "2026-10-18T14:40:12.832Z",
+ "scope": "Finishes the 0.37.0 status layer: paralysed and frightened enemies now show a coloured ring (ice blue / violet), and paralysis also pauses the source-derived state machines (horf, host, boom fly, charger, chub) instead of only the shared movement loop.",
+ "ruleFiles": 100,
+ "ruleTests": 42517,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/status-actives.test.mjs": "5 checks (added the source-derived paralysis case)"
+ },
+ "updatedExpectations": [
+  "render.js draws status rings after the poison pips",
+  "updateEnemies skips hasSourceBehavior(e) while e.stun>0"
+ ],
+ "evidence": "qa/v0.38.0/status-actives/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 96,
+  "demoEntities": 39,
+  "ordinaryEnemies": 37,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 495,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "enemies6/report.json": 16,
+  "enemies7/report.json": 16,
+  "status-actives/report.json": 20,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 3033,
+ "browserScripts": 43,
+ "browserSuiteSummary": "qa/v0.38.0/browser-suite-summary.json (all 43 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 12,
+ "naturalDeaths": 18,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.32.0 pool policy; unchanged by this visual/guard work",
+  "runs": 75,
+  "wins": 32,
+  "winRate": 42.7,
+  "evidence": "qa/v0.32.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "samson",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 142.77,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.6
+    },
+    {
+     "character": "isaac",
+     "screen": "won",
+     "time": 167.33
+    },
+    {
+     "character": "samson",
+     "screen": "dead",
+     "time": 142.77
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.65,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.65,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6225085,
+  "sha256": "8acd1dcf165f35c4ebf47fe487b95acc8934c236446b9f6064b94aaa01e9cf10",
+  "offlineRequests": 0,
+  "healthVersion": "0.38.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.38.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 96,
+  "ordinaryEnemies": 37,
+  "bosses": 3,
+  "actors": 80,
+  "layerTracks": 1390,
+  "backup": "qa/v0.37.0/backup-pre-0.38"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.38.0/status-actives/01-moms-bra.png",
+  "qa/v0.38.0/status-actives/02-status-ring.png",
+  "qa/v0.38.0/status-actives/03-moms-pad.png",
+  "qa/v0.38.0/status-actives/04-offline.png"
+ ],
+ "visualFindings": [
+  "A paralysed enemy carries an ice-blue ring under it for the whole 4 s.",
+  "A frightened enemy carries a violet ring while it runs away.",
+  "The rings are drawn on top of the original actor art, so no imported sprite changed."
+ ],
+ "limits": [
+  "Fear still does not pause the source-derived state machines (only paralysis does)",
+  "Ring colours are a demo choice, not native data",
+  "The 30-run natural sample (12/30) is existence evidence only"
+ ]
+}

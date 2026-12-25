@@ -1,0 +1,50 @@
+{
+  "procedure": {
+    "address": "0x7e8fe0",
+    "name": "FUN_007e8fe0",
+    "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+    },
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x7e8fe0",
+          "end": "0x7e901a"
+        }
+      ],
+      "total_bytes": 59,
+      "span_bytes": 59,
+      "non_contiguous": false,
+      "contains_entry": true
+    }
+  },
+  "instructions": [
+    "0x7e8fe0: PUSH EBP",
+    "0x7e8fe1: MOV EBP, ESP",
+    "0x7e8fe3: MOV EAX, dword ptr [EBP + 0x8]",
+    "0x7e8fe6: XOR EDX, EDX",
+    "0x7e8fe8: CMP EDX, dword ptr [EBP + 0xc]",
+    "0x7e8feb: MOV dword ptr [ECX], EAX",
+    "0x7e8fed: MOV EAX, 0x50",
+    "0x7e8ff2: SBB EDX, EDX",
+    "0x7e8ff4: AND EDX, dword ptr [EBP + 0xc]",
+    "0x7e8ff7: CMP EDX, EAX",
+    "0x7e8ff9: CMOVC EAX, EDX",
+    "0x7e8ffc: LEA EAX, [EAX + EAX*0x2]",
+    "0x7e8fff: MOVQ XMM0, qword ptr [EAX*0x4 + 0xb1f4c8]",
+    "0x7e9008: MOV EAX, dword ptr [EAX*0x4 + 0xb1f4d0]",
+    "0x7e900f: MOVQ qword ptr [ECX + 0x4], XMM0",
+    "0x7e9014: MOV dword ptr [ECX + 0xc], EAX",
+    "0x7e9017: POP EBP",
+    "0x7e9018: RET 0x8"
+  ],
+  "limitations": [
+    "Instruction text and ordering are Ghidra-specific representations.",
+    "The fast path does not invoke the decompiler or scan whole-program names and strings."
+  ]
+}

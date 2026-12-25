@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-25T03:42:37.524654+00:00",
+  "version": "1.03.42",
+  "runtimeIntegrated": false,
+  "newPlayableItems": 0,
+  "newPlayableCards": 0,
+  "acceptedMilestonesAdded": 0,
+  "nativeCases": 241,
+  "nativeStateObservations": 849,
+  "nativeDoubleRunEqual": true,
+  "nativeInstructionsBothRuns": 1576616,
+  "modelDifferences": 0,
+  "counterexampleAssertions": 9,
+  "diagnosticStatSizeRuns": 24,
+  "freshReaAnalysisSucceeded": false,
+  "reaFailure": "provider_unavailable: connected Ghidra not configured; no installation/configuration changes",
+  "evidenceDirectory": "F:\\xuhuohua\\isaac-re-strength-20261025",
+  "targetSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "gameplayRegression": "not rerun: no gameplay, assets, version or portable changes",
+  "browser": "passed, actual browser operations and four screenshots inspected",
+  "nextWork": "道具/跟班优先：力量牌实际是卡牌12→收藏品效果12（魔法蘑菇），不是117（Dead Bird）；241原生场景/849状态与独立生命模型已验证，不重复生产/回收隔离测试。下一单元优先修复现有12/71/120/121/340/438共用的体型近似，追踪0x76f820的0x800缓存、0x505b40及0x782af0等最终图层/碰撞消费者，不能把+0x1500猜成碰撞字段；再把力量牌的临时属性、体型、容器信用与离房清理实际接入卡池。效果12不得合并为真实持有以免误发永久拾取奖励。原生命回调、特殊形态/跟班、完整时钟/碰撞与全联动仍未知。敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "nativeComplete": false,
+  "verifiedAt": "2026-10-25T03:47:33.799109+00:00",
+  "dashboardTests": 22,
+  "dashboardBrowserChecks": 23,
+  "strengthDetailBrowserChecks": 7,
+  "browserErrors": [],
+  "screenshotsInspected": [
+    "dashboard/desktop.png",
+    "dashboard/chinese-detail.png",
+    "dashboard/mobile.png",
+    "strength-detail-zh.png"
+  ],
+  "firstDashboardTest": {
+    "passCount": 21,
+    "failCount": 1,
+    "reason": "ledger hash changed as intended; stale generated catalog rebuilt; failed run preserved"
+  },
+  "finalDashboardTestsPassed": true,
+  "sourceFilesHashVerified": 21,
+  "previousSeal": {
+    "checked": 834,
+    "unchanged": 828,
+    "oldImmutableEvidenceAndQaUnchanged": 270,
+    "expectedMetadataChanges": 6,
+    "unexpectedChanges": 0
+  },
+  "runtimeAndResourceBaselineFilesUnchanged": 15,
+  "servicePid": 22192,
+  "gameplayChanged": false,
+  "finalSeal": "F:\\xuhuohua\\isaac-re-strength-20261025\\final-verification.json"
+}

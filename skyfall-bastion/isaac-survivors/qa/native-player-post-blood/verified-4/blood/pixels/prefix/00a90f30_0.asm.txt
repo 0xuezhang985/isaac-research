@@ -1,0 +1,76 @@
+00a90f30: push ebp
+00a90f31: mov ebp, esp
+00a90f33: test edx, edx
+00a90f35: jne 0xa90f3b
+00a90f37: xor eax, eax
+00a90f39: pop ebp
+00a90f3a: ret 
+00a90f3b: push esi
+00a90f3c: mov esi, dword ptr [ebp + 8]
+00a90f3f: not ecx
+00a90f41: cmp esi, 8
+00a90f44: jb 0xa90ff7
+00a90f4a: push edi
+00a90f4b: mov edi, esi
+00a90f4d: shr edi, 3
+00a90f50: movzx eax, byte ptr [edx]
+00a90f53: sub esi, 8
+00a90f56: xor eax, ecx
+00a90f58: shr ecx, 8
+00a90f5b: movzx eax, al
+00a90f5e: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90f65: movzx eax, byte ptr [edx + 1]
+00a90f69: xor eax, ecx
+00a90f6b: shr ecx, 8
+00a90f6e: movzx eax, al
+00a90f71: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90f78: movzx eax, byte ptr [edx + 2]
+00a90f7c: xor eax, ecx
+00a90f7e: shr ecx, 8
+00a90f81: movzx eax, al
+00a90f84: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90f8b: movzx eax, byte ptr [edx + 3]
+00a90f8f: xor eax, ecx
+00a90f91: shr ecx, 8
+00a90f94: movzx eax, al
+00a90f97: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90f9e: movzx eax, byte ptr [edx + 4]
+00a90fa2: xor eax, ecx
+00a90fa4: shr ecx, 8
+00a90fa7: movzx eax, al
+00a90faa: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90fb1: movzx eax, byte ptr [edx + 5]
+00a90fb5: xor eax, ecx
+00a90fb7: shr ecx, 8
+00a90fba: movzx eax, al
+00a90fbd: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90fc4: movzx eax, byte ptr [edx + 6]
+00a90fc8: xor eax, ecx
+00a90fca: shr ecx, 8
+00a90fcd: movzx eax, al
+00a90fd0: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90fd7: movzx eax, byte ptr [edx + 7]
+00a90fdb: add edx, 8
+00a90fde: xor eax, ecx
+00a90fe0: shr ecx, 8
+00a90fe3: movzx eax, al
+00a90fe6: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a90fed: sub edi, 1
+00a90ff0: jne 0xa90f50
+00a90ff6: pop edi
+00a90ff7: test esi, esi
+00a90ff9: je 0xa9101a
+00a90ffb: nop dword ptr [eax + eax]
+00a91000: movzx eax, byte ptr [edx]
+00a91003: lea edx, [edx + 1]
+00a91006: xor eax, ecx
+00a91008: shr ecx, 8
+00a9100b: movzx eax, al
+00a9100e: xor ecx, dword ptr [eax*4 + 0xb4e460]
+00a91015: sub esi, 1
+00a91018: jne 0xa91000
+00a9101a: not ecx
+00a9101c: mov eax, ecx
+00a9101e: pop esi
+00a9101f: pop ebp
+00a91020: ret 

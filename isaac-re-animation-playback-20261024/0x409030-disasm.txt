@@ -1,0 +1,68 @@
+00409030 55 push ebp
+00409031 8bec mov ebp, esp
+00409033 83ec10 sub esp, 0x10
+00409036 56 push esi
+00409037 8bf1 mov esi, ecx
+00409039 57 push edi
+0040903a 8b7e04 mov edi, dword ptr [esi + 4]
+0040903d 85ff test edi, edi
+0040903f 0f84a6000000 je 0x4090eb
+00409045 807e1400 cmp byte ptr [esi + 0x14], 0
+00409049 0f849c000000 je 0x4090eb
+0040904f 8b06 mov eax, dword ptr [esi]
+00409051 83ec08 sub esp, 8
+00409054 f30f104610 movss xmm0, dword ptr [esi + 0x10]
+00409059 f30f1145f4 movss dword ptr [ebp - 0xc], xmm0
+0040905e f30f588004010000 addss xmm0, dword ptr [eax + 0x104]
+00409066 f30f1145fc movss dword ptr [ebp - 4], xmm0
+0040906b d945fc fld dword ptr [ebp - 4]
+0040906e dd1c24 fstp qword ptr [esp]
+00409071 e8a1786e00 call 0xaf0917
+00409076 8b4f30 mov ecx, dword ptr [edi + 0x30]
+00409079 83c408 add esp, 8
+0040907c d95df8 fstp dword ptr [ebp - 8]
+0040907f d945f8 fld dword ptr [ebp - 8]
+00409082 d95df8 fstp dword ptr [ebp - 8]
+00409085 f30f2c45f8 cvttss2si eax, dword ptr [ebp - 8]
+0040908a 3bc1 cmp eax, ecx
+0040908c 7c4b jl 0x4090d9
+0040908e 807f3400 cmp byte ptr [edi + 0x34], 0
+00409092 740d je 0x4090a1
+00409094 8bce mov ecx, esi
+00409096 e815110000 call 0x40a1b0
+0040909b 5f pop edi
+0040909c 5e pop esi
+0040909d 8be5 mov esp, ebp
+0040909f 5d pop ebp
+004090a0 c3 ret 
+004090a1 d945f4 fld dword ptr [ebp - 0xc]
+004090a4 8d79ff lea edi, [ecx - 1]
+004090a7 83ec08 sub esp, 8
+004090aa dd1c24 fstp qword ptr [esp]
+004090ad e865786e00 call 0xaf0917
+004090b2 d95df4 fstp dword ptr [ebp - 0xc]
+004090b5 d945f4 fld dword ptr [ebp - 0xc]
+004090b8 83c408 add esp, 8
+004090bb d95df4 fstp dword ptr [ebp - 0xc]
+004090be f30f2c45f4 cvttss2si eax, dword ptr [ebp - 0xc]
+004090c3 3bf8 cmp edi, eax
+004090c5 7c08 jl 0x4090cf
+004090c7 57 push edi
+004090c8 8bce mov ecx, esi
+004090ca e831fcffff call 0x408d00
+004090cf c6461400 mov byte ptr [esi + 0x14], 0
+004090d3 5f pop edi
+004090d4 5e pop esi
+004090d5 8be5 mov esp, ebp
+004090d7 5d pop ebp
+004090d8 c3 ret 
+004090d9 50 push eax
+004090da 8bce mov ecx, esi
+004090dc e81ffcffff call 0x408d00
+004090e1 f30f1045fc movss xmm0, dword ptr [ebp - 4]
+004090e6 f30f114610 movss dword ptr [esi + 0x10], xmm0
+004090eb 5f pop edi
+004090ec 5e pop esi
+004090ed 8be5 mov esp, ebp
+004090ef 5d pop ebp
+004090f0 c3 ret 

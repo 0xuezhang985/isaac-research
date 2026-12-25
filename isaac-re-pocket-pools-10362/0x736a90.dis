@@ -1,0 +1,148 @@
+736a90 push ecx
+736a91 push esi
+736a92 mov esi, ecx
+736a94 push edi
+736a95 xor edi, edi
+736a97 mov eax, dword ptr [esi + 0x798]
+736a9d mov ecx, dword ptr [esi + 0x794]
+736aa3 sub eax, ecx
+736aa5 sar eax, 3
+736aa8 test eax, eax
+736aaa je 0x736b45
+736ab0 mov byte ptr [ecx + edi*8 + 4], 0
+736ab5 mov ecx, edi
+736ab7 mov eax, dword ptr [esi + 0x794]
+736abd and ecx, 0x7fff
+736ac3 mov byte ptr [eax + edi*8 + 5], 0
+736ac8 mov eax, dword ptr [esi + 0x794]
+736ace mov dword ptr [eax + edi*8], edi
+736ad1 mov eax, dword ptr [0xc7169c]
+736ad6 mov edx, dword ptr [eax + 0x2a410]
+736adc mov eax, dword ptr [eax + 0x2a414]
+736ae2 sub eax, edx
+736ae4 sar eax, 2
+736ae7 cmp ecx, eax
+736ae9 jge 0x736b2b
+736aeb mov ecx, dword ptr [edx + ecx*4]
+736aee test ecx, ecx
+736af0 je 0x736b2b
+736af2 mov eax, dword ptr [ecx + 4]
+736af5 cmp eax, 0x91
+736afa je 0x736b2b
+736afc cmp eax, 0x7a
+736aff jne 0x736b0f
+736b01 mov eax, dword ptr [0xc71678]
+736b06 cmp dword ptr [eax + 0x26584], 0x29
+736b0d je 0x736b2b
+736b0f mov eax, dword ptr [esi + 0x794]
+736b15 push -1
+736b17 mov byte ptr [eax + edi*8 + 4], 1
+736b1c call 0x7300d0
+736b21 mov ecx, dword ptr [esi + 0x794]
+736b27 mov byte ptr [ecx + edi*8 + 5], al
+736b2b mov eax, dword ptr [esi + 0x798]
+736b31 inc edi
+736b32 mov ecx, dword ptr [esi + 0x794]
+736b38 sub eax, ecx
+736b3a sar eax, 3
+736b3d cmp edi, eax
+736b3f jb 0x736ab0
+736b45 mov dword ptr [esi + 0x7a0], 0
+736b4f xor edx, edx
+736b51 mov eax, dword ptr [esi + 0x798]
+736b57 sub eax, ecx
+736b59 sar eax, 3
+736b5c test eax, eax
+736b5e je 0x736b8d
+736b60 cmp byte ptr [ecx + edx*8 + 4], 0
+736b65 je 0x736b74
+736b67 cmp byte ptr [ecx + edx*8 + 5], 0
+736b6c je 0x736b74
+736b6e inc dword ptr [esi + 0x7a0]
+736b74 mov eax, dword ptr [esi + 0x798]
+736b7a inc edx
+736b7b sub eax, ecx
+736b7d sar eax, 3
+736b80 cmp edx, eax
+736b82 jb 0x736b60
+736b84 cmp dword ptr [esi + 0x7a0], 0
+736b8b jg 0x736b9c
+736b8d push 0xb6a210
+736b92 push 0x10
+736b94 call 0xa112c0
+736b99 add esp, 8
+736b9c pop edi
+736b9d pop esi
+736b9e pop ecx
+736b9f ret 
+736ba0 push ebp
+736ba1 mov ebp, esp
+736ba3 push ecx
+736ba4 push esi
+736ba5 mov esi, ecx
+736ba7 mov eax, 1
+736bac push edi
+736bad mov edi, dword ptr [ebp + 8]
+736bb0 lea edx, [esi + 0x7a8]
+736bb6 cmp dword ptr [edx], edi
+736bb8 je 0x736c24
+736bba inc eax
+736bbb add edx, 4
+736bbe cmp eax, 0xe
+736bc1 jl 0x736bb6
+736bc3 mov edx, dword ptr [esi + 0x654]
+736bc9 test edx, edx
+736bcb jne 0x736be7
+736bcd push 0xb6bf54
+736bd2 push 0x10
+736bd4 call 0xa112c0
+736bd9 mov edx, dword ptr [esi + 0x654]
+736bdf add esp, 8
+736be2 test edx, edx
+736be4 jne 0x736be7
+736be6 int3 
+736be7 mov ecx, dword ptr [esi + 0x658]
+736bed mov eax, edx
+736bef shr eax, cl
+736bf1 mov ecx, dword ptr [esi + 0x65c]
+736bf7 xor eax, edx
+736bf9 mov edx, eax
+736bfb shl edx, cl
+736bfd mov ecx, dword ptr [esi + 0x660]
+736c03 xor edx, eax
+736c05 mov eax, edx
+736c07 shr eax, cl
+736c09 mov ecx, 0xd
+736c0e xor eax, edx
+736c10 xor edx, edx
+736c12 mov dword ptr [esi + 0x654], eax
+736c18 div ecx
+736c1a mov dword ptr [esi + edx*4 + 0x7a8], edi
+736c21 lea eax, [edx + 1]
+736c24 pop edi
+736c25 pop esi
+736c26 pop ecx
+736c27 pop ebp
+736c28 ret 4
+736c2b int3 
+736c2c int3 
+736c2d int3 
+736c2e int3 
+736c2f int3 
+736c30 push ebp
+736c31 mov ebp, esp
+736c33 push -1
+736c35 push 0xafd76d
+736c3a mov eax, dword ptr fs:[0]
+736c40 push eax
+736c41 sub esp, 0x48
+736c44 push ebx
+736c45 push esi
+736c46 push edi
+736c47 mov eax, dword ptr [0xbf93b4]
+736c4c xor eax, ebp
+736c4e push eax
+736c4f lea eax, [ebp - 0xc]
+736c52 mov dword ptr fs:[0], eax
+736c58 mov dword ptr [ebp - 0x1c], ecx
+736c5b mov eax, dword ptr [ebp + 8]

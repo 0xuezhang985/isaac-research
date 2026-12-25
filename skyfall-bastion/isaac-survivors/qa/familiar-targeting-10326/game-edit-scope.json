@@ -1,0 +1,38 @@
+{
+  "before": "2f32d7f6995a971aca2ed2fb1c6c54db1f50f058e900c8623b9694f53e2875bd",
+  "after": "f02a14233d39c66880d2dea300eafb0739512b052286b6405d12820dd1e82e96",
+  "pairs": [
+    {
+      "before": "import {advanceNativeOrbiters} from './familiar-orbit-runtime.js';",
+      "after": "import {advanceNativeOrbiters} from './familiar-orbit-runtime.js';\nimport {advanceKingBabies,commonKingAim} from './king-familiar-runtime.js';"
+    },
+    {
+      "before": "angle,state);",
+      "after": "angle,state,options);"
+    },
+    {
+      "before": "fireFamiliar(f,target){",
+      "after": "fireFamiliar(f,target,options={}){"
+    },
+    {
+      "before": "return this.shoot(Math.atan2(target.y-f.y,target.x-f.x),f,undefined,true,f.variant);",
+      "after": "return this.shoot(Math.atan2(target.y-f.y,target.x-f.x),f,undefined,true,f.variant,options);"
+    },
+    {
+      "before": "    const parents=commonFollowerParents(this.familiars,this.player);",
+      "after": "    advanceKingBabies(this,dt);\n    const parents=commonFollowerParents(this.familiars,this.player);"
+    },
+    {
+      "before": "if(isOrbitalShooter(f.variant)||familiarSpecialStep(this,f,dt))",
+      "after": "if(f.variant===109||isOrbitalShooter(f.variant)||familiarSpecialStep(this,f,dt))"
+    },
+    {
+      "before": "advanceCommonShooter(f,dt,this.aim??null,angle=>this.fireFamiliar(f,{x:f.x+Math.cos(angle),y:f.y+Math.sin(angle)}),",
+      "after": "advanceCommonShooter(f,dt,this.aim??null,(angle,options)=>this.fireFamiliar(f,{x:f.x+Math.cos(angle),y:f.y+Math.sin(angle)},options),"
+    },
+    {
+      "before": "{beforeTick:()=>beginCommonFollow(this,f,parent),afterTick:()=>finishCommonFollow(f)});",
+      "after": "{beforeTick:()=>beginCommonFollow(this,f,parent),afterTick:()=>finishCommonFollow(f),targetOverride:()=>commonKingAim(this,f,parents)});"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+007e9080: push ebp
+007e9081: mov ebp, esp
+007e9083: push ecx
+007e9084: push esi
+007e9085: mov esi, ecx
+007e9087: mov edx, dword ptr [esi]
+007e9089: test edx, edx
+007e908b: jne 0x7e90a3
+007e908d: push 0xb6bf54
+007e9092: push 0x10
+007e9094: call 0xa112c0
+007e9099: mov edx, dword ptr [esi]
+007e909b: add esp, 8
+007e909e: test edx, edx
+007e90a0: jne 0x7e90a3
+007e90a2: int3 
+007e90a3: mov ecx, dword ptr [esi + 4]
+007e90a6: mov eax, edx
+007e90a8: shr eax, cl
+007e90aa: mov ecx, dword ptr [esi + 8]
+007e90ad: xor eax, edx
+007e90af: mov edx, eax
+007e90b1: shl edx, cl
+007e90b3: mov ecx, dword ptr [esi + 0xc]
+007e90b6: xor edx, eax
+007e90b8: mov eax, edx
+007e90ba: shr eax, cl
+007e90bc: xor eax, edx
+007e90be: mov dword ptr [esi], eax
+007e90c0: pop esi
+007e90c1: movd xmm0, eax
+007e90c5: cvtdq2pd xmm0, xmm0
+007e90c9: shr eax, 0x1f
+007e90cc: addsd xmm0, qword ptr [eax*8 + 0xbacb00]
+007e90d5: cvtpd2ps xmm0, xmm0
+007e90d9: mulss xmm0, dword ptr [0xba9ff0]
+007e90e1: movss dword ptr [ebp - 4], xmm0
+007e90e6: fld dword ptr [ebp - 4]
+007e90e9: mov esp, ebp
+007e90eb: pop ebp
+007e90ec: ret 

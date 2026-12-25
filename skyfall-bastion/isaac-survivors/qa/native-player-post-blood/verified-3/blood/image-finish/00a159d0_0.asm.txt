@@ -1,0 +1,40 @@
+00a159d0: push esi
+00a159d1: mov esi, ecx
+00a159d3: test esi, esi
+00a159d5: jne 0xa159db
+00a159d7: xor eax, eax
+00a159d9: pop esi
+00a159da: ret 
+00a159db: mov ch, byte ptr [esi]
+00a159dd: mov eax, 0x1505
+00a159e2: inc esi
+00a159e3: test ch, ch
+00a159e5: je 0xa15a27
+00a159e7: push ebx
+00a159e8: push edi
+00a159e9: mov edi, 0x2f
+00a159ee: nop 
+00a159f0: mov dl, ch
+00a159f2: lea esi, [esi + 1]
+00a159f5: mov cl, ch
+00a159f7: sub dl, 0x41
+00a159fa: add cl, 0x20
+00a159fd: cmp dl, 0x19
+00a15a00: movzx ebx, cl
+00a15a03: movzx ecx, ch
+00a15a06: cmova ebx, ecx
+00a15a09: mov ecx, eax
+00a15a0b: cmp bl, 0x5c
+00a15a0e: movzx edx, bl
+00a15a11: cmove edx, edi
+00a15a14: shl eax, 5
+00a15a17: add eax, ecx
+00a15a19: movzx ecx, dl
+00a15a1c: add eax, ecx
+00a15a1e: mov ch, byte ptr [esi - 1]
+00a15a21: test ch, ch
+00a15a23: jne 0xa159f0
+00a15a25: pop edi
+00a15a26: pop ebx
+00a15a27: pop esi
+00a15a28: ret 

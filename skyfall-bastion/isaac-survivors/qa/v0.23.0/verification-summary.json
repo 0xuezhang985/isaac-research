@@ -1,0 +1,187 @@
+{
+ "version": "0.23.0",
+ "verifiedAt": "2026-10-18T10:58:09.105Z",
+ "scope": "Content batch: the 5 collectibles whose only non-EvaluateItems queries are the ported tear functions (0x7bf6c0 GetTearHitParams / 0x781b90 GetMultiShotParams) - 80 The Pact, 183 Tooth Picks, 306 Sagittarius, 379 Pupula Duplex, 443 Apple!; 85 wired items. No new runtime branch: blood variant 1, Cupid variant 11 with piercing, and variant 14 with the x3 scale multiplier all come from native-tears.js.",
+ "ruleFiles": 100,
+ "ruleTests": 42418,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/tear-items.test.mjs": 3
+ },
+ "updatedExpectations": [
+  "game.test: wired items 80 -> 85",
+  "bulk-items: TEAR set added to the generator-candidate comparison",
+  "migration-dashboard: partial wired collectibles 80 -> 85",
+  "trial menu 83 -> 88 options in check-v0230-trial-browser, native-stats-browser and tear-system-browser",
+  "Pupula Duplex scale expectation uses tearScale(3.5,3,1) = 1.62, because the native x3 is a multiplier that becomes ln(m)+1"
+ ],
+ "evidence": "qa/native-item-stats/evidence.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py",
+  "evidenceSha256": "d43a9a95515d4d74ba31c66d1c337982ec465b86de8bac0f034ce5072ca93e25",
+  "model": "native-item-stats.js",
+  "modelSha256": "d96024a84fc2e2295200f1ea6d5d2aa73e07b78f65d94f19a5e4c8b1f9cf6788",
+  "demoItems": 85,
+  "newItems": 49,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1374,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 440,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "dashboard/browser-report.json": 23,
+  "text-crispness/report.json": 13
+ },
+ "totalBrowserChecks": 2608,
+ "browserScripts": 29,
+ "browserSuiteSummary": "qa/v0.23.0/browser-suite-summary.json (all 29 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 13,
+ "naturalDeaths": 17,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "judas": {
+   "screen": "dead",
+   "seconds": 143.7,
+   "floor": 2
+  },
+  "isaac": {
+   "screen": "won",
+   "seconds": 158.7,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 143.73,
+   "floor": 2
+  },
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 158.67,
+   "floor": 2
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5647979,
+  "sha256": "624b2e5064c78aba33089414a16c336e69cd2224b49dbfdcc77c4a1f5e535eb5",
+  "offlineRequests": 0,
+  "healthVersion": "0.23.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.23.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 85,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 175,
+  "previousItems": 80,
+  "previousSourceRecords": 170,
+  "backup": "qa/v0.22.0/backup-pre-0.23"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.23.0/tear-items/01-pact-blood.png",
+  "qa/v0.23.0/tear-items/02-sagittarius.png",
+  "qa/v0.23.0/tear-items/03-duplex.png",
+  "qa/v0.23.0/tear-items/04-preview-zh.png",
+  "qa/v0.23.0/tear-items/05-offline.png"
+ ],
+ "visualFindings": [
+  "The Pact shows the blood-tear variant and the HUD damage 4.43 with two black hearts in the soul row.",
+  "Sagittarius fires the Cupid tear sprite and one tear damages two bodies in a line.",
+  "Pupula Duplex tears are spectral and visibly larger; the Chinese preview reads 双瞳 / 宽幅泪弹."
+ ],
+ "limits": [
+  "Tear items whose branch behaviour is unimplemented stay excluded: 201 Iron Bar (concussive), 150 Tough Love, 374 Holy Light, 200 Mom's Eyeshadow (charm), 254 Blood Clot, 398 God's Flesh, 496 Euthanasia",
+  "Variant 14 and other unimported tear atlases fall back to a tinted plain tear",
+  "Enemy status effects (freeze/charm/fear/confusion) remain unimplemented, so flags they would apply still do nothing",
+  "The 30-run sample dropped 19->13, but the 75-run five-seed study shows 64% overall with seed 1 at 26.7% and seed 5 at 86.7%; future difficulty claims must use at least five seeds (docs/NATURAL-RUN-VARIANCE.md)"
+ ],
+ "textRendering": {
+  "report": "qa/text-crispness/report.json",
+  "screenshots": [
+   "qa/text-crispness/tooltip-1x.png",
+   "qa/text-crispness/tooltip-2x.png"
+  ],
+  "finding": "The earlier CJK \"ghosting\" claim was a downscaled screenshot preview artifact: one glyph per character, run height = layout height + 8, one ink band per line, crisp at 1x and 2x. See docs/TEXT-RENDERING.md."
+ },
+ "naturalVariance": {
+  "study": "qa/variance/variance-results.json",
+  "runs": 75,
+  "wins": 48,
+  "deaths": 27,
+  "winRate": 64,
+  "bySeed": {
+   "1": 26.7,
+   "3": 60,
+   "5": 86.7,
+   "7": 80,
+   "11": 66.7
+  },
+  "conclusion": "Seed choice dominates: seed 1 wins 26.7% while seed 5 wins 86.7%, so the 30-run 19->13 change is within seed noise and not a deterministic regression from the 5 tear items. See docs/NATURAL-RUN-VARIANCE.md."
+ }
+}

@@ -1,0 +1,212 @@
+0x841e20 push ebp
+0x841e21 mov ebp, esp
+0x841e23 sub esp, 0x38
+0x841e26 mov eax, dword ptr [ebp + 0x10]
+0x841e29 push ebx
+0x841e2a mov dword ptr [ebp - 8], ecx
+0x841e2d push esi
+0x841e2e mov eax, dword ptr [eax + 0x1340]
+0x841e34 xor esi, esi
+0x841e36 inc eax
+0x841e37 cdq 
+0x841e38 sub eax, edx
+0x841e3a mov edx, dword ptr [ebp + 0x10]
+0x841e3d sar eax, 1
+0x841e3f mov dword ptr [ebp - 0x20], eax
+0x841e42 push edi
+0x841e43 mov eax, dword ptr [edx + 0x1da4]
+0x841e49 xor edi, edi
+0x841e4b mov ecx, dword ptr [edx + 0x1da0]
+0x841e51 mov ebx, dword ptr [edx + 0x1344]
+0x841e57 mov dword ptr [ebp - 0x2c], ecx
+0x841e5a lea ecx, [eax + eax]
+0x841e5d mov dword ptr [ebp - 0xc], eax
+0x841e60 sub ebx, ecx
+0x841e62 mov ecx, edx
+0x841e64 mov dword ptr [ebp - 0x10], ebx
+0x841e67 call 0x7cafe0
+0x841e6c mov dword ptr [ebp - 0x24], eax
+0x841e6f cmp eax, 2
+0x841e72 je 0x84221d
+0x841e78 cmp dword ptr [edx + 0x13c0], 0x16
+0x841e7f jne 0x841e8d
+0x841e81 mov byte ptr [ebp - 1], 1
+0x841e85 cmp dword ptr [edx + 0x1ef4], esi
+0x841e8b jg 0x841e91
+0x841e8d mov byte ptr [ebp - 1], 0
+0x841e91 push 0
+0x841e93 push 0x26b
+0x841e98 call 0x7706e0
+0x841e9d mov ecx, dword ptr [ebp + 0xc]
+0x841ea0 xor edx, edx
+0x841ea2 test al, al
+0x841ea4 mov eax, dword ptr [ebp + 8]
+0x841ea7 setne dl
+0x841eaa lea edx, [edx*2 + 4]
+0x841eb1 cmp dword ptr [ebp - 0x20], esi
+0x841eb4 jle 0x841fa7
+0x841eba add eax, 2
+0x841ebd mov dword ptr [ebp - 0x28], 0xb6dc24
+0x841ec4 mov dword ptr [ebp - 0x1c], 0xb6dc04
+0x841ecb mov dword ptr [ebp - 0x14], 0xb6dcb8
+0x841ed2 cmp esi, ecx
+0x841ed4 jge 0x841fa4
+0x841eda cmp byte ptr [ebp - 1], 0
+0x841ede mov byte ptr [eax - 2], 1
+0x841ee2 je 0x841ef0
+0x841ee4 mov ecx, edx
+0x841ee6 shr ecx, 1
+0x841ee8 cmp esi, ecx
+0x841eea jl 0x841ef0
+0x841eec mov cl, 1
+0x841eee jmp 0x841ef2
+0x841ef0 xor cl, cl
+0x841ef2 mov byte ptr [eax + 1], cl
+0x841ef5 test ebx, ebx
+0x841ef7 jle 0x841f53
+0x841ef9 inc edi
+0x841efa mov byte ptr [eax], 1
+0x841efd cmp dword ptr [ebp - 0x24], 3
+0x841f01 jne 0x841f23
+0x841f03 cmp ebx, 1
+0x841f06 mov ecx, 0xb6dc44
+0x841f0b cmovle ecx, dword ptr [ebp - 0x28]
+0x841f0f mov dword ptr [eax + 6], ecx
+0x841f12 mov ecx, dword ptr [ebp - 8]
+0x841f15 cmp byte ptr [ecx + 0xc], 0
+0x841f19 setle cl
+0x841f1c dec cl
+0x841f1e and cl, 4
+0x841f21 jmp 0x841f3c
+0x841f23 cmp ebx, 1
+0x841f26 mov ecx, 0xb6dc34
+0x841f2b cmovle ecx, dword ptr [ebp - 0x1c]
+0x841f2f mov dword ptr [eax + 6], ecx
+0x841f32 mov ecx, dword ptr [ebp - 8]
+0x841f35 cmp byte ptr [ecx + 0xc], 0
+0x841f39 setg cl
+0x841f3c mov byte ptr [eax + 2], cl
+0x841f3f lea ecx, [ebx - 2]
+0x841f42 test ecx, ecx
+0x841f44 mov dword ptr [ebp - 0x18], 0
+0x841f4b mov ebx, ecx
+0x841f4d cmovs ebx, dword ptr [ebp - 0x18]
+0x841f51 jmp 0x841f94
+0x841f53 cmp dword ptr [ebp - 0xc], 0
+0x841f57 jle 0x841f7b
+0x841f59 mov ecx, dword ptr [ebp - 8]
+0x841f5c inc edi
+0x841f5d mov byte ptr [eax], 1
+0x841f60 mov dword ptr [eax + 6], 0xb6dc14
+0x841f67 cmp byte ptr [ecx + 0xc], 0
+0x841f6b setle cl
+0x841f6e dec cl
+0x841f70 and cl, 5
+0x841f73 dec dword ptr [ebp - 0xc]
+0x841f76 mov byte ptr [eax + 2], cl
+0x841f79 jmp 0x841f94
+0x841f7b cmp dword ptr [ebp - 0x24], 3
+0x841f7f mov ecx, 0xb6dcc4
+0x841f84 mov word ptr [eax], 0
+0x841f89 cmove ecx, dword ptr [ebp - 0x14]
+0x841f8d mov dword ptr [eax + 6], ecx
+0x841f90 mov byte ptr [eax + 2], 0
+0x841f94 mov ecx, dword ptr [ebp + 0xc]
+0x841f97 inc esi
+0x841f98 add eax, 0x10
+0x841f9b cmp esi, dword ptr [ebp - 0x20]
+0x841f9e jl 0x841ed2
+0x841fa4 mov dword ptr [ebp - 0x10], ebx
+0x841fa7 mov ebx, dword ptr [ebp + 0x10]
+0x841faa lea eax, [esi - 1]
+0x841fad xor edx, edx
+0x841faf mov dword ptr [ebp - 0x28], 0
+0x841fb6 test eax, eax
+0x841fb8 cmovs eax, edx
+0x841fbb mov dword ptr [ebp - 0x20], eax
+0x841fbe mov eax, dword ptr [ebx + 0x134c]
+0x841fc4 mov dword ptr [ebp - 0x14], eax
+0x841fc7 inc eax
+0x841fc8 cdq 
+0x841fc9 sub eax, edx
+0x841fcb mov edx, 1
+0x841fd0 sar eax, 1
+0x841fd2 add eax, dword ptr [ebx + 0x1d88]
+0x841fd8 mov dword ptr [ebp - 0x38], eax
+0x841fdb mov dword ptr [ebp - 0x18], edx
+0x841fde test eax, eax
+0x841fe0 jle 0x84215e
+0x841fe6 mov dword ptr [ebp - 0x1c], edx
+0x841fe9 mov dword ptr [ebp - 0x30], 0xb6dca8
+0x841ff0 mov dword ptr [ebp - 0x34], 0xb6ddb0
+0x841ff7 cmp esi, ecx
+0x841ff9 jge 0x84215b
+0x841fff mov al, byte ptr [ebp - 1]
+0x842002 mov ebx, esi
+0x842004 shl ebx, 4
+0x842007 inc edi
+0x842008 add ebx, dword ptr [ebp + 8]
+0x84200b mov byte ptr [ebx + 3], al
+0x84200e mov eax, dword ptr [ebp + 0x10]
+0x842011 mov byte ptr [ebx], 1
+0x842014 mov byte ptr [ebx + 2], 1
+0x842018 cmp dword ptr [eax + 0x1d88], 0
+0x84201f jle 0x84209f
+0x842025 mov ecx, dword ptr [ebp - 0x1c]
+0x842028 test dword ptr [eax + 0x1d8c], ecx
+0x84202e je 0x84209f
+0x842030 mov ecx, dword ptr [ebp - 0x10]
+0x842033 test ecx, ecx
+0x842035 jle 0x842052
+0x842037 cmp ecx, 1
+0x84203a mov eax, 0xb6dc98
+0x84203f cmovle eax, dword ptr [ebp - 0x30]
+0x842043 mov dword ptr [ebx + 8], eax
+0x842046 mov eax, dword ptr [ebp - 8]
+0x842049 cmp byte ptr [eax + 0xc], 0
+0x84204d setg al
+0x842050 jmp 0x84207d
+0x842052 mov eax, dword ptr [ebp - 0xc]
+0x842055 test eax, eax
+0x842057 jle 0x842074
+0x842059 dec eax
+0x84205a mov dword ptr [ebx + 8], 0xb6dc74
+0x842061 mov dword ptr [ebp - 0xc], eax
+0x842064 mov eax, dword ptr [ebp - 8]
+0x842067 cmp byte ptr [eax + 0xc], 0
+0x84206b setle al
+0x84206e dec al
+0x842070 and al, 5
+0x842072 jmp 0x84207d
+0x842074 mov dword ptr [ebx + 8], 0xb6dc88
+0x84207b xor al, al
+0x84207d mov byte ptr [ebx + 4], al
+0x842080 test ecx, ecx
+0x842082 mov eax, esi
+0x842084 cmovle eax, dword ptr [ebp - 0x20]
+0x842088 xor ebx, ebx
+0x84208a mov dword ptr [ebp - 0x20], eax
+0x84208d lea eax, [ecx - 2]
+0x842090 test eax, eax
+0x842092 mov ecx, eax
+0x842094 cmovs ecx, ebx
+0x842097 mov dword ptr [ebp - 0x10], ecx
+0x84209a jmp 0x84213f
+0x84209f cmp edx, dword ptr [eax + 0x134c]
+0x8420a5 jg 0x842107
+0x8420a7 cmp edx, 1
+0x8420aa jl 0x842107
+0x8420ac mov eax, edx
+0x8420ae and eax, 0x80000001
+0x8420b3 jns 0x8420ba
+0x8420b5 dec eax
+0x8420b6 or eax, 0xfffffffe
+0x8420b9 inc eax
+0x8420ba cmp eax, 1
+0x8420bd jne 0x842107
+0x8420bf lea eax, [edx - 1]
+0x8420c2 cdq 
+0x8420c3 sub eax, edx
+0x8420c5 mov edx, 1
+0x8420ca sar eax, 1
+0x8420cc mov ecx, eax

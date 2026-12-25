@@ -1,0 +1,18 @@
+{
+ "schema": "native-stat-extras@1",
+ "table": "native-item-stats-extra.js",
+ "rows": 23,
+ "withStatOps": {
+  "130": [
+   "speed"
+  ],
+  "181": [
+   "speed"
+  ],
+  "439": [
+   "luck"
+  ]
+ },
+ "finding": "only 3 of the 23 cache actives carry a stat op at all; the other 20 have none, so the cacheStat class is three items wide, not twenty-three",
+ "why": "the probe-only table is emitted separately, so demoItems, the recorded evidence pins and the byte-frozen shipped rows stay untouched while the rows still exist"
+}

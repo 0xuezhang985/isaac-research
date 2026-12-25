@@ -1,0 +1,157 @@
+{
+  "version": "0.17.0",
+  "verifiedAt": "2026-10-18T00:58:30.079Z",
+  "scope": "System port: native EvaluateItems 0x763570 executed per inventory; 723-collectible stat/flag/colour table; data-driven model for 58 demo items (26 new bulk items); native tear colours rendered. Not full native item/engine parity.",
+  "ruleFiles": 94,
+  "ruleTests": 42270,
+  "newRuleFiles": {
+    "test/native-stat-model.test.mjs": 4,
+    "test/bulk-items.test.mjs": 6
+  },
+  "updatedExpectations": [
+    "active-items: Belial+Cricket native accumulator; Cain native speed 169",
+    "samson: Bloody Lust native order; My Reflection native return; Cain range 180; rate near 3.1",
+    "spoon-color: native Color struct on tears (beams keep purple palette)",
+    "stopwatch-trial: native +0.3 speed; 29/31 now real items",
+    "hud: Lucky Foot native luck change; damage previews equal native-order result",
+    "tear-traits: tearColor excluded / native Spoon colour",
+    "game: 58 items",
+    "migration-dashboard: 58 partial items"
+  ],
+  "nativeExtraction": {
+    "evidence": "qa/native-item-stats/evidence.json",
+    "collectibles": 723,
+    "withStatChange": 149,
+    "queriedByEvaluateItems": 359,
+    "onlyInEvaluateItems": 168,
+    "demoItems": 58,
+    "newItems": [
+      14,
+      27,
+      29,
+      31,
+      70,
+      79,
+      101,
+      120,
+      121,
+      129,
+      143,
+      165,
+      176,
+      193,
+      196,
+      197,
+      253,
+      255,
+      340,
+      341,
+      342,
+      343,
+      345,
+      355,
+      370,
+      564
+    ],
+    "combos": 3000,
+    "mismatches": 0,
+    "stubs": [
+      "GetCollectibleNum 0x770ca0",
+      "HasCollectible 0x7706e0",
+      "HasTrinket 0x771550",
+      "TrinketMultiplier 0x7cb6e0",
+      "EntityList::QueryType 0x41af60 (empty room)",
+      "powf 0x4e4690 (falling acceleration only)"
+    ],
+    "sharedGroups": [
+      [
+        "damage",
+        4,
+        12
+      ]
+    ]
+  },
+  "browserChecks": {
+    "timeline-results.json": 12,
+    "browser-results.json": 35,
+    "color-browser-results.json": 40,
+    "homing-browser-results.json": 15,
+    "runtime-offline-results.json": 11,
+    "multibeam-results.json": 27,
+    "active-time/report.json": 68,
+    "chub/results.json": 22,
+    "contact-corridors/report.json": 23,
+    "continuous/report.json": 23,
+    "damage-clock/report.json": 15,
+    "enemies/results.json": 21,
+    "health/report.json": 19,
+    "horf/report.json": 18,
+    "item-stats/report.json": 996,
+    "pyromaniac/report.json": 19,
+    "samson/report.json": 23,
+    "shadows/report.json": 32,
+    "trial/report.json": 305,
+    "dashboard/browser-report.json": 23,
+    "tear-traits-browser-results.json": 34,
+    "native-stats-browser-results.json": 29
+  },
+  "totalBrowserChecks": 1810,
+  "qaScriptChanges": [
+    "check-v0170-trial-browser: 61 menu options",
+    "check-v0170-item-stats-browser: Cricket’s Head native 6.64",
+    "v0.17.0/color-browser: tear cases check exact native transform per pixel (|actual-(plain*tint+offset)|<=2); beams keep purple-palette checks",
+    "v0.17.0/browser: natural-loss sample seed 1 Judas (seed 1 Cain now wins); no grants"
+  ],
+  "aiChange": "autonomy.js: when heading to the boss, loose coins no longer pull the AI back (fixed a 420 s timeout: Magdalene explore seed 3)",
+  "naturalRuns": 30,
+  "naturalWins": 16,
+  "naturalDeaths": 14,
+  "naturalTimedOut": 0,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 4031398,
+    "sha256": "1bd1c4e60ead631f1cda9732f936515744a1928945e8d7d0d880e9ba8ab32578",
+    "offlineRequests": 0
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.17.0"
+  },
+  "assets": {
+    "actors": 37,
+    "items": 58,
+    "previousContentUnchanged": true,
+    "backup": "qa/v0.17.0/backup-from-0.16.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "acceptedMilestonesAdded": 0,
+  "externalClaudeReview": false,
+  "visualReview": [
+    "native-stats/preview-halo.png",
+    "native-stats/sacred-tears.png",
+    "native-stats/latch-key-zh.png",
+    "native-stats/offline-onion.png",
+    "dashboard/desktop.png"
+  ],
+  "limits": [
+    "Flight, size, weapon and familiar caches not executed",
+    "Luck-based chance effects not in the demo; luck displayed only",
+    "Tear Color drawn as rgb*tint+offset; native shader not verified; beams keep demo purple",
+    "Book of Belial ups placed first in the accumulator (native position not measured)",
+    "Bulk selection relies on official pickup quotes to exclude switch-table pickup effects"
+  ]
+}

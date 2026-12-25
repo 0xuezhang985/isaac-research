@@ -1,0 +1,126 @@
+00a18aa0: push ebp
+00a18aa1: mov ebp, esp
+00a18aa3: push -1
+00a18aa5: push 0xb11133
+00a18aaa: mov eax, dword ptr fs:[0]
+00a18ab0: push eax
+00a18ab1: sub esp, 8
+00a18ab4: mov eax, dword ptr [0xbf93b4]
+00a18ab9: xor eax, ebp
+00a18abb: push eax
+00a18abc: lea eax, [ebp - 0xc]
+00a18abf: mov dword ptr fs:[0], eax
+00a18ac5: mov dword ptr [ebp - 0x10], 0xc798e0
+00a18acc: mov dword ptr [0xc798e4], 0
+00a18ad6: mov dword ptr [ebp - 4], 0
+00a18add: mov ecx, 0xc798e8
+00a18ae2: push -1
+00a18ae4: mov dword ptr [0xc798e0], 0xb81a4c
+00a18aee: call 0xa0f550
+00a18af3: test byte ptr [0xc798e4], 4
+00a18afa: mov ecx, 6
+00a18aff: mov eax, 1
+00a18b04: mov dword ptr [0xc798fc], 0xbf800000
+00a18b0e: cmove eax, ecx
+00a18b11: mov dword ptr [0xc79900], 0
+00a18b1b: push 8
+00a18b1d: mov dword ptr [0xc79904], eax
+00a18b22: mov dword ptr [0xc79908], 7
+00a18b2c: mov dword ptr [0xc7990c], 1
+00a18b36: mov dword ptr [0xc79910], 7
+00a18b40: mov dword ptr [0xc79914], 0
+00a18b4a: mov dword ptr [0xc79918], 0
+00a18b54: mov dword ptr [0xc7991c], 0
+00a18b5e: mov dword ptr [0xc79920], 0
+00a18b68: mov dword ptr [0xc79924], 0
+00a18b72: call 0xa0f4c0
+00a18b77: mov dword ptr [eax + 4], 0
+00a18b7e: mov dword ptr [0xc79914], eax
+00a18b83: mov dword ptr [eax], 0xc79914
+00a18b89: mov byte ptr [ebp - 4], 1
+00a18b8d: push 8
+00a18b8f: mov dword ptr [0xc7994c], 0
+00a18b99: mov dword ptr [0xc79950], 0
+00a18ba3: mov dword ptr [0xc79954], 0
+00a18bad: mov dword ptr [0xc79958], 0
+00a18bb7: mov dword ptr [0xc7995c], 0
+00a18bc1: call 0xa0f4c0
+00a18bc6: mov dword ptr [eax + 4], 0
+00a18bcd: mov dword ptr [0xc7994c], eax
+00a18bd2: mov dword ptr [eax], 0xc7994c
+00a18bd8: mov dword ptr [0xc79960], 0
+00a18be2: mov dword ptr [0xc79964], 0
+00a18bec: mov dword ptr [0xc79968], 0
+00a18bf6: mov byte ptr [ebp - 4], 3
+00a18bfa: push 0x18
+00a18bfc: mov dword ptr [0xc7996c], 0
+00a18c06: mov dword ptr [0xc79970], 0
+00a18c10: call 0xa0f4c0
+00a18c15: xorps xmm0, xmm0
+00a18c18: mov dword ptr [eax], eax
+00a18c1a: mov dword ptr [eax + 4], eax
+00a18c1d: mov dword ptr [eax + 8], eax
+00a18c20: mov word ptr [eax + 0xc], 0x101
+00a18c26: or dword ptr [0xc798e4], 0x12
+00a18c2d: mov dword ptr [0xc7996c], eax
+00a18c32: mov dword ptr [0xc79974], 0
+00a18c3c: mov dword ptr [0xc79978], 1
+00a18c46: mov dword ptr [0xc79988], 0
+00a18c50: mov dword ptr [0xc79984], 0
+00a18c5a: movups xmmword ptr [0xc79928], xmm0
+00a18c61: mov dword ptr [0xc7997c], 0x44f00000
+00a18c6b: movups xmmword ptr [0xc79938], xmm0
+00a18c72: mov dword ptr [0xc79980], 0x44870000
+00a18c7c: mov dword ptr [0xc7998c], 0
+00a18c86: mov dword ptr [0xc79990], 0
+00a18c90: mov dword ptr [0xc79994], 0xffffffff
+00a18c9a: mov dword ptr [0xc79998], 0xffffffff
+00a18ca4: mov dword ptr [ebp - 4], 4
+00a18cab: mov dword ptr [0xc798e0], 0xb82600
+00a18cb5: mov dword ptr [0xc7999c], 0
+00a18cbf: mov dword ptr [0xc799a4], 0
+00a18cc9: mov dword ptr [0xc799a0], 0
+00a18cd3: mov dword ptr [0xc799ac], 0
+00a18cdd: mov dword ptr [0xc799a8], 0
+00a18ce7: mov dword ptr [0xc799b4], 0
+00a18cf1: mov dword ptr [0xc799b0], 0
+00a18cfb: mov dword ptr [0xc799b8], 0
+00a18d05: mov dword ptr [0xc799bc], 0
+00a18d0f: push 0x10
+00a18d11: call 0xa0f4c0
+00a18d16: mov dword ptr [eax], eax
+00a18d18: mov dword ptr [eax + 4], eax
+00a18d1b: mov dword ptr [0xc799b8], eax
+00a18d20: mov byte ptr [ebp - 4], 5
+00a18d24: push 0x10
+00a18d26: mov dword ptr [0xc799c0], 0
+00a18d30: mov dword ptr [0xc799c4], 0
+00a18d3a: call 0xa0f4c0
+00a18d3f: mov dword ptr [eax], eax
+00a18d41: mov dword ptr [eax + 4], eax
+00a18d44: mov dword ptr [0xc799c0], eax
+00a18d49: mov byte ptr [ebp - 4], 6
+00a18d4d: push 0x10
+00a18d4f: mov dword ptr [0xc799c8], 0
+00a18d59: mov dword ptr [0xc799cc], 0
+00a18d63: call 0xa0f4c0
+00a18d68: mov dword ptr [eax], eax
+00a18d6a: mov dword ptr [eax + 4], eax
+00a18d6d: mov dword ptr [0xc799c8], eax
+00a18d72: mov byte ptr [ebp - 4], 7
+00a18d76: push 0x10
+00a18d78: mov dword ptr [0xc799d0], 0
+00a18d82: mov dword ptr [0xc799d4], 0
+00a18d8c: call 0xa0f4c0
+00a18d91: add esp, 0x1c
+00a18d94: mov dword ptr [eax], eax
+00a18d96: mov dword ptr [eax + 4], eax
+00a18d99: or dword ptr [0xc798e4], 0x200
+00a18da3: mov dword ptr [0xc799d0], eax
+00a18da8: mov eax, 0xc798e0
+00a18dad: mov ecx, dword ptr [ebp - 0xc]
+00a18db0: mov dword ptr fs:[0], ecx
+00a18db7: pop ecx
+00a18db8: mov esp, ebp
+00a18dba: pop ebp
+00a18dbb: ret 

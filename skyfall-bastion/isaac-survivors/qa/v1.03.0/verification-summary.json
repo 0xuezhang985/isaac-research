@@ -1,0 +1,701 @@
+{
+ "version": "1.03.0",
+ "verifiedAt": "2026-10-19T20:03:25.391Z",
+ "scope": "Admission rule implemented and one item admitted. Behaviour-only items are excluded from the loot pools by the importer itself and recorded in qa/behaviour-only.json with their evidence, so the seeded loot stream does not move. Spider Bite (89) enters with its native slow flag.",
+ "admissionRule": {
+  "importer": "scripts/import-assets.py excludes BEHAVIOUR_ONLY from the pool lists it generates, so assets/data.json is always generated, never hand-edited",
+  "evidenceFile": "qa/behaviour-only.json",
+  "reachabilityTest": "test/game.test.mjs accepts an item if it is in a pool or listed as behaviour-only",
+  "tearItemsTest": "test/tear-items.test.mjs allows the listed id and keeps 254 out"
+ },
+ "behaviourOnly": [
+  {
+   "id": 89,
+   "name": "Spider Bite",
+   "effect": "tears can slow what they hit",
+   "bit": 3
+  },
+  {
+   "id": 596,
+   "name": "Uranus",
+   "effect": "tears can freeze what they hit",
+   "bit": 5
+  },
+  {
+   "id": 393,
+   "name": "Serpent's Kiss",
+   "effect": "tears can poison what they hit",
+   "bit": 4
+  }
+ ],
+ "contentCounts": {
+  "items": 151
+ },
+ "ruleFiles": 174,
+ "ruleTests": 43799,
+ "ruleFailures": 0,
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 21015458,
+  "sha256": "011ff94831fdff72ecdd6a222ded85dabe7c10b6a206db46f9795a2aafbed3bb",
+  "offlineRequests": 0,
+  "healthVersion": "1.03.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "1.03.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 164,
+  "ordinaryEnemies": 197,
+  "bosses": 3,
+  "actors": 461,
+  "layerTracks": 2049,
+  "images": 16
+ },
+ "ledgerAtRelease": 469,
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The slow-flag duration is a demo value",
+  "Only one item uses the behaviour-only path so far",
+  "Milestones remain 0/5"
+ ],
+ "recordUpdatedAt": "2026-10-20T03:11:22.705Z",
+ "fearWiring": {
+  "bit": 20,
+  "duration": 2,
+  "note": "tears carry the fear flag and a hit applies the existing fear status"
+ },
+ "recordNote": "fear bit 20 wired end to end; no item in the pool sets it yet, so the guard uses a synthetic tear",
+ "familiarVariants": {
+  "table": "qa/familiar-attacks/item-variant-table.json",
+  "matched": 117,
+  "unmatched": 9,
+  "variantsInAssets": 158,
+  "module": "familiar-variants.js",
+  "shippedMapped": 22,
+  "note": "each follower now carries the native variant its item owns, so per-variant attack parameters can key off it",
+  "secondSource": "gfx/familiar/familiar_<variant>_<name>.png resolved three more items (207, 404, 525)",
+  "thirdSource": "entities2.xml <entity id=\"3\" variant name> resolved 607->208 and 575->200",
+  "stillUnmatched": [
+   10,
+   144,
+   155,
+   170,
+   518,
+   519,
+   526,
+   667,
+   698
+  ]
+ },
+ "familiarDamageScale": {
+  "value": 0.75,
+  "source": "FireTear familiar branch (0.7 for variant 0xee, 0.5 for 0xeb)",
+  "note": "applied where familiar shots are created; player tears are untouched"
+ },
+ "familiarPerVariant": {
+  "kept": {
+   "damageScale": {
+    "value": 0.75,
+    "source": "native-tears familiar branch (0.7 for 0xee, 0.5 for 0xeb)"
+   },
+   "speedJitter": {
+    "variant": 108,
+    "formula": "0.9 + 0.4*parity + 0.05*rand",
+    "source": "FireProjectile branch keyed by the familiar variant at +0x2c"
+   }
+  },
+  "withdrawn": "the 7.5 / 6.0 radius reading was withdrawn: those assignments sit in branches keyed by the player type (+0x13c0) and by the projectile selector uVar7, not by the familiar variant, so no per-variant radius mapping is established"
+ },
+ "fireprojectileVariantParams": {
+  "region": {
+   "start": 347,
+   "end": 400
+  },
+  "variantKeyedBranches": [
+   92,
+   76,
+   108,
+   8
+  ],
+  "note": "predicate-first: only branches between the +0x2c read and the player-type read count"
+ },
+ "enemyFamilies": {
+  "ordinary": 86,
+  "plainChase": 47,
+  "withFamily": 39,
+  "airButNoFamily": 9
+ },
+ "enemyHopperRule": {
+  "rule": "any non-boss enemy whose actor carries Jump/InAir/Hop/Leap frames joins the BigJump family",
+  "derivedSet": [
+   "clot",
+   "clotty",
+   "eggy",
+   "flamingHopper",
+   "grilledClotty",
+   "iBlob",
+   "megaClotty",
+   "swarmSpider",
+   "taintedHopper"
+  ],
+  "effect": "plain-chase enemies drop from 47 to 38"
+ },
+ "enemyShooterRule": {
+  "rule": "deriveShooters: an enemy whose actor carries a Shoot animation and has no shooting code of its own becomes a periodic shooter",
+  "derived": [
+   "maw",
+   "redMaw"
+  ],
+  "cadence": "20 frames at 30 fps = 0.667 s, used as both the attack window and the rest",
+  "demoValues": {
+   "range": 320,
+   "shotSpeed": 80
+  }
+ },
+ "enemyLungeRule": {
+  "rule": "deriveLungers: an Attack animation without any Shoot/Spit animation and without its own attack code becomes a melee lunge",
+  "derived": {
+   "pooter": 14,
+   "superPooter": 14,
+   "rageCreep": 74,
+   "splitRageCreep": 74,
+   "wallCreep": 18
+  },
+  "window": "Attack FrameNum / fps",
+  "demoValues": {
+   "speed": 1.6,
+   "rest": 0.8,
+   "range": 110
+  }
+ },
+ "enemyFlyerRule": {
+  "rule": "deriveFlyers: an enemy whose actor carries Fly* animations and has no source-derived movement flies over obstacles",
+  "added": [
+   "pooter",
+   "superPooter"
+  ],
+  "check": "13 enemies matched the hand-written set, 10 carry Fly animations, and 8 of those already fly through their own state machine, leaving 2 real gaps",
+  "record": "qa/enemy-flying-class.json"
+ },
+ "itemStatCoverage": {
+  "shipped": 153,
+  "modelled": 108,
+  "neutral": 45,
+  "gaps": 0
+ },
+ "pisces": {
+  "modelled": true,
+  "path": "native model ops.tears [0.5,1,1.5]",
+  "rateRatio": "11/9.295804 = 1.1833",
+  "correction": "the earlier 10/8.295804 ratio was wrong because the native rate is 30/(delay+1)",
+  "conditionalRow": "removed"
+ },
+ "itemKinds": {
+  "passive": [
+   109,
+   425
+  ],
+  "active": [
+   21,
+   170
+  ],
+  "familiar": [
+   23,
+   126
+  ],
+  "trinket": [
+   0,
+   188
+  ]
+ },
+ "activeCooldowns": {
+  "shipped": 21,
+  "nativeWithCharges": 162,
+  "nativeWithCooldownField": 24,
+  "orderingViolations": 90,
+  "changed": 0
+ },
+ "soak": {
+  "seedRuns": 4,
+  "characterRuns": 15,
+  "stepsPerRun": [
+   3600,
+   1800
+  ],
+  "invariants": 6,
+  "runtimeSeconds": 3
+ },
+ "acidFlag": {
+  "bit": 50,
+  "item": 463,
+  "pool": {
+   "frames": 90,
+   "radius": 20,
+   "damage": 2,
+   "every": 15
+  },
+  "note": "demo tuning; no native pool duration recovered"
+ },
+ "acidCreep": {
+  "native": "Effect 1000 variant 53 (Tear Creep (Green))",
+  "doc": "docs/ACID-CREEP.md",
+  "demoTuning": {
+   "radius": 20,
+   "damage": 2,
+   "every": 15,
+   "frames": 90
+  }
+ },
+ "acidCreepAsset": {
+  "actor": "acidCreep",
+  "source": "afterbirthp/resources/gfx/1000.023_Creep (Green).anm2",
+  "animations": 24,
+  "tracks": 2073,
+  "render": "actor('acidCreep','Blood01',...)"
+ },
+ "creepSystem": {
+  "actors": [
+   "acidCreep",
+   "creepRed",
+   "creepYellow",
+   "creepWhite",
+   "creepBlack"
+  ],
+  "variants": {
+   "22": "creepRed",
+   "23": "acidCreep",
+   "24": "creepYellow",
+   "25": "creepWhite",
+   "26": "creepBlack",
+   "53": "acidCreep"
+  }
+ },
+ "acidRadius": {
+  "demo": 32,
+  "native": "collisionRadius=1 grid cell",
+  "derivation": "1 native cell = 40 native px = 32 demo px (ENEMY_UNIT .8)",
+  "measuredDamage2s": 24.68
+ },
+ "creepApi": {
+  "spawn": "spawnCreep(x,y,{variant,damage,frames,damageEvery})",
+  "flagTable": {
+   "acid": 53
+  },
+  "note": "other colours imported and mapped, awaiting the flags that produce them"
+ },
+ "creepSurvey": {
+  "sites": 52,
+  "functions": 38,
+  "counts": {
+   "red": 28,
+   "white": 3,
+   "black": 13,
+   "green": 7,
+   "yellow": 1
+  }
+ },
+ "statusDoc": {
+  "doc": "docs/MIGRATION-STATUS.md",
+  "snapshot": "qa/migration-status.json"
+ },
+ "trinketScope": {
+  "trinkets": 188,
+  "withCache": 39,
+  "tokens": {
+   "tearflag": 9,
+   "firedelay": 6,
+   "damage": 6,
+   "pickupvision": 8,
+   "range": 5,
+   "shotspeed": 3,
+   "speed": 1,
+   "luck": 2,
+   "familiars": 5,
+   "all": 5,
+   "flying": 1
+  }
+ },
+ "trinketReplay": {
+  "trinkets": 188,
+  "withFlags": 8,
+  "rows": [
+   {
+    "id": 9,
+    "bits": [
+     25
+    ]
+   },
+   {
+    "id": 10,
+    "bits": [
+     0,
+     10
+    ]
+   },
+   {
+    "id": 11,
+    "bits": [
+     0,
+     26
+    ]
+   },
+   {
+    "id": 12,
+    "bits": [
+     27
+    ]
+   },
+   {
+    "id": 26,
+    "bits": [
+     0,
+     30
+    ]
+   },
+   {
+    "id": 77,
+    "bits": [
+     24
+    ]
+   },
+   {
+    "id": 96,
+    "bits": [
+     0,
+     46
+    ]
+   },
+   {
+    "id": 144,
+    "bits": [
+     71
+    ]
+   }
+  ]
+ },
+ "trinketSlot": {
+  "entries": 8,
+  "slot": 1,
+  "spec": "state.player.flags",
+  "acquisition": "API only (addTrinket)"
+ },
+ "trinketPickup": {
+  "optInOption": "trinkets",
+  "enabledForRealRuns": true,
+  "startRoomOnly": true,
+  "choice": "seed % 8"
+ },
+ "tearflagMasks": {
+  "addressed": 14,
+  "nonzeroInFile": 4,
+  "conclusion": "runtime-initialised; needs an init replay, not a static read",
+  "doc": "docs/TEARFLAG-MASK-BLOCKER.md"
+ },
+ "trinketCatalog": {
+  "names": 187,
+  "source": "original trinket sprite filenames across all packs",
+  "hudNotice": true
+ },
+ "trinketIcons": {
+  "imported": 8,
+  "hud": "persistent badge",
+  "render": "icon with diamond fallback"
+ },
+ "trinketSwap": {
+  "dropOnReplace": true,
+  "waitForLeave": true
+ },
+ "darkMatterBlocker": {
+  "item": 259,
+  "mismatches": "30/3000 (color only)"
+ },
+ "darkMatter": {
+  "shipped": true,
+  "model": 109,
+  "flagStorage": "masked low word + flagsHex",
+  "combos": 3000,
+  "mismatches": 0
+ },
+ "flagMask": {
+  "mask": "0x10613F",
+  "reason": "32-bit consumable bits only; high native bits stay in flagsRaw"
+ },
+ "flagMerge": {
+  "ordinary": "OR (3/3 pairs)",
+  "darkMatter": "outlier, raw bit 124"
+ },
+ "flagMaskCoverage": {
+  "mask": "0x10613F",
+  "outside": {
+   "259": [
+    124
+   ],
+   "309": [
+    24
+   ]
+  }
+ },
+ "enemyAnimFamilies": {
+  "plainChase": 31,
+  "families": 5,
+  "counts": [
+   9,
+   7,
+   7,
+   6,
+   2
+  ]
+ },
+ "axisWalk": {
+  "derived": "WalkHori/WalkVert -> twoAxis (16 kinds); Up/Down/Hori -> fourWay (7 kinds)",
+  "handLists": "removed"
+ },
+ "bit24": {
+  "status": "parked: apply path and storage known, semantics unknown",
+  "confound": "126 exact 0x1000000 sites, 9 of them write +0x168",
+  "decision": "not added to the mask"
+ },
+ "soakFloors": {
+  "seeds": 3,
+  "steps": 5400,
+  "descent": true
+ },
+ "fearChain": {
+  "tearFlag": "fear bit 20",
+  "effect": "enemy.fear = FEAR_SECONDS (2 s)",
+  "item": 259
+ },
+ "animationAudit": {
+  "kinds": 8,
+  "problems": 0
+ },
+ "literalAssetAudit": {
+  "actorCalls": 10,
+  "itemIcons": 154,
+  "problems": 0
+ },
+ "enemyPreflight": {
+  "checked": 442,
+  "importable": 279,
+  "shippedThisRound": 3
+ },
+ "trinketBits": {
+  "trinkets": 8,
+  "bits": 12,
+  "consumed": 4,
+  "inert": 8,
+  "distinctEffects": 1
+ },
+ "lungeAdapters": {
+  "kinds": 14,
+  "adapted": 14,
+  "recovered": 0
+ },
+ "stateAnims": {
+  "written": 9,
+  "covered": 9,
+  "uncovered": 0
+ },
+ "tearflagEngine": {
+  "engineBits": 41,
+  "referenced": 13,
+  "implemented": 5,
+  "missing": 8
+ },
+ "itemPools": {
+  "rows": 180,
+  "distinct": 150,
+  "shipped": 150,
+  "coverage": 1
+ },
+ "itemPools31": {
+  "pools": 31,
+  "usable": 28,
+  "blocked": 3,
+  "blockedNames": [
+   "batteryBum",
+   "planetarium",
+   "redChest"
+  ]
+ },
+ "rooms": {
+  "floor1": 10,
+  "floor2": 11
+ },
+ "vaultPools": [
+  "ultraSecret",
+  "curse",
+  "craneGame",
+  "babyShop",
+  "shellGame"
+ ],
+ "enemyReachability": {
+  "shipped": 129,
+  "reachable": 129,
+  "unreachable": 0
+ },
+ "enemyTiers": {
+  "early": 6,
+  "light": 70,
+  "heavy": 5,
+  "late": 95
+ },
+ "eyeCycle": {
+  "kinds": 3,
+  "closedSeconds": 0.6,
+  "openSeconds": 0.967,
+  "source": "actor animation lengths"
+ },
+ "thisCallIntegrity": {
+  "files": 5,
+  "problems": 0
+ },
+ "floatFamily": {
+  "kinds": [
+   "lilHaunt"
+  ],
+  "floatFactor": 0.5,
+  "chaseFactor": 1,
+  "lerp": 0.15
+ },
+ "importIntegrity": {
+  "modules": 96,
+  "problems": 0
+ },
+ "eggLayers": {
+  "kinds": [
+   "babyLongLegs"
+  ],
+  "delay": 3.5,
+  "cap": 3,
+  "child": "spider"
+ },
+ "eggTiming": {
+  "source": "Crack Spawn event frame 11/30fps",
+  "hatchSeconds": 0.3667
+ },
+ "layTiming": {
+  "cycle": 1.5,
+  "laySeconds": 0.8667,
+  "source": "Lay Egg Lay event frame 26/30fps"
+ },
+ "shooterEventFrames": {
+  "maw": 4,
+  "stoneGrimace": 9,
+  "boil": 12,
+  "level2Horf": 6,
+  "bishop": 10,
+  "eye": 11
+ },
+ "shooterCadence": {
+  "source": "Shoot animation length",
+  "maw": 0.667,
+  "stoneGrimace": 0.967
+ },
+ "itemReachability": {
+  "shipped": 154,
+  "obtainable": 154,
+  "dormantPoolOnly": 0,
+  "noPool": 0
+ },
+ "enemyEventCensus": {
+  "shipped": 130,
+  "withEvents": 76,
+  "eventNames": 16
+ },
+ "wormDig": {
+  "kinds": 6,
+  "digOutSeconds": {
+   "roundWorm": 2.033,
+   "tubeWorm": 2.967
+  },
+  "shootFrame": 38
+ },
+ "exploders": {
+  "kinds": [
+   "duke",
+   "lilHaunt",
+   "monstro",
+   "wrath"
+  ],
+  "damage": 40
+ },
+ "explosionTiming": {
+  "kinds": [
+   "duke",
+   "lilHaunt",
+   "monstro",
+   "wrath"
+  ],
+  "monstroSeconds": 2.567
+ },
+ "adapterLedger": {
+  "total": 25,
+  "byKind": {
+   "adapter": 15,
+   "unmodelled": 9,
+   "fallback": 1
+  }
+ },
+ "axisShooters": {
+  "kinds": [
+   "blueConjoinedFatty",
+   "bubbles",
+   "fatty",
+   "paleFatty",
+   "conjoinedFatty",
+   "vessel"
+  ],
+  "shootFrame": 21,
+  "stopFrame": 28
+ },
+ "enemyFamilyConflicts": {
+  "multiFamily": 24,
+  "conflicts": 1,
+  "allowed": [
+   [
+    "float",
+    "shooters"
+   ]
+  ]
+ },
+ "enemyFlying": {
+  "listed": 39,
+  "withHoverAnimation": 14,
+  "withoutHoverAnimation": 25
+ },
+ "itemCoverage": {
+  "covered": 144,
+  "xmlCacheCoarse": 5,
+  "cacheOnUse": 4,
+  "conditional": 1,
+  "missing": 0
+ },
+ "familiars": {
+  "shipped": 30,
+  "orbit": 2
+ },
+ "orbitLevels": {
+  "items": [
+   73,
+   207
+  ],
+  "levels": 4
+ },
+ "enemyStats": {
+  "withNativeRow": 130,
+  "hpMismatch": 3,
+  "radiusMismatch": 3,
+  "damageMismatch": 0
+ },
+ "enemies": {
+  "total": 178,
+  "ordinary": 174,
+  "bosses": 4
+ },
+ "tracks": 3163
+}

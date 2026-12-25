@@ -1,0 +1,60 @@
+0040c4a0: push ebp
+0040c4a1: mov ebp, esp
+0040c4a3: push -1
+0040c4a5: push 0xaf0d44
+0040c4aa: mov eax, dword ptr fs:[0]
+0040c4b0: push eax
+0040c4b1: sub esp, 8
+0040c4b4: push ebx
+0040c4b5: push esi
+0040c4b6: push edi
+0040c4b7: mov eax, dword ptr [0xbf93b4]
+0040c4bc: xor eax, ebp
+0040c4be: push eax
+0040c4bf: lea eax, [ebp - 0xc]
+0040c4c2: mov dword ptr fs:[0], eax
+0040c4c8: mov esi, ecx
+0040c4ca: push 0x18
+0040c4cc: mov dword ptr [esi], 0
+0040c4d2: mov dword ptr [esi + 4], 0
+0040c4d9: call 0xa0f4c0
+0040c4de: mov edi, eax
+0040c4e0: add esp, 4
+0040c4e3: mov dword ptr [ebp - 0x10], edi
+0040c4e6: mov ebx, dword ptr [ebp + 8]
+0040c4e9: mov dword ptr [ebp - 4], 0
+0040c4f0: test edi, edi
+0040c4f2: je 0x40c506
+0040c4f4: mov ecx, edi
+0040c4f6: call 0x40cc10
+0040c4fb: mov dword ptr [edi], 0xb1a6e0
+0040c501: mov dword ptr [edi + 0x14], ebx
+0040c504: jmp 0x40c508
+0040c506: xor edi, edi
+0040c508: mov dword ptr [ebp - 4], 0xffffffff
+0040c50f: mov ecx, dword ptr [esi + 4]
+0040c512: test ecx, ecx
+0040c514: je 0x40c530
+0040c516: mov eax, dword ptr [ecx]
+0040c518: mov eax, dword ptr [eax + 0xc]
+0040c51b: call eax
+0040c51d: test al, al
+0040c51f: je 0x40c530
+0040c521: mov eax, dword ptr [0xc7163c]
+0040c526: test eax, eax
+0040c528: je 0x40c530
+0040c52a: push esi
+0040c52b: call eax
+0040c52d: add esp, 4
+0040c530: mov dword ptr [esi + 4], edi
+0040c533: mov eax, esi
+0040c535: mov dword ptr [esi], ebx
+0040c537: mov ecx, dword ptr [ebp - 0xc]
+0040c53a: mov dword ptr fs:[0], ecx
+0040c541: pop ecx
+0040c542: pop edi
+0040c543: pop esi
+0040c544: pop ebx
+0040c545: mov esp, ebp
+0040c547: pop ebp
+0040c548: ret 4

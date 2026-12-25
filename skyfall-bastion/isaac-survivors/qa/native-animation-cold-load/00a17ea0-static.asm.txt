@@ -1,0 +1,67 @@
+00a17ea0: push ebp
+00a17ea1: mov ebp, esp
+00a17ea3: push ecx
+00a17ea4: push ebx
+00a17ea5: push esi
+00a17ea6: push edi
+00a17ea7: mov edi, dword ptr [ebp + 8]
+00a17eaa: test edi, edi
+00a17eac: je 0xa17f34
+00a17eb2: cmp byte ptr [edi], 0
+00a17eb5: je 0xa17f34
+00a17eb7: mov ebx, dword ptr [ebp + 0xc]
+00a17eba: test ebx, ebx
+00a17ebc: je 0xa17f25
+00a17ebe: push 0x10
+00a17ec0: call 0xa0f4c0
+00a17ec5: mov esi, eax
+00a17ec7: add esp, 4
+00a17eca: mov dword ptr [ebp + 8], esi
+00a17ecd: test esi, esi
+00a17ecf: je 0xa17eee
+00a17ed1: mov dword ptr [esi + 4], 2
+00a17ed8: mov dword ptr [esi + 8], 0
+00a17edf: mov dword ptr [esi], 0xb9e940
+00a17ee5: mov dword ptr [esi + 0xc], 0
+00a17eec: jmp 0xa17ef0
+00a17eee: xor esi, esi
+00a17ef0: mov eax, dword ptr [esi]
+00a17ef2: mov ecx, esi
+00a17ef4: push edi
+00a17ef5: mov eax, dword ptr [eax + 0x24]
+00a17ef8: cmp eax, 0xa52540
+00a17efd: jne 0xa17f06
+00a17eff: call 0xa52540
+00a17f04: jmp 0xa17f08
+00a17f06: call eax
+00a17f08: test al, al
+00a17f0a: jne 0xa17f16
+00a17f0c: mov eax, dword ptr [esi]
+00a17f0e: mov ecx, esi
+00a17f10: push 1
+00a17f12: call dword ptr [eax]
+00a17f14: xor esi, esi
+00a17f16: test esi, esi
+00a17f18: mov dword ptr [ebx], esi
+00a17f1a: setne al
+00a17f1d: pop edi
+00a17f1e: pop esi
+00a17f1f: pop ebx
+00a17f20: pop ecx
+00a17f21: pop ebp
+00a17f22: ret 8
+00a17f25: mov ecx, edi
+00a17f27: call 0xa524b0
+00a17f2c: pop edi
+00a17f2d: pop esi
+00a17f2e: pop ebx
+00a17f2f: pop ecx
+00a17f30: pop ebp
+00a17f31: ret 8
+00a17f34: pop edi
+00a17f35: pop esi
+00a17f36: xor al, al
+00a17f38: pop ebx
+00a17f39: pop ecx
+00a17f3a: pop ebp
+00a17f3b: ret 8

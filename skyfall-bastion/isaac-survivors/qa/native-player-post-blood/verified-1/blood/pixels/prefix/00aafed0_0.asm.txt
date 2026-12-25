@@ -1,0 +1,154 @@
+00aafed0: push ebp
+00aafed1: mov ebp, esp
+00aafed3: sub esp, 0x5c
+00aafed6: mov eax, dword ptr [0xbf93b4]
+00aafedb: xor eax, ebp
+00aafedd: mov dword ptr [ebp - 4], eax
+00aafee0: push ebx
+00aafee1: push esi
+00aafee2: mov esi, ecx
+00aafee4: push edi
+00aafee5: mov edi, edx
+00aafee7: mov ebx, dword ptr [esi + 0xa8]
+00aafeed: cmp edi, ebx
+00aafeef: jbe 0xaaff57
+00aafef1: mov eax, dword ptr [esi + 0x50]
+00aafef4: test eax, eax
+00aafef6: je 0xab0089
+00aafefc: mov ecx, dword ptr [esi + 0xa8]
+00aaff02: mov edx, dword ptr [esi + 0xa4]
+00aaff08: push ecx
+00aaff09: push edx
+00aaff0a: push esi
+00aaff0b: mov dword ptr [ebp - 0x58], ecx
+00aaff0e: mov dword ptr [ebp - 0x5c], edx
+00aaff11: call eax
+00aaff13: mov eax, dword ptr [esi + 0x64]
+00aaff16: add esp, 0xc
+00aaff19: test byte ptr [esi + 0x114], 0x20
+00aaff20: je 0xaaff30
+00aaff22: and eax, 0x300
+00aaff27: cmp eax, 0x300
+00aaff2c: je 0xaaff51
+00aaff2e: jmp 0xaaff37
+00aaff30: test eax, 0x800
+00aaff35: jne 0xaaff51
+00aaff37: push dword ptr [ebp - 0x58]
+00aaff3a: mov edx, dword ptr [ebp - 0x5c]
+00aaff3d: mov ecx, dword ptr [esi + 0x108]
+00aaff43: call 0xa90f30
+00aaff48: add esp, 4
+00aaff4b: mov dword ptr [esi + 0x108], eax
+00aaff51: sub edi, ebx
+00aaff53: cmp edi, ebx
+00aaff55: ja 0xaafef1
+00aaff57: test edi, edi
+00aaff59: je 0xaaff6c
+00aaff5b: mov edx, dword ptr [esi + 0xa4]
+00aaff61: mov ecx, esi
+00aaff63: push edi
+00aaff64: call 0xaafe60
+00aaff69: add esp, 4
+00aaff6c: test byte ptr [esi + 0x114], 0x20
+00aaff73: mov ebx, 1
+00aaff78: mov eax, dword ptr [esi + 0x64]
+00aaff7b: je 0xaaff8e
+00aaff7d: and eax, 0x300
+00aaff82: xor ebx, ebx
+00aaff84: cmp eax, 0x300
+00aaff89: setne bl
+00aaff8c: jmp 0xaaff9b
+00aaff8e: test eax, 0x800
+00aaff93: mov eax, 0
+00aaff98: cmovne ebx, eax
+00aaff9b: mov eax, dword ptr [esi + 0x50]
+00aaff9e: test eax, eax
+00aaffa0: je 0xab0089
+00aaffa6: push 4
+00aaffa8: lea ecx, [ebp - 0x58]
+00aaffab: push ecx
+00aaffac: push esi
+00aaffad: call eax
+00aaffaf: add esp, 0xc
+00aaffb2: test ebx, ebx
+00aaffb4: je 0xab0076
+00aaffba: mov eax, dword ptr [ebp - 0x58]
+00aaffbd: movzx ecx, al
+00aaffc0: shl ecx, 8
+00aaffc3: movzx eax, ah
+00aaffc6: add ecx, eax
+00aaffc8: movzx eax, byte ptr [ebp - 0x56]
+00aaffcc: shl ecx, 8
+00aaffcf: add ecx, eax
+00aaffd1: movzx eax, byte ptr [ebp - 0x55]
+00aaffd5: shl ecx, 8
+00aaffd8: add ecx, eax
+00aaffda: cmp ecx, dword ptr [esi + 0x108]
+00aaffe0: je 0xab0076
+00aaffe6: test byte ptr [esi + 0x114], 0x20
+00aaffed: mov eax, dword ptr [esi + 0x64]
+00aafff0: je 0xaaffff
+00aafff2: test eax, 0x200
+00aafff7: jne 0xab0095
+00aafffd: jmp 0xab000a
+00aaffff: test eax, 0x400
+00ab0004: je 0xab0095
+00ab000a: push 0xba9490
+00ab000f: lea edx, [ebp - 0x54]
+00ab0012: mov ecx, esi
+00ab0014: call 0xa64660
+00ab0019: mov eax, dword ptr [esi + 0x44]
+00ab001c: add esp, 4
+00ab001f: test eax, eax
+00ab0021: je 0xab0043
+00ab0023: lea ecx, [ebp - 0x54]
+00ab0026: push ecx
+00ab0027: push esi
+00ab0028: call eax
+00ab002a: add esp, 8
+00ab002d: mov eax, 1
+00ab0032: pop edi
+00ab0033: pop esi
+00ab0034: pop ebx
+00ab0035: mov ecx, dword ptr [ebp - 4]
+00ab0038: xor ecx, ebp
+00ab003a: call 0xaef12b
+00ab003f: mov esp, ebp
+00ab0041: pop ebp
+00ab0042: ret 
+00ab0043: lea eax, [ebp - 0x54]
+00ab0046: push eax
+00ab0047: push 0xb9fcd8
+00ab004c: push 2
+00ab004e: call dword ptr [0xb18900]
+00ab0054: add esp, 4
+00ab0057: push eax
+00ab0058: call 0x8c5d50
+00ab005d: add esp, 0xc
+00ab0060: mov eax, 1
+00ab0065: pop edi
+00ab0066: pop esi
+00ab0067: pop ebx
+00ab0068: mov ecx, dword ptr [ebp - 4]
+00ab006b: xor ecx, ebp
+00ab006d: call 0xaef12b
+00ab0072: mov esp, ebp
+00ab0074: pop ebp
+00ab0075: ret 
+00ab0076: mov ecx, dword ptr [ebp - 4]
+00ab0079: xor eax, eax
+00ab007b: pop edi
+00ab007c: pop esi
+00ab007d: xor ecx, ebp
+00ab007f: pop ebx
+00ab0080: call 0xaef12b
+00ab0085: mov esp, ebp
+00ab0087: pop ebp
+00ab0088: ret 
+00ab0089: mov edx, 0xba92ec
+00ab008e: mov ecx, esi
+00ab0090: call 0xa64610
+00ab0095: mov edx, 0xba9490
+00ab009a: mov ecx, esi
+00ab009c: call 0xa64710
+00ab00a1: int3 

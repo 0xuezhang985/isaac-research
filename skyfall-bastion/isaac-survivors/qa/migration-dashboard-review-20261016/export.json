@@ -1,0 +1,4907 @@
+{
+  "version": "0.1.0",
+  "exportedAt": "2026-10-16T06:20:38.127Z",
+  "filters": {
+    "category": "work",
+    "query": "",
+    "state": "all",
+    "stage": "all",
+    "pack": "all"
+  },
+  "acceptedMilestones": 0,
+  "scope": "Task records, not a port completion percentage",
+  "tasks": [
+    {
+      "id": "work:native-animation-cold-load",
+      "category": "work",
+      "title": [
+        "native animation cold load",
+        "冷动画资源：原生路径缓存、文件生命周期与 XML 解析"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-ANIMATION-COLD-LOAD.md",
+      "record": "native-animation-cold-load",
+      "raw": {
+        "id": "native-animation-cold-load",
+        "status": "verified-conditional-native-file-xml-and-no-mod-path-cache",
+        "source": "docs/NATIVE-ANIMATION-COLD-LOAD.md",
+        "verification": "qa/native-animation-cold-load/verification-summary.json",
+        "nativeCases": 4,
+        "pathCalls": 15,
+        "nativeXmlElements": 26,
+        "relativeMountsRestored": false,
+        "completeColdLoads": 0,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 21,
+        "browserChecks": 10,
+        "browserNativeComparisons": 15,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-animation-cold-load/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 61,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-initial-defaults",
+      "category": "work",
+      "title": [
+        "native player initial defaults",
+        "玩家初始化：TearFlags、默认字段与血液动画冷加载入口"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-INITIAL-DEFAULTS.md",
+      "record": "native-player-initial-defaults",
+      "raw": {
+        "id": "native-player-initial-defaults",
+        "status": "verified-conditional-tear-flags-defaults-and-real-cold-animation-boundary",
+        "source": "docs/NATIVE-PLAYER-INITIAL-DEFAULTS.md",
+        "verification": "qa/native-player-initial-defaults/verification-summary.json",
+        "nativeCases": 7,
+        "explicitInputBoundaryStops": 1,
+        "postStartupTearFlagsKnown": false,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 28,
+        "browserChecks": 10,
+        "browserNativeComparisons": 7,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-initial-defaults/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 60,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-inventory-init",
+      "category": "work",
+      "title": [
+        "native player inventory init",
+        "玩家初始化：三组背包计数与真实扩容"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-INVENTORY-INIT.md",
+      "record": "native-player-inventory-init",
+      "raw": {
+        "id": "native-player-inventory-init",
+        "status": "verified-native-count-vectors-and-same-stack-pre-color-prefix",
+        "source": "docs/NATIVE-PLAYER-INVENTORY-INIT.md",
+        "verification": "qa/native-player-inventory-init/verification-summary.json",
+        "nativeCases": 34,
+        "vectorReturns": 28,
+        "lengthErrorStops": 3,
+        "joinedInitContinuations": 3,
+        "explicitNonemptyInventoryCounterfactuals": 2,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 40,
+        "browserChecks": 10,
+        "browserNativeComparisons": 31,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-inventory-init/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 59,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-shoot-gate",
+      "category": "work",
+      "title": [
+        "native player shoot gate",
+        "玩家射击许可门：配置构造、挑战选择与 Init 续接"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-SHOOT-GATE.md",
+      "record": "native-player-shoot-gate",
+      "raw": {
+        "id": "native-player-shoot-gate",
+        "status": "verified-constructed-config-permission-gate-and-same-stack-pre-resize-prefix",
+        "source": "docs/NATIVE-PLAYER-SHOOT-GATE.md",
+        "verification": "qa/native-player-shoot-gate/verification-summary.json",
+        "nativeCases": 1913,
+        "isolatedMatrixCases": 1886,
+        "configConstructors": 88,
+        "gateReturns": 1895,
+        "inventoryResizeStops": 14,
+        "externalPermissionStops": 1,
+        "invalidPlayerDiagnosticStops": 3,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 38,
+        "browserChecks": 10,
+        "browserNativeComparisons": 1909,
+        "browserConstructorComparisons": 88,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-shoot-gate/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 58,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-state-prefix",
+      "category": "work",
+      "title": [
+        "native player state prefix",
+        "玩家专用初始化前缀：日志、状态重置与单次 RNG"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-STATE-PREFIX.md",
+      "record": "native-player-state-prefix",
+      "raw": {
+        "id": "native-player-state-prefix",
+        "status": "verified-same-stack-state-reset-rng-and-real-logger-with-explicit-crt-adapter",
+        "source": "docs/NATIVE-PLAYER-STATE-PREFIX.md",
+        "verification": "qa/native-player-state-prefix/verification-summary.json",
+        "nativeCases": 12,
+        "configGateStops": 10,
+        "temporaryEffectRemoveStops": 1,
+        "optionalInterfaceStops": 1,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 36,
+        "browserChecks": 10,
+        "browserNativeComparisons": 10,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-state-prefix/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 57,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-base-init",
+      "category": "work",
+      "title": [
+        "native player base init",
+        "玩家 Base.Init：原始管理器栈续接"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-BASE-INIT.md",
+      "record": "native-player-base-init",
+      "raw": {
+        "id": "native-player-base-init",
+        "status": "verified-same-stack-base-init-config-shape-and-player-color",
+        "source": "docs/NATIVE-PLAYER-BASE-INIT.md",
+        "verification": "qa/native-player-base-init/verification-summary.json",
+        "nativeCases": 12,
+        "baseInitReturns": 10,
+        "coldResourceStops": 2,
+        "nativeConfigConstructions": 12,
+        "nativeShapeGrowthCalls": 100,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 34,
+        "browserChecks": 10,
+        "browserNativeComparisons": 10,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-base-init/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 56,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-init-rng",
+      "category": "work",
+      "title": [
+        "native player init rng",
+        "玩家 Init：真实同栈种子表、扩容与 Base.Init 入口"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-INIT-RNG.md",
+      "record": "native-player-init-rng",
+      "raw": {
+        "id": "native-player-init-rng",
+        "status": "verified-same-stack-init-rng-growth-and-base-init-entry",
+        "source": "docs/NATIVE-PLAYER-INIT-RNG.md",
+        "verification": "qa/native-player-init-rng/verification-summary.json",
+        "nativeCases": 16,
+        "baseInitStops": 15,
+        "zeroSeedStops": 1,
+        "generatedRngRecords": 16161,
+        "nativeGrowthCalls": 810,
+        "playerInitCompletions": 0,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 37,
+        "browserChecks": 10,
+        "browserNativeComparisons": 15,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-init-rng/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 55,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-entry",
+      "category": "work",
+      "title": [
+        "native player entry",
+        "玩家真实构造、分配调用者与 Init 入口"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-ENTRY.md",
+      "record": "native-player-entry",
+      "raw": {
+        "id": "native-player-entry",
+        "status": "verified-bounded-full-player-construction-and-actual-init-entry",
+        "source": "docs/NATIVE-PLAYER-ENTRY.md",
+        "verification": "qa/native-player-entry/verification-summary.json",
+        "nativeCases": 26,
+        "fullConstructors": 24,
+        "directReturns": 21,
+        "managerInitStops": 3,
+        "coldStops": 2,
+        "nativeProjectionCases": 24,
+        "normalFrameReturns": 0,
+        "nativeMismatches": 0,
+        "tests": 45,
+        "browserChecks": 10,
+        "browserNativeComparisons": 24,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-player-entry/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 54,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-world-step",
+      "category": "work",
+      "title": [
+        "native world step",
+        "原始世界调度、过滤清理与玩家更新停点"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-WORLD-STEP.md",
+      "record": "native-world-step",
+      "raw": {
+        "id": "native-world-step",
+        "status": "verified-bounded-world-dispatch-filtered-cleanup-and-player-boundary",
+        "source": "docs/NATIVE-WORLD-STEP.md",
+        "verification": "qa/native-world-step/verification-summary.json",
+        "nativeCases": 54,
+        "filteredReturned": 17,
+        "normalFrameReturns": 0,
+        "playerUpdateStops": 37,
+        "nativeMismatches": 0,
+        "tests": 85,
+        "browserChecks": 10,
+        "browserNativeComparisons": 54,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-world-step/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 53,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-effect-remove",
+      "category": "work",
+      "title": [
+        "native effect remove",
+        "原始效果移除、音频停止与移除后本帧续接"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-EFFECT-REMOVE.md",
+      "record": "native-effect-remove",
+      "raw": {
+        "id": "native-effect-remove",
+        "status": "verified-bounded-remove-audio-stop-and-post-remove-update",
+        "source": "docs/NATIVE-EFFECT-REMOVE.md",
+        "verification": "qa/native-effect-remove/verification-summary.json",
+        "nativeCases": 85,
+        "nativeReturned": 79,
+        "unresolvedStops": 6,
+        "actualUpdateContinuations": 12,
+        "nativeMismatches": 0,
+        "tests": 121,
+        "browserChecks": 10,
+        "browserNativeComparisons": 97,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-effect-remove/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 52,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-gore-emitter",
+      "category": "work",
+      "title": [
+        "native gore emitter",
+        "完整碎片发射器与一条准备态 NPC 死亡分支的真实返回"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GORE-EMITTER.md",
+      "record": "native-gore-emitter",
+      "raw": {
+        "id": "native-gore-emitter",
+        "status": "verified-bounded-full-emitter-and-prepared-npc-death-return",
+        "source": "docs/NATIVE-GORE-EMITTER.md",
+        "verification": "qa/native-gore-emitter/verification-summary.json",
+        "nativeCases": 43,
+        "newEmissions": 112,
+        "shapeComparisons": 112,
+        "preparedNpcDeathReturns": 14,
+        "nativeMismatches": 0,
+        "tests": 199,
+        "browserChecks": 10,
+        "browserNativeComparisons": 155,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-gore-emitter/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 51,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-shape-growth",
+      "category": "work",
+      "title": [
+        "native shape growth",
+        "真实形状容器扩容与第二个构造实体的初始化、登记、更新"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-SHAPE-GROWTH.md",
+      "record": "native-shape-growth",
+      "raw": {
+        "id": "native-shape-growth",
+        "status": "verified-raw-vector-growth-and-second-constructed-effect-init-update",
+        "source": "docs/NATIVE-SHAPE-GROWTH.md",
+        "verification": "qa/native-shape-growth/verification-summary.json",
+        "nativeCases": 120,
+        "constructedSecondInitReturns": 14,
+        "constructedSecondUpdateComparisons": 14,
+        "nativeMismatches": 0,
+        "tests": 149,
+        "browserChecks": 10,
+        "browserNativeComparisons": 134,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-shape-growth/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 50,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-effect-construction",
+      "category": "work",
+      "title": [
+        "native effect construction",
+        "Effect 实际构造与连续第二次发射"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-EFFECT-CONSTRUCTION.md",
+      "record": "native-effect-construction",
+      "raw": {
+        "id": "native-effect-construction",
+        "status": "verified-actual-construction-and-same-stack-second-emission",
+        "source": "docs/NATIVE-EFFECT-CONSTRUCTION.md",
+        "verification": "qa/native-effect-construction/verification-summary.json",
+        "nativeCases": 39,
+        "constructorReturns": 39,
+        "secondInitEntries": 14,
+        "nextBoundaryProbe": "0x42f430",
+        "nativeMismatches": 0,
+        "tests": 54,
+        "browserChecks": 10,
+        "browserNativeComparisons": 39,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-effect-construction/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 49,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-gore-update",
+      "category": "work",
+      "title": [
+        "native gore update",
+        "死亡碎片首次更新：原始栈、真实 RTTI 与明确准备条件"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GORE-UPDATE.md",
+      "record": "native-gore-update",
+      "raw": {
+        "id": "native-gore-update",
+        "status": "verified-prepared-rtti-permanent-color-and-effect35-first-update",
+        "source": "docs/NATIVE-GORE-UPDATE.md",
+        "verification": "qa/native-gore-update/verification-summary.json",
+        "nativeCases": 74,
+        "firstUpdateReturns": 67,
+        "constructorBoundaryCases": 1,
+        "otherBoundaryCases": 6,
+        "nativeMismatches": 0,
+        "tests": 88,
+        "browserChecks": 10,
+        "browserNativeComparisons": 74,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-gore-update/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 48,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-world-register",
+      "category": "work",
+      "title": [
+        "native world register",
+        "原生世界登记、排序、查询缓存失效与工厂返回"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-WORLD-REGISTER.md",
+      "record": "native-world-register",
+      "raw": {
+        "id": "native-world-register",
+        "status": "verified-prepared-world-lists-sort-cache-invalidation-and-original-factory-return",
+        "source": "docs/NATIVE-WORLD-REGISTER.md",
+        "verification": "qa/native-world-register/verification-summary.json",
+        "nativeCases": 88,
+        "nativeSteps": 115,
+        "sameStackContinuations": 13,
+        "factoryReturns": 9,
+        "deathCallerReturns": 2,
+        "nativeMismatches": 0,
+        "tests": 99,
+        "browserChecks": 10,
+        "browserNativeComparisons": 88,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-world-register/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 47,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-image-bind",
+      "category": "work",
+      "title": [
+        "native image bind",
+        "原生暖图像缓存、引用交接与 Effect.Init 返回"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-IMAGE-BIND.md",
+      "record": "native-image-bind",
+      "raw": {
+        "id": "native-image-bind",
+        "status": "verified-prepared-image-caches-ownership-and-same-stack-Effect-Init-return",
+        "source": "docs/NATIVE-IMAGE-BIND.md",
+        "verification": "qa/native-image-bind/verification-summary.json",
+        "nativeCases": 40,
+        "nativeSteps": 53,
+        "sameStackContinuations": 4,
+        "nativeMismatches": 0,
+        "tests": 53,
+        "browserChecks": 10,
+        "browserNativeComparisons": 40,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-image-bind/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 46,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-effect-init",
+      "category": "work",
+      "title": [
+        "native effect init",
+        "原生 Effect 默认动画与 35 / 99 / 141 初始化续接"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-EFFECT-INIT.md",
+      "record": "native-effect-init",
+      "raw": {
+        "id": "native-effect-init",
+        "status": "verified-prepared-same-stack-default-animation-and-effect-35-99-141-to-graphics-or-audio",
+        "source": "docs/NATIVE-EFFECT-INIT.md",
+        "verification": "qa/native-effect-init/verification-summary.json",
+        "nativeCases": 86,
+        "globalDraws": 159,
+        "sharedDeathContinuations": 1,
+        "nativeMismatches": 0,
+        "tests": 93,
+        "browserChecks": 10,
+        "browserNativeComparisons": 86,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-effect-init/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 45,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-animation-bind",
+      "category": "work",
+      "title": [
+        "native animation bind",
+        "原生动画缓存绑定：准备态执行证据"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-ANIMATION-BIND.md",
+      "record": "native-animation-bind",
+      "raw": {
+        "id": "native-animation-bind",
+        "status": "verified-prepared-warm-cache-binding-layer-ownership-and-reference-lifecycle",
+        "source": "docs/NATIVE-ANIMATION-BIND.md",
+        "verification": "qa/native-animation-bind/verification-summary.json",
+        "nativeCases": 71,
+        "bindingExecutions": 77,
+        "sharedStackContinuations": 4,
+        "nativeMismatches": 0,
+        "tests": 78,
+        "browserChecks": 10,
+        "browserNativeComparisons": 71,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-animation-bind/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 44,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-entity-init",
+      "category": "work",
+      "title": [
+        "native entity init",
+        "原生实体公共初始化：准备态验证"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-ENTITY-INIT.md",
+      "record": "native-entity-init",
+      "raw": {
+        "id": "native-entity-init",
+        "status": "verified-prepared-common-init-config-shape-and-reference-ownership-prefix",
+        "source": "docs/NATIVE-ENTITY-INIT.md",
+        "verification": "qa/native-entity-init/verification-summary.json",
+        "nativeCases": 199,
+        "sharedMemoryFactoryContinuations": 4,
+        "sharedMemoryDeathContinuations": 1,
+        "nativeMismatches": 0,
+        "tests": 208,
+        "browserChecks": 10,
+        "browserNativeComparisons": 199,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-entity-init/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 43,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-entity-pool",
+      "category": "work",
+      "title": [
+        "native entity pool",
+        "原生实体池、工厂前缀与首个碎片请求"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-ENTITY-POOL.md",
+      "record": "native-entity-pool",
+      "raw": {
+        "id": "native-entity-pool",
+        "status": "verified-prepared-pool-selection-factory-prefix-and-first-gore-init-boundary",
+        "source": "docs/NATIVE-ENTITY-POOL.md",
+        "verification": "qa/native-entity-pool/verification-summary.json",
+        "nativeCases": 366,
+        "poolExecutions": 556,
+        "sharedMemoryDeathFactoryContinuations": 4,
+        "nativeMismatches": 0,
+        "tests": 377,
+        "browserChecks": 10,
+        "browserNativeComparisons": 366,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-entity-pool/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 42,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-sound-submit",
+      "category": "work",
+      "title": [
+        "native sound submit",
+        "原生预加载音效消费与音源池"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-SOUND-SUBMIT.md",
+      "record": "native-sound-submit",
+      "raw": {
+        "id": "native-sound-submit",
+        "status": "verified-preloaded-sfx-consumption-platform-voice-and-explicit-openal-device",
+        "source": "docs/NATIVE-SOUND-SUBMIT.md",
+        "verification": "qa/native-sound-submit/verification-summary.json",
+        "nativeCases": 133,
+        "nativeSubmissions": 199,
+        "sharedMemoryDeathContinuations": 3,
+        "nativeMismatches": 0,
+        "tests": 142,
+        "browserChecks": 10,
+        "browserNativeComparisons": 133,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-sound-submit/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 41,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-npc-death",
+      "category": "work",
+      "title": [
+        "native npc death",
+        "原生 NPC 死亡归档与首个音效派发"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-NPC-DEATH.md",
+      "record": "native-npc-death",
+      "raw": {
+        "id": "native-npc-death",
+        "status": "verified-prepared-death-archive-marker-first-sound-boundary",
+        "source": "docs/NATIVE-NPC-DEATH.md",
+        "verification": "qa/native-npc-death/verification-summary.json",
+        "nativeCases": 152,
+        "sharedMemoryLethalCases": 8,
+        "nativeMismatches": 0,
+        "tests": 162,
+        "browserChecks": 10,
+        "browserNativeComparisons": 152,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-npc-death/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 40,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-damage-queue",
+      "category": "work",
+      "title": [
+        "native damage queue",
+        "原生 NPC 伤害接受、入队与下一次更新扣血"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-DAMAGE-QUEUE.md",
+      "record": "native-damage-queue",
+      "raw": {
+        "id": "native-damage-queue",
+        "status": "verified-prepared-real-npc-damage-and-pending-hp-consumption-lethal-entry-boundary",
+        "source": "docs/NATIVE-DAMAGE-QUEUE.md",
+        "verification": "qa/native-damage-queue/verification-summary.json",
+        "nativeCases": 229,
+        "updatePrefixCalls": 354,
+        "damageEntries": 314,
+        "lethalBoundaryStops": 33,
+        "nativeMismatches": 0,
+        "tests": 238,
+        "browserChecks": 10,
+        "browserNativeComparisons": 229,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-damage-queue/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 39,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-poison-tick",
+      "category": "work",
+      "title": [
+        "native poison tick",
+        "原生施毒后更新：计时、颜色到期与毒伤请求"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-POISON-TICK.md",
+      "record": "native-poison-tick",
+      "raw": {
+        "id": "native-poison-tick",
+        "status": "verified-prepared-shared-state-update-prefix-damage-request-only",
+        "source": "docs/NATIVE-POISON-TICK.md",
+        "verification": "qa/native-poison-tick/verification-summary.json",
+        "nativeCases": 264,
+        "updatePrefixCalls": 954,
+        "damageRequests": 67,
+        "nativeMismatches": 0,
+        "tests": 275,
+        "browserChecks": 10,
+        "browserNativeComparisons": 264,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-poison-tick/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 38,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-add-poison",
+      "category": "work",
+      "title": [
+        "native add poison",
+        "原生施毒状态链：AddPoison 0x6ad500"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-ADD-POISON.md",
+      "record": "native-add-poison",
+      "raw": {
+        "id": "native-add-poison",
+        "status": "verified-prepared-add-poison-and-contiguous-cloud-tail-no-growth",
+        "source": "docs/NATIVE-ADD-POISON.md",
+        "verification": "qa/native-add-poison/verification-summary.json",
+        "nativeCases": 331,
+        "joinedCallerCases": 24,
+        "nativeMismatches": 0,
+        "tests": 364,
+        "browserChecks": 10,
+        "browserNativeComparisons": 355,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-add-poison/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 37,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-poison-cloud",
+      "category": "work",
+      "title": [
+        "native poison cloud",
+        "原生毒云请求链：Effect 141 / subtype 0"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-POISON-CLOUD.md",
+      "record": "native-poison-cloud",
+      "raw": {
+        "id": "native-poison-cloud",
+        "status": "verified-prepared-effect141-subtype0-request-chain-with-explicit-world-endpoints",
+        "source": "docs/NATIVE-POISON-CLOUD.md",
+        "verification": "qa/native-poison-cloud/verification-summary.json",
+        "nativeCases": 479,
+        "nativeTrajectorySteps": 122,
+        "nativeMismatches": 0,
+        "tests": 491,
+        "browserChecks": 10,
+        "browserNativeComparisons": 601,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-poison-cloud/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 36,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-jupiter-geometry",
+      "category": "work",
+      "title": [
+        "native jupiter geometry",
+        "Jupiter 两次发射的原生几何与随机状态"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-JUPITER-GEOMETRY.md",
+      "record": "native-jupiter-geometry",
+      "raw": {
+        "id": "native-jupiter-geometry",
+        "status": "verified-two-prepared-emission-geometry-paths-stopping-before-world-factory",
+        "source": "docs/NATIVE-JUPITER-GEOMETRY.md",
+        "verification": "qa/native-jupiter-geometry/verification-summary.json",
+        "nativeCases": 475,
+        "nativeDraws": 1536,
+        "nativeMismatches": 0,
+        "tests": 484,
+        "browserChecks": 10,
+        "browserNativeComparisons": 475,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-jupiter-geometry/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 35,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-costume-animation",
+      "category": "work",
+      "title": [
+        "native costume animation",
+        "移动中的服装动画请求与播放状态"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-COSTUME-ANIMATION.md",
+      "record": "native-costume-animation",
+      "raw": {
+        "id": "native-costume-animation",
+        "status": "verified-prepared-costume-caller-playback-cache-and-event-chain",
+        "source": "docs/NATIVE-COSTUME-ANIMATION.md",
+        "verification": "qa/native-costume-animation/verification-summary.json",
+        "nativeCases": 338,
+        "nativeMismatches": 0,
+        "tests": 349,
+        "browserChecks": 10,
+        "browserNativeComparisons": 338,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-costume-animation/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 34,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-global-rng",
+      "category": "work",
+      "title": [
+        "native global rng",
+        "Jupiter 调用链依赖：全局随机数与原生浮点转换"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GLOBAL-RNG.md",
+      "record": "native-global-rng",
+      "raw": {
+        "id": "native-global-rng",
+        "status": "verified-normal-global-rng-with-explicit-memory-and-os-trace-services",
+        "source": "docs/NATIVE-GLOBAL-RNG.md",
+        "verification": "qa/native-global-rng/verification-summary.json",
+        "seedCases": 32,
+        "sequenceCases": 68,
+        "nativeDraws": 2337,
+        "floatCases": 140,
+        "nativeMismatches": 0,
+        "tests": 248,
+        "browserChecks": 10,
+        "browserNativeComparisons": 240,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-global-rng/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 33,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-movement-actions",
+      "category": "work",
+      "title": [
+        "native movement actions",
+        "原生移动动作尾段：双击、效果写入与饰品状态"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOVEMENT-ACTIONS.md",
+      "record": "native-movement-actions",
+      "raw": {
+        "id": "native-movement-actions",
+        "status": "verified-prepared-action-tail-native-queries-and-no-growth-effect-insertion",
+        "source": "docs/NATIVE-MOVEMENT-ACTIONS.md",
+        "verification": "qa/native-movement-actions/verification-summary.json",
+        "nativeCases": 371,
+        "nativeMismatches": 0,
+        "tests": 376,
+        "compatibilityReplayedCases": 11602,
+        "browserChecks": 10,
+        "browserNativeComparisons": 371,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-movement-actions/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 32,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-movement-null50",
+      "category": "work",
+      "title": [
+        "native movement null50",
+        "移动 NullEffect 50 后处理与碰撞向量串接"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOVEMENT-NULL50.md",
+      "record": "native-movement-null50",
+      "raw": {
+        "id": "native-movement-null50",
+        "status": "verified-null50-tail-and-fixture-scheduled-collision-vector-composition",
+        "source": "docs/NATIVE-MOVEMENT-NULL50.md",
+        "verification": "qa/native-movement-null50/verification-summary.json",
+        "cases": 181,
+        "collisionJointCases": 48,
+        "jointTraceCheckpoints": 36,
+        "nativeMismatches": 0,
+        "tests": 234,
+        "browserChecks": 10,
+        "browserNativeComparisons": 265,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-movement-null50/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 31,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-movement-control",
+      "category": "work",
+      "title": [
+        "native movement control",
+        "原生移动前置、朝向与首段速度核：连续执行验证"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOVEMENT-CONTROL.md",
+      "record": "native-movement-control",
+      "raw": {
+        "id": "native-movement-control",
+        "status": "verified-contiguous-input-facing-first-velocity-kernel",
+        "source": "docs/NATIVE-MOVEMENT-CONTROL.md",
+        "verification": "qa/native-movement-control/verification-summary.json",
+        "cases": 252,
+        "jointTraceCheckpoints": 75,
+        "nativeMismatches": 0,
+        "tests": 257,
+        "browserChecks": 10,
+        "browserNativeComparisons": 327,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-movement-control/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 30,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-movement-angle",
+      "category": "work",
+      "title": [
+        "native movement angle",
+        "移动朝向数值层：原始调用链与准备态 CRT"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOVEMENT-ANGLE.md",
+      "record": "native-movement-angle",
+      "raw": {
+        "id": "native-movement-angle",
+        "status": "verified-angle-chain-with-explicit-prepared-crt",
+        "source": "docs/NATIVE-MOVEMENT-ANGLE.md",
+        "verification": "qa/native-movement-angle/verification-summary.json",
+        "facingCases": 412,
+        "lerpCases": 60,
+        "serializedPrefixHandoffs": 408,
+        "jointTraceCheckpoints": 24,
+        "nativeMismatches": 0,
+        "tests": 884,
+        "browserChecks": 10,
+        "browserNativeComparisons": 904,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-movement-angle/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 29,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-movement-preparation",
+      "category": "work",
+      "title": [
+        "native movement preparation",
+        "原生移动输入前置状态：独立可验证单元"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOVEMENT-PREPARATION.md",
+      "record": "native-movement-preparation",
+      "raw": {
+        "id": "native-movement-preparation",
+        "status": "verified-contiguous-prefix-not-runtime",
+        "source": "docs/NATIVE-MOVEMENT-PREPARATION.md",
+        "verification": "qa/native-movement-preparation/verification-summary.json",
+        "nativeCases": 408,
+        "jointTraceCheckpoints": 19,
+        "nativeMismatches": 0,
+        "tests": 411,
+        "browserNativeComparisons": 427,
+        "browserChecks": 11,
+        "runtimeIntegrated": false,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [
+        "qa/native-movement-preparation/verification-summary.json"
+      ],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 28,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.14.0-samson-bloody-lust",
+      "category": "work",
+      "title": [
+        "playable 0.14.0 samson bloody lust",
+        "0.14.0 参孙与嗜血内部构建验证"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.14.0/QA.md",
+      "record": "playable-0.14.0-samson-bloody-lust",
+      "raw": {
+        "id": "playable-0.14.0-samson-bloody-lust",
+        "status": "verified-ordinary-hit-branch-and-explicit-base-stat-adapters",
+        "source": "qa/v0.14.0/QA.md",
+        "runtimeIntegrated": true,
+        "newCharacters": [
+          "samson"
+        ],
+        "newItems": [
+          157
+        ],
+        "nativeCases": 470,
+        "nativeMismatches": 0,
+        "newRuntimeRuleTests": 21,
+        "browserChecks": 23,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 27,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.13.0-horf",
+      "category": "work",
+      "title": [
+        "playable 0.13.0 horf",
+        "0.13.0 Horf 内部构建验证"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.13.0/QA.md",
+      "record": "playable-0.13.0-horf",
+      "raw": {
+        "id": "playable-0.13.0-horf",
+        "status": "verified-ordinary-attack-branch-with-explicit-adapters",
+        "source": "qa/v0.13.0/QA.md",
+        "runtimeIntegrated": true,
+        "newEnemies": [
+          "horf"
+        ],
+        "nativeCases": 169,
+        "nativeMismatches": 0,
+        "newRuntimeRuleTests": 15,
+        "browserChecks": 18,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 26,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.12.0-ordinary-damage-clock",
+      "category": "work",
+      "title": [
+        "playable 0.12.0 ordinary damage clock",
+        "0.12.0 内部构建验证"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.12.0/QA.md",
+      "record": "playable-0.12.0-ordinary-damage-clock",
+      "raw": {
+        "id": "playable-0.12.0-ordinary-damage-clock",
+        "status": "verified-runtime-integer-state-with-explicit-scheduler-bridge",
+        "source": "qa/v0.12.0/QA.md",
+        "runtimeIntegrated": true,
+        "newItemEffects": [],
+        "nativeCases": 240,
+        "jointTraces": 5,
+        "nativeMismatches": 0,
+        "newRuntimeRuleTests": 14,
+        "browserChecks": 15,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 25,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.11.0-book-of-shadows-effects",
+      "category": "work",
+      "title": [
+        "playable 0.11.0 book of shadows effects",
+        "0.11.0 验证与限制"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.11.0/QA.md",
+      "record": "playable-0.11.0-book-of-shadows-effects",
+      "raw": {
+        "id": "playable-0.11.0-book-of-shadows-effects",
+        "status": "verified-playable-ordinary-subset-with-explicit-adapters",
+        "source": "qa/v0.11.0/QA.md",
+        "runtimeIntegrated": true,
+        "newItemEffects": [
+          58
+        ],
+        "nativeCases": 1244,
+        "jointTraceCheckpoints": 10,
+        "nativeMismatches": 0,
+        "newRuntimeRuleTests": 16,
+        "browserChecks": 32,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 24,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.10.0-pyromaniac-damage-sources",
+      "category": "work",
+      "title": [
+        "playable 0.10.0 pyromaniac damage sources",
+        "0.10.0 验证与限制"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.10.0/QA.md",
+      "record": "playable-0.10.0-pyromaniac-damage-sources",
+      "raw": {
+        "id": "playable-0.10.0-pyromaniac-damage-sources",
+        "status": "verified-playable-ordinary-subset-with-explicit-adapters",
+        "source": "qa/v0.10.0/QA.md",
+        "runtimeIntegrated": true,
+        "newItemEffects": [
+          223
+        ],
+        "nativeCases": 1459,
+        "nativeMismatches": 0,
+        "isolatedOnly": [
+          "prepared gate",
+          "base cooldown producer",
+          "cooldown tick"
+        ],
+        "newRuntimeRuleTests": 14,
+        "browserChecks": 19,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 23,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.9.0-ordinary-player-health",
+      "category": "work",
+      "title": [
+        "playable 0.9.0 ordinary player health",
+        "0.9.0 验证与限制"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.9.0/QA.md",
+      "record": "playable-0.9.0-ordinary-player-health",
+      "raw": {
+        "id": "playable-0.9.0-ordinary-player-health",
+        "status": "verified-playable-prepared-ordinary-subset-with-explicit-adapters",
+        "source": "qa/v0.9.0/QA.md",
+        "runtimeIntegrated": true,
+        "newItemEffects": [
+          108,
+          216,
+          428
+        ],
+        "nativeCases": 3465,
+        "nativeMismatches": 0,
+        "nativeScope": "prepared ordinary fields / quantization / selected soul-pool; explicit callbacks; not full damage pipeline or original process replay",
+        "newRuntimeRuleTests": 18,
+        "browserChecks": 19,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 22,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.8.0-chub",
+      "category": "work",
+      "title": [
+        "playable 0.8.0 chub",
+        "0.8.0 QA — Chub三段首领"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.8.0/QA.md",
+      "record": "playable-0.8.0-chub",
+      "raw": {
+        "id": "playable-0.8.0-chub",
+        "status": "verified-playable-ordinary-three-part-boss-with-explicit-adapters",
+        "source": "qa/v0.8.0/QA.md",
+        "runtimeIntegrated": true,
+        "newBosses": [
+          "chub"
+        ],
+        "ruleTests": 37,
+        "browserChecks": 22,
+        "nativeSourceHashesMatched": 21,
+        "nativeHealthCases": 132,
+        "nativeHealthScope": "prepared sync requests only; queue acceptance and scheduling adapted",
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 21,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.7.0-charger-host",
+      "category": "work",
+      "title": [
+        "playable 0.7.0 charger host",
+        "0.7.0 QA — Charger / Host 普通分支"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.7.0/QA.md",
+      "record": "playable-0.7.0-charger-host",
+      "raw": {
+        "id": "playable-0.7.0-charger-host",
+        "status": "verified-playable-ordinary-branches-with-explicit-adapters",
+        "source": "qa/v0.7.0/QA.md",
+        "runtimeIntegrated": true,
+        "newOrdinaryEnemies": [
+          "charger",
+          "host"
+        ],
+        "ruleTests": 30,
+        "browserChecks": 21,
+        "nativeSourceHashesMatched": 37,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 20,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:github-reference-triage-2026-10-16",
+      "category": "work",
+      "title": [
+        "github reference triage 2026 10 16",
+        "GitHub 参考源筛选与接入边界"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/GITHUB-REFERENCES.md",
+      "record": "github-reference-triage-2026-10-16",
+      "raw": {
+        "id": "github-reference-triage-2026-10-16",
+        "status": "verified-source-identity-and-bounded-static-spots-not-runtime",
+        "source": "docs/GITHUB-REFERENCES.md",
+        "repositories": 10,
+        "sourceFilesVerified": 44,
+        "staticSpotChecks": 12,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 19,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:playable-0.6.0-timed-actives-and-threat",
+      "category": "work",
+      "title": [
+        "playable 0.6.0 timed actives and threat",
+        "0.6.0 交付验收 — 2026-10-16"
+      ],
+      "kind": "runtime-subset",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "qa/v0.6.0/QA.md",
+      "record": "playable-0.6.0-timed-actives-and-threat",
+      "raw": {
+        "id": "playable-0.6.0-timed-actives-and-threat",
+        "status": "verified-playable-demo-adaptation",
+        "source": "qa/v0.6.0/QA.md",
+        "runtimeIntegrated": true,
+        "newCharacters": [
+          "magdalene",
+          "judas"
+        ],
+        "newActiveItems": [
+          34,
+          45
+        ],
+        "browserChecks": 781,
+        "acceptedMilestonesAdded": 0
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 18,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-fire-delay-finalize",
+      "category": "work",
+      "title": [
+        "native fire delay finalize",
+        "原生 FireDelay 最终尾段：限定缓存快照"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-FIRE-DELAY-FINALIZE.md",
+      "record": "native-fire-delay-finalize",
+      "raw": {
+        "id": "native-fire-delay-finalize",
+        "status": "verified-prepared-rate-tail-not-runtime",
+        "source": "docs/NATIVE-FIRE-DELAY-FINALIZE.md",
+        "nativeCases": 128,
+        "nativeMismatches": 0,
+        "tests": 135,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 17,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-tears-producer",
+      "category": "work",
+      "title": [
+        "native tears producer",
+        "原生属性入口与 tears 生产链"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-TEARS-PRODUCER.md",
+      "record": "native-tears-producer",
+      "raw": {
+        "id": "native-tears-producer",
+        "status": "verified-entry-to-curve-not-runtime",
+        "source": "docs/NATIVE-TEARS-PRODUCER.md",
+        "nativeCases": 364,
+        "nativeMismatches": 0,
+        "tests": 374,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 16,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-fire-rate-curve",
+      "category": "work",
+      "title": [
+        "native fire rate curve",
+        "原生射速曲线核与 MaxFireDelay 接线边界"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-FIRE-RATE.md",
+      "record": "native-fire-rate-curve",
+      "raw": {
+        "id": "native-fire-rate-curve",
+        "status": "verified-prepared-tears-curve-not-final-fire-delay",
+        "source": "docs/NATIVE-FIRE-RATE.md",
+        "nativeCases": 147,
+        "nativeMismatches": 0,
+        "tests": 152,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 15,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-collectible-count",
+      "category": "work",
+      "title": [
+        "native collectible count",
+        "原生道具数量查询：可验证范围与接线边界"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-COLLECTIBLE-COUNT.md",
+      "record": "native-collectible-count",
+      "raw": {
+        "id": "native-collectible-count",
+        "status": "verified-closed-native-quantity-queries-not-runtime",
+        "source": "docs/NATIVE-COLLECTIBLE-COUNT.md",
+        "nativeCases": 1441,
+        "nativeMismatches": 0,
+        "tests": 1451,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 14,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-weapon-flags",
+      "category": "work",
+      "title": [
+        "native weapon flags",
+        "原生硫磺火控制与武器标志 — 隔离验证"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-BRIMSTONE-CONTROL.md",
+      "record": "native-weapon-flags",
+      "raw": {
+        "id": "native-weapon-flags",
+        "status": "verified-closed-native-queries-not-runtime",
+        "source": "docs/NATIVE-BRIMSTONE-CONTROL.md",
+        "nativeCases": 297,
+        "nativeMismatches": 0,
+        "tests": 301,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 13,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-brimstone-control",
+      "category": "work",
+      "title": [
+        "native brimstone control",
+        "原生硫磺火控制与武器标志 — 隔离验证"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-BRIMSTONE-CONTROL.md",
+      "record": "native-brimstone-control",
+      "raw": {
+        "id": "native-brimstone-control",
+        "status": "verified-prepared-state-slices-not-runtime",
+        "source": "docs/NATIVE-BRIMSTONE-CONTROL.md",
+        "nativeCases": 2245,
+        "nativeMismatches": 0,
+        "tests": 2253,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 12,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-laser-timing",
+      "category": "work",
+      "title": [
+        "native laser timing",
+        "原生激光时序片段：隔离验证，未接入试玩"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-LASER-TIMING.md",
+      "record": "native-laser-timing",
+      "raw": {
+        "id": "native-laser-timing",
+        "status": "verified-isolated-explicit-lifecycle-boundaries-not-runtime",
+        "source": "docs/NATIVE-LASER-TIMING.md",
+        "nativeCases": 2969,
+        "nativeMismatches": 0,
+        "tests": 2982,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 11,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-time-scale",
+      "category": "work",
+      "title": [
+        "native time scale",
+        "原生时间倍率：已验证单元与试玩接线边界"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-TIME-SCALE.md",
+      "record": "native-time-scale",
+      "raw": {
+        "id": "native-time-scale",
+        "status": "verified-isolated-with-stopwatch-factor-only-in-demo",
+        "source": "docs/NATIVE-TIME-SCALE.md",
+        "nativeCases": 1903,
+        "extendedMotionCases": 1076,
+        "nativeMismatches": 0,
+        "tests": 2986,
+        "runtimeIntegrated": false,
+        "runtimeSubset": "native-stopwatch.js 0.8 selector only"
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 10,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-trinket-room-query",
+      "category": "work",
+      "title": [
+        "native trinket room query",
+        "全量移植续做：饰品倍率与房间描述查询"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-TRINKETS.md",
+      "record": "native-trinket-room-query",
+      "raw": {
+        "id": "native-trinket-room-query",
+        "status": "verified-isolated-no-query-callbacks-initialized-snapshots-not-runtime",
+        "source": "docs/NATIVE-TRINKETS.md",
+        "nativeCases": 3501,
+        "nativeMismatches": 0,
+        "tests": 3507,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 9,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-inventory-query",
+      "category": "work",
+      "title": [
+        "native inventory query",
+        "全量移植续做：原生库存查询与确定性道具来源"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-INVENTORY.md",
+      "record": "native-inventory-query",
+      "raw": {
+        "id": "native-inventory-query",
+        "status": "verified-isolated-explicit-trinket-callbacks-not-runtime",
+        "source": "docs/NATIVE-INVENTORY.md",
+        "nativeCases": 4096,
+        "nativeMismatches": 0,
+        "tests": 4103,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 8,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-collision-orchestration",
+      "category": "work",
+      "title": [
+        "native player collision orchestration",
+        "全量移植续做：玩家碰撞主流程与格子交互调度"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-PLAYER-COLLISION.md",
+      "record": "native-player-collision-orchestration",
+      "raw": {
+        "id": "native-player-collision-orchestration",
+        "status": "verified-isolated-explicit-callbacks-not-runtime",
+        "source": "docs/NATIVE-PLAYER-COLLISION.md",
+        "nativeCases": 1536,
+        "nativeMismatches": 0,
+        "tests": 1543,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 7,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-grid",
+      "category": "work",
+      "title": [
+        "native player grid",
+        "全量移植续做：碰撞轮廓、房间边界与玩家网格查询"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+      "record": "native-player-grid",
+      "raw": {
+        "id": "native-player-grid",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+        "nativeCases": 1065,
+        "nativeMismatches": 0,
+        "tests": 1076,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 6,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-room-bounds",
+      "category": "work",
+      "title": [
+        "native room bounds",
+        "全量移植续做：碰撞轮廓、房间边界与玩家网格查询"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+      "record": "native-room-bounds",
+      "raw": {
+        "id": "native-room-bounds",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+        "nativeCases": 820,
+        "nativeMismatches": 0,
+        "tests": 828,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 5,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-grid-shape",
+      "category": "work",
+      "title": [
+        "native grid shape",
+        "全量移植续做：碰撞轮廓、房间边界与玩家网格查询"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+      "record": "native-grid-shape",
+      "raw": {
+        "id": "native-grid-shape",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-GEOMETRY-PIPELINE.md",
+        "nativeCases": 256,
+        "nativeMismatches": 0,
+        "tests": 265,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 4,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-grid-collision-response",
+      "category": "work",
+      "title": [
+        "native grid collision response",
+        "全量移植续做：完整移动输入与网格碰撞响应"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-INPUT-COLLISION.md",
+      "record": "native-grid-collision-response",
+      "raw": {
+        "id": "native-grid-collision-response",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-INPUT-COLLISION.md",
+        "nativeCases": 1664,
+        "nativeMismatches": 0,
+        "tests": 1675,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 3,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-player-input",
+      "category": "work",
+      "title": [
+        "native player input",
+        "全量移植续做：完整移动输入与网格碰撞响应"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-INPUT-COLLISION.md",
+      "record": "native-player-input",
+      "raw": {
+        "id": "native-player-input",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-INPUT-COLLISION.md",
+        "nativeCases": 1536,
+        "nativeMismatches": 0,
+        "tests": 1551,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 2,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-input-arithmetic",
+      "category": "work",
+      "title": [
+        "native input arithmetic",
+        "全量移植续做：实体运动与外层调度"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOTION-UPDATE.md",
+      "record": "native-input-arithmetic",
+      "raw": {
+        "id": "native-input-arithmetic",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-MOTION-UPDATE.md",
+        "nativeCases": 512,
+        "nativeMismatches": 0,
+        "tests": 525,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 1,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work:native-entity-motion",
+      "category": "work",
+      "title": [
+        "native entity motion",
+        "全量移植续做：实体运动与外层调度"
+      ],
+      "kind": "bounded-evidence",
+      "state": "verified",
+      "checked": [],
+      "stage": 0,
+      "source": "docs/NATIVE-MOTION-UPDATE.md",
+      "record": "native-entity-motion",
+      "raw": {
+        "id": "native-entity-motion",
+        "status": "verified-isolated-not-runtime",
+        "source": "docs/NATIVE-MOTION-UPDATE.md",
+        "nativeCases": 640,
+        "nativeMismatches": 0,
+        "tests": 653,
+        "runtimeIntegrated": false
+      },
+      "evidence": [],
+      "note": [
+        "Verified work in its documented bounds; not whole-engine or full-content acceptance.",
+        "仅在文档限定范围内验证，不等于完整引擎或全内容验收。"
+      ],
+      "order": 0,
+      "acceptance": [
+        {
+          "id": "source",
+          "label": [
+            "Identify source, version, variants and bounds",
+            "确认来源、版本、变体和范围"
+          ]
+        },
+        {
+          "id": "semantics",
+          "label": [
+            "Resolve full semantics and dependent content",
+            "核清完整语义及依赖内容"
+          ]
+        },
+        {
+          "id": "runtime",
+          "label": [
+            "Integrate real behavior into the independent runtime",
+            "接入独立运行时的真实行为"
+          ]
+        },
+        {
+          "id": "native",
+          "label": [
+            "Native trace / differential evidence, with explicit mode differences",
+            "原生轨迹／差分证据，注明玩法改造差异"
+          ]
+        },
+        {
+          "id": "tests",
+          "label": [
+            "Automated positive, negative and interaction tests",
+            "自动化正反例与交互回归"
+          ]
+        },
+        {
+          "id": "visual",
+          "label": [
+            "Real browser play and visual / audio check",
+            "真实浏览器试玩及画面／声音检查"
+          ]
+        }
+      ]
+    }
+  ]
+}

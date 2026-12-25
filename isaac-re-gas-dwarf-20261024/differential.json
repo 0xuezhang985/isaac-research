@@ -1,0 +1,36 @@
+{
+  "status": "verified-bounded-source-only",
+  "runtimeIntegrated": false,
+  "acceptedMilestonesAdded": 0,
+  "cases": 573,
+  "groups": {
+    "proximity": 241,
+    "state5": 16,
+    "payload": 316
+  },
+  "boundaries": {
+    "npc-die-boundary": 43,
+    "no-proximity-death": 210,
+    "state5-continues": 4,
+    "no-death-payload": 168,
+    "fire-projectiles-boundary": 84,
+    "bomb-explosion-boundary": 64
+  },
+  "fieldAssertions": 4584,
+  "mismatches": 0,
+  "rawRepeatIdentical": true,
+  "nativeInstructionsIncludingSeeds": 4389839,
+  "nativeSha256": "d682b08a71f1433b6c13967cc587f3ce1a246026676f34e210775826d6550a9f",
+  "probeSha256": "b15267b52b3e27b0bbf7a2fcc110455486571a74d8a0e8d640ce101b0a4c6539",
+  "verifierSha256": "7173307b5e2aa18d44716394cfb5b162843a882b5881d9b69e7ee5326ab868d4",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "limits": [
+    "Three isolated original Gas Dwarf windows; NOT full 0x561a20, pathfinding, target selection, animation, cloud attack, damage/Die return or natural scheduler.",
+    "Proximity window starts after native pathfinding. Prepared NPC/player fields and global frame; selected target and global pause are explicit input endpoints.",
+    "Virtual NPC.Die pointer is prepared from previously verified 0x6be6f0; stop at its true entry. No fabricated dead-bit write or return, no same-stack claim joining death request to payload.",
+    "Payload window receives explicit dead and local self-kill result inputs. Inconsistent combinations are deliberate boundary counterexamples, not natural states.",
+    "Original empty EntityRef, ProjectileParams, square root, global periodic clock helper and full seeded normal MT RNG/log chain execute. Host allocator/memset/free/empty stack trace are explicit standard service boundaries.",
+    "BombExplosionEffects/FireProjectiles are true stops; no effect/projectile factory, rendering, collision, damage world or audio output is claimed.",
+    "Finite prepared inputs and nonnegative signed frame domain only; original fields/state producers and unrelated special branches remain incomplete."
+  ]
+}

@@ -1,0 +1,21 @@
+/* Static decompiler output; not original source. Address 0x00895cd0 */
+
+void FUN_00895cd0(void)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  undefined4 *in_ECX;
+  
+  puVar2 = (undefined4 *)lua_newuserdata(*in_ECX,4);
+  *puVar2 = &LAB_0086fc60;
+  lua_pushcclosure(*in_ECX,FUN_00898e70,1);
+  uVar1 = *in_ECX;
+  uVar3 = lua_absindex(uVar1,0xfffffffe);
+  lua_pushstring(uVar1,"Game_0");
+  lua_rotate(uVar1,0xfffffffe,1);
+  lua_rawset(uVar1,uVar3);
+  return;
+}
+

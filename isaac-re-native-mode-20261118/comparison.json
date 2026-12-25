@@ -1,0 +1,36 @@
+{
+  "exe_sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "unicorn": "2.1.4",
+  "cases": {
+    "room": 28,
+    "charge": 152,
+    "shot": 96
+  },
+  "mismatches": 0,
+  "model_sha256": "695a40bc65f28d510eb2948246d9c70c136d0d71f92df114ca108f2a6e9a4410",
+  "windows": {
+    "room": {
+      "start": "0x806904",
+      "stop_exclusive": "0x806918",
+      "sha256": "4aa5998018a6fa8d8f8c8d1b659097056c39d8e06bd8c90f20d526afa8b23aa9"
+    },
+    "charge": {
+      "start": "0x79147a",
+      "stop_exclusive": "0x7914a3",
+      "sha256": "72eefbdd6bf9616c3b3430abd7f0b10fd44ee63628327c86ceda79bab48d1f5b"
+    },
+    "shot": {
+      "start": "0x7797ab",
+      "stop_exclusive": "0x779824",
+      "sha256": "d9c56acf8c3314c6743c0f3d83de48be13adc7421b5229a1bf79c04123aa4df6"
+    },
+    "roomRead": {
+      "start": "0x436080",
+      "stop_exclusive": "0x436088",
+      "sha256": "07330d25e0ee75a622a99a25784a416e574cb953876a7d5e544e605bbcdd482c"
+    }
+  },
+  "assumptions": [
+    "mapped synthetic objects; digital input reader stub; ordered reads 4,5,6,7; non-negative charge and capacity from caller; no full functions, game process, rendering or native callback timing"
+  ]
+}

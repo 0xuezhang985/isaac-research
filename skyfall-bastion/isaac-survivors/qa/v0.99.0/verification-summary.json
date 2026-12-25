@@ -1,0 +1,83 @@
+{
+ "version": "0.99.0",
+ "verifiedAt": "2026-10-19T08:51:09.386Z",
+ "scope": "Answering \"do familiars only get appearance?\": mostly yes. The audit shows 20 of 23 share the plain tear shape, 2 orbit, 1 beam, and 8 distinct (mode,damage,fire) triples. The one behavioural gap that needed no invented numbers was the Charge* windup: three familiars carry those frames but fired instantly. They now wind up 0.45 s before firing, exactly like the beam familiar already did.",
+ "ruleFiles": 125,
+ "ruleTests": 42885,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/familiar-099.test.mjs": 5
+ },
+ "familiarAudit": {
+  "familiars": 23,
+  "shapes": {
+   "tear": 20,
+   "orbit": 2,
+   "beam": 1
+  },
+  "chargeCapable": 3,
+  "sharedTearNumbers": 20
+ },
+ "changedBehaviour": "charge-capable tear familiars now fire after a windup instead of instantly",
+ "evidence": "qa/familiar-attacks/audit.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "qa/familiar-attacks/audit.json",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 148,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9218104,
+  "sha256": "d05cf2df068a56e3b879893fd94dbc457de2f91dfcb722cc105e155d888184bf",
+  "offlineRequests": 0,
+  "healthVersion": "0.99.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.99.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 148,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Per-familiar attack variety is still only three shapes; 20 familiars share one tear with damage 3.5",
+  "The windup is timing only: damage and fire interval are unchanged",
+  "Milestones remain 0/5"
+ ]
+}

@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path(__file__).parent/'joined.py';s=p.read_text();s=s.replace('a==C.GAME+0x22ed4','a in (C.GAME+0x22ed4,C.GAME+0x22edc)').replace('def run(v,sub,seed,resolved,h):','def run(v,sub,seed,resolved,h,walletStart=0):').replace('who=h.player;wallet=',"who=h.player;h.pi(who+0x1368,walletStart);h.pi(who+0x1364,walletStart);wallet=").replace("v,s,se,rs=map(int,req.split(':'));file=B/f'{tag}-{v}-{s}-{se}.json'","v,s,se,rs,*initial=map(int,req.split(':'));file=B/f'{tag}-{v}-{s}-{se}-{initial[0] if initial else 0}.json'").replace('r=run(v,s,se,rs,h)','r=run(v,s,se,rs,h,*initial)');p.write_text(s)
+

@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const [raw,out]=process.argv.slice(2).map(x=>path.resolve(x)),html=process.env.ISAAC_BATCH_HTML,st=path.join(path.dirname(html),'stage'),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),qa=path.join(root,'qa'),folder=path.join(qa,'payment-deal-rc13');
+const read=p=>JSON.parse(fs.readFileSync(p)),sum=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex'),run=(f,...args)=>execFileSync(process.execPath,[f,...args],{cwd:root,encoding:'utf8',timeout:240000});
+fs.mkdirSync(out);const ev=read(path.join(raw,'ghidra.json'));assert.equal(ev.subject.digest.sha256,read(path.join(raw,'chance-a.json')).sha256);assert.ok(ev.evidence_id?.startsWith('ev_'));
+const numeric=JSON.parse(run(path.join(folder,'compare.mjs'),raw)),game=JSON.parse(run(path.join(folder,'game.mjs'),st));
+run(path.join(folder,'browser.mjs'),html,path.join(out,'payment'),'rc13');
+run(path.join(qa,'machine-prizes-rc12/normal.mjs'),html,path.join(out,'normal'));
+run(path.join(qa,'machine-prizes-rc12/active-regression.mjs'),st,path.join(out,'actives'));
+const version=read(path.join(st,'package.json')).version;assert.equal(version,'1.03.70-bone.rc13');
+const receipt={version,rea:ev.evidence_id,portableSha256:sum(html),officialSha256:sum(path.join(root,'SKYFALL-DESCENT.html')),numeric,game,payment:read(path.join(out,'payment/browser.json')),normal:read(path.join(out,'normal/normal.json')),activeRegression:read(path.join(out,'actives/summary.json')),acceptedAdded:0,naturalVictoryTested:false,newItems:0};
+fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(receipt,null,2)+'\n');console.log(receipt.portableSha256);

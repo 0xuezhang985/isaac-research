@@ -1,0 +1,36 @@
+00414a80: push esi
+00414a81: mov esi, ecx
+00414a83: push edi
+00414a84: mov edx, dword ptr [esi]
+00414a86: mov edi, dword ptr [edx + 8]
+00414a89: cmp byte ptr [edi + 0xd], 0
+00414a8d: je 0x414ab1
+00414a8f: mov eax, dword ptr [edx + 4]
+00414a92: cmp byte ptr [eax + 0xd], 0
+00414a96: jne 0x414aaa
+00414a98: cmp edx, dword ptr [eax + 8]
+00414a9b: jne 0x414aaa
+00414a9d: mov dword ptr [esi], eax
+00414a9f: mov edx, eax
+00414aa1: mov eax, dword ptr [eax + 4]
+00414aa4: cmp byte ptr [eax + 0xd], 0
+00414aa8: je 0x414a98
+00414aaa: mov dword ptr [esi], eax
+00414aac: mov eax, esi
+00414aae: pop edi
+00414aaf: pop esi
+00414ab0: ret 
+00414ab1: mov ecx, dword ptr [edi]
+00414ab3: cmp byte ptr [ecx + 0xd], 0
+00414ab7: jne 0x414acc
+00414ab9: nop dword ptr [eax]
+00414ac0: mov eax, dword ptr [ecx]
+00414ac2: mov edi, ecx
+00414ac4: mov ecx, eax
+00414ac6: cmp byte ptr [eax + 0xd], 0
+00414aca: je 0x414ac0
+00414acc: mov dword ptr [esi], edi
+00414ace: mov eax, esi
+00414ad0: pop edi
+00414ad1: pop esi
+00414ad2: ret 

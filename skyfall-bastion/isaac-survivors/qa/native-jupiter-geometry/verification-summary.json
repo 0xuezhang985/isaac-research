@@ -1,0 +1,122 @@
+{
+  "unit": "native-jupiter-geometry",
+  "recordedAt": "2026-10-15T23:39:55.683420+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "nativeCases": 475,
+  "nativeDraws": 1536,
+  "executedInstructions": 5456866,
+  "crtInstructions": 80262,
+  "uniqueGameCodeBytes": 1786,
+  "crtCodeBytes": 843,
+  "adapters": [
+    {
+      "address": "0xaf05e5",
+      "service": "memset"
+    },
+    {
+      "address": "0xa0f4c0",
+      "service": "allocate"
+    },
+    {
+      "address": "0xaef15c",
+      "service": "free"
+    },
+    {
+      "address": "0x40001000",
+      "service": "stackTrace"
+    }
+  ],
+  "limits": [
+    "Prepared first-entry or second-entry state; no charge/period/cache state composition",
+    "Stops before 0x428b20; no entity pool, Lua, Init, particle decoration, collision or immediate update",
+    "Second RNG state is explicit, not automatically chained from first request",
+    "TLS direction static tables prepared; no native TLS initialization",
+    "Pinned CRT fast finite-angle sin/cos with default floating point control; no exceptional domains"
+  ],
+  "serviceCounts": {
+    "memset": 3072,
+    "allocate": 1536,
+    "free": 0,
+    "stackTrace": 1536
+  },
+  "geometryCalls": {
+    "first": 364,
+    "direction": 73,
+    "cosWrapper": 475,
+    "cosThunk": 475,
+    "sinWrapper": 475,
+    "sinThunk": 475,
+    "normalize": 291,
+    "sqrt": 291,
+    "second": 111
+  },
+  "mathCalls": {
+    "cosPrecise": 475,
+    "sinPrecise": 475
+  },
+  "targetedNodeTests": 484,
+  "ruleFiles": 48,
+  "ruleTests": 38390,
+  "browserChecks": 10,
+  "chromiumComparisons": 475,
+  "nativeMismatches": 0,
+  "observedBranchDirections": 31,
+  "totalBranchDirections": 50,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 21,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "retainedNativeRuns": [
+    "native-attempt-1.txt",
+    "native-attempt-2.txt",
+    "native-attempt-3.txt"
+  ],
+  "nativeRunFailures": 0,
+  "toolReadIncidents": [
+    "Static capture initially assumed 005d4380.c existed; now records missing/timeout explicitly.",
+    "One ad-hoc browser report read used default GBK; reread as UTF-8 successfully, no file mutation."
+  ],
+  "missingStaticPseudocode": [
+    "0x5d4380"
+  ],
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

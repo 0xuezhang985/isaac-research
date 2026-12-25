@@ -1,0 +1,21 @@
+006a8120: push ebp
+006a8121: mov ebp, esp
+006a8123: push ecx
+006a8124: mulss xmm0, dword ptr [0xbaa9d0]
+006a812c: sub esp, 8
+006a812f: addss xmm0, dword ptr [0xbaac38]
+006a8137: addss xmm0, dword ptr [0xbaa2d0]
+006a813f: movss dword ptr [ebp - 4], xmm0
+006a8144: fld dword ptr [ebp - 4]
+006a8147: fstp qword ptr [esp]
+006a814a: call 0xaf0917
+006a814f: fstp dword ptr [ebp - 4]
+006a8152: fld dword ptr [ebp - 4]
+006a8155: add esp, 8
+006a8158: fstp dword ptr [ebp - 4]
+006a815b: movss xmm0, dword ptr [ebp - 4]
+006a8160: maxss xmm0, dword ptr [0xbaac34]
+006a8168: call 0xaefca0
+006a816d: mov esp, ebp
+006a816f: pop ebp
+006a8170: ret 

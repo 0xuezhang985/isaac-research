@@ -1,0 +1,84 @@
+{
+ "version": "0.84.0",
+ "verifiedAt": "2026-10-19T01:11:37.467Z",
+ "scope": "The audit found 629 declarations across 123 actors that the source never references. The largest actionable family is the familiars: each ships IdleUp/IdleDown/FloatUp/ShootUp/ShootDown but every familiar always played IdleSide or ShootSide. One helper now picks by facing and firing, with a fallback chain, and all 23 familiars use it.",
+ "ruleFiles": 115,
+ "ruleTests": 42785,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/familiar-084.test.mjs": 4
+ },
+ "audit": {
+  "actors": 152,
+  "actorsWithUnused": 123,
+  "unusedEntries": 629,
+  "report": "qa/animation-usage/report.json"
+ },
+ "system": {
+  "helper": "familiarAnim(animations,{firing,dy})",
+  "fallbacks": true,
+  "familiars": 23
+ },
+ "evidence": "qa/v0.84.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "familiar actors carry directional Idle/Float/Shoot sets",
+  "evidenceSha256": "2ae00d72f81c90e7c56dc30dcfe185f71aa673317536eeb8f23011c5a43ae47c",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9174183,
+  "sha256": "5adcea24923056e9249be3806fc3afd2d130a956d655b540434d5856c7095cdc",
+  "offlineRequests": 0,
+  "healthVersion": "0.84.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.84.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Directional choice is visual only; it does not add per-direction shot geometry",
+  "Tear and minimap atlases dominate the 629 count and are out of scope",
+  "Milestones remain 0/5"
+ ]
+}

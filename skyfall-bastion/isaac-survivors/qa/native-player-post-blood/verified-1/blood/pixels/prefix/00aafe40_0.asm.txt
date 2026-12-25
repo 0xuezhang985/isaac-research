@@ -1,0 +1,11 @@
+00aafe40: movzx eax, byte ptr [ecx]
+00aafe43: movzx edx, byte ptr [ecx + 1]
+00aafe47: shl eax, 8
+00aafe4a: add eax, edx
+00aafe4c: movzx edx, byte ptr [ecx + 2]
+00aafe50: movzx ecx, byte ptr [ecx + 3]
+00aafe54: shl eax, 8
+00aafe57: add eax, edx
+00aafe59: shl eax, 8
+00aafe5c: add eax, ecx
+00aafe5e: ret 

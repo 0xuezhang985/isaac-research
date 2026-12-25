@@ -1,0 +1,133 @@
+{
+  "scope": "Static Ghidra export and immutable PE inspection; not live FPS observation or full scheduler equivalence",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "timerTarget": {
+    "address": "0xbaa498",
+    "float64": 0.016666666666666666,
+    "bytes": "111111111111913f"
+  },
+  "observations": [
+    {
+      "address": "0x931231",
+      "bytes": "e86a540f00",
+      "instructions": [
+        "00931231: call 0xa266a0"
+      ]
+    },
+    {
+      "address": "0x93129f",
+      "bytes": "f20f100598a4ba00",
+      "instructions": [
+        "0093129f: movsd xmm0, qword ptr [0xbaa498]"
+      ]
+    },
+    {
+      "address": "0x9312ec",
+      "bytes": "e8dfa30700",
+      "instructions": [
+        "009312ec: call 0x9ab6d0"
+      ]
+    },
+    {
+      "address": "0x9312f1",
+      "bytes": "e8ca420200",
+      "instructions": [
+        "009312f1: call 0x9555c0"
+      ]
+    },
+    {
+      "address": "0x931351",
+      "bytes": "f705e498c700000200000f85d0feffff",
+      "instructions": [
+        "00931351: test dword ptr [0xc798e4], 0x200",
+        "0093135b: jne 0x931231"
+      ]
+    },
+    {
+      "address": "0x931438",
+      "bytes": "e863520f00f20f5c85bcfafffff20f100d98a4ba00660f2fc877e5",
+      "instructions": [
+        "00931438: call 0xa266a0",
+        "0093143d: subsd xmm0, qword ptr [ebp - 0x544]",
+        "00931445: movsd xmm1, qword ptr [0xbaa498]",
+        "0093144d: comisd xmm1, xmm0",
+        "00931451: ja 0x931438"
+      ]
+    },
+    {
+      "address": "0xa266cf",
+      "bytes": "8b4df82b0da84bc7008b55fc1b15ac4bc700e83a970c008b15",
+      "instructions": [
+        "00a266cf: mov ecx, dword ptr [ebp - 8]",
+        "00a266d2: sub ecx, dword ptr [0xc74ba8]",
+        "00a266d8: mov edx, dword ptr [ebp - 4]",
+        "00a266db: sbb edx, dword ptr [0xc74bac]",
+        "00a266e1: call 0xaefe20"
+      ]
+    },
+    {
+      "address": "0xa266e6",
+      "bytes": "8b15b44bc7008b0db04bc700f20f1145f8e824970c00f20f104df8f20f5ec80f28c1",
+      "instructions": [
+        "00a266e6: mov edx, dword ptr [0xc74bb4]",
+        "00a266ec: mov ecx, dword ptr [0xc74bb0]",
+        "00a266f2: movsd qword ptr [ebp - 8], xmm0",
+        "00a266f7: call 0xaefe20",
+        "00a266fc: movsd xmm1, qword ptr [ebp - 8]",
+        "00a26701: divsd xmm1, xmm0",
+        "00a26705: movaps xmm0, xmm1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00931050.c",
+      "sha256": "5998cb31123700642d6955cf7706c8dea07d069aad84fb9bff5beac7606e76b9"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00a266a0.c",
+      "sha256": "c014241da74bf9cf73d5206e4744e82dbb847d7ca2bc21a09d0903f586a32590"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00a6a420.c",
+      "sha256": "f2bfcac0cd6db8493f0bb671c5f47e2a6bc82ed30b6d2a5aaa7429c383bae3eb"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\009ab6d0.c",
+      "sha256": "23da23b98b38d9d1583f4bb1e667551939d068515c948dae918043f3fd286c7f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00954cd0.c",
+      "sha256": "eefc1226ef39c585402a23577e3db7c96caa994ac76db2b1e1359d8615c4655e"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006fd3f0.c",
+      "sha256": "7ac981487673cca6573f2305cd1ff7ec518a560bd8606ba5fa571d3982687fe5"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006ae820.c",
+      "sha256": "e9e9a654c70b0aeacfc75446ae6944ad20d5ecbbb51f8aa581e27a40f4f5fa3f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00782af0.c",
+      "sha256": "ab48f695a31778fc8f2caaf1e0219b5e6344772727a559e2390c47baa63749a3"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00779360.c",
+      "sha256": "6e28320d0337c3feb024fc6cc8d17f2a864e47e146b83b1820866780590c66fd"
+    }
+  ],
+  "knownBranches": [
+    "0x93135b can bypass the manual 1/60 wait; actual effective rate is not measured",
+    "0x954cd0 game-state 2: even counter calls 0x6fadc0, odd counter may call 0x6fd3f0",
+    "0x954cd0 has pause/menu/disabled-interpolation branches; not every outer call advances gameplay"
+  ],
+  "unresolved": [
+    "full game-mode and pause predicates",
+    "native input callbacks and preprocessing",
+    "post-integration grid/entity collision",
+    "native-world to demo-coordinate mapping",
+    "live reference input/position/weapon trajectory"
+  ],
+  "generatorSha256": "37218fb3ba7833ad7f8680a4c8a2d1c0b5861a087ace95a7ecc6e7b2bc51db77"
+}

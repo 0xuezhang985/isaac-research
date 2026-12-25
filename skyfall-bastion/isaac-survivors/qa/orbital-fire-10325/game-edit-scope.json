@@ -1,0 +1,32 @@
+{
+  "reversingOnlyIntendedEditsMatchesBaseline": true,
+  "beforeSha256": "7cb583c17ac03e1c6deae7c5c6af9307ff4205993d64ac47badbb819d0890ec3",
+  "afterSha256": "2f32d7f6995a971aca2ed2fb1c6c54db1f50f058e900c8623b9694f53e2875bd",
+  "exactChanges": [
+    {
+      "before": "import {isCommonShooter,advanceCommonShooter}",
+      "after": "import {isCommonShooter,isOrbitalShooter,isDirectionalShooter,advanceCommonShooter}"
+    },
+    {
+      "before": "familiar&&isCommonShooter(familiarVariant??origin.variant)",
+      "after": "familiar&&isDirectionalShooter(familiarVariant??origin.variant)"
+    },
+    {
+      "before": "    if(isCommonShooter(f.variant)){",
+      "after": "    if(isDirectionalShooter(f.variant)){"
+    },
+    {
+      "before": "advanceNativeOrbiters(this,dt,(f,tick)=>stepNativeOrbitalContacts(this,f,tick,NATIVE_PLAYER_TYPE[this.character]??0));",
+      "after": "advanceNativeOrbiters(this,dt,(f,tick)=>stepNativeOrbitalContacts(this,f,tick,NATIVE_PLAYER_TYPE[this.character]??0),f=>{\n      if(isOrbitalShooter(f.variant))advanceCommonShooter(f,1/30,this.aim??null,angle=>this.fireFamiliar(f,{x:f.x+Math.cos(angle),y:f.y+Math.sin(angle)}));\n    });"
+    },
+    {
+      "before": "const c=f.config;if(familiarSpecialStep(this,f,dt))continue;",
+      "after": "const c=f.config;if(isOrbitalShooter(f.variant)||familiarSpecialStep(this,f,dt))continue;"
+    },
+    {
+      "before": "  f.level=level;f.kind=row.kind;f.variant=familiarVariant(f.item,level);",
+      "after": "  const previousVariant=f.variant;\n  f.level=level;f.kind=row.kind;f.variant=familiarVariant(f.item,level);\n  if(previousVariant!==f.variant){delete f.commonShooter;delete f.commonRemainder;delete f.nativeAnim;delete f.nativeAnimAge;}"
+    }
+  ],
+  "lineEndingsPreserved": true
+}

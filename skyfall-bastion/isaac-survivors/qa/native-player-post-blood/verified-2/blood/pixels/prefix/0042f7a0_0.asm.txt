@@ -1,0 +1,26 @@
+0042f7a0: push ebp
+0042f7a1: mov ebp, esp
+0042f7a3: mov eax, dword ptr [ebp + 8]
+0042f7a6: cmp ecx, edx
+0042f7a8: je 0x42f7f1
+0042f7aa: push esi
+0042f7ab: mov esi, eax
+0042f7ad: sub esi, ecx
+0042f7af: nop 
+0042f7b0: mov dword ptr [eax], 0
+0042f7b6: mov dword ptr [eax + 0x10], 0
+0042f7bd: mov dword ptr [esi + ecx + 0x14], 0
+0042f7c5: movups xmm0, xmmword ptr [ecx]
+0042f7c8: movups xmmword ptr [eax], xmm0
+0042f7cb: movq xmm0, qword ptr [ecx + 0x10]
+0042f7d0: movq qword ptr [eax + 0x10], xmm0
+0042f7d5: add eax, 0x18
+0042f7d8: mov dword ptr [ecx + 0x10], 0
+0042f7df: mov dword ptr [ecx + 0x14], 0xf
+0042f7e6: mov byte ptr [ecx], 0
+0042f7e9: add ecx, 0x18
+0042f7ec: cmp ecx, edx
+0042f7ee: jne 0x42f7b0
+0042f7f0: pop esi
+0042f7f1: pop ebp
+0042f7f2: ret 

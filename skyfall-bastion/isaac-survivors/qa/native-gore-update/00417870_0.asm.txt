@@ -1,0 +1,36 @@
+00417870: push ebp
+00417871: mov ebp, esp
+00417873: push ecx
+00417874: push esi
+00417875: push edi
+00417876: mov edi, ecx
+00417878: mov edx, dword ptr [edi + 0x1baac]
+0041787e: mov eax, edx
+00417880: mov esi, dword ptr [edi + 0x1baa8]
+00417886: sub eax, esi
+00417888: sar eax, 2
+0041788b: test eax, eax
+0041788d: jne 0x4178aa
+0041788f: push 0xb7e6bc
+00417894: push 0x10
+00417896: call 0xa112c0
+0041789b: mov edx, dword ptr [edi + 0x1baac]
+004178a1: add esp, 8
+004178a4: mov esi, dword ptr [edi + 0x1baa8]
+004178aa: mov eax, dword ptr [ebp + 8]
+004178ad: sub edx, esi
+004178af: sar edx, 2
+004178b2: cmp eax, edx
+004178b4: jae 0x4178c0
+004178b6: mov eax, dword ptr [esi + eax*4]
+004178b9: pop edi
+004178ba: pop esi
+004178bb: pop ecx
+004178bc: pop ebp
+004178bd: ret 4
+004178c0: mov eax, dword ptr [esi]
+004178c2: pop edi
+004178c3: pop esi
+004178c4: pop ecx
+004178c5: pop ebp
+004178c6: ret 4

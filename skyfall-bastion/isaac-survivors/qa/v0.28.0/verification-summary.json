@@ -1,0 +1,153 @@
+{
+ "version": "0.28.0",
+ "verifiedAt": "2026-10-18T12:15:51.931Z",
+ "scope": "Content batch plus QA hardening: Kamikaze! (40) detonates at the player through the shared bomb blast (enemies, rocks and self-damage); and the natural-run witnesses no longer hard-code one character - both walk a candidate list and take the first natural death / natural victory, recording every attempt. 94 wired items.",
+ "ruleFiles": 100,
+ "ruleTests": 42460,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/kamikaze.test.mjs": 2
+ },
+ "updatedExpectations": [
+  "game.test: wired items 93 -> 94; the per-item loop covers Kamikaze (a bomb entity at the player)",
+  "migration-dashboard: partial wired collectibles 93 -> 94",
+  "trial menu 96 -> 97 options; the trial loop treats eleven actives as activeSlot pickups",
+  "browser.mjs natural witnesses now try [judas,isaac,samson] for a death and [isaac,judas,magdalene] for a win, recording states.tried"
+ ],
+ "evidence": "qa/v0.28.0/kamikaze/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "repentance/resources-dlc3/items.xml (40 Kamikaze!, maxcharges 0, treasure/ultraSecret)",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 94,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 485,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2851,
+ "browserScripts": 34,
+ "browserSuiteSummary": "qa/v0.28.0/browser-suite-summary.json (all 34 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 4,
+ "naturalDeaths": 26,
+ "naturalTimedOut": 0,
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "screen": "dead",
+   "seconds": 101.22,
+   "tried": [
+    "judas"
+   ]
+  },
+  "win": {
+   "character": "isaac",
+   "screen": "won",
+   "seconds": 158.67,
+   "tried": [
+    "isaac"
+   ]
+  },
+  "note": "the witness loop stops at the first natural death and the first natural victory; the full attempt list is in browser-results.json states.tried"
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5712277,
+  "sha256": "1a5d9076ceb5e6d6db6715c2befa1e3fc80a6327a279696735ccdd552334ff5d",
+  "offlineRequests": 0,
+  "healthVersion": "0.28.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.28.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 94,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 60,
+  "sourceRecords": 186,
+  "previousItems": 93,
+  "previousSourceRecords": 185,
+  "backup": "qa/v0.27.0/backup-pre-0.28"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.28.0/kamikaze/01-kamikaze.png",
+  "qa/v0.28.0/kamikaze/02-preview-zh.png",
+  "qa/v0.28.0/kamikaze/03-offline.png"
+ ],
+ "visualFindings": [
+  "One Q press at the player position removes a nearby rock, damages a spawned gaper and costs two hearts.",
+  "The active slot starts its 30 s cooldown and a second press does nothing.",
+  "The Chinese preview reads 神风！and describes the self-damage."
+ ],
+ "limits": [
+  "Kamikaze has no post-blast invulnerability or reposition; self-damage is the shared explosion damage",
+  "Cooldown remains the demo survivor-mode timer",
+  "The 30-run natural sample (4/30, with a self-damaging active in the pool) is existence evidence only",
+  "The witness loop can still fail on a future version if all three candidates survive (or all three die before winning); the attempt list makes that diagnosable"
+ ]
+}

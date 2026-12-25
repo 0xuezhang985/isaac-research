@@ -1,0 +1,41 @@
+00a663c0: push ebp
+00a663c1: mov ebp, esp
+00a663c3: push esi
+00a663c4: mov esi, edx
+00a663c6: mov eax, 0xc13640
+00a663cb: imul esi, dword ptr [ebp + 8]
+00a663cf: test byte ptr [0xc798e4], 8
+00a663d6: push edi
+00a663d7: mov edi, 0xc23640
+00a663dc: cmovne edi, eax
+00a663df: test esi, esi
+00a663e1: je 0xa6642e
+00a663e3: lea eax, [ecx + 1]
+00a663e6: mov cl, byte ptr [eax + 2]
+00a663e9: cmp cl, 0xff
+00a663ec: je 0xa66426
+00a663ee: test cl, cl
+00a663f0: jne 0xa663fb
+00a663f2: mov dword ptr [eax - 1], 0
+00a663f9: jmp 0xa66426
+00a663fb: movzx edx, cl
+00a663fe: movzx ecx, byte ptr [eax - 1]
+00a66402: shl edx, 8
+00a66405: add ecx, edx
+00a66407: movzx ecx, byte ptr [ecx + edi]
+00a6640b: mov byte ptr [eax - 1], cl
+00a6640e: movzx ecx, byte ptr [eax]
+00a66411: add ecx, edx
+00a66413: movzx ecx, byte ptr [ecx + edi]
+00a66417: mov byte ptr [eax], cl
+00a66419: movzx ecx, byte ptr [eax + 1]
+00a6641d: add ecx, edx
+00a6641f: movzx ecx, byte ptr [ecx + edi]
+00a66423: mov byte ptr [eax + 1], cl
+00a66426: add eax, 4
+00a66429: sub esi, 1
+00a6642c: jne 0xa663e6
+00a6642e: pop edi
+00a6642f: pop esi
+00a66430: pop ebp
+00a66431: ret 

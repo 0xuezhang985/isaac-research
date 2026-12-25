@@ -1,0 +1,153 @@
+{
+ "version": "0.62.0",
+ "verifiedAt": "2026-10-18T21:56:08.832Z",
+ "scope": "The appear hold is no longer a fixed 0.45 s: each enemy holds for the length of its own Appear animation (frames / anm2 fps), clamped to 0.2-2 s. Native lengths range 0.38-1.97 s, so the fixed value was wrong for 57 of 66 kinds.",
+ "ruleFiles": 102,
+ "ruleTests": 42668,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/enemies-061.test.mjs": "asserts each kind holds for Game.appearSeconds(actor) and that the value is clamped"
+ },
+ "system": {
+  "name": "appear phase",
+  "duration": "Game.appearSeconds(actor) = clamp(Appear.length / actor.fps, 0.2, 2) with Game.APPEAR_SECONDS as fallback",
+  "covers": 66
+ },
+ "measured": {
+  "nativeSeconds": {
+   "min": 0.378,
+   "max": 1.967,
+   "histogram": {
+    "0.4": 9,
+    "0.5": 2,
+    "0.6": 12,
+    "0.7": 23,
+    "0.8": 4,
+    "0.9": 15,
+    "2.0": 1
+   }
+  },
+  "examples": {
+   "fly": 0.433,
+   "sucker": 0.6,
+   "taintedBoomFly": 0.933,
+   "horf": 1.967
+  }
+ },
+ "balance": {
+  "before": "0.61.0: 9 wins / 30",
+  "after": "0.62.0: 12 wins / 30",
+  "reading": "longer holds make waves easier; a fidelity change with a real balance effect, reported not tuned"
+ },
+ "evidence": "qa/v0.62.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "pageProbe": "errors [] before the suite",
+ "browserSuiteSummary": "qa/v0.62.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 12,
+ "naturalDeaths": 18,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 195.53,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 195.53
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 159.17,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 159.17,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 7781789,
+  "sha256": "39326a492901cb4f5490ec3d1919ff04e9001822412533b9962a7e878feee007",
+  "offlineRequests": 0,
+  "healthVersion": "0.62.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.62.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 129,
+  "layerTracks": 1710,
+  "backup": "qa/v0.61.0/backup-pre-appear-length"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The clamp is a demo guard, not native data",
+  "Still wave-spawn only: boss parts and split spawns appear instantly",
+  "The 12/30 win rate is a balance observation at n=30, not a tuned target",
+  "Milestones remain 0/5"
+ ]
+}

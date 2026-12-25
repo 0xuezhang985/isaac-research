@@ -1,0 +1,70 @@
+0040a2b0: push ebp
+0040a2b1: mov ebp, esp
+0040a2b3: push ebx
+0040a2b4: push esi
+0040a2b5: mov esi, ecx
+0040a2b7: push edi
+0040a2b8: mov ecx, dword ptr [esi + 0x78]
+0040a2bb: test ecx, ecx
+0040a2bd: jne 0x40a2d5
+0040a2bf: push 0xb1a5c8
+0040a2c4: push 1
+0040a2c6: call 0xa112c0
+0040a2cb: add esp, 8
+0040a2ce: pop edi
+0040a2cf: pop esi
+0040a2d0: pop ebx
+0040a2d1: pop ebp
+0040a2d2: ret 4
+0040a2d5: mov eax, dword ptr [ebp + 8]
+0040a2d8: xor edx, edx
+0040a2da: div ecx
+0040a2dc: imul ebx, edx, 0x13c
+0040a2e2: add ebx, dword ptr [esi + 0x74]
+0040a2e5: cmp dword ptr [ebx + 0x14], 0x10
+0040a2e9: jb 0x40a2ed
+0040a2eb: mov ebx, dword ptr [ebx]
+0040a2ed: mov edi, dword ptr [esi + 0x34]
+0040a2f0: test edi, edi
+0040a2f2: je 0x40a333
+0040a2f4: cmp dword ptr [edi + 0x14], 0x10
+0040a2f8: mov eax, edi
+0040a2fa: jb 0x40a2fe
+0040a2fc: mov eax, dword ptr [edi]
+0040a2fe: mov ecx, ebx
+0040a300: mov dl, byte ptr [eax]
+0040a302: cmp dl, byte ptr [ecx]
+0040a304: jne 0x40a320
+0040a306: test dl, dl
+0040a308: je 0x40a31c
+0040a30a: mov dl, byte ptr [eax + 1]
+0040a30d: cmp dl, byte ptr [ecx + 1]
+0040a310: jne 0x40a320
+0040a312: add eax, 2
+0040a315: add ecx, 2
+0040a318: test dl, dl
+0040a31a: jne 0x40a300
+0040a31c: xor eax, eax
+0040a31e: jmp 0x40a325
+0040a320: sbb eax, eax
+0040a322: or eax, 1
+0040a325: test eax, eax
+0040a327: jne 0x40a333
+0040a329: cmp byte ptr [edi + 0x34], al
+0040a32c: je 0x40a34d
+0040a32e: cmp byte ptr [esi + 0x44], al
+0040a331: jne 0x40a34d
+0040a333: push 1
+0040a335: push ebx
+0040a336: mov ecx, esi
+0040a338: call 0x40a5d0
+0040a33d: test al, al
+0040a33f: je 0x40a34d
+0040a341: lea ecx, [esi + 0x30]
+0040a344: call 0x40a1b0
+0040a349: mov byte ptr [esi + 0x44], 1
+0040a34d: pop edi
+0040a34e: pop esi
+0040a34f: pop ebx
+0040a350: pop ebp
+0040a351: ret 4

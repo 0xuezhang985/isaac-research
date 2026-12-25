@@ -1,0 +1,15 @@
+00a523e0: push ebp
+00a523e1: mov ebp, esp
+00a523e3: push esi
+00a523e4: mov esi, ecx
+00a523e6: call 0xa52410
+00a523eb: test byte ptr [ebp + 8], 1
+00a523ef: je 0xa523fc
+00a523f1: push 0x10
+00a523f3: push esi
+00a523f4: call 0xaef15c
+00a523f9: add esp, 8
+00a523fc: mov eax, esi
+00a523fe: pop esi
+00a523ff: pop ebp
+00a52400: ret 4

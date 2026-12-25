@@ -1,0 +1,27 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {once} from 'node:events';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const out=k=>fileURLToPath(new URL(k,import.meta.url)),seeds=JSON.parse(fs.readFileSync(out('coins.json'))),root='http://127.0.0.1:8162',health=async()=>{try{return await(await fetch(root+'/health',{signal:AbortSignal.timeout(700)})).json()}catch{return null}};
+let srv,br;const results=[],errors=[];
+try{
+ if(!await health()){srv=spawn(process.execPath,['server.mjs'],{windowsHide:true,stdio:'ignore'});for(let i=0;i<60&&!await health();i++)await new Promise(r=>setTimeout(r,100));}assert.equal((await health())?.version,'1.03.58');br=await chromium.launch();
+ for(const offline of [false,true]){const ctx=await br.newContext({offline,viewport:{width:1200,height:800}});
+  for(const [type,q] of Object.entries(seeds)){const sub=+type,p=await ctx.newPage(),network=[],prefix=offline?'offline':'local';p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('request',r=>{if(offline&&/^https?:/.test(r.url()))network.push(r.url())});
+   const url=(offline?new URL('../../SKYFALL-DESCENT.html',import.meta.url).href:root+'/')+'?test&seed='+q.seed;await p.goto(url);await p.waitForFunction(()=>window.__test?.game);await p.evaluate(()=>window.advanceTime(0));await p.click('#start');
+   await p.waitForFunction(()=>Object.keys(window.__test.audio.buffers).length===Object.keys(window.__test.game.data.sounds).length);
+   const start=await p.evaluate(({sub,q})=>{const g=window.__test.game,r=g.rooms[q.roomId],d=r.pickups.find(v=>v.walletSeed===q.coinSeed);if(!d||d.walletSubtype!==sub)throw Error('natural source mismatch: '+g.seed);window.qaCoin=d;for(const chest of r.chests)chest.opened=true;g.setSpawning({rate:0,cap:60});g.coins=sub===5?99:18;g.player.invuln=10;g.player.x=d.x-44;g.player.y=d.y;g.updateRoom();
+    return {cell:d.templateCell,x:g.player.x,luck:g.stats.nativeLuck,cash:g.coins,bombs:g.bombs};},{sub,q});assert.deepEqual(start.cell,q.cell);
+   const tick=ms=>p.evaluate(ms=>window.advanceTime(ms),ms);
+   await p.keyboard.down('d');let contact=false;for(let i=0;i<55&&!contact;i++){await tick(1000/60);contact=await p.evaluate(()=>!!(window.qaCoin.walletCollect||window.qaCoin.walletMotion?.anim.animation==='Touched'));}await p.keyboard.up('d');assert.ok(contact,'WASD contact '+sub);
+   const first=await p.evaluate(()=>{const g=window.__test.game,c=window.qaCoin;return {cash:g.coins,luck:g.stats.nativeLuck,pose:g.player.luckyPoseEnd>g.time,notice:g.notices.at(-1)?.key,x:g.player.x,sub:c.walletSubtype,anim:(c.walletCollect??c.walletMotion).anim.animation};});assert.ok(first.x>start.x);
+   if(sub===5){
+    await p.evaluate(()=>{const h=window.__test.hudCanvas,original=h.text;window.qaDrawn=[];h.text=function(s,...a){window.qaDrawn.push(String(s));return original.call(this,s,...a);};});await tick(320);
+    const en=await p.evaluate(()=>window.qaDrawn);assert.ok(en.includes('Lucky Penny')&&en.includes('Luck up'));await p.screenshot({path:out(prefix+'-lucky-en.png')});
+    await p.click('#language');await tick(40);const zh=await p.evaluate(()=>window.qaDrawn);assert.ok(zh.includes('幸运硬币')&&zh.includes('运气上升'));await p.screenshot({path:out(prefix+'-lucky-zh.png')});await p.click('#language');}
+   if(sub>=5)await p.screenshot({path:out(prefix+'-contact-'+sub+'.png')});
+   if(sub===5){assert.equal(first.cash,99);assert.equal(first.luck,start.luck+1);assert.ok(first.pose);assert.equal(first.notice,'luckyPenny');}
+   if(sub===6){assert.equal(first.cash,start.cash);assert.equal(first.anim,'Touched');await tick(100);await p.keyboard.press('Space');assert.equal(await p.evaluate(()=>window.__test.game.bombs),start.bombs-1);await tick(2700);assert.equal(await p.evaluate(()=>window.qaCoin.walletSubtype),2);}
+   let successor=null;if(sub===7){successor=await p.evaluate(()=>{const g=window.__test.game,c=g.room.pickups.find(x=>x.reappeared);return c&&{seed:c.walletSeed,generation:c.generation,room:g.world.roomAt(c.x,c.y)?.id,anim:c.walletMotion.anim.animation};});assert.equal(successor?.generation,1);assert.equal(successor.room,q.roomId);assert.equal(successor.anim,'Reappear');}
+   await tick(550);const end=await p.evaluate(()=>{const g=window.__test.game;return {cash:g.coins,luck:g.stats.nativeLuck,gone:window.qaCoin.gone,audio:window.__test.audio.nativeHistory.map(s=>[s.id,s.played,s.key])};});assert.ok(end.gone);assert.equal(end.cash,Math.min(99,start.cash+[0,1,5,10,2,1,5,1][sub]),JSON.stringify({sub,start,first,end}));
+   for(const id of ({1:[234],2:[232],3:[199],5:[268,200],6:[231,232],7:[234,198]})[sub])assert.ok(end.audio.some(([n,played])=>n===id&&played),'missing decoded audio '+id+': '+JSON.stringify(end.audio));assert.deepEqual(network,[]);results.push({offline,sub,seed:q.seed,source:q.cell,start,first,successor,end,network});await p.close();
+  }await ctx.close();
+ }assert.deepEqual(errors,[]);fs.writeFileSync(out('browser.json'),JSON.stringify({version:'1.03.58',results,errors,limits:'Real template drops, keyboard and bomb; prepared open chests, player position, ordinary balance and wave rate, deterministic clock.'},null,2)+'\n');console.log(results.length,'template pickups passed');
+}finally{await br?.close();if(srv&&srv.exitCode===null){const end=once(srv,'exit');srv.kill();await end;}}

@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {pathToFileURL} from 'node:url';import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const [html,out,version]=process.argv.slice(2),legacy=version==='rc12';fs.mkdirSync(out,{recursive:true});
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'pay-deal-')),file=path.join(tmp,'alone.html');fs.copyFileSync(html,file);
+const url=pathToFileURL(file).href,b=await chromium.launch();try{
+ const ctx=await b.newContext({offline:true,viewport:{width:1200,height:800}}),pg=await ctx.newPage(),errors=[],requests=[];
+ pg.on('pageerror',e=>errors.push(e.message));pg.on('request',r=>{if(/^(file:|https?:)/.test(r.url())&&r.url().split('?')[0]!==url)requests.push(r.url());});
+ const snap=()=>pg.evaluate(()=>JSON.parse(render_game_to_text()));async function walk(find,done){for(let i=0;i<160;i++){const s=await snap();if(done(s))return s;const t=find(s);if(!t){await pg.waitForTimeout(35);continue;}const x=t.x-s.player.x,y=t.y-s.player.y,ks=[];if(Math.abs(x)>3)ks.push(x>0?'KeyD':'KeyA');if(Math.abs(y)>3)ks.push(y>0?'KeyS':'KeyW');for(const k of ks)await pg.keyboard.down(k);await pg.waitForTimeout(Math.max(25,Math.min(85,Math.hypot(x,y)*3)));for(const k of ks)await pg.keyboard.up(k);}throw Error('walk target not reached');}
+ await pg.goto(url+'?seed=1');await pg.waitForFunction(()=>typeof render_game_to_text==='function');assert.equal(await pg.evaluate(()=>!!window.__test),false);
+ await pg.click('#run-settings summary');await pg.fill('#spawn-rate-number','0');await pg.click('#run-settings summary');await pg.selectOption('#trial-item','machine+practice');await pg.click('#trial-start');
+ const machine=s=>s.pickups.find(x=>x.kind==='donationMachine'),p=await snap();assert.equal(p.floorFeatures.redDamage,false);
+ await walk(s=>s.pickups.find(x=>x.kind==='rewardSack'),s=>s.pocketCard?.id===15||s.pickups.some(p=>p.id===15));await walk(s=>s.pickups.find(p=>p.id===15),s=>s.pocketCard?.id===15);await pg.keyboard.press('KeyC');
+ const after=await walk(machine,s=>machine(s)?.paid===1),m=machine(after);assert.equal(after.player.hp,p.player.hp-1);assert.equal(after.floorFeatures.redDamage,legacy);
+ await walk(()=>({x:m.x-84,y:m.y}),s=>Math.hypot(s.player.x-m.x,s.player.y-m.y)>65);await pg.waitForFunction(src=>JSON.parse(render_game_to_text()).pickups.some(p=>p.machineSource===src),m.seed);
+ const before=await walk(s=>s.pickups.find(x=>x.machineSource===m.seed),s=>s.activeSlot?.id===135);await pg.keyboard.press('KeyQ');const pay=await snap();assert.equal(pay.player.hp,before.player.hp-1);assert.equal(pay.floorFeatures.redDamage,legacy);assert.ok(pay.pickups.some(p=>p.ivSource));
+ await pg.screenshot({path:path.join(out,'paid.png')});assert.deepEqual([errors,requests],[[],[]]);fs.writeFileSync(path.join(out,'browser.json'),JSON.stringify({version,health:[p,after,pay].map(s=>s.player.hp),floorRed:[p,after,pay].map(s=>s.floorFeatures.redDamage),coinsSpawned:pay.pickups.filter(p=>p.ivSource).length,mode:'normal RAF, machine trial, spawns zero, no debug, offline',errors,requests},null,2));
+}finally{await b.close();fs.unlinkSync(file);fs.rmdirSync(tmp);}

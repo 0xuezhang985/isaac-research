@@ -1,0 +1,113 @@
+{
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "sourceWindows": [
+    {
+      "name": "gridFlag",
+      "start": "0x6530e9",
+      "endExclusive": "0x653100",
+      "sha256": "59d2a24dcf64bd3abd0768c7be190e50e6bf222b22384bf0628c5e9f99e14518"
+    },
+    {
+      "name": "orbit",
+      "start": "0x658b5a",
+      "endExclusive": "0x658e96",
+      "sha256": "42b810ff616749150271662cfd128190b500ddf850076e2a1faa5725830140ae"
+    },
+    {
+      "name": "height",
+      "start": "0x65a25e",
+      "endExclusive": "0x65a2ce",
+      "sha256": "f49db62bf54477de59a3dca1762e267dfcf4f727ae0b34dff0b3bb0f2fabe6b3"
+    },
+    {
+      "name": "42f2a0:0",
+      "start": "0x42f2a0",
+      "endExclusive": "0x42f2ac",
+      "sha256": "11edc650b661d5d6f35a91e02d1791b8a6cb5af2902de4c2ad60cdf3682754b2"
+    },
+    {
+      "name": "435a50:0",
+      "start": "0x435a50",
+      "endExclusive": "0x435a7c",
+      "sha256": "3842bd16292da2ece08db3ccda5feef1bea804fe4948f9e01fc415fd30134062"
+    },
+    {
+      "name": "684cb0:0",
+      "start": "0x684cb0",
+      "endExclusive": "0x684cda",
+      "sha256": "a8dde1e0f76d1759d2528934d618906c53eaf8e9db270ef9fe7d3107ee5085d5"
+    },
+    {
+      "name": "7dd3b0:0",
+      "start": "0x7dd3b0",
+      "endExclusive": "0x7dd3c6",
+      "sha256": "fc36dae1a7adf8d7e01493d661a84d4f20f60fc052c5b944f181713ddbe0c3cf"
+    },
+    {
+      "name": "a0fe90:0",
+      "start": "0xa0fe90",
+      "endExclusive": "0xa0fe9c",
+      "sha256": "76e38175882f6b805b3e2d55707aea69c697116741aabee81c070dd8e8d8b525"
+    },
+    {
+      "name": "a0fea0:0",
+      "start": "0xa0fea0",
+      "endExclusive": "0xa0fecc",
+      "sha256": "82a4d690a84864254011a8e86f89ab397662962286f3d93b3e408a4e5ebeee8f"
+    },
+    {
+      "name": "a10030:0",
+      "start": "0xa10030",
+      "endExclusive": "0xa100a5",
+      "sha256": "caafd5a3ee41564603a6a4ad41077ec09c2bf2e2399d954251f68eed21620586"
+    },
+    {
+      "name": "a10420:0",
+      "start": "0xa10420",
+      "endExclusive": "0xa10448",
+      "sha256": "a1b41605c0860b1f70c12b6404de8119abda036b2315852eb961aa3fd63fca68"
+    },
+    {
+      "name": "a10480:0",
+      "start": "0xa10480",
+      "endExclusive": "0xa104a8",
+      "sha256": "08a3f84ee43cb4637ee1727e1f1deb550ee21651873304598f487b1b5568e001"
+    },
+    {
+      "name": "a104e0:0",
+      "start": "0xa104e0",
+      "endExclusive": "0xa10506",
+      "sha256": "6c020be49e3dbfffebd265d26f49cb8c7ae73457f4dcf5a6f1e4e64e286e6da0"
+    },
+    {
+      "name": "a10540:0",
+      "start": "0xa10540",
+      "endExclusive": "0xa10566",
+      "sha256": "a892709c8bee41555ab670a62b416102e7ab2dd8cf9edbe28dcc6a10aba438ea"
+    },
+    {
+      "name": "a10660:0",
+      "start": "0xa10660",
+      "endExclusive": "0xa1068a",
+      "sha256": "e28b8e2682d7bf184dd46c5125d4aea7315e37fd67e9ef427f5a2b503d04dac2"
+    }
+  ],
+  "reaAttempt": {
+    "address": "0x653070",
+    "success": false,
+    "reason": "No procedure exists at requested address",
+    "localArtifact": "projectile-rea.json"
+  },
+  "priorEvidence": [
+    "docs/RAGLING-CONTROL.md",
+    "docs/RAGLING-LIFECYCLE.md",
+    "docs/NATIVE-ANIMATION-PLAYBACK.md"
+  ],
+  "limitations": [
+    "Three explicit internal instruction windows, not whole Update or factory.",
+    "All vector/math callees execute original x86; no gameplay or math stubs.",
+    "Input position is after common Entity.Update; sequence positions are explicit prepared inputs.",
+    "No bound parent/high flag orbit, resource/render, final collision, destruction, callbacks or native scheduler execution.",
+    "Factory and AI/playback scheduler not executed end to end; world/grid/unit scaling are explicit mode adapters."
+  ]
+}

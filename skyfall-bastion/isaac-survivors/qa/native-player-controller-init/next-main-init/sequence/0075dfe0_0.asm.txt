@@ -1,0 +1,31 @@
+0075dfe0: push esi
+0075dfe1: mov esi, ecx
+0075dfe3: push ecx
+0075dfe4: mov edx, dword ptr [esi + 0x1224]
+0075dfea: mov ecx, dword ptr [esi + 0x1220]
+0075dff0: call 0x7ddf80
+0075dff5: mov eax, dword ptr [esi + 0x1220]
+0075dffb: add esp, 4
+0075dffe: mov dword ptr [esi + 0x1224], eax
+0075e004: xor eax, eax
+0075e006: add esi, 0x1230
+0075e00c: nop dword ptr [eax]
+0075e010: mov dword ptr [esi - 4], 0xffffffff
+0075e017: mov dword ptr [esi], 0xffffffff
+0075e01d: mov dword ptr [esi + 4], 0
+0075e024: cmp eax, 1
+0075e027: jb 0x75e02e
+0075e029: cmp eax, 3
+0075e02c: jbe 0x75e037
+0075e02e: cmp eax, 0xb
+0075e031: je 0x75e037
+0075e033: xor cl, cl
+0075e035: jmp 0x75e039
+0075e037: mov cl, 1
+0075e039: mov byte ptr [esi + 8], cl
+0075e03c: inc eax
+0075e03d: add esi, 0x10
+0075e040: cmp eax, 0xf
+0075e043: jb 0x75e010
+0075e045: pop esi
+0075e046: ret 

@@ -1,0 +1,26 @@
+00a69ab0: push ebp
+00a69ab1: mov ebp, esp
+00a69ab3: push esi
+00a69ab4: push edi
+00a69ab5: push dword ptr [ecx + 0x58]
+00a69ab8: push 0xde1
+00a69abd: call dword ptr [0xc10f30]
+00a69ac3: cmp dword ptr [ebp + 8], 0
+00a69ac7: mov esi, 0x812f
+00a69acc: mov eax, esi
+00a69ace: mov edi, 0x2901
+00a69ad3: cmove eax, edi
+00a69ad6: push eax
+00a69ad7: push 0x2802
+00a69adc: push 0xde1
+00a69ae1: call dword ptr [0xc102c8]
+00a69ae7: cmp dword ptr [ebp + 0xc], 0
+00a69aeb: cmove esi, edi
+00a69aee: push esi
+00a69aef: push 0x2803
+00a69af4: push 0xde1
+00a69af9: call dword ptr [0xc102c8]
+00a69aff: pop edi
+00a69b00: pop esi
+00a69b01: pop ebp
+00a69b02: ret 8

@@ -1,0 +1,49 @@
+0067f070 55                   push     ebp
+0067f071 8bec                 mov      ebp, esp
+0067f073 83ec08               sub      esp, 8
+0067f076 56                   push     esi
+0067f077 e8e4fe0600           call     0x6eef60
+0067f07c 660f6ec0             movd     xmm0, eax
+0067f080 f30fe6c0             cvtdq2pd xmm0, xmm0
+0067f084 c1e81f               shr      eax, 0x1f
+0067f087 f20f5804c500cbba00   addsd    xmm0, qword ptr [eax*8 + 0xbacb00]
+0067f090 660f5ac0             cvtpd2ps xmm0, xmm0
+0067f094 f30f5905f49fba00     mulss    xmm0, dword ptr [0xba9ff4]
+0067f09c f30f590504a7ba00     mulss    xmm0, dword ptr [0xbaa704]
+0067f0a4 f30f58c0             addss    xmm0, xmm0
+0067f0a8 f30f1145fc           movss    dword ptr [ebp - 4], xmm0
+0067f0ad e88ee4d9ff           call     0x41d540
+0067f0b2 8b7508               mov      esi, dword ptr [ebp + 8]
+0067f0b5 f30f1106             movss    dword ptr [esi], xmm0
+0067f0b9 f30f1045fc           movss    xmm0, dword ptr [ebp - 4]
+0067f0be e85de4d9ff           call     0x41d520
+0067f0c3 f30f114604           movss    dword ptr [esi + 4], xmm0
+0067f0c8 8bc6                 mov      eax, esi
+0067f0ca 5e                   pop      esi
+0067f0cb 8be5                 mov      esp, ebp
+0067f0cd 5d                   pop      ebp
+0067f0ce c3                   ret      
+0067f0cf cc                   int3     
+0067f0d0 55                   push     ebp
+0067f0d1 8bec                 mov      ebp, esp
+0067f0d3 83ec14               sub      esp, 0x14
+0067f0d6 f30f7e05a0f5b100     movq     xmm0, qword ptr [0xb1f5a0]
+0067f0de 53                   push     ebx
+0067f0df 8b1da8f5b100         mov      ebx, dword ptr [0xb1f5a8]
+0067f0e5 56                   push     esi
+0067f0e6 8bf2                 mov      esi, edx
+0067f0e8 660fd645f0           movq     qword ptr [ebp - 0x10], xmm0
+0067f0ed 57                   push     edi
+0067f0ee 8bf9                 mov      edi, ecx
+0067f0f0 85f6                 test     esi, esi
+0067f0f2 7510                 jne      0x67f104
+0067f0f4 6854bfb600           push     0xb6bf54
+0067f0f9 6a10                 push     0x10
+0067f0fb e8c0213900           call     0xa112c0
+0067f100 83c408               add      esp, 8
+0067f103 cc                   int3     
+0067f104 8b4df0               mov      ecx, dword ptr [ebp - 0x10]
+0067f107 8bd6                 mov      edx, esi
+0067f109 d3ea                 shr      edx, cl
+0067f10b 8b4df4               mov      ecx, dword ptr [ebp - 0xc]
+0067f10e 33d6                 xor      edx, esi

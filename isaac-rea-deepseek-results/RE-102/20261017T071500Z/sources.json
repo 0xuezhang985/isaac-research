@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-102",
+  "runId": "20261017T071500Z",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "VA 0x00c34bb0 len 16 -> file offset 0x00832bb0 (.data); VA 0x00c34ba0 len 16; VA 0x00baa528/0x00baa630/0x00baa2d0/0x00baa244/0x00baa4cc/0x00baa7a4/0x00baa85c/0x00baa8d0/0x00baa454 len 8-16 (.rdata); VA 0x00b1f490 len 4"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "function 00763570 (12793 instructions) full read; whole-stream scan for 0xc34bb0/0xc34ba0/0xc34b90 and [+0x1574]"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+      "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9",
+      "range": "navigation only (169906 bytes); all arithmetic claims use S2"
+    },
+    {
+      "id": "S4",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/004238f0.c",
+      "sha256": "c10a2349e6622dead5706e856b244c70b8c229e9127dad662bbbe4b39d7c7bc9",
+      "range": "whole file (Color/ColorMod ctor: [0]=XMM1,[1]=XMM2,[2]=XMM3,[3]=stack)"
+    },
+    {
+      "id": "S5",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006831c0.c",
+      "sha256": "a6cf1c9b77613c9007f7298da24a0ef09e5ddc0630146e0a0f29774a3c90d8db",
+      "range": "whole file (ColorMod *= Color: per-dword multiply, colorize average, offset add)"
+    },
+    {
+      "id": "S6",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682f20.c",
+      "sha256": "28aec2c6ff04ecb8e0aa67751d8742ea13f85f1d4502ee00733138de0fa320f3",
+      "range": "whole file (writes in_ECX[0..3] = base RGBA)"
+    },
+    {
+      "id": "S7",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fb0.c",
+      "sha256": "a0ae547c7cb938f44b39c883a61a5e100927c534f815d95d2159dd1061447144",
+      "range": "whole file (writes in_ECX[0x10..0x1c] = colorize RGBA)"
+    },
+    {
+      "id": "S8",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fe0.c",
+      "sha256": "859e374e28020e40c496ef62a227c36cce452b60ba476ff6445cd29c8975ad34",
+      "range": "whole file (writes in_ECX[0x20..0x28] = offset RGB)"
+    },
+    {
+      "id": "S9",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00407170.c",
+      "sha256": "9523f4dd8aa50d39c6b145f473e507dae550124401e06ec1e68afba9be5ce7c3",
+      "range": "whole file (default ColorMod: 1,1,1,1 + zero colorize/offset)"
+    },
+    {
+      "id": "S10",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/004071f0.c",
+      "sha256": "1ed9b1e663051627f7ddbe7ef6ac838bb3373390583b97cea23cbb25fd364008",
+      "range": "whole file (11-dword copy assign)"
+    },
+    {
+      "id": "S11",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00407280.c",
+      "sha256": "8eb17a82d18123c2f0d513bce772ab27a71a4afc93a5b5a7098a5f34968d1621",
+      "range": "whole file (writes +0xc only = alpha)"
+    },
+    {
+      "id": "S12",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00770ca0.c",
+      "sha256": "851ab61f8e7f278becea5b20e4b8bfdce2c172b0627c9607ecb1552bfaacbfdf",
+      "range": "whole file (GetCollectibleNum(id, ignoreModifiers): per-id count vector + duplicate sources)"
+    },
+    {
+      "id": "S13",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007db700.c",
+      "sha256": "d8792acf1abe9250f515d7d58e7984f12c5b1046720f138caeafbf6e31b02458",
+      "range": "whole file (alpha-0.1 predicate; reads +0x172,+0x13c0,+0x1e68,+0x161c)"
+    },
+    {
+      "id": "S14",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00753da0.c",
+      "sha256": "5a82053632f4a97beb56ae04d455c41aab27c446a00dae8b332e47a4c0a296ac",
+      "range": "ctor: 0x1498..0x14c0 = (1,1,1,1,0,0,0,0,0,0,0); 0x14c4.. = (1,1,1,1,...)"
+    },
+    {
+      "id": "S15",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00763370.c",
+      "sha256": "not-hashed-this-run",
+      "range": "169 instructions, Entity_Familiar dynamic cast, writes piVar3[0x3ba]; zero refs to 0x1488/0x1498/0x14c4/0x1574/0x1460"
+    },
+    {
+      "id": "S16",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+      "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "range": "id=115 <passive cache=\"tearflag tearcolor firedelay\" name=\"#OUIJA_BOARD_NAME\">"
+    },
+    {
+      "id": "S17",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+      "sha256": "9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0",
+      "range": "TearFlags table (TEAR_SPECTRAL=TEARFLAG(0), TEAR_PIERCING=1, TEAR_HOMING=2); CacheFlag (0x2/0x20/0x40)"
+    },
+    {
+      "id": "S18",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-RATE.md",
+      "sha256": "e786b38cd4568888fbb1003c7e56e2b28b475dca6e8c44f3f69c4134f6e06c65",
+      "range": "line 76 (0.5*(669+564+255+115+72)), lines 71-79 (T producers), line 85-96 (post-curve rate)"
+    },
+    {
+      "id": "S19",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-DELAY-FINALIZE.md",
+      "sha256": "4118dbb018db96e7a258e932da19eded4323c79f95055d844f7a00226efe1fa6",
+      "range": "line 32/44 (-0.75 final clamp), line 25 (0x7656d7 write to +0x1460)"
+    },
+    {
+      "id": "S20",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+      "sha256": "a9b869296049105d74dad84995622e28a784b261b16073ae248d2073df6b33d6",
+      "range": "cross-check only: key \"00763570\" instruction text agrees with S2"
+    }
+  ]
+}

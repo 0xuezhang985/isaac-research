@@ -1,0 +1,14 @@
+00a976e0: movaps xmm0, xmm1
+00a976e3: mulsd xmm0, xmm2
+00a976e7: subsd xmm0, qword ptr [0xbaa5d8]
+00a976ef: andps xmm0, xmmword ptr [0xbacb50]
+00a976f6: comisd xmm0, xmmword ptr [0xbaa4d0]
+00a976fe: jbe 0xa97707
+00a97700: or dword ptr [ecx + 0x68], 0x2000
+00a97707: xorps xmm0, xmm0
+00a9770a: cvtsd2ss xmm0, xmm2
+00a9770e: movss dword ptr [ecx + 0x154], xmm0
+00a97716: xorps xmm0, xmm0
+00a97719: cvtsd2ss xmm0, xmm1
+00a9771d: movss dword ptr [ecx + 0x158], xmm0
+00a97725: ret 

@@ -1,0 +1,6049 @@
+{
+  "checks": [
+    "Spoon trial begins without free equipment",
+    "Real WASD contact picks up Spoon",
+    "Contact pickup gives new shots the native Spoon Bender colour",
+    "Chinese preview describes purple weapons",
+    "Restart removes previously collected Spoon",
+    "blue-tear actual pixels are blue",
+    "blue-tear silhouette / alpha preserved",
+    "blue-tear palette canvas reused, no per-frame recolor",
+    "purple-tear actual pixels are purple",
+    "purple-tear silhouette / alpha preserved",
+    "purple-tear palette canvas reused, no per-frame recolor",
+    "purple-tear pixels equal the native colour transform",
+    "purple-blood-tear actual pixels are purple",
+    "purple-blood-tear silhouette / alpha preserved",
+    "purple-blood-tear palette canvas reused, no per-frame recolor",
+    "purple-blood-tear pixels equal the native colour transform",
+    "purple-scythe actual pixels are purple",
+    "purple-scythe silhouette / alpha preserved",
+    "purple-scythe palette canvas reused, no per-frame recolor",
+    "purple-scythe pixels equal the native colour transform",
+    "red-beam actual pixels are red",
+    "red-beam silhouette / alpha preserved",
+    "red-beam palette canvas reused, no per-frame recolor",
+    "purple-curved-beam actual pixels are purple",
+    "purple-curved-beam silhouette / alpha preserved",
+    "purple-curved-beam palette canvas reused, no per-frame recolor",
+    "purple-curved-beam has no unconverted red pixels",
+    "purple-straight-beam actual pixels are purple",
+    "purple-straight-beam silhouette / alpha preserved",
+    "purple-straight-beam palette canvas reused, no per-frame recolor",
+    "purple-straight-beam has no unconverted red pixels",
+    "sacred-heart-beam actual pixels are red",
+    "sacred-heart-beam silhouette / alpha preserved",
+    "sacred-heart-beam palette canvas reused, no per-frame recolor",
+    "unaffected-familiar actual pixels are blue",
+    "unaffected-familiar silhouette / alpha preserved",
+    "unaffected-familiar palette canvas reused, no per-frame recolor",
+    "Isolated offline bundle renders real purple beam pixels",
+    "Offline bundle makes no HTTP requests",
+    "No browser errors"
+  ],
+  "errors": [],
+  "pixels": {
+    "blue-tear": {
+      "purple": 0,
+      "red": 0,
+      "blue": 38,
+      "visible": 96,
+      "alphaDifferences": 0
+    },
+    "purple-tear": {
+      "purple": 96,
+      "red": 0,
+      "blue": 0,
+      "visible": 96,
+      "alphaDifferences": 0
+    },
+    "purple-blood-tear": {
+      "purple": 96,
+      "red": 19,
+      "blue": 0,
+      "visible": 96,
+      "alphaDifferences": 0
+    },
+    "purple-scythe": {
+      "purple": 482,
+      "red": 0,
+      "blue": 0,
+      "visible": 482,
+      "alphaDifferences": 0
+    },
+    "red-beam": {
+      "purple": 0,
+      "red": 13981,
+      "blue": 0,
+      "visible": 13981,
+      "alphaDifferences": 0
+    },
+    "purple-curved-beam": {
+      "purple": 13922,
+      "red": 0,
+      "blue": 0,
+      "visible": 13922,
+      "alphaDifferences": 0
+    },
+    "purple-straight-beam": {
+      "purple": 13981,
+      "red": 0,
+      "blue": 0,
+      "visible": 13981,
+      "alphaDifferences": 0
+    },
+    "sacred-heart-beam": {
+      "purple": 0,
+      "red": 13922,
+      "blue": 0,
+      "visible": 13922,
+      "alphaDifferences": 0
+    },
+    "unaffected-familiar": {
+      "purple": 0,
+      "red": 0,
+      "blue": 27,
+      "visible": 76,
+      "alphaDifferences": 0
+    }
+  },
+  "states": {
+    "blue-tear": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {},
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "default"
+        ],
+        "friendlyShots": [
+          {
+            "x": 260,
+            "y": 224,
+            "vx": 270,
+            "vy": 0,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 0
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.10",
+            "raw": 3.1000000000000005,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "purple-tear": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "0.4000000059604645,0.15000000596046448,0.3799999952316284,1,0,0,0,0,0.2784300148487091,0,0.45489999651908875"
+        ],
+        "friendlyShots": [
+          {
+            "x": 260,
+            "y": 224,
+            "vx": 270,
+            "vy": 0,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 0
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.10",
+            "raw": 3.1000000000000005,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "purple-blood-tear": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "7": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 5.191338940966964,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "0.4000000059604645,0.15000000596046448,0.3799999952316284,1,0,0,0,0,0.2784300148487091,0,0.45489999651908875"
+        ],
+        "friendlyShots": [
+          {
+            "x": 260,
+            "y": 224,
+            "vx": 270,
+            "vy": 0,
+            "r": 6.31,
+            "variant": 1,
+            "scale": 1.126,
+            "poison": false,
+            "age": 0
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.10",
+            "raw": 3.1000000000000005,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "5.19",
+            "raw": 5.191338940966964,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "purple-scythe": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "237": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 5.856620185738529,
+        "shotsPerSecond": 2.416066240341932,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "0.4000000059604645,0.15000000596046448,0.3799999952316284,1,0,0,0,0,0.2784300148487091,0,0.45489999651908875"
+        ],
+        "friendlyShots": [
+          {
+            "x": 260,
+            "y": 224,
+            "vx": 270,
+            "vy": 0,
+            "r": 13.05,
+            "variant": 8,
+            "scale": 1.1652,
+            "poison": false,
+            "age": 0
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "2.42",
+            "raw": 2.416066240341932,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "5.86",
+            "raw": 5.856620185738529,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "red-beam": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "118": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 0,
+        "friendlyColors": [],
+        "friendlyShots": [],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": [
+          {
+            "id": 1,
+            "x": 120,
+            "y": 216,
+            "angle": 0,
+            "length": 900,
+            "homing": false,
+            "color": "default",
+            "points": null,
+            "remaining": 0.93,
+            "ticks": 3
+          }
+        ]
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Charge time",
+            "value": "1.13 s",
+            "raw": 1.129032258064516,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Streams",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 41,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "purple-curved-beam": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 2
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "118": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 2,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "gaper",
+          "x": 220,
+          "y": 224,
+          "hp": 994.8,
+          "maxHp": 1000,
+          "damage": 1,
+          "state": "walk"
+        },
+        {
+          "id": 2,
+          "kind": "gaper",
+          "x": 400,
+          "y": 294,
+          "hp": 994.8,
+          "maxHp": 1000,
+          "damage": 1,
+          "state": "walk"
+        }
+      ],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 0,
+        "friendlyColors": [],
+        "friendlyShots": [],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": [
+          {
+            "id": 3,
+            "x": 120,
+            "y": 216,
+            "angle": 0,
+            "length": 900,
+            "homing": true,
+            "color": "purple",
+            "points": [
+              {
+                "x": 120,
+                "y": 216
+              },
+              {
+                "x": 124,
+                "y": 216
+              },
+              {
+                "x": 128,
+                "y": 216
+              },
+              {
+                "x": 132,
+                "y": 216
+              },
+              {
+                "x": 136,
+                "y": 216
+              },
+              {
+                "x": 140,
+                "y": 216
+              },
+              {
+                "x": 144,
+                "y": 216
+              },
+              {
+                "x": 148,
+                "y": 216
+              },
+              {
+                "x": 152,
+                "y": 216
+              },
+              {
+                "x": 156,
+                "y": 216
+              },
+              {
+                "x": 160,
+                "y": 216
+              },
+              {
+                "x": 164,
+                "y": 216
+              },
+              {
+                "x": 168,
+                "y": 216
+              },
+              {
+                "x": 172,
+                "y": 216
+              },
+              {
+                "x": 176,
+                "y": 216
+              },
+              {
+                "x": 180,
+                "y": 216
+              },
+              {
+                "x": 184,
+                "y": 216
+              },
+              {
+                "x": 188,
+                "y": 216
+              },
+              {
+                "x": 192,
+                "y": 216
+              },
+              {
+                "x": 196,
+                "y": 216
+              },
+              {
+                "x": 200,
+                "y": 216
+              },
+              {
+                "x": 204,
+                "y": 216
+              },
+              {
+                "x": 208,
+                "y": 216
+              },
+              {
+                "x": 212,
+                "y": 216
+              },
+              {
+                "x": 216,
+                "y": 216
+              },
+              {
+                "x": 220,
+                "y": 216
+              },
+              {
+                "x": 224,
+                "y": 216
+              },
+              {
+                "x": 228,
+                "y": 216
+              },
+              {
+                "x": 232,
+                "y": 216
+              },
+              {
+                "x": 236,
+                "y": 216
+              },
+              {
+                "x": 240,
+                "y": 216
+              },
+              {
+                "x": 244,
+                "y": 216
+              },
+              {
+                "x": 248,
+                "y": 216
+              },
+              {
+                "x": 252,
+                "y": 216
+              },
+              {
+                "x": 255.98611914680222,
+                "y": 216.33294766480125
+              },
+              {
+                "x": 259.93069207305393,
+                "y": 216.9965321955749
+              },
+              {
+                "x": 263.8063417598965,
+                "y": 217.98614803259298
+              },
+              {
+                "x": 267.5861695451554,
+                "y": 219.2949268197776
+              },
+              {
+                "x": 271.24394181153076,
+                "y": 220.9137850740221
+              },
+              {
+                "x": 274.813762183088,
+                "y": 222.71833003461884
+              },
+              {
+                "x": 278.3835825546452,
+                "y": 224.5228749952156
+              },
+              {
+                "x": 281.95340292620244,
+                "y": 226.32741995581236
+              },
+              {
+                "x": 285.52322329775967,
+                "y": 228.13196491640912
+              },
+              {
+                "x": 289.0930436693169,
+                "y": 229.93650987700588
+              },
+              {
+                "x": 292.6628640408741,
+                "y": 231.74105483760263
+              },
+              {
+                "x": 296.23268441243135,
+                "y": 233.54559979819942
+              },
+              {
+                "x": 299.8025047839886,
+                "y": 235.3501447587962
+              },
+              {
+                "x": 303.3723251555458,
+                "y": 237.154689719393
+              },
+              {
+                "x": 306.94214552710304,
+                "y": 238.95923467998978
+              },
+              {
+                "x": 310.51196589866026,
+                "y": 240.76377964058656
+              },
+              {
+                "x": 314.0817862702175,
+                "y": 242.56832460118335
+              },
+              {
+                "x": 317.6516066417747,
+                "y": 244.37286956178013
+              },
+              {
+                "x": 321.22142701333195,
+                "y": 246.17741452237692
+              },
+              {
+                "x": 324.7912473848892,
+                "y": 247.9819594829737
+              },
+              {
+                "x": 328.3610677564464,
+                "y": 249.7865044435705
+              },
+              {
+                "x": 331.93088812800363,
+                "y": 251.59104940416728
+              },
+              {
+                "x": 335.50070849956086,
+                "y": 253.39559436476407
+              },
+              {
+                "x": 339.0705288711181,
+                "y": 255.20013932536085
+              },
+              {
+                "x": 342.6403492426753,
+                "y": 257.00468428595764
+              },
+              {
+                "x": 346.21016961423254,
+                "y": 258.8092292465544
+              },
+              {
+                "x": 349.77998998578977,
+                "y": 260.6137742071512
+              },
+              {
+                "x": 353.349810357347,
+                "y": 262.418319167748
+              },
+              {
+                "x": 356.9196307289042,
+                "y": 264.2228641283448
+              },
+              {
+                "x": 360.48945110046145,
+                "y": 266.02740908894157
+              },
+              {
+                "x": 364.0592714720187,
+                "y": 267.83195404953835
+              },
+              {
+                "x": 367.6290918435759,
+                "y": 269.63649901013514
+              },
+              {
+                "x": 371.19891221513313,
+                "y": 271.4410439707319
+              },
+              {
+                "x": 374.76873258669036,
+                "y": 273.2455889313287
+              },
+              {
+                "x": 378.3385529582476,
+                "y": 275.0501338919255
+              },
+              {
+                "x": 381.9083733298048,
+                "y": 276.8546788525223
+              },
+              {
+                "x": 385.47819370136204,
+                "y": 278.65922381311907
+              },
+              {
+                "x": 389.0480140729193,
+                "y": 280.46376877371586
+              },
+              {
+                "x": 392.7556511640114,
+                "y": 281.9649107392735
+              },
+              {
+                "x": 396.5753723915524,
+                "y": 283.15223114416546
+              },
+              {
+                "x": 400.4806672607343,
+                "y": 284.0174894782723
+              },
+              {
+                "x": 404.44443135917066,
+                "y": 284.55468047963706
+              },
+              {
+                "x": 408.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 412.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 416.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 420.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 424.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 428.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 432.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 436.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 440.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 444.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 448.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 452.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 456.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 460.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 464.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 468.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 472.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 476.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 480.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 484.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 488.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 492.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 496.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 500.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 504.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 508.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 512.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 516.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 520.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 524.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 528.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 532.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 536.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 540.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 544.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 548.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 552.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 556.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 560.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 564.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 568.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 572.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 576.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 580.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 584.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 588.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 592.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 596.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 600.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 604.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 608.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 612.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 616.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 620.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 624.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 628.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 632.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 636.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 640.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 644.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 648.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 652.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 656.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 660.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 664.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 668.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 672.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 676.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 680.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 684.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 688.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 692.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 696.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 700.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 704.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 708.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 712.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 716.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 720.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 724.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 728.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 732.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 736.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 740.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 744.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 748.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 752.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 756.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 760.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 764.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 768.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 772.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 776.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 780.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 784.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 788.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 792.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 796.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 800.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 804.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 808.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 812.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 816.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 820.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 824.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 828.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 832.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 836.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 840.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 844.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 848.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 852.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 856.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 860.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 864.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 868.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 872.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 876.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 880.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 884.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 888.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 892.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 896.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 900.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 904.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 908.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 912.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 916.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 920.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 924.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 928.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 932.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 936.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 940.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 944.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 948.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 952.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 956.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 960.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 964.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 968.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 972.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 976.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 980.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 984.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 988.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 992.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 996.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 1000.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 1004.4391544730809,
+                "y": 284.7600758135452
+              }
+            ],
+            "remaining": 0.93,
+            "ticks": 3
+          }
+        ]
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Charge time",
+            "value": "1.13 s",
+            "raw": 1.129032258064516,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Streams",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 41,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "purple-straight-beam": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "118": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 0,
+        "friendlyColors": [],
+        "friendlyShots": [],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": [
+          {
+            "id": 1,
+            "x": 120,
+            "y": 216,
+            "angle": 0,
+            "length": 900,
+            "homing": false,
+            "color": "purple",
+            "points": null,
+            "remaining": 0.93,
+            "ticks": 3
+          }
+        ]
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Charge time",
+            "value": "1.13 s",
+            "raw": 1.129032258064516,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Streams",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 41,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "sacred-heart-beam": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 2
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "118": 1,
+        "182": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 9.049999999999999,
+        "shotsPerSecond": 2.2370809111032415,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 2,
+      "enemies": [
+        {
+          "id": 1,
+          "kind": "gaper",
+          "x": 220,
+          "y": 224,
+          "hp": 986.4,
+          "maxHp": 1000,
+          "damage": 1,
+          "state": "walk"
+        },
+        {
+          "id": 2,
+          "kind": "gaper",
+          "x": 400,
+          "y": 294,
+          "hp": 986.4,
+          "maxHp": 1000,
+          "damage": 1,
+          "state": "walk"
+        }
+      ],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 0,
+        "friendlyColors": [],
+        "friendlyShots": [],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": [
+          {
+            "id": 3,
+            "x": 120,
+            "y": 216,
+            "angle": 0,
+            "length": 900,
+            "homing": true,
+            "color": "default",
+            "points": [
+              {
+                "x": 120,
+                "y": 216
+              },
+              {
+                "x": 124,
+                "y": 216
+              },
+              {
+                "x": 128,
+                "y": 216
+              },
+              {
+                "x": 132,
+                "y": 216
+              },
+              {
+                "x": 136,
+                "y": 216
+              },
+              {
+                "x": 140,
+                "y": 216
+              },
+              {
+                "x": 144,
+                "y": 216
+              },
+              {
+                "x": 148,
+                "y": 216
+              },
+              {
+                "x": 152,
+                "y": 216
+              },
+              {
+                "x": 156,
+                "y": 216
+              },
+              {
+                "x": 160,
+                "y": 216
+              },
+              {
+                "x": 164,
+                "y": 216
+              },
+              {
+                "x": 168,
+                "y": 216
+              },
+              {
+                "x": 172,
+                "y": 216
+              },
+              {
+                "x": 176,
+                "y": 216
+              },
+              {
+                "x": 180,
+                "y": 216
+              },
+              {
+                "x": 184,
+                "y": 216
+              },
+              {
+                "x": 188,
+                "y": 216
+              },
+              {
+                "x": 192,
+                "y": 216
+              },
+              {
+                "x": 196,
+                "y": 216
+              },
+              {
+                "x": 200,
+                "y": 216
+              },
+              {
+                "x": 204,
+                "y": 216
+              },
+              {
+                "x": 208,
+                "y": 216
+              },
+              {
+                "x": 212,
+                "y": 216
+              },
+              {
+                "x": 216,
+                "y": 216
+              },
+              {
+                "x": 220,
+                "y": 216
+              },
+              {
+                "x": 224,
+                "y": 216
+              },
+              {
+                "x": 228,
+                "y": 216
+              },
+              {
+                "x": 232,
+                "y": 216
+              },
+              {
+                "x": 236,
+                "y": 216
+              },
+              {
+                "x": 240,
+                "y": 216
+              },
+              {
+                "x": 244,
+                "y": 216
+              },
+              {
+                "x": 248,
+                "y": 216
+              },
+              {
+                "x": 252,
+                "y": 216
+              },
+              {
+                "x": 255.98611914680222,
+                "y": 216.33294766480125
+              },
+              {
+                "x": 259.93069207305393,
+                "y": 216.9965321955749
+              },
+              {
+                "x": 263.8063417598965,
+                "y": 217.98614803259298
+              },
+              {
+                "x": 267.5861695451554,
+                "y": 219.2949268197776
+              },
+              {
+                "x": 271.24394181153076,
+                "y": 220.9137850740221
+              },
+              {
+                "x": 274.813762183088,
+                "y": 222.71833003461884
+              },
+              {
+                "x": 278.3835825546452,
+                "y": 224.5228749952156
+              },
+              {
+                "x": 281.95340292620244,
+                "y": 226.32741995581236
+              },
+              {
+                "x": 285.52322329775967,
+                "y": 228.13196491640912
+              },
+              {
+                "x": 289.0930436693169,
+                "y": 229.93650987700588
+              },
+              {
+                "x": 292.6628640408741,
+                "y": 231.74105483760263
+              },
+              {
+                "x": 296.23268441243135,
+                "y": 233.54559979819942
+              },
+              {
+                "x": 299.8025047839886,
+                "y": 235.3501447587962
+              },
+              {
+                "x": 303.3723251555458,
+                "y": 237.154689719393
+              },
+              {
+                "x": 306.94214552710304,
+                "y": 238.95923467998978
+              },
+              {
+                "x": 310.51196589866026,
+                "y": 240.76377964058656
+              },
+              {
+                "x": 314.0817862702175,
+                "y": 242.56832460118335
+              },
+              {
+                "x": 317.6516066417747,
+                "y": 244.37286956178013
+              },
+              {
+                "x": 321.22142701333195,
+                "y": 246.17741452237692
+              },
+              {
+                "x": 324.7912473848892,
+                "y": 247.9819594829737
+              },
+              {
+                "x": 328.3610677564464,
+                "y": 249.7865044435705
+              },
+              {
+                "x": 331.93088812800363,
+                "y": 251.59104940416728
+              },
+              {
+                "x": 335.50070849956086,
+                "y": 253.39559436476407
+              },
+              {
+                "x": 339.0705288711181,
+                "y": 255.20013932536085
+              },
+              {
+                "x": 342.6403492426753,
+                "y": 257.00468428595764
+              },
+              {
+                "x": 346.21016961423254,
+                "y": 258.8092292465544
+              },
+              {
+                "x": 349.77998998578977,
+                "y": 260.6137742071512
+              },
+              {
+                "x": 353.349810357347,
+                "y": 262.418319167748
+              },
+              {
+                "x": 356.9196307289042,
+                "y": 264.2228641283448
+              },
+              {
+                "x": 360.48945110046145,
+                "y": 266.02740908894157
+              },
+              {
+                "x": 364.0592714720187,
+                "y": 267.83195404953835
+              },
+              {
+                "x": 367.6290918435759,
+                "y": 269.63649901013514
+              },
+              {
+                "x": 371.19891221513313,
+                "y": 271.4410439707319
+              },
+              {
+                "x": 374.76873258669036,
+                "y": 273.2455889313287
+              },
+              {
+                "x": 378.3385529582476,
+                "y": 275.0501338919255
+              },
+              {
+                "x": 381.9083733298048,
+                "y": 276.8546788525223
+              },
+              {
+                "x": 385.47819370136204,
+                "y": 278.65922381311907
+              },
+              {
+                "x": 389.0480140729193,
+                "y": 280.46376877371586
+              },
+              {
+                "x": 392.7556511640114,
+                "y": 281.9649107392735
+              },
+              {
+                "x": 396.5753723915524,
+                "y": 283.15223114416546
+              },
+              {
+                "x": 400.4806672607343,
+                "y": 284.0174894782723
+              },
+              {
+                "x": 404.44443135917066,
+                "y": 284.55468047963706
+              },
+              {
+                "x": 408.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 412.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 416.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 420.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 424.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 428.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 432.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 436.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 440.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 444.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 448.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 452.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 456.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 460.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 464.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 468.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 472.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 476.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 480.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 484.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 488.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 492.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 496.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 500.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 504.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 508.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 512.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 516.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 520.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 524.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 528.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 532.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 536.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 540.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 544.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 548.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 552.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 556.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 560.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 564.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 568.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 572.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 576.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 580.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 584.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 588.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 592.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 596.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 600.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 604.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 608.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 612.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 616.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 620.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 624.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 628.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 632.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 636.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 640.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 644.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 648.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 652.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 656.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 660.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 664.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 668.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 672.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 676.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 680.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 684.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 688.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 692.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 696.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 700.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 704.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 708.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 712.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 716.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 720.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 724.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 728.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 732.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 736.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 740.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 744.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 748.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 752.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 756.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 760.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 764.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 768.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 772.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 776.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 780.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 784.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 788.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 792.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 796.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 800.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 804.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 808.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 812.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 816.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 820.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 824.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 828.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 832.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 836.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 840.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 844.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 848.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 852.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 856.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 860.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 864.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 868.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 872.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 876.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 880.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 884.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 888.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 892.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 896.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 900.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 904.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 908.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 912.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 916.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 920.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 924.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 928.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 932.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 936.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 940.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 944.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 948.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 952.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 956.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 960.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 964.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 968.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 972.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 976.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 980.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 984.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 988.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 992.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 996.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 1000.4391544730809,
+                "y": 284.7600758135452
+              },
+              {
+                "x": 1004.4391544730809,
+                "y": 284.7600758135452
+              }
+            ],
+            "remaining": 0.93,
+            "ticks": 3
+          }
+        ]
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Charge time",
+            "value": "1.56 s",
+            "raw": 1.5645388517815995,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "9.05",
+            "raw": 9.049999999999999,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "0.75",
+            "raw": 0.75,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Streams",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 42,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "unaffected-familiar": {
+      "version": "0.24.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 0
+      },
+      "autonomy": {
+        "enabled": false,
+        "route": "balanced",
+        "status": "manual",
+        "floor": 0,
+        "floorStart": 0,
+        "wait": 0,
+        "nextDecision": 0,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": null,
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": false
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": false
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": false
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": false
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": false
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": false
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 0,
+      "roomKind": "start",
+      "links": {
+        "right": 1,
+        "up": 2
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 0,
+      "time": 0,
+      "difficulty": 1,
+      "level": 1,
+      "xp": 0,
+      "xpNeeded": 20,
+      "coins": 8,
+      "bombs": 1,
+      "activeSlot": null,
+      "player": {
+        "x": 120,
+        "y": 224,
+        "vx": 0,
+        "vy": 0,
+        "hp": 6,
+        "maxHp": 6,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 6,
+        "character": "isaac",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 72,
+        "hurtCooldownSeconds": 1.2,
+        "charge": 0
+      },
+      "items": {
+        "3": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 130,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1,
+        "damage": 1,
+        "speed": 1
+      },
+      "rocks": [],
+      "enemyCount": 0,
+      "enemies": [],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 1,
+        "friendlyColors": [
+          "default"
+        ],
+        "friendlyShots": [
+          {
+            "x": 260,
+            "y": 224,
+            "vx": 270,
+            "vy": 0,
+            "r": 4.22,
+            "variant": "familiar",
+            "scale": null,
+            "poison": false,
+            "age": 0
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "3 / 3",
+            "raw": {
+              "current": 6,
+              "max": 6
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.10",
+            "raw": 3.1000000000000005,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "6.50",
+            "raw": 6.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 352,
+          "y": 224
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          0,
+          1
+        ],
+        "deathEffects": 0,
+        "bloodStains": 0
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": false,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    }
+  }
+}

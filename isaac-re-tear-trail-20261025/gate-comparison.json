@@ -1,0 +1,17 @@
+{
+  "cases": 212,
+  "assertions": 215,
+  "zeroMismatches": true,
+  "doubleRunIdentical": true,
+  "instructionsPerRun": 2931,
+  "rejectedWrongModels": [
+    "alwaysEmitForLive",
+    "ignoreVariantNine",
+    "allDeathVariantsSplat"
+  ],
+  "limits": [
+    "Two isolated gates on explicit entity/local state, not a contiguous complete Tear.Update.",
+    "The ordinary 0x668379 gate skips death effects for live tears and variant9. Other special entry paths and flag-dependent lifecycle remain open.",
+    "Second gate stops before count/RNG/Spawn. It does not execute the complete splat producer."
+  ]
+}

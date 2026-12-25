@@ -1,0 +1,153 @@
+{
+  "unit": "native-animation-bind",
+  "recordedAt": "2026-10-16T01:23:08.000353+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "totalCases": 71,
+  "bindingExecutions": 77,
+  "sharedStackContinuations": 4,
+  "unchangedActorOutsideSpriteChecks": 4,
+  "unchangedGlobalRngChecks": 1,
+  "executedInstructions": 792942,
+  "bindInstructions": 329504,
+  "initInstructions": 8756,
+  "preparationInstructions": 454682,
+  "helperCalls": {
+    "0x40bd50": 62,
+    "0x40ccd0": 425,
+    "0x40db90": 64,
+    "0xa159d0": 169,
+    "0x416490": 169,
+    "0xa17180": 62,
+    "0xa16c60": 58,
+    "0xa5a7a0": 66,
+    "0xa648b0": 1306,
+    "0xa0f4e0": 57,
+    "0xaef5c4": 57,
+    "0xaf0430": 63,
+    "0x4081d0": 153,
+    "0x408310": 306,
+    "0x40c7f0": 306,
+    "0xa0f4c0": 635,
+    "0xaef624": 57,
+    "0x40cf50": 153,
+    "0x40c630": 171,
+    "0xaef15c": 350,
+    "0xa0f500": 350,
+    "0x40e110": 61,
+    "0x408830": 108,
+    "0x40e2b0": 19,
+    "0x40cf00": 23,
+    "0xa524b0": 4,
+    "0xaef638": 6,
+    "0x407a60": 18,
+    "0x40d040": 18,
+    "0xaef6ad": 6
+  },
+  "services": {
+    "memmove": 404,
+    "QPC": 123,
+    "QPF": 123,
+    "strncpy_s": 235,
+    "strcat_s": 169,
+    "malloc": 758,
+    "free": 607,
+    "InitializeCriticalSection": 306,
+    "EnterCriticalSection": 342,
+    "LeaveCriticalSection": 342,
+    "DeleteCriticalSection": 171,
+    "memcpy": 23,
+    "_access": 4
+  },
+  "imports": [
+    {
+      "name": "strcat_s",
+      "address": "0xb18930",
+      "target": "0x30006010"
+    },
+    {
+      "name": "strncpy_s",
+      "address": "0xb18938",
+      "target": "0x30006000"
+    },
+    {
+      "name": "free",
+      "address": "0xb187dc",
+      "target": "0x30006030"
+    },
+    {
+      "name": "malloc",
+      "address": "0xb187e0",
+      "target": "0x30006020"
+    },
+    {
+      "name": "_access",
+      "address": "0xb187c4",
+      "target": "0x30006040"
+    }
+  ],
+  "limits": [
+    "Explicit warm-cache records, empty archive registry and prepared successful heap; no actual ANM2/file parse or graphics upload",
+    "ASCII bounded strings; standard CRT copies, uncontended Windows locks, _access and QPC/QPF are explicit environment adapters",
+    "Native allocator accounting/wrappers, array constructor/destructor and reference release execute; malloc supplies 0xa5-filled bytes, not a claim about real heap padding",
+    "Four same-stack Init continuations return to 0x5cdba5; sprite/cache data is explicitly prepared, not a recorded original world",
+    "Zero-layer replacement retains freed storage pointer in the observed native code; no subsequent rebind is accepted for this fixture state",
+    "Cold load, path initialization, graphics and warnings stop before true entry; no Game integration, new content, release or 1:1 claim"
+  ],
+  "loadedCodeRanges": 196,
+  "loadedCodeBytes": 51378,
+  "observedBranchDirections": 448,
+  "totalBranchDirections": 2860,
+  "gameplayAdapters": [],
+  "targetedNodeTests": 78,
+  "ruleFiles": 57,
+  "ruleTests": 40725,
+  "browserChecks": 10,
+  "chromiumComparisons": 71,
+  "nativeMismatches": 0,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 42,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "nativeRunFailures": 3,
+  "targetedFailures": 0,
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

@@ -1,0 +1,22 @@
+00aefca0: cmp dword ptr [0xc7162c], 6
+00aefca7: jl 0xaefcb0
+00aefca9: vcvttss2usi eax, xmm0
+00aefcaf: ret 
+00aefcb0: movd eax, xmm0
+00aefcb4: shl eax, 1
+00aefcb6: jb 0xaefcd3
+00aefcb8: cmp eax, 0x9e000000
+00aefcbd: jae 0xaefcc4
+00aefcbf: cvttss2si eax, xmm0
+00aefcc3: ret 
+00aefcc4: cmp eax, 0x9f000000
+00aefcc9: jae 0xaefcda
+00aefccb: shl eax, 7
+00aefcce: bts eax, 0x1f
+00aefcd2: ret 
+00aefcd3: cmp eax, 0x7f000000
+00aefcd8: jb 0xaefcbf
+00aefcda: cvttss2si ecx, dword ptr [0xb1a4d0]
+00aefce2: cmc 
+00aefce3: sbb eax, eax
+00aefce5: ret 

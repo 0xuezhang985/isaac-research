@@ -1,0 +1,80 @@
+{
+  "version": "1.03.47",
+  "at": "2026-11-18T10:46:59.594347+00:00",
+  "ledgerAtRelease": 539,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": 0,
+  "assets": {
+    "items": 168,
+    "actors": 501
+  },
+  "portable": {
+    "bytes": 24736184,
+    "sha256": "ab494dd4057a040cbea75fd646fc68001d1bc6ac8c925d4446c7990700b0d227"
+  },
+  "runtimeIntegrated": true,
+  "componentRows": 94,
+  "playableCohort": 38,
+  "componentOnly": 56,
+  "repairedExistingItems": [
+    79,
+    80,
+    138,
+    226
+  ],
+  "nativeStates": 752,
+  "touchStates": 304,
+  "nativeMismatchesBefore": 23,
+  "nativeMismatchesAfter": 0,
+  "itemAudit": {
+    "runtime": "qa/pickup-batch-10347/audit-final/runtime.json",
+    "browser": "qa/pickup-batch-10347/browser/report.json"
+  },
+  "naturalCompletion": false,
+  "originalClockVerified": false,
+  "allReleaseChecksPassed": false,
+  "nextWork": "道具按共享机制批量接入。下一批优先炸弹修饰器：按放置、轨迹、引信、爆炸命中、次级生成五个环节扫描同类道具，先复用可验证消费者，再批量入池；不得把本批 56 条待接的拾取奖励当成整件道具。敌人/Boss 暂缓。",
+  "fullTests": {
+    "pass": 81341,
+    "failed": 0,
+    "skipped": 0,
+    "report": "qa/pickup-batch-10347/full.log"
+  },
+  "targetedTests": 147,
+  "normalClock": {
+    "wallSeconds": 90.914,
+    "reason": "wall-limit-90s",
+    "report": "qa/pickup-batch-10347/natural-reviewed-run.json"
+  },
+  "browser": {
+    "allItemsAndTrinkets": 176,
+    "errors": [],
+    "realWASDNativeChecks": 4,
+    "offline": true,
+    "networkRequests": 0
+  },
+  "dashboard": {
+    "checks": 27,
+    "errors": []
+  },
+  "standardClientIterations": 2,
+  "sourceBaseline": {
+    "checked": 109,
+    "differentFromHistoricalBaseline": 56,
+    "samePathListAsPriorCheck": true,
+    "writtenByThisPass": false
+  },
+  "fingerprints": {
+    "collectible-pickup-grants.js": "a5b318a40d2dd8591dae450733d26b36b0c132ad76602cb3726c039018b7a87e",
+    "collectible-grant-runtime.js": "7a254037a41dc79a1b535a8c2e6c90974a41a92875e8146ad418a45cfb4446aa",
+    "game.js": "c9da87f7814332fe281b895cd38513d3639670dcec733091d7756b49b5674be8",
+    "native-stat-model.js": "69be7ab6536fb99a1849cd1a7aa6a73b4514a035315c4614b9a0425848f2ca8d",
+    "item-effects.js": "9b6ef8b70c7bd80aafa684b83de96ad9e52b5c9f14a0053b112740114ff7b587",
+    "content.js": "0592d21a9c33e18d7ae82bc2ed3d1fe65a833d47bfa0b69f92f528efabe0b166",
+    "index.html": "73bb7a925c4926415b66b67edd806de0cba909b26fbdf026a9c0103820919b47",
+    "scripts/build-pickup-grants.py": "89b283f9ba05051e8d642c73b52da88a8a648a465e65bc92bd1e1e1a3e38fb60",
+    "test/collectible-pickup-grants.test.mjs": "0eb79109946b0f0a2e5f93679a379d2fb2bfdabe4ae434b1eac4f6af21cec04d",
+    "qa/pickup-batch-10347/oracle.json": "7eb46316429ef04472de0370ec1294c5971b825c5aacbbea20c787de37f33334"
+  }
+}

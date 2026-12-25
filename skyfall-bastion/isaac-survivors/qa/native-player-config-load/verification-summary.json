@@ -1,0 +1,142 @@
+{
+  "verifiedAt": "2026-10-16T14:34:45.034950+00:00",
+  "scope": "Two explicit original config dependency loads and real first skin consumer on retained Init stack; not natural startup",
+  "version": "0.15.4",
+  "ruleFiles": 90,
+  "ruleTests": 42149,
+  "newRuleTests": 14,
+  "hostAdapterChecks": 11,
+  "browserChecks": {
+    "browser-results.json": 11,
+    "runtime-offline-results.json": 11,
+    "dashboard/browser-report.json": 23
+  },
+  "totalBrowserChecks": 45,
+  "standardClientIterations": 2,
+  "nativeStages": 12,
+  "nativeInstructions": 712406,
+  "recoveredStops": 5,
+  "actualDependencyReturns": [
+    "0x3b23ff00",
+    "0x3b33ff00"
+  ],
+  "nativeNumericConversions": 249,
+  "numericAdapter": "bounded host Windows UCRT atoi, not target x86 CRT execution",
+  "configRecordCount": 41,
+  "edenHairCount": 40,
+  "ownedAllocationsPerLoad": 219,
+  "sourceXmlFreed": true,
+  "originalBoundary": "0x40bf30",
+  "skinReplacementExecuted": false,
+  "newPngLoads": 0,
+  "newGpuUploads": 0,
+  "retainedTextures": 4,
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "runtimeFilesUnchanged": [
+    "animation-timeline.js",
+    "native-animation-metadata.js",
+    "render.js",
+    "game.js",
+    "hud.js",
+    "content.js",
+    "main.js",
+    "index.html",
+    "server.mjs",
+    "package.json",
+    "SKYFALL-DESCENT.html"
+  ],
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3886764,
+    "sha256": "1cda47b212cb9b04e1d1286f292e53f6171e3c60f345e750975751862b9b4dd2"
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.15.4"
+  },
+  "liveNative": {
+    "boundary": "0x40bf30",
+    "session": 29328,
+    "pid": 28264,
+    "recordingDirectory": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\native-player-config-load\\next-skin-bind\\sequence",
+    "returnAddress": "0x7bed49",
+    "slot": 0,
+    "skinString": "gfx/characters/costumes/Character_001_Isaac.png",
+    "configPhase": "complete",
+    "playerBytesMatch": true,
+    "openFiles": 0,
+    "textures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "nextCallExecuted": false,
+    "completePlayerInit": false
+  },
+  "previousClosedProofFilesUnchanged": 792,
+  "visualReview": [
+    "config-proof.png",
+    "gameplay.png",
+    "realtime.png",
+    "offline.png",
+    "standard-client/shot-1.png",
+    "dashboard/chinese-detail.png"
+  ],
+  "naturalCompletionRunsThisUnit": 0,
+  "externalClaudeReview": false,
+  "acceptedMilestonesAdded": 0,
+  "failuresPreserved": [
+    {
+      "boundary": "0x3000c010",
+      "error": "RuntimeError: Unrecovered bind instruction 0x3000c010"
+    },
+    {
+      "boundary": "0xaf08bd",
+      "error": "RuntimeError: Unexpected AddPoison write 0x0+0"
+    },
+    {
+      "boundary": "0x4149d0",
+      "error": "RuntimeError: Unrecovered bind instruction 0x4149d0"
+    },
+    {
+      "boundary": "0x40d043",
+      "error": "RuntimeError: Unparsed config read"
+    },
+    {
+      "boundary": "0x699970",
+      "error": "RuntimeError: Unexpected AddPoison write 0x1502a67c+4"
+    },
+    {
+      "boundary": "rule audit",
+      "error": "Initial record lacked a later explanatory flag; actual stack/return fields checked instead; rules-first-attempt.txt retained"
+    },
+    {
+      "boundary": "finalizer audit",
+      "error": "Strict Python int rejected observed atoi(false)=0; bounded ASCII prefix audit corrected without native replay; failure-finalize-atoi.json retained"
+    }
+  ],
+  "limits": [
+    "Same prepared emulator state, not two independent natural starts; previous ANM path substitution and startup preparations remain explicit",
+    "DLC3 players.xml explicitly selected; native resource pack priority still unknown",
+    "Native config fields do not implement character-specific gameplay or all XML loader branches/mod behavior",
+    "Only first skin request reached; ReplaceSpritesheet, PNG load and complete skin/costume pipeline remain unfinished",
+    "Unicorn original instructions with bounded host memory/file/CRT and existing GPU adapters, not a recovered engine",
+    "Complete Player.Init, manager return and normal native input/clock/collision/weapon frame remain incomplete",
+    "Game content/version and accepted milestones unchanged; no fresh natural-completion run or Claude external review"
+  ]
+}

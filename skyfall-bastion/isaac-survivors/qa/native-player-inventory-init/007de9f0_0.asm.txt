@@ -1,0 +1,93 @@
+007de9f0: push ebp
+007de9f1: mov ebp, esp
+007de9f3: push ecx
+007de9f4: push ebx
+007de9f5: mov ebx, dword ptr [ebp + 8]
+007de9f8: push esi
+007de9f9: mov esi, ecx
+007de9fb: push edi
+007de9fc: cmp ebx, 0x3fffffff
+007dea02: ja 0x7deae5
+007dea08: mov ecx, dword ptr [esi + 8]
+007dea0b: mov eax, 0x3fffffff
+007dea10: sub ecx, dword ptr [esi]
+007dea12: mov edi, dword ptr [esi + 4]
+007dea15: sub edi, dword ptr [esi]
+007dea17: sar ecx, 2
+007dea1a: mov edx, ecx
+007dea1c: sar edi, 2
+007dea1f: shr edx, 1
+007dea21: sub eax, edx
+007dea23: cmp ecx, eax
+007dea25: jbe 0x7deac5
+007dea2b: mov eax, 0x3fffffff
+007dea30: shl eax, 2
+007dea33: mov ecx, eax
+007dea35: mov dword ptr [ebp - 4], eax
+007dea38: call 0x40cf00
+007dea3d: mov edx, ebx
+007dea3f: mov dword ptr [ebp + 8], eax
+007dea42: lea ecx, [eax + edi*4]
+007dea45: sub edx, edi
+007dea47: je 0x7dea5d
+007dea49: nop dword ptr [eax]
+007dea50: xor edi, edi
+007dea52: lea ecx, [ecx + 4]
+007dea55: mov dword ptr [ecx - 4], edi
+007dea58: sub edx, 1
+007dea5b: jne 0x7dea50
+007dea5d: mov ecx, dword ptr [esi]
+007dea5f: mov edx, eax
+007dea61: mov edi, dword ptr [esi + 4]
+007dea64: cmp ecx, edi
+007dea66: je 0x7dea79
+007dea68: mov eax, dword ptr [ecx]
+007dea6a: lea edx, [edx + 4]
+007dea6d: add ecx, 4
+007dea70: mov dword ptr [edx - 4], eax
+007dea73: cmp ecx, edi
+007dea75: jne 0x7dea68
+007dea77: mov ecx, dword ptr [esi]
+007dea79: test ecx, ecx
+007dea7b: je 0x7deaa9
+007dea7d: mov edx, dword ptr [esi + 8]
+007dea80: sub edx, ecx
+007dea82: and edx, 0xfffffffc
+007dea85: cmp edx, 0x1000
+007dea8b: jb 0x7dea9f
+007dea8d: mov edi, dword ptr [ecx - 4]
+007dea90: add edx, 0x23
+007dea93: sub ecx, edi
+007dea95: lea eax, [ecx - 4]
+007dea98: cmp eax, 0x1f
+007dea9b: ja 0x7deadf
+007dea9d: mov ecx, edi
+007dea9f: push edx
+007deaa0: push ecx
+007deaa1: call 0xaef15c
+007deaa6: add esp, 8
+007deaa9: mov ecx, dword ptr [ebp + 8]
+007deaac: mov dword ptr [esi], ecx
+007deaae: pop edi
+007deaaf: lea eax, [ecx + ebx*4]
+007deab2: mov dword ptr [esi + 4], eax
+007deab5: mov eax, dword ptr [ebp - 4]
+007deab8: add eax, ecx
+007deaba: mov dword ptr [esi + 8], eax
+007deabd: pop esi
+007deabe: pop ebx
+007deabf: mov esp, ebp
+007deac1: pop ebp
+007deac2: ret 8
+007deac5: lea eax, [edx + ecx]
+007deac8: cmp eax, ebx
+007deaca: jae 0x7dead3
+007deacc: mov eax, ebx
+007deace: jmp 0x7dea30
+007dead3: cmp eax, 0x3fffffff
+007dead8: ja 0x7deaea
+007deada: jmp 0x7dea30
+007deadf: call dword ptr [0xb18894]
+007deae5: call 0x415bc0
+007deaea: call 0x40cee0
+007deaef: int3 

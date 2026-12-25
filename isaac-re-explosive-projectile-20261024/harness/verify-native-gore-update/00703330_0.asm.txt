@@ -1,0 +1,82 @@
+00703330: push ebp
+00703331: mov ebp, esp
+00703333: and esp, 0xfffffff8
+00703336: sub esp, 0xc
+00703339: push ebx
+0070333a: push esi
+0070333b: push edi
+0070333c: mov edi, dword ptr [ebp + 0x10]
+0070333f: mov ebx, ecx
+00703341: test edi, edi
+00703343: jle 0x703457
+00703349: nop dword ptr [eax]
+00703350: call 0x6eef60
+00703355: mov esi, eax
+00703357: call 0x6eef60
+0070335c: movd xmm0, eax
+00703360: cvtdq2pd xmm0, xmm0
+00703364: shr eax, 0x1f
+00703367: addsd xmm0, qword ptr [eax*8 + 0xbacb00]
+00703370: cvtpd2ps xmm0, xmm0
+00703374: mulss xmm0, dword ptr [0xba9ff4]
+0070337c: mulss xmm0, dword ptr [0xbaa704]
+00703384: addss xmm0, xmm0
+00703388: movss dword ptr [esp + 0xc], xmm0
+0070338e: call 0x41d540
+00703393: mulss xmm0, dword ptr [ebp + 0x14]
+00703398: movss dword ptr [esp + 0x10], xmm0
+0070339e: movss xmm0, dword ptr [esp + 0xc]
+007033a4: call 0x41d520
+007033a9: mulss xmm0, dword ptr [0xbaa2d0]
+007033b1: lea eax, [esp + 0x10]
+007033b5: push 0
+007033b7: push esi
+007033b8: push dword ptr [ebp + 0x20]
+007033bb: mulss xmm0, dword ptr [ebp + 0x14]
+007033c0: mov ecx, ebx
+007033c2: push 0
+007033c4: push eax
+007033c5: push dword ptr [ebp + 8]
+007033c8: movss dword ptr [esp + 0x2c], xmm0
+007033ce: push dword ptr [ebp + 0xc]
+007033d1: push 0x3e8
+007033d6: call 0x6fe410
+007033db: push 0
+007033dd: push 0xc5d5ac
+007033e2: push 0xc5d5dc
+007033e7: push 0
+007033e9: push eax
+007033ea: call 0xaf08b1
+007033ef: add esp, 0x14
+007033f2: mov esi, eax
+007033f4: mov ecx, esi
+007033f6: mov edx, dword ptr [esi]
+007033f8: push 1
+007033fa: push 0
+007033fc: push 0xff
+00703401: push -1
+00703403: push dword ptr [ebp + 0x18]
+00703406: call dword ptr [edx + 0x3c]
+00703409: movss xmm0, dword ptr [ebp + 0x1c]
+0070340e: ucomiss xmm0, dword ptr [0xbaac7c]
+00703415: lahf 
+00703416: test ah, 0x44
+00703419: jnp 0x703423
+0070341b: movss dword ptr [esi + 0x410], xmm0
+00703423: mov eax, dword ptr [0xc71678]
+00703428: cmp dword ptr [eax + 0x1b83c], 0
+0070342f: je 0x703447
+00703431: mov eax, dword ptr [esi + 0x168]
+00703437: or dword ptr [esi + 0x16c], 0x1000
+00703441: mov dword ptr [esi + 0x168], eax
+00703447: mov eax, dword ptr [esi]
+00703449: mov ecx, esi
+0070344b: call dword ptr [eax + 0xc]
+0070344e: sub edi, 1
+00703451: jne 0x703350
+00703457: pop edi
+00703458: pop esi
+00703459: pop ebx
+0070345a: mov esp, ebp
+0070345c: pop ebp
+0070345d: ret 0x1c

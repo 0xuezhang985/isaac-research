@@ -1,0 +1,12 @@
+/* Static decompiler output; not original source. Address 0x00a44b80 */
+
+void FUN_00a44b80(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+
+{
+  epoxy_glProgramUniform3i64NV = (undefined *)FUN_00a2ca10(&DAT_00b284d4);
+  (*(code *)epoxy_glProgramUniform3i64NV)
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+  return;
+}
+

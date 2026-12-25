@@ -1,0 +1,23 @@
+{
+ "schema": "native-cache-stats@1",
+ "table": "native-cache-stats.js",
+ "accepted": {
+  "439": {
+   "luck": 1
+  }
+ },
+ "rejected": {
+  "130": {
+   "stat": "speed",
+   "multiplier": 0,
+   "reason": "probe saturated: speed becomes a flat 1.5 instead of an additive bonus (flight item)"
+  },
+  "181": {
+   "stat": "speed",
+   "multiplier": 0,
+   "reason": "same saturation as 130"
+  }
+ },
+ "finding": "of the 23 cache actives only three carry any stat op, and two of those are probe saturation, so exactly one usable cache bonus exists (439: +1 luck)",
+ "rule": "a cache bonus is accepted only when the measured multiplier is 1; anything else is recorded as rejected rather than dropped"
+}

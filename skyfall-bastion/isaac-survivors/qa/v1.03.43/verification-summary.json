@@ -1,0 +1,392 @@
+{
+  "at": "2026-10-25T04:17:51.438508+00:00",
+  "version": "1.03.43",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 0,
+  "newPlayableCards": 0,
+  "repairedExistingItems": [
+    12,
+    71,
+    120,
+    121,
+    340,
+    438
+  ],
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "tests": {
+    "targeted": {
+      "tests": 297,
+      "passed": 297,
+      "failed": 0,
+      "log": "qa/player-size-10343/targeted-verified.log"
+    },
+    "full": {
+      "tests": 80158,
+      "passed": 80158,
+      "failed": 0,
+      "log": "qa/player-size-10343/full-release-record.log",
+      "concurrency": 4,
+      "reporter": "tap"
+    },
+    "dashboardRules": {
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "log": "qa/player-size-10343/dashboard-verified.log"
+    },
+    "sizeOnline": {
+      "checks": 18,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/size-http/report.json"
+    },
+    "sizeOffline": {
+      "checks": 18,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/size-offline/report.json"
+    },
+    "babylonOnline": {
+      "checks": 14,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/babylon-http/report.json"
+    },
+    "babylonOffline": {
+      "checks": 14,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/babylon-offline/report.json"
+    },
+    "numberOneOnline": {
+      "checks": 13,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/number-one-http/report.json"
+    },
+    "numberOneOffline": {
+      "checks": 13,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/number-one-offline/report.json"
+    },
+    "lilMonstroOnline": {
+      "checks": 16,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/lil-monstro-http/report.json"
+    },
+    "lilMonstroOffline": {
+      "checks": 16,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/lil-monstro-offline/report.json"
+    },
+    "mascaraOnline": {
+      "checks": 11,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/mascara-http/report.json"
+    },
+    "mascaraOffline": {
+      "checks": 11,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/mascara-offline/report.json"
+    },
+    "telepathyOnline": {
+      "checks": 7,
+      "offline": false,
+      "errors": 0,
+      "report": "qa/player-size-10343/http/report.json"
+    },
+    "telepathyOffline": {
+      "checks": 7,
+      "offline": true,
+      "errors": 0,
+      "report": "qa/player-size-10343/offline/report.json"
+    },
+    "allItemsWiring": {
+      "rows": 176,
+      "collectibles": 168,
+      "trinkets": 8,
+      "report": "qa/player-size-10343/browser/report.json",
+      "scope": "Contact/use/render smoke only, not full original item-effect acceptance."
+    },
+    "runtimeAudit": {
+      "report": "qa/player-size-10343/audit/runtime.json",
+      "scope": {
+        "collectibles": 168,
+        "passives": 113,
+        "actives": 25,
+        "familiars": 30,
+        "trinkets": 8,
+        "characters": 5,
+        "enemyRegistered": 374
+      }
+    },
+    "normalClock": {
+      "wallSeconds": 45.186,
+      "errors": 0,
+      "manualTime": false,
+      "report": "qa/player-size-10343/normal-clock-final.json"
+    },
+    "natural": {
+      "wallSeconds": 600.799,
+      "reason": "wall-limit-600s",
+      "naturalCompletion": false,
+      "floor": 8,
+      "kills": 151,
+      "report": "qa/player-size-10343/natural-reviewed-run.json"
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": 0,
+      "report": "qa/player-size-10343/dashboard/browser-report.json",
+      "finalCatalogRetest": "qa/player-size-10343/dashboard-verified/browser-report.json"
+    },
+    "standardClient": {
+      "iterations": 2,
+      "screenshotsReviewed": true,
+      "directory": "qa/player-size-10343/standard"
+    }
+  },
+  "nativeComparison": {
+    "cacheCases": 228,
+    "consumerCases": 228,
+    "geometryCases": 30,
+    "floatComparisons": "cache/layers/radius exact; Canvas vertices within 0.00004 px of native f32",
+    "cacheInstructions": 345010,
+    "consumerInstructions": 6920612,
+    "geometryInstructionsPerRun": 466338,
+    "geometryDoubleReplayEqual": true,
+    "consumerDoubleReplayEqual": true,
+    "complete": false,
+    "configMassCorrection": {
+      "originalFixtureMass": 100,
+      "xmlMass": 5,
+      "correctedFixture": "probe-size-consumers-config.py",
+      "cases": 228,
+      "instructions": 6920612,
+      "casesEqual": true,
+      "radiusLayerContourDifferences": 0,
+      "nativeEngineComplete": false
+    }
+  },
+  "freshReaAnalysisSucceeded": false,
+  "reaProviderBoundary": "Previously confirmed Ghidra unavailable; no install/configuration repair. Current evidence is pinned native-byte replay plus existing static sources, not a new REA decompile.",
+  "portable": {
+    "bytes": 24658535,
+    "sha256": "376d00f61ef6dd541ff02c2c896a015cf9bdd51637105c58882edf70c90e72bb"
+  },
+  "assets": {
+    "items": 168,
+    "actors": 500,
+    "manifestFiles": 740
+  },
+  "ledgerAtRelease": 533,
+  "allReleaseChecksPassed": false,
+  "nextWork": "道具/跟班优先：现有12/71/120/121/340/438的普通体型缓存、头身图层和碰撞半径已实际接通，不重复228缓存/消费者与30顶点隔离取证。下一单元直接把力量牌12→收藏品效果12的临时属性、体型、生命容器信用与离房清理接入卡池，复用strength-native-lifecycle-10342的241场景/849状态，避免误当真实持有或重复永久拾取奖励；补实际使用、叠加、离房、低血量和原服装/音效边界后再扩同类道具。特殊姿态、药丸/种子尺寸、Lua、完整原生时钟/碰撞与全部联动仍未知。敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "integrity": {
+    "baselineFiles": 627,
+    "immutableEvidenceFiles": 59,
+    "previousEvidenceChanges": [],
+    "plannedWorkspaceChanges": [
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\content.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\game.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\hud.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\index.html",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-costume-runtime.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-effects.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\package.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\render.js",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-coverage-235.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-pool-gaps-198.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-reachability-224.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-runtime-audit.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\literal-asset-audit-177.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-frontier-255.test.mjs",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-status-151.test.mjs"
+    ],
+    "assetFiles": 740,
+    "assetFailures": [],
+    "assetsDataSHA256": "708573a8511469ded95c9b7630315df3fac0fbdbf57eeeb6b7623c222bd6555b",
+    "newSources": 11,
+    "geometryDoubleReplayEqual": true,
+    "finalPlannedWorkspaceChanges": [
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\AGENTS.md",
+        "before": "e8e72826bb1bfa8012e44ddf463284f243b2684e594c06522fe737bab9f4fc9e",
+        "after": "09b54b51439f6e06c5513601a9dfdd6bff2bebd455c7a2911459df2d3fc68e93"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\CHANGELOG.md",
+        "before": "7c600b03d4c420b29cea1e3790287dd72ecf9fe44a6fcccd09ec7a9e0bac0198",
+        "after": "3fb4ebf7c9e953c1745b04233a96da3ba8aa8bb03574c745571e9118cfac4137"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+        "before": "0e3d00e472f646c22cd7ec5adb992212b611ca850ee6130e11b1a142c066e4f4",
+        "after": "376d00f61ef6dd541ff02c2c896a015cf9bdd51637105c58882edf70c90e72bb"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\content.js",
+        "before": "fb25533877826e180a13f130412f182c66ead95342eb900eff74ff8ea972fc1a",
+        "after": "2140264632cea796548b2120ccdfe66f5870517f7da95303ce058c71bd28998d"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+        "before": "dd9b46b0206c4926ec1d9e7df1b17cea8727a24bda1857872c71a2e96d00ef86",
+        "after": "8d2d988054e0ee2f453e3e17ea1b3fb84ea12b65108f2a78a40eae19483c1d97"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+        "before": "fb56df3e84149649ca9878355b17d49ce21ef15b517690ef9418245b0e738ad9",
+        "after": "49de5cccefd931ff15c93b8572845971d8fb6302e1a7f3f74999b1a76edd44bd"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\game.js",
+        "before": "603832391a375ce464373fd81ba9f6b9ab3b0b185ddd70af670f15525a78843a",
+        "after": "7d0966b879a6ca26576ac06611f46c72452a2ab6541261065386a199f0584ca2"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\hud.js",
+        "before": "e2023a3325a39c26f6e7c3b8754ff67c058547e8642e44f009edd6a616e0cef5",
+        "after": "3e03014bccb4d18006719216be27725e64a02178ec1da5c9de5f751e53c14b2a"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\index.html",
+        "before": "0ba9e68d1ac8af0d1e1808785214479abb45302624e24e15b229e5126c36b10c",
+        "after": "4e1b738d2b5edeca3c94b8cd07b1bf7bdf3fdf999d3db682701bf937a001c85a"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-costume-runtime.js",
+        "before": "2216ebbe47bf689354b472b7725269fd62eff7b643db484f5ded241a4bfd760b",
+        "after": "df931e4269d0eb2bb64ab04b588ece0f727c7601252f339f0f36dbb830b17869"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-effects.js",
+        "before": "8b10971bf1f9155f2fa2d0f7a362fe4e193bd2774a02b1a03786e10996197af0",
+        "after": "f973c42eff8591b713e53745084e162906e5430e5df21e0aa3df9c77c72b1e16"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+        "before": "c0e137c992961ed25300f31e63e2ed25654a8aeca6b9db3186aade6bef7c028a",
+        "after": "4d1aa6558c14804121bdc7f99f5177eb3d09eeccc5fc0b0e28a6ce0a1d6bb318"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+        "before": "be8683f021757166573ec761d25e54f5edeef15801373b615b6307edd63876aa",
+        "after": "97c3cdd453d725c202d6f0c1a9188c8493845d5543e68cfc8c4d6fd5007356cb"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+        "before": "99e0225c2f17d12fca57411ae6e380feb9d1c29a487df424b51bc753707738cd",
+        "after": "4c71d8b8dddf628d39c114db6c395519cb502d5beff033166b05a3e24034d21b"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\package.json",
+        "before": "4f2a4ba2e38042d933953afb5c84679a685e4ebad7c1ae1bed763d0825647c8e",
+        "after": "72ec077a7459665a537c1d1a294aa70db4a2371b2aea374a7498bc871db5154d"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md",
+        "before": "ba4197fe2e037cbbb85812697b45036dfa7e2bf9e47799c84fa88553e3d95088",
+        "after": "89f0b256a9bc92d0ca7923e32917b643469c76ccb433f299c3afb48d7ee914ac"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.json",
+        "before": "08b581389bae416ebf150b05bc857e4f2293c3995efaada68d6c12dba5de1f1b",
+        "after": "5fc2a42c1f7563981167947111ee4a801e13db03f482d3794968e4fc1ec4ee1c"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.md",
+        "before": "9e0702d35607d9859f28e39eec95f57a2ed15ec686ff97da8f5cab3d031d8389",
+        "after": "0baf07e256ba77d3ccda11aea8c76448d9130b5783fa7b89618156b3eb40b321"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\render.js",
+        "before": "51cc7dc64f4f2d9b088dafa2ec58e176f93419be8923fdbc16f27bd9a9a49424",
+        "after": "04c1c1730d4b7e50efcc4d6ea82f405eeac2b705b321ca88fa9eebe1359fbfd4"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-coverage-235.test.mjs",
+        "before": "4b6313e1fb2a6a0e729a9bd177da1abd2b82834fd7dcddac7f85b43674ce79a9",
+        "after": "2c145f24ce8172aba922a9bc87d06d8e446cfe82b90fa2e3c2d6f8921991c520"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-pool-gaps-198.test.mjs",
+        "before": "0364710ddd3d4ad584e65aadfb545fd8869787bf21239bb118c81a22e98154ea",
+        "after": "76a7e423dcb8f1712b803b840b7dcf62a8e6d39635353f214a92a3ccf8d7f4ee"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-reachability-224.test.mjs",
+        "before": "52cc408611e6744a1abd07a75ac7e9aa61648472cfe775ecf53851bede932598",
+        "after": "bc7475fd33b709bc034763c25800182da440b309da192f1a868c4c990237c7a6"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-runtime-audit.test.mjs",
+        "before": "d520c658bbc2707c8c33accb7222b317817fffb73cafec10b16337715f61b708",
+        "after": "dfe47aee0f8c9af8079788e8cf25124af7cd055093ac8617099e0ae4dd7b2d1f"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\literal-asset-audit-177.test.mjs",
+        "before": "cf00b25308e71c4d429d7f0d5e847f4a8ceb98537dd84fb667d341df20073af9",
+        "after": "895c6db5a1c1209ba8f2bdf5162fe2a1e284b6cb325f232d83839c8ed3ba733f"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-frontier-255.test.mjs",
+        "before": "a873735c091ff3422b45cc8be8a82526aada41856e82b259b0e981421e69849f",
+        "after": "9d7ac231ddc9a74a07862b3dee24961e7b4d1d6b5bd83c560d2057095598856e"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-status-151.test.mjs",
+        "before": "2b7b67223957d706ca019a32158a09c2dd8d4075a3e280dcaabab82598c2c01d",
+        "after": "87a441ce06734389bfb29156cad9bfa39197a37c0bc6d62160fe2327825b29eb"
+      }
+    ]
+  },
+  "failureHistory": [
+    "Geometry fixture omitted camera/flip BSS globals, failed at 0x409ccc; correct ABI confirmed and explicit zero globals mapped.",
+    "Test fixtures used wrong actor options index, incomplete ANM attributes and numeric rather than string layer ID; corrected to actual frame data.",
+    "Touch test incorrectly rejected Caffeine Pill reward drop; narrowed to acquired item removal.",
+    "First full run failed missing in-progress browser report, stale dashboard hash and stale release digest; final rerun required.",
+    "Legacy mascara/telepathy require URL env vars, not --offline. Duplicate online runs not counted as offline; actual file URL blocked-network reruns completed.",
+    "First baseline check treated editable workspace entries as immutable; 16 planned code/test changes separated from 59 immutable evidence/QA files.",
+    "XML cross-check found fixture collisionMass100 instead of5; reran all228 native consumer cases with5, exact layer/radius/contour equality. Corrected fixture promoted; initial report retained.",
+    "After XML fixture correction, unrestricted-concurrency full Node test runner stopped producing output for over two minutes while parent CPU remained active. Identified owned test process tree terminated, incomplete log preserved, bounded-concurrency TAP rerun required; cause not established.",
+    "Finalization correctly refused incomplete test log; no verified status was written."
+  ],
+  "verifiedAt": "2026-10-25T04:34:11.915488+00:00",
+  "runtimeChecksPassed": true,
+  "localValidationPassed": true,
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "1.03.5"
+  },
+  "healthExpectedVersion": "1.03.43",
+  "healthVersionMatches": false,
+  "serviceGate": "failed-version-mismatch-preserved-without-service-restart",
+  "parentBaselineGate": "previous historical parent baseline drift remains unmodified; not re-certified this round",
+  "visualInspection": [
+    "size-http/item-12.png",
+    "size-http/combo-magdalene.png",
+    "size-http/item-71.png",
+    "size-offline/item-120.png",
+    "size-offline/preview-zh.png",
+    "standard/shot-1.png",
+    "dashboard/chinese-detail.png",
+    "normal-clock-final.png",
+    "natural-reviewed-run.png",
+    "dashboard-verified/chinese-detail.png"
+  ]
+}

@@ -1,0 +1,107 @@
+/* Static decompiler output; not original source. Address 0x009c73c0 */
+
+void FUN_009c73c0(void)
+
+{
+  undefined4 *puVar1;
+  uint uVar2;
+  undefined4 *puVar3;
+  int in_ECX;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  puStack_c = &LAB_00b0f25a;
+  local_10 = ExceptionList;
+  uVar2 = DAT_00bf93b4 ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  *(undefined4 *)(in_ECX + 0xa4) = 0;
+  *(undefined4 *)(in_ECX + 0xa8) = 0;
+  *(undefined4 *)(in_ECX + 0xac) = 0;
+  *(undefined4 *)(in_ECX + 0xb0) = 0;
+  *(undefined4 *)(in_ECX + 0xb4) = 0;
+  *(undefined4 *)(in_ECX + 0xb8) = 0;
+  *(undefined4 *)(in_ECX + 0xc4) = 0;
+  *(undefined4 *)(in_ECX + 200) = 0;
+  *(undefined4 *)(in_ECX + 0xcc) = 0;
+  *(undefined4 *)(in_ECX + 0xd0) = 0;
+  *(undefined4 *)(in_ECX + 0xd4) = 0;
+  *(undefined4 *)(in_ECX + 0xd8) = 0;
+  local_8 = 0;
+  _eh_vector_constructor_iterator_((void *)(in_ECX + 0x1a0),0xb8,0x20f,FUN_006ef590,FUN_006ef9c0);
+  local_8._0_1_ = 1;
+  puVar1 = (undefined4 *)(in_ECX + 0x1951c);
+  *puVar1 = 0;
+  *(undefined4 *)(in_ECX + 0x19520) = 0;
+  *(undefined4 *)(in_ECX + 0x19524) = 0;
+  *(undefined4 *)(in_ECX + 0x19528) = 0;
+  *(undefined4 *)(in_ECX + 0x1952c) = 0;
+  puVar3 = (undefined4 *)FUN_00a0f4c0(8,uVar2);
+  puVar3[1] = 0;
+  *puVar1 = puVar3;
+  *puVar3 = puVar1;
+  local_8._0_1_ = 2;
+  *(undefined4 *)(in_ECX + 0x19d34) = 0;
+  *(undefined4 *)(in_ECX + 0x19d30) = 0;
+  *(undefined4 *)(in_ECX + 0x19d3c) = 0xffffffff;
+  *(undefined4 *)(in_ECX + 0x19d40) = 0;
+  *(undefined1 *)(in_ECX + 0x19d44) = 0;
+  *(undefined4 *)(in_ECX + 0x19d48) = 0;
+  *(undefined1 *)(in_ECX + 0x19d4c) = 0;
+  _eh_vector_constructor_iterator_((void *)(in_ECX + 0x19d7c),0x5dc,8,FUN_00754980,FUN_00754d90);
+  local_8._0_1_ = 3;
+  _eh_vector_constructor_iterator_((void *)(in_ECX + 0x1cc5c),0x5dc,4,FUN_00754980,FUN_00754d90);
+  local_8._0_1_ = 4;
+  _eh_vector_constructor_iterator_
+            ((void *)(in_ECX + 0x1e3cc),0xc,0x1f,FUN_00424510,FID_conflict__Tidy);
+  *(undefined4 *)(in_ECX + 0x1e5d4) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5d8) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5dc) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5e0) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5e4) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5e8) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5ec) = 0;
+  *(undefined4 *)(in_ECX + 0x1e5f0) = 0;
+  *(undefined4 *)(in_ECX + 0x1e714) = 0;
+  *(undefined4 *)(in_ECX + 0x1e718) = 0;
+  *(undefined4 *)(in_ECX + 0x1e71c) = 0;
+  *(undefined4 *)(in_ECX + 0x1e720) = 0;
+  local_8._0_1_ = 6;
+  FUN_009e9290();
+  *(undefined4 *)(in_ECX + 0x1e790) = 0;
+  *(undefined4 *)(in_ECX + 0x1e794) = 0;
+  *(undefined4 *)(in_ECX + 0x1e798) = 0;
+  *(undefined4 *)(in_ECX + 0x1e79c) = 0;
+  *(undefined4 *)(in_ECX + 0x1e7a0) = 0;
+  *(undefined4 *)(in_ECX + 0x1e7a4) = 0;
+  local_8._0_1_ = 9;
+  _eh_vector_constructor_iterator_((void *)(in_ECX + 0x1e7b4),800,7,FUN_006ef920,FUN_006f29a0);
+  *(undefined4 *)(in_ECX + 0x1fd98) = 0;
+  *(undefined4 *)(in_ECX + 0x1fd9c) = 0;
+  *(undefined4 *)(in_ECX + 0x1fda0) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdac) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdbc) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdc0) = 0xf;
+  *(undefined1 *)(in_ECX + 0x1fdac) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdc4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdd4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdd8) = 0xf;
+  *(undefined1 *)(in_ECX + 0x1fdc4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fde0) = 0;
+  *(undefined4 *)(in_ECX + 0x1fde4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fde8) = 0;
+  *(undefined4 *)(in_ECX + 0x1fdf4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fe04) = 0;
+  *(undefined4 *)(in_ECX + 0x1fe08) = 0xf;
+  *(undefined1 *)(in_ECX + 0x1fdf4) = 0;
+  *(undefined4 *)(in_ECX + 0x1fe0c) = 0;
+  *(undefined4 *)(in_ECX + 0x1fe1c) = 0;
+  *(undefined4 *)(in_ECX + 0x1fe20) = 0xf;
+  *(undefined1 *)(in_ECX + 0x1fe0c) = 0;
+  local_8 = CONCAT31(local_8._1_3_,0x10);
+  *(undefined4 *)(in_ECX + 0x1fe24) = 0;
+  FUN_009c79a0();
+  ExceptionList = local_10;
+  return;
+}
+

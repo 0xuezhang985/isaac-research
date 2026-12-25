@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 68, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 64, in main
+    for owner in ['none','310','6','neither']:rows.append(dict(kind='color',**h.color(seed,variant,owner)))
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 54, in color
+    self.u.reg_write(X.UC_X86_REG_ESP,sp+12);self.u.reg_write(X.UC_X86_REG_EAX,int(owner=='6'));phase=self.run_window(0x66a29c)
+                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 24, in run_window
+    self.u.emu_start(entry,0xffffffff,count=500000)
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Fetch from non-executable memory (UC_ERR_FETCH_PROT)

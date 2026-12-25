@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-103",
+  "runId": "20261017-080932Z-opencode",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "VA 0x00c34b00 len 0x200 (BitSet128 constant table, .data file off 0x00832b00); VA 0x00c34bb0 len 16 (=0x00000001); VA 0x00c34b50 len 16 (=0x00000002); VA 0x00baa280 (.rdata, 0.4f); 0x00baa950 (60.0f); 0x00baa2d0 (0.5f); 0x00baa904 (40.0f); 0x00baa198 (0.2f); 0x00baa1c8/0x00baa1d4/0x00baa1f8/0x00baa164; VA 0x00c79100 (BSS, not file-backed)"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "function 00763570 full read (shotspeed 0x00767333, range 0x00767a2e, tearflag 0x007692a9, tearcolor 0x00769c80 sections); function 006670f0 tear physics; whole-stream scan for 'PUSH 0x150'"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+      "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9",
+      "range": "navigation only (169906 bytes); all arithmetic claims use S2 raw instructions"
+    },
+    {
+      "id": "S4",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00790af0.c",
+      "sha256": "67a149fa12ad620c2d2b60f46a69536be480d1da7cea5c76712d57fe938f0d83",
+      "range": "Entity_Player FireTear: line 148 piVar4[0x106]=*(in_ECX+0x147c); line 150 piVar4[0x208]=*(in_ECX+0x1480) (tear+0x820 = TearRange verbatim)"
+    },
+    {
+      "id": "S5",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682f20.c",
+      "sha256": "28aec2c6ff04ecb8e0aa67751d8742ea13f85f1d4502ee00733138de0fa320f3",
+      "range": "whole file: *in_ECX..in_ECX[3] = params 1..4 (SET base RGBA as raw dwords)"
+    },
+    {
+      "id": "S6",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fb0.c",
+      "sha256": "a0ae547c7cb938f44b39c883a61a5e100927c534f815d95d2159dd1061447144",
+      "range": "whole file: *(in_ECX+0x10..0x1c) = params 1..4 (SET colorize RGBA)"
+    },
+    {
+      "id": "S7",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fe0.c",
+      "sha256": "859e374e28020e40c496ef62a227c36cce452b60ba476ff6445cd29c8975ad34",
+      "range": "whole file: *(in_ECX+0x20..0x28) = params 1..3 (SET offset RGB, raw dwords)"
+    },
+    {
+      "id": "S8",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00683010.c",
+      "sha256": "7563963289f3bbf90b3ba58cb735644a0b342595075f2c8d58f6f4717c19db1d",
+      "range": "whole file: *(in_ECX+0x20..0x28) = param_i * 0.003921569 (SET offset RGB from 0-255 ints = i/255)"
+    },
+    {
+      "id": "S9",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00435bf0.c",
+      "sha256": "b99257fba7fe261b955268a4f8e52d408cb890ac9b5549ce02aae11a0d4b465b",
+      "range": "whole file: per-dword OR of 16 bytes = BitSet128::operator|= (thiscall)"
+    },
+    {
+      "id": "S10",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0041cb70.c",
+      "sha256": "69ac0a7dba90981780faa99dc2d3133f7631bfe3ef947754493adb79c05e358f",
+      "range": "whole file: returns pointer to max(a,b) float (used as max clamp)"
+    },
+    {
+      "id": "S11",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0041cb60.c",
+      "sha256": "4f0822fdf092281be2e03fc038e0fcdc12cfc1ce5c839e8fdcd7ae1989337daf",
+      "range": "whole file: 2-slot struct accessor; semantic unnamed (listed as unknown)"
+    },
+    {
+      "id": "S12",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00770ca0.c",
+      "sha256": "851ab61f8e7f278becea5b20e4b8bfdce2c172b0627c9607ecb1552bfaacbfdf",
+      "range": "whole file: GetCollectibleNum(id, ignoreModifiers) -> effective copy count"
+    },
+    {
+      "id": "S13",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0084cc40.c",
+      "sha256": "6f2091e4917e34e4fe8d478636a10a2c0fcd658822f73a0dfc944691c7f5709b",
+      "range": "per-player stat/UI smoothing: line 49-53 stores param+0x1480/40.0; line 43/94 30.0/(param+0x1460 + 1.0)"
+    },
+    {
+      "id": "S14",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007c7960.c",
+      "sha256": "c100bcf82d6ee08c9eaebd9b87b693b0d33d01dc35d40e564bb6c7ed3dab4f21",
+      "range": "returns active/held item id; semantic partially unnamed (listed as unknown)"
+    },
+    {
+      "id": "S15",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+      "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "range": "line 341: <passive cache=\"tearcolor tearflag range shotspeed\" id=\"336\" name=\"#DEAD_ONION_NAME\" .../>"
+    },
+    {
+      "id": "S16",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+      "sha256": "9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0",
+      "range": "TearFlags (TEAR_SPECTRAL=TEARFLAG(0), TEAR_PIERCING=TEARFLAG(1), TEAR_HOMING=2, TEAR_ORBIT=16, TEAR_WAIT=17); CacheFlag enum (DAMAGE=0x1, FIREDELAY=0x2, SHOTSPEED=0x4, RANGE=0x8, SPEED=0x10, TEARFLAG=0x20, TEARCOLOR=0x40)"
+    },
+    {
+      "id": "S17",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+      "sha256": "a9b869296049105d74dad84995622e28a784b261b16073ae248d2073df6b33d6",
+      "range": "cross-check only: key \"00763570\" instruction text agrees with S2"
+    },
+    {
+      "id": "S18",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00753da0.c",
+      "sha256": "not-hashed-this-run",
+      "range": "player ctor: writes 0x1498..0x14c0 = (1,1,1,1,0,0,0,0,0,0,0) then 0x14c4.. = (1,1,1,1,...); used only to confirm ColorMod layout (from RE-102)"
+    }
+  ]
+}

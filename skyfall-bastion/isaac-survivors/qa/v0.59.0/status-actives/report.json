@@ -1,0 +1,412 @@
+{
+ "version": "0.59.0",
+ "passed": 41,
+ "checks": [
+  "version 0.59.0",
+  "a real run is under way",
+  {
+   "name": "the build carries 100 imported items",
+   "detail": 114
+  },
+  {
+   "name": "both new actives are imported",
+   "detail": {
+    "count": 114,
+    "bra": true,
+    "pad": true,
+    "hourglass": true,
+    "bean": true,
+    "treasure": [
+     39,
+     41
+    ]
+   }
+  },
+  {
+   "name": "both live in the treasure pool",
+   "detail": [
+    39,
+    41
+   ]
+  },
+  {
+   "name": "Mom's Bra activates",
+   "detail": true
+  },
+  {
+   "name": "every enemy starts with a 4 s paralysis",
+   "detail": [
+    {
+     "x": 472,
+     "y": 224,
+     "stun": 4,
+     "hp": 10.010000238023466
+    },
+    {
+     "x": 502,
+     "y": 264,
+     "stun": 4,
+     "hp": 16.016000380837546
+    }
+   ]
+  },
+  {
+   "name": "paralysed enemies do not move",
+   "detail": [
+    {
+     "x": 472,
+     "y": 224,
+     "stun": 2.67,
+     "hp": 10.1
+    },
+    {
+     "x": 502,
+     "y": 264,
+     "stun": 2.67,
+     "hp": 16.1
+    }
+   ]
+  },
+  {
+   "name": "paralysed enemies do not fire",
+   "detail": 0
+  },
+  {
+   "name": "the demo cooldown is 20 s",
+   "detail": 20
+  },
+  {
+   "name": "a stunned enemy keeps the ring state for the renderer",
+   "detail": {
+    "stun": 4,
+    "x": 462,
+    "y": 224
+   }
+  },
+  {
+   "name": "Mom's Pad activates",
+   "detail": true
+  },
+  {
+   "name": "the fear timer is 3 s",
+   "detail": 3
+  },
+  {
+   "name": "the frightened enemy moves away (120 -> 165)",
+   "detail": {
+    "ok": true,
+    "fear": 3,
+    "d0": 120,
+    "d1": 165,
+    "expired": true
+   }
+  },
+  {
+   "name": "the fear timer expires",
+   "detail": true
+  },
+  {
+   "name": "The Hourglass activates",
+   "detail": true
+  },
+  {
+   "name": "the slow timer starts at 5 s and counts down",
+   "detail": 4
+  },
+  {
+   "name": "The Bean activates",
+   "detail": true
+  },
+  {
+   "name": "the nearby enemy is poisoned for 3 s",
+   "detail": {
+    "ok": true,
+    "close": 3,
+    "far": 0
+   }
+  },
+  {
+   "name": "the distant enemy is untouched",
+   "detail": {
+    "ok": true,
+    "close": 3,
+    "far": 0
+   }
+  },
+  {
+   "name": "a slowed charger moves far less (59.1 vs 261.2)",
+   "detail": {
+    "base": {
+     "moved": 261.2,
+     "dist": 92.1
+    },
+    "slowed": {
+     "moved": 59.1,
+     "dist": 110.9
+    },
+    "feared": {
+     "moved": 148.3,
+     "dist": 318.3
+    }
+   }
+  },
+  {
+   "name": "a frightened charger runs away (92.1 -> 318.3)",
+   "detail": {
+    "base": {
+     "moved": 261.2,
+     "dist": 92.1
+    },
+    "slowed": {
+     "moved": 59.1,
+     "dist": 110.9
+    },
+    "feared": {
+     "moved": 148.3,
+     "dist": 318.3
+    }
+   }
+  },
+  {
+   "name": "Book of Revelations activates",
+   "detail": true
+  },
+  {
+   "name": "it grants exactly one soul heart",
+   "detail": {
+    "ok": true,
+    "soul0": 0,
+    "soul": 1
+   }
+  },
+  {
+   "name": "We Need To Go Deeper! activates",
+   "detail": true
+  },
+  {
+   "name": "it descends exactly one floor",
+   "detail": {
+    "ok": true,
+    "floor0": 1,
+    "floor": 2
+   }
+  },
+  {
+   "name": "My Little Unicorn activates",
+   "detail": true
+  },
+  {
+   "name": "it grants about 6 s of invulnerability",
+   "detail": 6
+  },
+  {
+   "name": "no damage lands while invulnerable",
+   "detail": {
+    "ok": true,
+    "invuln": 6,
+    "hp0": 6,
+    "hp": 6
+   }
+  },
+  {
+   "name": "The Candle activates",
+   "detail": true
+  },
+  {
+   "name": "it fires exactly one extra shot",
+   "detail": {
+    "ok": true,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "name": "The Nail activates",
+   "detail": true
+  },
+  {
+   "name": "it grants room flight",
+   "detail": {
+    "ok": true,
+    "flight": true,
+    "dmg0": 3.5,
+    "dmg": 6.45
+   }
+  },
+  {
+   "name": "it raises damage through the shared effect channel",
+   "detail": {
+    "ok": true,
+    "flight": true,
+    "dmg0": 3.5,
+    "dmg": 6.45
+   }
+  },
+  {
+   "name": "The Book of Sin activates",
+   "detail": true
+  },
+  {
+   "name": "it drops exactly one pickup",
+   "detail": {
+    "ok": true,
+    "before": 0,
+    "after": 1
+   }
+  },
+  "offline file is 0.59.0",
+  {
+   "name": "the offline file paralyses through the same path",
+   "detail": {
+    "ok": true,
+    "stun": 4,
+    "items": 114
+   }
+  },
+  {
+   "name": "the offline file carries 114 items",
+   "detail": 114
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "items": {
+   "count": 114,
+   "bra": true,
+   "pad": true,
+   "hourglass": true,
+   "bean": true,
+   "treasure": [
+    39,
+    41
+   ]
+  },
+  "bra": {
+   "ok": true,
+   "before": [
+    {
+     "x": 472,
+     "y": 224,
+     "stun": 4,
+     "hp": 10.010000238023466
+    },
+    {
+     "x": 502,
+     "y": 264,
+     "stun": 4,
+     "hp": 16.016000380837546
+    }
+   ],
+   "after": [
+    {
+     "x": 472,
+     "y": 224,
+     "stun": 2.67,
+     "hp": 10.1
+    },
+    {
+     "x": 502,
+     "y": 264,
+     "stun": 2.67,
+     "hp": 16.1
+    }
+   ],
+   "hostile": 0,
+   "cooldown": 20
+  },
+  "ring": {
+   "stun": 4,
+   "x": 462,
+   "y": 224
+  },
+  "pad": {
+   "ok": true,
+   "fear": 3,
+   "d0": 120,
+   "d1": 165,
+   "expired": true
+  },
+  "hourglass": {
+   "ok": true,
+   "slow": 4,
+   "moved": 18.03
+  },
+  "bean": {
+   "ok": true,
+   "close": 3,
+   "far": 0
+  },
+  "source": {
+   "base": {
+    "moved": 261.2,
+    "dist": 92.1
+   },
+   "slowed": {
+    "moved": 59.1,
+    "dist": 110.9
+   },
+   "feared": {
+    "moved": 148.3,
+    "dist": 318.3
+   }
+  },
+  "rev": {
+   "ok": true,
+   "soul0": 0,
+   "soul": 1
+  },
+  "dig": {
+   "ok": true,
+   "floor0": 1,
+   "floor": 2
+  },
+  "unicorn": {
+   "ok": true,
+   "invuln": 6,
+   "hp0": 6,
+   "hp": 6
+  },
+  "candle": {
+   "ok": true,
+   "before": 0,
+   "after": 1
+  },
+  "nail": {
+   "ok": true,
+   "flight": true,
+   "dmg0": 3.5,
+   "dmg": 6.45
+  },
+  "sin": {
+   "ok": true,
+   "before": 0,
+   "after": 1
+  },
+  "offline": {
+   "ok": true,
+   "stun": 4,
+   "items": 114
+  }
+ },
+ "screenshots": [
+  "01-moms-bra.png",
+  "02-status-ring.png",
+  "03-moms-pad.png",
+  "04-offline.png",
+  "05-hourglass-bean.png",
+  "06-source-status.png",
+  "07-book-dig.png",
+  "08-unicorn-candle.png",
+  "09-nail-sin.png"
+ ]
+}

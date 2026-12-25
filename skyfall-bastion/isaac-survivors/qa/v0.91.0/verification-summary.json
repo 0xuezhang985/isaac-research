@@ -1,0 +1,92 @@
+{
+ "version": "0.91.0",
+ "verifiedAt": "2026-10-19T01:22:40.006Z",
+ "scope": "The player TeleportDown pose now plays when the run descends. Descending already existed in two places (the trapdoor and We Need To Go Deeper!), so the pose is set where the floor changes, not in a new transition system. TeleportUp stays unused because nothing ascends in this demo.",
+ "ruleFiles": 122,
+ "ruleTests": 42813,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/player-091.test.mjs": 4
+ },
+ "system": {
+  "sites": [
+   "trapdoor",
+   "active 84"
+  ],
+  "poseSeconds": 0.5,
+  "direction": "Down",
+  "rendererOrder": [
+   "Teleport",
+   "Pickup",
+   "Hit",
+   "Walk"
+  ],
+  "unused": [
+   "TeleportUp",
+   "Trapdoor",
+   "MinecartEnter"
+  ]
+ },
+ "evidence": "qa/v0.91.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "player actor carries TeleportUp/TeleportDown",
+  "evidenceSha256": "2ae00d72f81c90e7c56dc30dcfe185f71aa673317536eeb8f23011c5a43ae47c",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9175351,
+  "sha256": "4ddbff28d9b69eb8957f491f40fc061f5d62d6e6f722c7fa0d244f1e8e683291",
+  "offlineRequests": 0,
+  "healthVersion": "0.91.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.91.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The landing pose is visual; the floor still changes instantly",
+  "TeleportUp/Trapdoor/MinecartEnter remain unused because no such transition exists here",
+  "Milestones remain 0/5"
+ ]
+}

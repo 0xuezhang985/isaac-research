@@ -1,0 +1,107 @@
+{
+  "verifiedAt": "2026-10-16T13:40:07.036934+00:00",
+  "scope": "Conditional original controller, full player ANM parser and main Load(false) return; not natural startup or full Init",
+  "version": "0.15.4",
+  "ruleFiles": 88,
+  "ruleTests": 42123,
+  "newRuleTests": 18,
+  "hostGuardChecks": 42,
+  "browserChecks": {
+    "browser-results.json": 11,
+    "runtime-offline-results.json": 11,
+    "dashboard/browser-report.json": 23
+  },
+  "totalBrowserChecks": 45,
+  "standardClientIterations": 2,
+  "sourceAnmBytes": 258304,
+  "sourceAnmSha256": "0f6fff152dd360625b8dfda238d89077c80bdd9666e59b71d145350e08d87505",
+  "nativeXmlOverflowPools": 8,
+  "animations": 39,
+  "layers": 15,
+  "layerTracks": 585,
+  "sourceEmptyTracks": 534,
+  "rawKeys": 478,
+  "expandedRecords": 670,
+  "runtimeBoundarySamples": 1340,
+  "originalSetControllerReturned": "0x756a8b",
+  "originalMainLoadReturned": "0x756b60",
+  "loadGraphics": false,
+  "explicitAbsolutePathSubstitution": true,
+  "oldPreparedCacheReferences": 5,
+  "newParsedCacheReferences": 1,
+  "newPngLoads": 0,
+  "newGpuUploads": 0,
+  "retainedTextures": 4,
+  "nativeInstructions": 8114572,
+  "nativeSpansVerified": 139,
+  "previousClosedProofFilesUnchanged": 562,
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "runtimeFilesUnchanged": [
+    "animation-timeline.js",
+    "native-animation-metadata.js",
+    "render.js",
+    "game.js",
+    "hud.js",
+    "content.js",
+    "main.js",
+    "index.html",
+    "server.mjs",
+    "package.json",
+    "SKYFALL-DESCENT.html"
+  ],
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3886764,
+    "sha256": "1cda47b212cb9b04e1d1286f292e53f6171e3c60f345e750975751862b9b4dd2"
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.15.4"
+  },
+  "liveNativeSession": 29328,
+  "liveNativePid": 28264,
+  "recordingDirectory": "qa/native-player-controller-init/next-main-init",
+  "visualReview": [
+    "player-layer-gallery.png",
+    "gameplay.png",
+    "realtime.png",
+    "offline.png",
+    "standard-client/shot-1.png",
+    "dashboard/chinese-detail.png"
+  ],
+  "freshNativeBootThisUnit": false,
+  "naturalCompletionRunsThisUnit": 0,
+  "externalClaudeReview": false,
+  "acceptedMilestonesAdded": 0,
+  "failuresPreserved": [
+    "player-anm/failure-initial-inline-pool.json: resolved exporter ownership coverage; original parser had already succeeded",
+    "rules-initial-frame-count-failure.txt: raw key count was incorrectly used for expanded records; source-derived formula and all-track differential now pass"
+  ],
+  "limits": [
+    "Original native mounts and other prepared-cache references remain unproven; only the file argument is explicitly replaced",
+    "Parser ran on a separate dependency stack before returning to the actual Init call",
+    "Main Sprite metadata ready does not mean images loaded: all 15 image pointers are null",
+    "Browser gallery uses existing demo sheets and omits root composition; not native player PNG/render verification",
+    "Null/event counts and binding pointers verified, not complete event/null/root semantics",
+    "Complete Player.Init, manager return, native normal frame and input/clock/collision/weapon integration remain incomplete",
+    "No playable-content/version change or new accepted milestone"
+  ],
+  "missingPngsInSelectedSourcePack": [
+    "characters/costumes/Character_001_Isaac.png",
+    "Characters/costumes/ghost.png"
+  ]
+}

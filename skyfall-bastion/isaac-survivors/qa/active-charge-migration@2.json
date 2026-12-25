@@ -1,0 +1,51 @@
+{
+ "schema": "active-charge-migration@2",
+ "files": 38,
+ "timeDependent": [
+  "active-charge-gate-260.test.mjs",
+  "active-items.test.mjs",
+  "damage-clock.test.mjs"
+ ],
+ "bookkeepingOnly": [
+  "active-charge-gate-all-263.test.mjs",
+  "active-charge-tracking-258.test.mjs",
+  "active-charges-257.test.mjs",
+  "active-cooldowns-141.test.mjs",
+  "actives-094.test.mjs",
+  "actives.test.mjs",
+  "enemy-behaviors.test.mjs",
+  "enemy-stats-241.test.mjs",
+  "expedition-settings.test.mjs",
+  "frontier-actives-264.test.mjs",
+  "game.test.mjs",
+  "item-coverage-235.test.mjs",
+  "item-kinds-140.test.mjs",
+  "item-pool-gaps-198.test.mjs",
+  "kamikaze.test.mjs",
+  "migration-status-151.test.mjs",
+  "native-add-poison.test.mjs",
+  "native-brimstone-control.test.mjs",
+  "native-damage-cooldown.test.mjs",
+  "native-damage-state.test.mjs",
+  "native-effect-construction.test.mjs",
+  "native-gore-emitter.test.mjs",
+  "native-movement-actions.test.mjs",
+  "native-player-construction.test.mjs",
+  "native-poison-tick.test.mjs",
+  "native-sound-submit.test.mjs",
+  "native-weapon-flags.test.mjs",
+  "player-health.test.mjs",
+  "pool-weight.test.mjs",
+  "poop.test.mjs",
+  "samson.test.mjs",
+  "shadows.test.mjs",
+  "status-actives.test.mjs",
+  "stopwatch-trial.test.mjs",
+  "survivor-time.test.mjs"
+ ],
+ "plan": [
+  "rewrite only the time-dependent files first: they are the ones whose expectations change when the cooldown disappears",
+  "files that only read remaining/cooldown stay valid as long as the slot keeps those fields for display",
+  "delete the parallel cooldown last, after the time-dependent files are green"
+ ]
+}

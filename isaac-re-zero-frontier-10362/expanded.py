@@ -1,0 +1,28 @@
+"""Execute the original difficulty predicate and weighted-vector growth; synthetic small heap, host CRT memmove."""
+import sys
+from pathlib import Path
+sys.dont_write_bytecode=True;sys.path.insert(0,str(Path(__file__).parent.parent/'isaac-re-mystery-resources-10361'))
+import explicit
+s=explicit.s
+def patch(a,b):
+ global s
+ assert s.count(a)==1,a;s=s.replace(a,b)
+patch(' calls={};trace=[];state={}',""" import pefile
+ crt=pefile.PE(r'C:/Windows/SysWOW64/vcruntime140.dll');cb=0x51000000;crt.relocate_image(cb);u.mem_map(cb,crt.OPTIONAL_HEADER.SizeOfImage);u.mem_write(cb,crt.get_memory_mapped_image())
+ export=next(e for e in crt.DIRECTORY_ENTRY_EXPORT.symbols if e.name==b'memmove');assert not export.forwarder
+ assert any(i.name==b'memmove' and i.address==0xb18748 for lib in pefile.PE(str(p)).DIRECTORY_ENTRY_IMPORT for i in lib.imports)
+ w(0xb18748,cb+export.address);exsecs=[(cb+sec.VirtualAddress,cb+sec.VirtualAddress+sec.Misc_VirtualSize) for sec in crt.sections if sec.Characteristics&0x20000000]
+ u.mem_map(0x12000000,0x4000)
+ calls={};trace=[];state={}""")
+patch('  if a==0x6dfe6c:',"""  if any(lo<=a<hi for lo,hi in exsecs) or 0x6f8100<=a<=0x6f811a or 0x4a11c0<=a<0x4a12d4 or 0x40cf00<=a<0x40cf43 or 0xaef15c<=a<=0xaef169 or a==0xaf08bd:return
+  if a==0x6dfe6c:""")
+patch('  if a==0x7cb6e0:',"""  if a==0xa0f4c0:
+   amount=arg(1);assert 0<amount<4096
+   ptr=state['heap'];state['heap']+=(amount+15)&~15;assert state['heap']<=0x12004000
+   state['allocs'].add(ptr);ret(0,ptr)
+  elif a==0xa0f500:
+   ptr=arg(1);assert ptr in state['allocs'];state['allocs'].remove(ptr);ret(0,0)
+  elif a==0x7cb6e0:""")
+patch('state.update(items=items,rng=None,mult=mult)',"state.update(items=items,rng=None,mult=mult,heap=0x12000000,allocs=set())")
+patch('  return [r(E)',"  assert not state['allocs'],'native return left a live weighted-vector allocation'\n  return [r(E)")
+scope={'__file__':str(explicit.old),'__name__':'prepared'};exec(compile(s,str(explicit.old),'exec'),scope)

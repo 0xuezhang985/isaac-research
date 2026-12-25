@@ -1,0 +1,138 @@
+{
+ "version": "0.63.0",
+ "verifiedAt": "2026-10-18T22:06:42.424Z",
+ "scope": "The familiar framework: an item can own a follower that hovers beside the player and fires its own tears. First familiar: Sister Maggy (67) with its native actor 003.007. This is the first of the 126 familiar items and replaces per-item hacks with one registry.",
+ "ruleFiles": 103,
+ "ruleTests": 42675,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/familiar-063.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/game.test.mjs": "items 114 -> 115 and a familiar branch in the mechanical-effect loop",
+  "test/migration-dashboard.test.mjs": "partial items 114 -> 115",
+  "test/animation-timeline.test.mjs": "tracks 1710 -> 1722"
+ },
+ "system": {
+  "registry": "content.FAMILIARS = {67:{kind:\"famMaggy\", fire:1.1, damage:3.5, offset}}",
+  "update": "Game.updateFamiliars: hover toward player+offset, fire at the nearest enemy every `fire` seconds",
+  "shipping": "a second copy does not duplicate the follower",
+  "rendering": "render draws famMaggy IdleSide/ShootSide flipped toward its target"
+ },
+ "gate": {
+  "tests": "registry+actor, one follower per item, it damages an enemy on its own, and it never enters the enemy list"
+ },
+ "evidence": "qa/v0.63.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "familiarActor": "afterbirthp/resources/gfx/003.007_sister maggy.anm2",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 115,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3446
+ },
+ "totalBrowserChecks": 3446,
+ "browserScripts": 48,
+ "pageProbe": "errors [] before the suite",
+ "browserSuiteSummary": "qa/v0.63.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 10,
+ "naturalDeaths": 20,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 195.53,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 195.53
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 184.05,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 184.05,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 7809762,
+  "sha256": "ff1ebb8d71d489941815fbfaa884ce53201d4ba0fc0afd3e41d12815b0ecff37",
+  "offlineRequests": 0,
+  "healthVersion": "0.63.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.63.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 115,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 130,
+  "layerTracks": 1722,
+  "backup": "qa/v0.62.0/backup-pre-familiar"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "One familiar of 126; the framework is proven but the rest need their own actors and fire rules",
+  "Familiar damage/interval are demo values, not per-familiar native numbers",
+  "Familiars do not take damage, block shots or die",
+  "Bobby keeps its old stat hack: migrating it is a separate change",
+  "Milestones remain 0/5"
+ ]
+}

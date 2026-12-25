@@ -1,0 +1,102 @@
+00a12d50: push ebp
+00a12d51: mov ebp, esp
+00a12d53: and esp, 0xfffffff8
+00a12d56: sub esp, 0xc
+00a12d59: push ebx
+00a12d5a: mov ebx, ecx
+00a12d5c: push esi
+00a12d5d: push edi
+00a12d5e: mov dword ptr [esp + 0x14], ebx
+00a12d62: mov eax, dword ptr [ebx]
+00a12d64: call dword ptr [eax + 0x4c]
+00a12d67: mov dword ptr [esp + 0xc], eax
+00a12d6b: mov ecx, ebx
+00a12d6d: mov eax, dword ptr [ebx]
+00a12d6f: call dword ptr [eax + 0x50]
+00a12d72: mov edi, eax
+00a12d74: mov eax, dword ptr [ebp + 8]
+00a12d77: mov dword ptr [esp + 0x10], edi
+00a12d7b: cmp eax, edi
+00a12d7d: ja 0xa12e83
+00a12d83: cmp dword ptr [ebp + 0xc], edi
+00a12d86: ja 0xa12e83
+00a12d8c: mov ecx, eax
+00a12d8e: call 0xa15590
+00a12d93: mov ecx, dword ptr [ebp + 0xc]
+00a12d96: mov esi, eax
+00a12d98: call 0xa15590
+00a12d9d: mov ecx, dword ptr [esp + 0xc]
+00a12da1: mov edx, eax
+00a12da3: mov eax, dword ptr [ebp + 8]
+00a12da6: cmp eax, ecx
+00a12da8: cmova ecx, eax
+00a12dab: cmp ecx, edi
+00a12dad: cmovb edi, ecx
+00a12db0: mov ecx, dword ptr [esp + 0x10]
+00a12db4: mov dword ptr [ebx + 0x10], edi
+00a12db7: mov ebx, dword ptr [esp + 0xc]
+00a12dbb: mov eax, ebx
+00a12dbd: cmp dword ptr [ebp + 0xc], ebx
+00a12dc0: mov ebx, dword ptr [esp + 0x10]
+00a12dc4: cmova eax, dword ptr [ebp + 0xc]
+00a12dc8: cmp eax, ebx
+00a12dca: movd xmm0, edi
+00a12dce: cvtdq2pd xmm0, xmm0
+00a12dd2: cmovb ebx, eax
+00a12dd5: mov eax, dword ptr [esp + 0x14]
+00a12dd9: mov dword ptr [eax + 0x14], ebx
+00a12ddc: mov eax, dword ptr [esp + 0xc]
+00a12de0: cmp esi, eax
+00a12de2: cmova eax, esi
+00a12de5: mov esi, dword ptr [esp + 0xc]
+00a12de9: cmp eax, ecx
+00a12deb: cmovb ecx, eax
+00a12dee: mov eax, dword ptr [esp + 0x14]
+00a12df2: cmp edx, esi
+00a12df4: cmova esi, edx
+00a12df7: mov dword ptr [esp + 0xc], esi
+00a12dfb: mov esi, dword ptr [esp + 0x10]
+00a12dff: cmp dword ptr [esp + 0xc], esi
+00a12e03: mov dword ptr [eax + 0x18], ecx
+00a12e06: cmovb esi, dword ptr [esp + 0xc]
+00a12e0b: shr edi, 0x1f
+00a12e0e: mov dword ptr [eax + 0x1c], esi
+00a12e11: addsd xmm0, qword ptr [edi*8 + 0xbacb00]
+00a12e1a: cvtpd2ps xmm2, xmm0
+00a12e1e: movd xmm0, ecx
+00a12e22: cvtdq2pd xmm0, xmm0
+00a12e26: shr ecx, 0x1f
+00a12e29: addsd xmm0, qword ptr [ecx*8 + 0xbacb00]
+00a12e32: cvtpd2ps xmm0, xmm0
+00a12e36: divss xmm2, xmm0
+00a12e3a: movd xmm0, ebx
+00a12e3e: cvtdq2pd xmm0, xmm0
+00a12e42: shr ebx, 0x1f
+00a12e45: movss dword ptr [eax + 0x20], xmm2
+00a12e4a: addsd xmm0, qword ptr [ebx*8 + 0xbacb00]
+00a12e53: cvtpd2ps xmm1, xmm0
+00a12e57: movd xmm0, esi
+00a12e5b: cvtdq2pd xmm0, xmm0
+00a12e5f: shr esi, 0x1f
+00a12e62: addsd xmm0, qword ptr [esi*8 + 0xbacb00]
+00a12e6b: cvtpd2ps xmm0, xmm0
+00a12e6f: divss xmm1, xmm0
+00a12e73: movss dword ptr [eax + 0x24], xmm1
+00a12e78: mov al, 1
+00a12e7a: pop edi
+00a12e7b: pop esi
+00a12e7c: pop ebx
+00a12e7d: mov esp, ebp
+00a12e7f: pop ebp
+00a12e80: ret 0xc
+00a12e83: push 0xb8196c
+00a12e88: push 8
+00a12e8a: call 0xa112c0
+00a12e8f: add esp, 8
+00a12e92: xor al, al
+00a12e94: pop edi
+00a12e95: pop esi
+00a12e96: pop ebx
+00a12e97: mov esp, ebp
+00a12e99: pop ebp
+00a12e9a: ret 0xc

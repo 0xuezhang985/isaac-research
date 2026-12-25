@@ -1,0 +1,30 @@
+00aef5c4 push 0x10
+00aef5c6 push 0xbd5ae8
+00aef5cb call 0xaf0430
+00aef5d0 xor ebx, ebx
+00aef5d2 mov dword ptr [ebp - 0x20], ebx
+00aef5d5 mov byte ptr [ebp - 0x19], bl
+00aef5d8 mov dword ptr [ebp - 4], ebx
+00aef5db cmp ebx, dword ptr [ebp + 0x10]
+00aef5de je 0xaef5fb
+00aef5e0 mov ecx, dword ptr [ebp + 0x14]
+00aef5e3 call dword ptr [0xb18a28]
+00aef5e9 mov ecx, dword ptr [ebp + 8]
+00aef5ec call dword ptr [ebp + 0x14]
+00aef5ef mov eax, dword ptr [ebp + 0xc]
+00aef5f2 add dword ptr [ebp + 8], eax
+00aef5f5 inc ebx
+00aef5f6 mov dword ptr [ebp - 0x20], ebx
+00aef5f9 jmp 0xaef5db
+00aef5fb mov al, 1
+00aef5fd mov byte ptr [ebp - 0x19], al
+00aef600 mov dword ptr [ebp - 4], 0xfffffffe
+00aef607 call 0xaef624
+00aef60c mov ecx, dword ptr [ebp - 0x10]
+00aef60f mov dword ptr fs:[0], ecx
+00aef616 pop ecx
+00aef617 pop edi
+00aef618 pop esi
+00aef619 pop ebx
+00aef61a leave 
+00aef61b ret 0x14

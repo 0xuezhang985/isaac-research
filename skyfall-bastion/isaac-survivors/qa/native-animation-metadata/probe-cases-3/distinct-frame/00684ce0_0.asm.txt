@@ -1,0 +1,94 @@
+00684ce0: push ebp
+00684ce1: mov ebp, esp
+00684ce3: push -1
+00684ce5: push 0xaf82f7
+00684cea: mov eax, dword ptr fs:[0]
+00684cf0: push eax
+00684cf1: sub esp, 0x10
+00684cf4: push ebx
+00684cf5: push esi
+00684cf6: push edi
+00684cf7: mov eax, dword ptr [0xbf93b4]
+00684cfc: xor eax, ebp
+00684cfe: push eax
+00684cff: lea eax, [ebp - 0xc]
+00684d02: mov dword ptr fs:[0], eax
+00684d08: mov ebx, ecx
+00684d0a: mov dword ptr [ebp - 0x18], ebx
+00684d0d: mov dword ptr [ebp - 0x14], 0
+00684d14: lea ecx, [ebx + 0x68]
+00684d17: mov dword ptr [ebx], 0xb1b17c
+00684d1d: mov dword ptr [ebx + 0x10], 0xb1b174
+00684d24: call dword ptr [0xb184a8]
+00684d2a: push 0
+00684d2c: lea edi, [ebx + 0x18]
+00684d2f: mov dword ptr [ebp - 4], 0
+00684d36: push edi
+00684d37: mov ecx, ebx
+00684d39: mov dword ptr [ebp - 0x14], 1
+00684d40: call dword ptr [0xb184a4]
+00684d46: mov dword ptr [ebp - 4], 1
+00684d4d: mov eax, dword ptr [ebx]
+00684d4f: mov dword ptr [ebp - 0x1c], edi
+00684d52: mov eax, dword ptr [eax + 4]
+00684d55: mov dword ptr [ebx + eax], 0xb1b188
+00684d5c: mov eax, dword ptr [ebx]
+00684d5e: mov ecx, dword ptr [eax + 4]
+00684d61: lea eax, [ecx - 0x68]
+00684d64: mov dword ptr [ecx + ebx - 4], eax
+00684d68: mov ecx, edi
+00684d6a: call dword ptr [0xb184bc]
+00684d70: mov ecx, dword ptr [ebp + 8]
+00684d73: mov byte ptr [ebp - 4], 2
+00684d77: mov dword ptr [edi], 0xb1b190
+00684d7d: cmp dword ptr [ecx + 0x14], 0x10
+00684d81: mov eax, dword ptr [ecx + 0x10]
+00684d84: mov dword ptr [ebp - 0x10], eax
+00684d87: jb 0x684d8e
+00684d89: mov ecx, dword ptr [ecx]
+00684d8b: mov dword ptr [ebp + 8], ecx
+00684d8e: xor ecx, ecx
+00684d90: cmp eax, 0x7fffffff
+00684d95: jbe 0x684d9d
+00684d97: call dword ptr [0xb18464]
+00684d9d: test eax, eax
+00684d9f: je 0x684dec
+00684da1: mov ecx, eax
+00684da3: call 0x40cf00
+00684da8: push dword ptr [ebp - 0x10]
+00684dab: mov esi, eax
+00684dad: push dword ptr [ebp + 8]
+00684db0: push esi
+00684db1: call 0xaf05df
+00684db6: mov edx, dword ptr [ebp - 0x10]
+00684db9: add esp, 0xc
+00684dbc: lea ecx, [edx + esi]
+00684dbf: mov dword ptr [edi + 0x38], ecx
+00684dc2: mov ecx, dword ptr [edi + 0xc]
+00684dc5: mov dword ptr [ecx], esi
+00684dc7: mov eax, dword ptr [edi + 0x1c]
+00684dca: mov dword ptr [eax], esi
+00684dcc: mov eax, dword ptr [edi + 0x2c]
+00684dcf: mov dword ptr [eax], edx
+00684dd1: mov eax, dword ptr [edi + 0x10]
+00684dd4: mov ecx, dword ptr [edi + 0x38]
+00684dd7: sub ecx, esi
+00684dd9: mov dword ptr [eax], esi
+00684ddb: mov eax, dword ptr [edi + 0x20]
+00684dde: mov dword ptr [eax], esi
+00684de0: mov eax, dword ptr [edi + 0x30]
+00684de3: mov dword ptr [eax], ecx
+00684de5: mov ecx, 1
+00684dea: jmp 0x684def
+00684dec: mov dword ptr [edi + 0x38], ecx
+00684def: mov dword ptr [edi + 0x3c], ecx
+00684df2: mov eax, ebx
+00684df4: mov ecx, dword ptr [ebp - 0xc]
+00684df7: mov dword ptr fs:[0], ecx
+00684dfe: pop ecx
+00684dff: pop edi
+00684e00: pop esi
+00684e01: pop ebx
+00684e02: mov esp, ebp
+00684e04: pop ebp
+00684e05: ret 0xc

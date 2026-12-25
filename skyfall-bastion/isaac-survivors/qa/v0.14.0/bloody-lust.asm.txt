@@ -1,0 +1,80 @@
+00775a21 push 0
+00775a23 push 0x9d
+00775a28 mov ecx, edi
+00775a2a call 0x7706e0
+00775a2f test al, al
+00775a31 jne 0x775a57
+00775a33 push 0
+00775a35 push 0x2b7
+00775a3a mov ecx, edi
+00775a3c call 0x7706e0
+00775a41 test al, al
+00775a43 jne 0x775a57
+00775a45 push 0
+00775a47 push 0xba
+00775a4c mov ecx, edi
+00775a4e call 0x7706e0
+00775a53 test al, al
+00775a55 je 0x775ab4
+00775a57 cmp dword ptr [edi + 0x13c0], 6
+00775a5e mov ecx, edi
+00775a60 push 0
+00775a62 push 0x9d
+00775a67 setne byte ptr [ebp - 0xfc]
+00775a6e call 0x7706e0
+00775a73 test al, al
+00775a75 je 0x775a8b
+00775a77 push 1
+00775a79 push dword ptr [ebp - 0xfc]
+00775a7f mov ecx, esi
+00775a81 push 0x9d
+00775a86 call 0x9302e0
+00775a8b push 0
+00775a8d push 0x2b7
+00775a92 mov ecx, edi
+00775a94 call 0x7706e0
+00775a99 test al, al
+00775a9b je 0x775aad
+00775a9d push 1
+00775a9f push 1
+00775aa1 push 0x2b7
+00775aa6 mov ecx, esi
+00775aa8 call 0x9302e0
+00775aad inc word ptr [edi + 0x137c]
+00766c3c push 0
+00766c3e push 0x9d
+00766c43 mov ecx, esi
+00766c45 call 0x7706e0
+00766c4a test al, al
+00766c4c je 0x766cc9
+00766c52 cmp byte ptr [ebp - 0x478], 0
+00766c59 jne 0x766cc9
+00766c5b push 0
+00766c5d push 0x26b
+00766c62 mov ecx, esi
+00766c64 call 0x7706e0
+00766c69 test al, al
+00766c6b je 0x766c80
+00766c6d cmp dword ptr [esi + 0x13c0], 6
+00766c74 jne 0x766c80
+00766c76 movss xmm1, dword ptr [0xbaa81c]
+00766c7e jmp 0x766c88
+00766c80 movss xmm1, dword ptr [0xbaa7a4]
+00766c88 movsx eax, word ptr [esi + 0x137c]
+00766c8f xorps xmm0, xmm0
+00766c92 movd xmm2, eax
+00766c96 cvtdq2ps xmm2, xmm2
+00766c99 call 0x42f2a0
+00766c9e movaps xmm1, xmm0
+00766ca1 mulss xmm1, dword ptr [0xbaa120]
+00766ca9 mulss xmm1, xmm0
+00766cad mulss xmm0, dword ptr [0xbaa280]
+00766cb5 addss xmm1, xmm0
+00766cb9 addss xmm1, dword ptr [esi + 0x1470]
+00766cc1 movss dword ptr [esi + 0x1470], xmm1
+0042f2a0 maxss xmm2, xmm0
+0042f2a4 minss xmm2, xmm1
+0042f2a8 movaps xmm0, xmm2
+0042f2ab ret 
+007a61db xor eax, eax
+007a61dd mov word ptr [ebx + 0x137c], ax

@@ -1,0 +1,12 @@
+008279a0: mov eax, dword ptr [ecx + 4]
+008279a3: mov eax, dword ptr [eax + 0x10]
+008279a6: test eax, eax
+008279a8: je 0x8279b8
+008279aa: cmp dword ptr [eax + 8], 0x10
+008279ae: jne 0x8279b8
+008279b0: cmp dword ptr [eax], 0x23
+008279b3: jne 0x8279b8
+008279b5: mov al, 1
+008279b7: ret 
+008279b8: xor al, al
+008279ba: ret 

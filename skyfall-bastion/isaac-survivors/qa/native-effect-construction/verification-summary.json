@@ -1,0 +1,114 @@
+{
+  "unit": "native-effect-construction",
+  "recordedAt": "2026-10-16T02:40:47.727778+00:00",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "totalCases": 39,
+  "constructorReturns": 39,
+  "secondInitEntries": 14,
+  "executedInstructions": 885864,
+  "constructorInstructions": 22152,
+  "loopInstructions": 12810,
+  "helperCalls": {
+    "0x5cd960": 39,
+    "0x6a8290": 39,
+    "0x4074c0": 39,
+    "0x407f10": 39
+  },
+  "gameplayAdapters": [],
+  "loadedCodeRanges": 316,
+  "observedBranchDirections": 740,
+  "totalBranchDirections": 4602,
+  "targetedNodeTests": 54,
+  "ruleFiles": 62,
+  "ruleTests": 41112,
+  "browserChecks": 10,
+  "chromiumComparisons": 39,
+  "nativeMismatches": 0,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "nextEntryProbe": {
+    "scope": "Next-entry probe only: no claim to have recovered the shape allocator.",
+    "phase": "shape-vector-growth",
+    "boundary": "0x42f430",
+    "returnAddress": "0x6ac423",
+    "callInstruction": "e80d30d8ff",
+    "shapeVector": [
+      0,
+      0,
+      0
+    ],
+    "pointBits": {
+      "x": 1090519040,
+      "y": 0
+    },
+    "rngUnchanged": true,
+    "executedInstructions": 600,
+    "sources": [
+      {
+        "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0042f430.c",
+        "sha256": "66f1efdac9ea33d4b954d3ffda65ec49933b278f7b4191842532dcdcd8adbedf"
+      },
+      {
+        "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006ac2a0.c",
+        "sha256": "7ed0fdc2a307e1ae9234014897f2490f95629bd36431286556c28b84270faf3f"
+      },
+      {
+        "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005cdb20.c",
+        "sha256": "f0464b7f435f191e62d1a66b7f36e99796d34f55069f50ce08e7650ec2d4ca7f"
+      }
+    ],
+    "generatorSha256": "10a2d07a8781fbd8b1695a55c751876bb12cba395bc958dbc11592dd007d704f",
+    "constructionGeneratorSha256": "be50afef6cffe3f3e51c4a2d5a1f7c1750ba707b059a0fa61109113f8832e291"
+  },
+  "sourceHashesMatched": 123,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "nativeRunFailures": 2,
+  "firstTargetedFailures": 2,
+  "nextProbeFailures": 1,
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "screenshotScope": "Existing playable regression only, not native effect rendering",
+  "limits": [
+    "First actor and world still prepared; no natural pool initialization",
+    "Second actual Init reaches unrecovered shape vector growth",
+    "Warm resource metadata, not original parser/interpolation/rendering",
+    "No complete input/clock/collision/weapon runtime integration"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

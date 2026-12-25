@@ -1,0 +1,81 @@
+{
+ "version": "0.74.0",
+ "verifiedAt": "2026-10-18T23:59:50.200Z",
+ "scope": "IdleRock: coalSpider, rockSpider and tintedSpider carry an IdleRock animation nothing ever played, so they now alternate between that still pose (1.6 s) and a chase (3.4 s). The pose does not add invulnerability.",
+ "ruleFiles": 107,
+ "ruleTests": 42753,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-074.test.mjs": 4
+ },
+ "system": {
+  "set": "ROCK_IDLE = coalSpider, rockSpider, tintedSpider",
+  "timing": {
+   "rock": 1.6,
+   "walk": 3.4
+  },
+  "render": "IdleRock while posed"
+ },
+ "evidence": "qa/v0.74.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "animation sets carry IdleRock on exactly these three actors",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9168945,
+  "sha256": "cd2cb161b183148198a45a28b3ddfa14f6826da6521e77fbc8a90352d20dd321",
+  "offlineRequests": 0,
+  "healthVersion": "0.74.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.74.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Timing values are demo choices",
+  "The pose is visual plus stationary; it does not mimic a destructible rock or change targeting",
+  "Milestones remain 0/5"
+ ]
+}

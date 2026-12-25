@@ -1,0 +1,32 @@
+00685b61: mov dword ptr [ebp - 4], 0
+00685b68: mov eax, dword ptr [ebx]
+00685b6a: push 0
+00685b6c: push edi
+00685b6d: mov ecx, dword ptr [eax + 4]
+00685b70: add ecx, ebx
+00685b72: call dword ptr [0xb184ac]
+00685b78: mov dword ptr [ebp - 4], 3
+00685b7f: call dword ptr [0xb184d0]
+00685b85: test al, al
+00685b87: jne 0x685b92
+00685b89: mov ecx, dword ptr [ebp - 0x28]
+00685b8c: call dword ptr [0xb184b8]
+00685b92: mov byte ptr [ebp - 4], 4
+00685b96: mov ecx, dword ptr [ebp - 0x28]
+00685b99: mov eax, dword ptr [ecx]
+00685b9b: mov eax, dword ptr [eax + 4]
+00685b9e: mov ecx, dword ptr [eax + ecx + 0x38]
+00685ba2: test ecx, ecx
+00685ba4: je 0x685bab
+00685ba6: mov eax, dword ptr [ecx]
+00685ba8: call dword ptr [eax + 8]
+00685bab: mov eax, ebx
+00685bad: mov ecx, dword ptr [ebp - 0xc]
+00685bb0: mov dword ptr fs:[0], ecx
+00685bb7: pop ecx
+00685bb8: pop edi
+00685bb9: pop esi
+00685bba: pop ebx
+00685bbb: mov esp, ebp
+00685bbd: pop ebp
+00685bbe: ret 

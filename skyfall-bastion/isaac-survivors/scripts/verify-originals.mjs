@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const baseline=JSON.parse(fs.readFileSync(path.join(root,'qa/baseline.json')));
+const changed=baseline.filter(row=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'..',row.path))).digest('hex')!==row.sha256).map(row=>row.path);
+const result={checked:baseline.length,unchanged:baseline.length-changed.length,changed};
+fs.writeFileSync(path.join(root,'qa/originals-verification.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+if(changed.length)process.exitCode=1;

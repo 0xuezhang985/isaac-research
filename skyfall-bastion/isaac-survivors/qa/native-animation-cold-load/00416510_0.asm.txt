@@ -1,0 +1,56 @@
+00416510: push ebp
+00416511: mov ebp, esp
+00416513: push ebx
+00416514: mov ebx, dword ptr [ebp + 8]
+00416517: push edi
+00416518: mov edi, ecx
+0041651a: mov edx, dword ptr [edi + 4]
+0041651d: neg edx
+0041651f: and edx, 3
+00416522: add edx, dword ptr [edi + 4]
+00416525: lea eax, [edx + ebx]
+00416528: cmp eax, dword ptr [edi + 8]
+0041652b: jbe 0x41658f
+0041652d: mov eax, 0x10000
+00416532: push esi
+00416533: cmp ebx, eax
+00416535: mov esi, ebx
+00416537: cmovbe esi, eax
+0041653a: mov eax, dword ptr [edi + 0x1000c]
+00416540: add esi, 0xa
+00416543: test eax, eax
+00416545: je 0x416551
+00416547: push esi
+00416548: call eax
+0041654a: add esp, 4
+0041654d: mov edx, eax
+0041654f: jmp 0x41656d
+00416551: mov ecx, esi
+00416553: call 0xa0f4e0
+00416558: mov edx, eax
+0041655a: mov eax, 0xb1b6b4
+0041655f: test edx, edx
+00416561: cmovne eax, dword ptr [0xc7de4c]
+00416568: mov dword ptr [0xc7de4c], eax
+0041656d: mov eax, dword ptr [edi]
+0041656f: mov ecx, edx
+00416571: neg ecx
+00416573: and ecx, 3
+00416576: add ecx, edx
+00416578: mov dword ptr [ecx], eax
+0041657a: lea eax, [edx + esi]
+0041657d: mov dword ptr [edi], edx
+0041657f: add ecx, 4
+00416582: mov edx, ecx
+00416584: mov dword ptr [edi + 8], eax
+00416587: neg edx
+00416589: and edx, 3
+0041658c: add edx, ecx
+0041658e: pop esi
+0041658f: lea ecx, [edx + ebx]
+00416592: mov eax, edx
+00416594: mov dword ptr [edi + 4], ecx
+00416597: pop edi
+00416598: pop ebx
+00416599: pop ebp
+0041659a: ret 4

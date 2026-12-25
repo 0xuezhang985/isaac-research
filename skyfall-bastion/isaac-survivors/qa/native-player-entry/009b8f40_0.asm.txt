@@ -1,0 +1,122 @@
+009b8f40: push ebp
+009b8f41: mov ebp, esp
+009b8f43: push -1
+009b8f45: push 0xb0e7f7
+009b8f4a: mov eax, dword ptr fs:[0]
+009b8f50: push eax
+009b8f51: push ecx
+009b8f52: push ebx
+009b8f53: push esi
+009b8f54: push edi
+009b8f55: mov eax, dword ptr [0xbf93b4]
+009b8f5a: xor eax, ebp
+009b8f5c: push eax
+009b8f5d: lea eax, [ebp - 0xc]
+009b8f60: mov dword ptr fs:[0], eax
+009b8f66: mov esi, ecx
+009b8f68: cmp dword ptr [ebp + 8], -2
+009b8f6c: movq xmm0, qword ptr [0xb1f660]
+009b8f74: mov ebx, dword ptr [ebp + 0xc]
+009b8f77: mov eax, dword ptr [0xb1f668]
+009b8f7c: movq qword ptr [esi + 0xbc], xmm0
+009b8f84: mov dword ptr [esi + 0xb8], ebx
+009b8f8a: mov dword ptr [esi + 0xc4], eax
+009b8f90: mov dword ptr [esi + 0x60], 0xffffffff
+009b8f97: mov dword ptr [esi + 0x64], 0xffffffff
+009b8f9e: mov dword ptr [esi + 0x68], 0xffffffff
+009b8fa5: mov dword ptr [esi + 0x6c], 0xffffffff
+009b8fac: je 0x9b907b
+009b8fb2: mov edi, dword ptr [esi]
+009b8fb4: cmp edi, dword ptr [esi + 4]
+009b8fb7: jne 0x9b9024
+009b8fb9: push 0x2f00
+009b8fbe: call 0xa0f4c0
+009b8fc3: add esp, 4
+009b8fc6: mov dword ptr [ebp + 0xc], eax
+009b8fc9: mov dword ptr [ebp - 4], 0
+009b8fd0: test eax, eax
+009b8fd2: je 0x9b8fdf
+009b8fd4: mov ecx, eax
+009b8fd6: call 0x753da0
+009b8fdb: mov edi, eax
+009b8fdd: jmp 0x9b8fe1
+009b8fdf: xor edi, edi
+009b8fe1: mov dword ptr [ebp - 4], 0xffffffff
+009b8fe8: mov eax, dword ptr [esi + 4]
+009b8feb: sub eax, dword ptr [esi]
+009b8fed: sar eax, 2
+009b8ff0: mov dword ptr [edi + 0x161c], eax
+009b8ff6: mov dword ptr [edi + 0x1620], 0
+009b9000: mov eax, dword ptr [esi + 4]
+009b9003: mov dword ptr [ebp + 0xc], edi
+009b9006: cmp eax, dword ptr [esi + 8]
+009b9009: je 0x9b9013
+009b900b: mov dword ptr [eax], edi
+009b900d: add dword ptr [esi + 4], 4
+009b9011: jmp 0x9b9026
+009b9013: lea ecx, [ebp + 0xc]
+009b9016: push ecx
+009b9017: push eax
+009b9018: mov ecx, esi
+009b901a: call 0x42c920
+009b901f: mov edi, dword ptr [ebp + 0xc]
+009b9022: jmp 0x9b9026
+009b9024: mov edi, dword ptr [edi]
+009b9026: mov eax, dword ptr [edi]
+009b9028: mov ecx, edi
+009b902a: push ebx
+009b902b: push dword ptr [ebp + 8]
+009b902e: push 0
+009b9030: push 1
+009b9032: call dword ptr [eax + 4]
+009b9035: mov dword ptr [edi + 0x33c], 0x43a00000
+009b903f: mov dword ptr [edi + 0x340], 0x43c80000
+009b9049: cmp byte ptr [edi + 0x170], 0
+009b9050: jne 0x9b907b
+009b9052: mov eax, dword ptr [0xc71678]
+009b9057: push edi
+009b9058: mov edx, dword ptr [eax + 0x18300]
+009b905e: mov ecx, dword ptr [edx + 0x1214]
+009b9064: lea eax, [ecx + 1]
+009b9067: mov dword ptr [edx + 0x1214], eax
+009b906d: mov dword ptr [edi + 0x20], ecx
+009b9070: lea ecx, [edx + 0x1218]
+009b9076: call 0x418500
+009b907b: mov dword ptr [esi + 0xc], 0xffffffff
+009b9082: mov ecx, esi
+009b9084: mov dword ptr [esi + 0x20], 0xffffffff
+009b908b: mov dword ptr [esi + 0x14], 0xffffffff
+009b9092: mov dword ptr [esi + 0x18], 0
+009b9099: mov dword ptr [esi + 0x10], 0
+009b90a0: mov dword ptr [esi + 0x28], 0xffffffff
+009b90a7: mov dword ptr [esi + 0x2c], 0
+009b90ae: mov dword ptr [esi + 0x24], 0
+009b90b5: mov dword ptr [esi + 0x34], 0xffffffff
+009b90bc: mov dword ptr [esi + 0x3c], 0xffffffff
+009b90c3: mov dword ptr [esi + 0x40], 0
+009b90ca: mov dword ptr [esi + 0x38], 0
+009b90d1: mov dword ptr [esi + 0x48], 0xffffffff
+009b90d8: mov dword ptr [esi + 0x50], 0xffffffff
+009b90df: mov dword ptr [esi + 0x54], 0
+009b90e6: mov dword ptr [esi + 0x4c], 0
+009b90ed: push ebx
+009b90ee: mov dword ptr [esi + 0x7c], 0
+009b90f5: call 0x9bdc60
+009b90fa: mov ecx, dword ptr [0xc7169c]
+009b9100: mov dword ptr [esi + 0xc8], 0
+009b910a: mov dword ptr [esi + 0xcc], 0
+009b9114: mov eax, dword ptr [ecx + 0x4b3d8]
+009b911a: cmp eax, dword ptr [ecx + 0x4b3dc]
+009b9120: jne 0x9b9133
+009b9122: mov ecx, dword ptr [0xc71678]
+009b9128: lea ecx, [ecx + 0x1da04]
+009b912e: call 0x9a8620
+009b9133: mov ecx, dword ptr [ebp - 0xc]
+009b9136: mov dword ptr fs:[0], ecx
+009b913d: pop ecx
+009b913e: pop edi
+009b913f: pop esi
+009b9140: pop ebx
+009b9141: mov esp, ebp
+009b9143: pop ebp
+009b9144: ret 8

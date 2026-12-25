@@ -1,0 +1,27 @@
+00424540: push ebp
+00424541: mov ebp, esp
+00424543: push ebx
+00424544: push esi
+00424545: mov esi, dword ptr [ebp + 0xc]
+00424548: mov ebx, ecx
+0042454a: cmp byte ptr [esi + 0xd], 0
+0042454e: jne 0x424575
+00424550: push edi
+00424551: mov edi, dword ptr [ebp + 8]
+00424554: push dword ptr [esi + 8]
+00424557: mov ecx, ebx
+00424559: push edi
+0042455a: call 0x424540
+0042455f: mov eax, esi
+00424561: mov esi, dword ptr [esi]
+00424563: push 0x14
+00424565: push eax
+00424566: call 0xaef15c
+0042456b: add esp, 8
+0042456e: cmp byte ptr [esi + 0xd], 0
+00424572: je 0x424554
+00424574: pop edi
+00424575: pop esi
+00424576: pop ebx
+00424577: pop ebp
+00424578: ret 8

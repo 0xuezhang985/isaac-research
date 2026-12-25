@@ -1,0 +1,57 @@
+009b94e0: push ebp
+009b94e1: mov ebp, esp
+009b94e3: push ebx
+009b94e4: mov ebx, ecx
+009b94e6: cmp byte ptr [ebx + 0x5c], 0
+009b94ea: je 0x9b955d
+009b94ec: push edi
+009b94ed: mov edi, dword ptr [ebp + 8]
+009b94f0: cmp edi, -1
+009b94f3: jne 0x9b950b
+009b94f5: push edi
+009b94f6: push 0xb7e780
+009b94fb: push 8
+009b94fd: call 0xa112c0
+009b9502: add esp, 0xc
+009b9505: pop edi
+009b9506: pop ebx
+009b9507: pop ebp
+009b9508: ret 4
+009b950b: lea eax, [ebx + 0x60]
+009b950e: xor edx, edx
+009b9510: mov ecx, eax
+009b9512: cmp dword ptr [ecx], edi
+009b9514: je 0x9b955c
+009b9516: inc edx
+009b9517: add ecx, 4
+009b951a: cmp edx, 4
+009b951d: jl 0x9b9512
+009b951f: push esi
+009b9520: xor esi, esi
+009b9522: cmp dword ptr [eax], -1
+009b9525: je 0x9b9546
+009b9527: inc esi
+009b9528: add eax, 4
+009b952b: cmp esi, 4
+009b952e: jl 0x9b9522
+009b9530: push 0xb7e818
+009b9535: push 0x10
+009b9537: call 0xa112c0
+009b953c: add esp, 8
+009b953f: pop esi
+009b9540: pop edi
+009b9541: pop ebx
+009b9542: pop ebp
+009b9543: ret 4
+009b9546: push edi
+009b9547: push esi
+009b9548: push 0xb7e7e4
+009b954d: push 1
+009b954f: call 0xa112c0
+009b9554: add esp, 0x10
+009b9557: mov dword ptr [ebx + esi*4 + 0x60], edi
+009b955b: pop esi
+009b955c: pop edi
+009b955d: pop ebx
+009b955e: pop ebp
+009b955f: ret 4

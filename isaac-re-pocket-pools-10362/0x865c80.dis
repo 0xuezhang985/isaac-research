@@ -1,0 +1,196 @@
+865c80 push ebp
+865c81 mov ebp, esp
+865c83 push -1
+865c85 push 0xb044d0
+865c8a mov eax, dword ptr fs:[0]
+865c90 push eax
+865c91 sub esp, 0x24
+865c94 push ebx
+865c95 push esi
+865c96 push edi
+865c97 mov eax, dword ptr [0xbf93b4]
+865c9c xor eax, ebp
+865c9e push eax
+865c9f lea eax, [ebp - 0xc]
+865ca2 mov dword ptr fs:[0], eax
+865ca8 mov dword ptr [ebp - 0x10], esp
+865cab mov ecx, dword ptr [0xc71690]
+865cb1 xor ebx, ebx
+865cb3 mov dword ptr [ebp - 0x28], 0x40
+865cba mov dword ptr [ebp - 0x24], 0xffffffff
+865cc1 mov dword ptr [ebp - 0x14], ebx
+865cc4 mov eax, dword ptr [ecx + 0x10]
+865cc7 mov dword ptr [ebp - 0x2c], eax
+865cca mov eax, dword ptr [ecx]
+865ccc test byte ptr [eax + 8], 1
+865cd0 je 0x865da1
+865cd6 push dword ptr [ebp + 0xc]
+865cd9 lea eax, [ebp - 0x20]
+865cdc mov dword ptr [ebp - 4], ebx
+865cdf push ecx
+865ce0 push eax
+865ce1 lea ecx, [ebp - 0x2c]
+865ce4 call 0x874d20
+865ce9 cmp dword ptr [ebp - 0x1c], -1
+865ced mov edi, dword ptr [ebp - 0x20]
+865cf0 je 0x865d3f
+865cf2 push edi
+865cf3 lea ecx, [ebp - 0x20]
+865cf6 call 0x6a80f0
+865cfb push -1
+865cfd push edi
+865cfe call dword ptr [0xb18400]
+865d04 push -2
+865d06 push edi
+865d07 mov esi, eax
+865d09 call dword ptr [0xb18328]
+865d0f add esp, 0x10
+865d12 test esi, esi
+865d14 je 0x865d3f
+865d16 push edi
+865d17 lea ecx, [ebp - 0x20]
+865d1a call 0x6a80f0
+865d1f push edi
+865d20 call dword ptr [0xb183d4]
+865d26 add esp, 4
+865d29 push eax
+865d2a push edi
+865d2b call dword ptr [0xb183f4]
+865d31 push -2
+865d33 push edi
+865d34 mov ebx, eax
+865d36 call dword ptr [0xb18328]
+865d3c add esp, 0x10
+865d3f push dword ptr [ebp - 0x1c]
+865d42 push 0xfff0b9d8
+865d47 push edi
+865d48 call dword ptr [0xb1831c]
+865d4e add esp, 0xc
+865d51 jmp 0x865da1
+865d53 mov edi, dword ptr [ebp - 0x18]
+865d56 mov ecx, edi
+865d58 mov eax, dword ptr [edi]
+865d5a call dword ptr [eax + 4]
+865d5d push eax
+865d5e push 0xb6fea0
+865d63 push 1
+865d65 call 0xa112c0
+865d6a mov esi, dword ptr [0xc71678]
+865d70 add esp, 0xc
+865d73 test esi, esi
+865d75 je 0x865d98
+865d77 mov eax, dword ptr [edi]
+865d79 mov ecx, edi
+865d7b add esi, 0x68d78
+865d81 call dword ptr [eax + 4]
+865d84 push eax
+865d85 push 0xb6fec0
+865d8a push 0xfff08080
+865d8f push esi
+865d90 call 0x693180
+865d95 add esp, 0x10
+865d98 mov eax, 0x865d9e
+865d9d ret 
+865d9e mov ebx, dword ptr [ebp - 0x14]
+865da1 mov eax, ebx
+865da3 mov ecx, dword ptr [ebp - 0xc]
+865da6 mov dword ptr fs:[0], ecx
+865dad pop ecx
+865dae pop edi
+865daf pop esi
+865db0 pop ebx
+865db1 mov esp, ebp
+865db3 pop ebp
+865db4 ret 8
+865db7 int3 
+865db8 int3 
+865db9 int3 
+865dba int3 
+865dbb int3 
+865dbc int3 
+865dbd int3 
+865dbe int3 
+865dbf int3 
+865dc0 push ebp
+865dc1 mov ebp, esp
+865dc3 push -1
+865dc5 push 0xb044f0
+865dca mov eax, dword ptr fs:[0]
+865dd0 push eax
+865dd1 sub esp, 0x20
+865dd4 push ebx
+865dd5 push esi
+865dd6 push edi
+865dd7 mov eax, dword ptr [0xbf93b4]
+865ddc xor eax, ebp
+865dde push eax
+865ddf lea eax, [ebp - 0xc]
+865de2 mov dword ptr fs:[0], eax
+865de8 mov dword ptr [ebp - 0x10], esp
+865deb mov ecx, dword ptr [0xc71690]
+865df1 xor ebx, ebx
+865df3 mov dword ptr [ebp - 0x28], 0x3e
+865dfa mov dword ptr [ebp - 0x24], 0xffffffff
+865e01 mov dword ptr [ebp - 0x14], ebx
+865e04 mov eax, dword ptr [ecx + 0x10]
+865e07 mov dword ptr [ebp - 0x2c], eax
+865e0a mov eax, dword ptr [ecx]
+865e0c test dword ptr [eax + 4], 0x40000000
+865e13 je 0x865ee7
+865e19 push dword ptr [ebp + 0x10]
+865e1c lea eax, [ebp - 0x20]
+865e1f mov dword ptr [ebp - 4], ebx
+865e22 push dword ptr [ebp + 0xc]
+865e25 push dword ptr [ebp + 8]
+865e28 push ecx
+865e29 push eax
+865e2a lea ecx, [ebp - 0x2c]
+865e2d call 0x874dd0
+865e32 cmp dword ptr [ebp - 0x1c], -1
+865e36 mov edi, dword ptr [ebp - 0x20]
+865e39 je 0x865e85
+865e3b push edi
+865e3c lea ecx, [ebp - 0x20]
+865e3f call 0x6a80f0
+865e44 push -1
+865e46 push edi
+865e47 call dword ptr [0xb18400]
+865e4d push -2
+865e4f push edi
+865e50 mov esi, eax
+865e52 call dword ptr [0xb18328]
+865e58 add esp, 0x10
+865e5b test esi, esi
+865e5d je 0x865e85
+865e5f push edi
+865e60 lea ecx, [ebp - 0x20]
+865e63 call 0x6a80f0
+865e68 push edi
+865e69 call dword ptr [0xb183d4]
+865e6f push eax
+865e70 push edi
+865e71 call dword ptr [0xb183f4]
+865e77 push -2
+865e79 push edi
+865e7a mov ebx, eax
+865e7c call dword ptr [0xb18328]
+865e82 add esp, 0x14
+865e85 push dword ptr [ebp - 0x1c]
+865e88 push 0xfff0b9d8
+865e8d push edi
+865e8e call dword ptr [0xb1831c]
+865e94 add esp, 0xc
+865e97 jmp 0x865ee7
+865e99 mov edi, dword ptr [ebp - 0x18]
+865e9c mov ecx, edi
+865e9e mov eax, dword ptr [edi]
+865ea0 call dword ptr [eax + 4]
+865ea3 push eax
+865ea4 push 0xb70034
+865ea9 push 1
+865eab call 0xa112c0
+865eb0 mov esi, dword ptr [0xc71678]
+865eb6 add esp, 0xc
+865eb9 test esi, esi
+865ebb je 0x865ede
+865ebd mov eax, dword ptr [edi]

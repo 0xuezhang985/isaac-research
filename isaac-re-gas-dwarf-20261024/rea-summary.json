@@ -1,0 +1,189 @@
+{
+  "evidence_id": "ev_de4d6ad46163a1048801d948d559f46ae047dd1e8051a8c433bf75b88e4b116b",
+  "subject": {
+    "name": "isaac-ng.exe",
+    "digest": {
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b"
+    },
+    "local_path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+    "format": "pe",
+    "architecture": "x86"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "operation": "analyze_function",
+  "parameters": {
+    "procedure": "0x561a20"
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "limitations": [
+    "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+    "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+    "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+    "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+    "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+    "Ghidra Listing reports a terminal call at 0x561c0c to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+    "Ghidra Listing reports a terminal call at 0x562061 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+    "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+    "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+    "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+    "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion."
+  ],
+  "rawFile": "gas-dwarf-rea.json",
+  "rawSha256": "5cbb6a3e0a92b49122eafa5abd6e6dd4937a1b1c71241958efca12443388fd67",
+  "procedure": {
+    "address": "0x561a20",
+    "name": "FUN_00561a20",
+    "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+    },
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x561a20",
+          "end": "0x562280"
+        }
+      ],
+      "total_bytes": 2145,
+      "span_bytes": 2145,
+      "non_contiguous": false,
+      "contains_entry": true
+    },
+    "signature": "undefined FUN_00561a20()",
+    "locals": [
+      {
+        "description": "undefined4 local_10 @ Stack[-0x10]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_108 @ Stack[-0x108]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_10c @ Stack[-0x10c]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined local_114 @ Stack[-0x114]:1",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1 local_115 @ Stack[-0x115]:1",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_11c @ Stack[-0x11c]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_120 @ Stack[-0x120]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_124 @ Stack[-0x124]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_128 @ Stack[-0x128]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_12c @ Stack[-0x12c]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_130 @ Stack[-0x130]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_134 @ Stack[-0x134]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined local_13c @ Stack[-0x13c]:1",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_14 @ Stack[-0x14]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_150 @ Stack[-0x150]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_158 @ Stack[-0x158]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_18 @ Stack[-0x18]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_1c @ Stack[-0x1c]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_20 @ Stack[-0x20]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1[16] local_30 @ Stack[-0x30]:16",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1[16] local_40 @ Stack[-0x40]:16",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_44 @ Stack[-0x44]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_48 @ Stack[-0x48]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_4c @ Stack[-0x4c]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1[16] local_5c @ Stack[-0x5c]:16",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1[16] local_6c @ Stack[-0x6c]:16",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_8 @ Stack[-0x8]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_b8 @ Stack[-0xb8]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined4 local_bc @ Stack[-0xbc]:4",
+        "provenance": "ghidra-function-database"
+      },
+      {
+        "description": "undefined1[16] local_d8 @ Stack[-0xd8]:16",
+        "provenance": "ghidra-function-database"
+      }
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-103",
+  "runId": "20261017-080932Z-opencode",
+  "note": "vectors are static predictions computed from raw instructions; no vector was executed against original bytes. Numeric 336 contributions are deltas in the native field's own units. Absolute TearRange/ShotSpeed also depend on player+0x152c and other item terms that were not fully closed, so only the 336-attributable delta and the reset/clamp anchors are claimed.",
+  "vectors": [
+    {
+      "id": "V1",
+      "inputs": {
+        "has336": false,
+        "count336": 0,
+        "cacheShotspeedDirty": true,
+        "cacheRangeDirty": true,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true
+      },
+      "expected": {
+        "delta_shotSpeed": 0.0,
+        "delta_range": 0.0,
+        "tearflag_bit0_spectral": 0,
+        "tearflag_bit1_piercing": 0,
+        "note": "no 336 site fires; range head still resets player+0x1480=260.0 and player+0x1474=-23.75"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "336 absent -> HasCollectible(0x150)=0 at 0x00769524/0x00769662/0x0076a72e and count(0x150) not consumed; no 0xc34bb0/0xc34b50 OR, no -0.4 term, no -60.0 term"
+    },
+    {
+      "id": "V2",
+      "inputs": {
+        "has336": true,
+        "count336": 1,
+        "cacheShotspeedDirty": true,
+        "cacheRangeDirty": true,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true
+      },
+      "expected": {
+        "delta_shotSpeed": -0.4,
+        "delta_range": -60.0,
+        "tearflag_bit0_spectral": 1,
+        "tearflag_bit1_piercing": 1,
+        "color1498_base_rgba": [0.5, 0.25, 0.1, 0.9],
+        "color1498_offset_rgb": [0.0, 0.0, 0.0],
+        "range_abs_if_no_other_items_and_152c_zero": 200.0,
+        "range_floor": 40.0
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S5", "S8"],
+      "calculation": "shotspeed 0x007675f2 MULSS 0.4 then 0x007675fa SUBSS from [EBP-0x460]; range 0x00767ec8 MULSS 60.0 then 0x00767ed0 SUBSS into [EBP-0x468]; tearflag 0x007695f6 OR 0xc34bb0 and 0x00769676 OR 0xc34b50; color 0x0076a75f FUN_00682f20(0.5,0.25,0.1,0.9) and 0x0076a770 FUN_00683010(0,0,0)"
+    },
+    {
+      "id": "V3",
+      "inputs": {
+        "has336": true,
+        "count336": 2,
+        "cacheShotspeedDirty": true,
+        "cacheRangeDirty": true,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true
+      },
+      "expected": {
+        "delta_shotSpeed": -0.8,
+        "delta_range": -120.0,
+        "tearflag_bit0_spectral": 1,
+        "tearflag_bit1_piercing": 1,
+        "color1498_base_rgba": [0.5, 0.25, 0.1, 0.9],
+        "color_identical_to_V2": true,
+        "flags_identical_to_V2": true
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S12"],
+      "calculation": "count-based terms double via GetCollectibleNum = 2; flag OR and color SET are boolean (HasCollectible only) so those fields are unchanged from V2"
+    },
+    {
+      "id": "V4",
+      "inputs": {
+        "has336": true,
+        "count336": 1,
+        "has115": true,
+        "count115": 1,
+        "cacheTearcolorDirty": true,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "color1498_base_rgba": [0.75, 0.5, 0.2, 0.45],
+        "color1498_offset_rgb": [0.0, 0.0, 0.0],
+        "tearflag_bit0_spectral": 1,
+        "tearflag_bit1_piercing": 1,
+        "note": "336 builds base first then jumps to 0x0076aac4 where 115 multiplies by (1.5,2.0,2.0,0.5)"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x0076a75f SET (0.5,0.25,0.1,0.9) -> 0x0076a775 JMP 0x0076aac4 -> 115 check at 0x0076aaca true -> 0x0076ab99 multiply (1.5,2.0,2.0,0.5) => (0.75,0.5,0.2,0.45); flags union bit0|bit1 = TEAR_SPECTRAL|TEAR_PIERCING"
+    },
+    {
+      "id": "V5",
+      "inputs": {
+        "has336": true,
+        "count336": 1,
+        "has48": true,
+        "cacheTearflagDirty": true
+      },
+      "expected": {
+        "tearflag_bit1_piercing": 1,
+        "tearflag_bit1_from": "shared 0xc34b50 block 0x0076966b entered by both 48 (0x00769608) and 336 (0x00769669); single OR, idempotent",
+        "tearflag_bit0_spectral": 1,
+        "note": "336 additionally sets bit0; 48 does not. Colours of 48 are outside this vector."
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S16"],
+      "calculation": "0x00769608 JNZ 0x0076966b (48) and 0x00769669 JZ 0x0076967b -> fallthrough (336) both reach 0x00769671 PUSH 0xc34b50; OR of the same BitSet128 cannot set the bit twice"
+    },
+    {
+      "id": "V6",
+      "inputs": {
+        "had336": true,
+        "has336": false,
+        "cacheShotspeedDirty": true,
+        "cacheRangeDirty": true,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true
+      },
+      "expected": {
+        "delta_shotSpeed": 0.0,
+        "delta_range": 0.0,
+        "tearflag_bit0_spectral": 0,
+        "tearflag_bit1_piercing": 0,
+        "color1498_base_rgba": [1.0, 1.0, 1.0, 1.0],
+        "note": "removal only takes effect when the four cache bits are dirty; each section is rebuilt from scratch"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "range head resets 0x1480=260.0/0x1474=-23.75/0x1478=0/0x147c=0; tearflag section clears 16 bytes then ORs nothing for 336; tearcolor resets 0x14c4 then 0x1498; no 336 term"
+    },
+    {
+      "id": "V7",
+      "inputs": {
+        "has336": true,
+        "count336": 7,
+        "cacheRangeDirty": true
+      },
+      "expected": {
+        "delta_range": -420.0,
+        "range_floor_applied": true,
+        "note": "floor at 40.0 (0x00768639) bounds the final TearRange regardless of how negative the accumulator goes; clamp is on the final field, not on the 336 term"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2", "S10"],
+      "calculation": "336 term = -60*count; 0x00768628 MOVSS XMM0,[0x00baa904]=40.0; 0x00768630 COMISS XMM0,[EDI+0x1480]; 0x00768637 JBE skip; 0x00768639 MOV [EDI+0x1480],0x42200000 (40.0f)"
+    },
+    {
+      "id": "V8",
+      "inputs": {
+        "has336": true,
+        "count336": 1,
+        "cacheShotspeedDirty": true,
+        "cacheRangeDirty": true
+      },
+      "expected": {
+        "delta_shotSpeed": -0.4,
+        "tearFallingAcceleration_coupling": "player+0x147c = player+0x1464^2 * player+0x147c when player+0x147c > 0",
+        "note": "336's shot-speed drop also lowers TearFallingAcceleration through the coupling at 0x00768653-0x00768663; this is the only route by which 336 touches the falling fields"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x00768643 MOVSS XMM2,[EDI+0x147c]; 0x0076864e COMISS XMM2,0; if >0: 0x00768653 MOVSS XMM0,[EDI+0x1464]; 0x0076865b MULSS XMM0,XMM0; 0x0076865f MULSS XMM0,XMM2; 0x00768663 MOVSS [EDI+0x147c],XMM0"
+    }
+  ]
+}

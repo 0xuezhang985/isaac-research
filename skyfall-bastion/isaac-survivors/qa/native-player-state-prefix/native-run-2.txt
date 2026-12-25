@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-state-prefix.py", line 141, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-state-prefix.py", line 137, in main
+    q=fixture();q['temporaryEffect']=True;add(q,'synthetic nonempty temporary effect list reaches real removal dependency')
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-state-prefix.py", line 129, in add
+    try:cases.append(dict(label=label,**h.run_state(q)))
+                                        ^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-player-state-prefix.py", line 110, in run_state
+    assert self.u.reg_read(X.UC_X86_REG_EBP)==bp and self.ri(0)==seh
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

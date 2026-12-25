@@ -1,0 +1,41 @@
+0042fa30: push ebp
+0042fa31: mov ebp, esp
+0042fa33: push -1
+0042fa35: push 0xaf1f2e
+0042fa3a: mov eax, dword ptr fs:[0]
+0042fa40: push eax
+0042fa41: push ecx
+0042fa42: push esi
+0042fa43: mov eax, dword ptr [0xbf93b4]
+0042fa48: xor eax, ebp
+0042fa4a: push eax
+0042fa4b: lea eax, [ebp - 0xc]
+0042fa4e: mov dword ptr fs:[0], eax
+0042fa54: mov esi, ecx
+0042fa56: mov dword ptr [ebp - 0x10], esi
+0042fa59: lea ecx, [esi + 0x14]
+0042fa5c: mov byte ptr [esi], 0
+0042fa5f: mov dword ptr [esi + 4], 0x3c
+0042fa66: mov dword ptr [esi + 8], 0
+0042fa6d: mov dword ptr [esi + 0xc], 0
+0042fa74: mov byte ptr [esi + 0x10], 1
+0042fa78: call 0x4074c0
+0042fa7d: lea ecx, [esi + 0x128]
+0042fa83: mov dword ptr [ebp - 4], 0
+0042fa8a: call 0x4074c0
+0042fa8f: push 0x40bf20
+0042fa94: push 0x40c380
+0042fa99: push 0x3b
+0042fa9b: push 0x18
+0042fa9d: lea eax, [esi + 0x23c]
+0042faa3: mov byte ptr [ebp - 4], 1
+0042faa7: push eax
+0042faa8: call 0xaef5c4
+0042faad: mov eax, esi
+0042faaf: mov ecx, dword ptr [ebp - 0xc]
+0042fab2: mov dword ptr fs:[0], ecx
+0042fab9: pop ecx
+0042faba: pop esi
+0042fabb: mov esp, ebp
+0042fabd: pop ebp
+0042fabe: ret 

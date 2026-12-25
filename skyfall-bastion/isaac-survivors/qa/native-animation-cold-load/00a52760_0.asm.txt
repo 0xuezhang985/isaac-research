@@ -1,0 +1,34 @@
+00a52760: push ebp
+00a52761: mov ebp, esp
+00a52763: push ecx
+00a52764: push ebx
+00a52765: push esi
+00a52766: mov esi, dword ptr [0xb188e8]
+00a5276c: push edi
+00a5276d: mov edi, ecx
+00a5276f: mov dword ptr [ebp - 4], edi
+00a52772: push dword ptr [edi + 0xc]
+00a52775: call esi
+00a52777: push 2
+00a52779: push 0
+00a5277b: push dword ptr [edi + 0xc]
+00a5277e: mov edi, dword ptr [0xb188ec]
+00a52784: mov ebx, eax
+00a52786: call edi
+00a52788: mov eax, dword ptr [ebp - 4]
+00a5278b: push dword ptr [eax + 0xc]
+00a5278e: call esi
+00a52790: mov esi, eax
+00a52792: mov eax, dword ptr [ebp - 4]
+00a52795: push 0
+00a52797: push ebx
+00a52798: push dword ptr [eax + 0xc]
+00a5279b: call edi
+00a5279d: add esp, 0x20
+00a527a0: mov eax, esi
+00a527a2: pop edi
+00a527a3: pop esi
+00a527a4: pop ebx
+00a527a5: mov esp, ebp
+00a527a7: pop ebp
+00a527a8: ret 

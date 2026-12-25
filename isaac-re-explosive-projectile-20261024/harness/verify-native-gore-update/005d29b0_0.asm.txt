@@ -1,0 +1,49 @@
+005d29b0: push ebp
+005d29b1: mov ebp, esp
+005d29b3: and esp, 0xfffffff8
+005d29b6: sub esp, 8
+005d29b9: push esi
+005d29ba: mov esi, ecx
+005d29bc: lea eax, [esp + 4]
+005d29c0: mov ecx, dword ptr [0xc71678]
+005d29c6: push edi
+005d29c7: sub esp, 0xc
+005d29ca: movss xmm3, dword ptr [esi + 0x410]
+005d29d2: lea edi, [esi + 0x33c]
+005d29d8: addss xmm3, dword ptr [0xbaa784]
+005d29e0: mov ecx, dword ptr [ecx + 0x18300]
+005d29e6: movss dword ptr [esp + 8], xmm3
+005d29ec: movss dword ptr [esp + 4], xmm3
+005d29f2: movss dword ptr [esp], xmm3
+005d29f7: push edi
+005d29f8: push eax
+005d29f9: call 0x812f50
+005d29fe: movss xmm5, dword ptr [esp + 8]
+005d2a04: xorps xmm4, xmm4
+005d2a07: movss xmm6, dword ptr [esp + 0xc]
+005d2a0d: movaps xmm2, xmm5
+005d2a10: subss xmm2, dword ptr [edi]
+005d2a14: movaps xmm3, xmm6
+005d2a17: subss xmm3, dword ptr [edi + 4]
+005d2a1c: movaps xmm0, xmm2
+005d2a1f: mulss xmm0, xmm2
+005d2a23: movaps xmm1, xmm3
+005d2a26: mulss xmm1, xmm3
+005d2a2a: addss xmm1, xmm0
+005d2a2e: comiss xmm1, xmm4
+005d2a31: jbe 0x5d2a66
+005d2a33: movss xmm0, dword ptr [0xbaa9d0]
+005d2a3b: comiss xmm0, xmm1
+005d2a3e: jbe 0x5d2a66
+005d2a40: movss xmm0, dword ptr [esi + 0x414]
+005d2a48: comiss xmm0, xmm4
+005d2a4b: jbe 0x5d2a66
+005d2a4d: movss dword ptr [esi + 0x360], xmm2
+005d2a55: movss dword ptr [esi + 0x364], xmm3
+005d2a5d: movss dword ptr [edi], xmm5
+005d2a61: movss dword ptr [edi + 4], xmm6
+005d2a66: pop edi
+005d2a67: pop esi
+005d2a68: mov esp, ebp
+005d2a6a: pop ebp
+005d2a6b: ret 

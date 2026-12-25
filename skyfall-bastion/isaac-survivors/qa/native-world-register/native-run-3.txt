@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 174, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 139, in main
+    q=fixture();q['entities']=[entity(ty),entity()];q['entities'][0]['countAsEnemy']=1;q['entities'][0]['boss']=1;q['entities'][1].update(active=1,id=15);q['lists']['sorted']['values']=[1];add(q,'real per-type predicates and sorting virtual methods')
+                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 132, in add
+    try:cases.append(dict(label=label,**h.run_world(q)))
+                                        ^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 115, in run_world
+    self.worldPhase=self.worldBoundary=self.message=None;self.previous=None;self.done=False;self.u.emu_start(start,0xffffffff,count=600000);assert self.done and self.worldPhase is not None,('Missing explicit world boundary',hex(self.u.reg_read(X.UC_X86_REG_EIP)))
+                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1063, in __hook_code_cb
+    callback(uc, address, size, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 56, in hook
+    before=self.instructions;r=super().hook(u,a,size,_);self.worldInstructions+=self.instructions-before;return r
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 52, in hook
+    if not self.imageActive:return super().hook(u,a,size,_)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 65, in hook
+    if not self.effectActive:return super().hook(u,a,size,_)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 115, in hook
+    if a not in self.pc:raise RuntimeError(f'Unrecovered bind instruction {a:#x}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unrecovered bind instruction 0x757ab0

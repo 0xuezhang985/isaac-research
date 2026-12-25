@@ -1,0 +1,84 @@
+{
+ "version": "1.01.0",
+ "verifiedAt": "2026-10-19T09:53:50.653Z",
+ "scope": "Pisces (309) ships through the conditional-stat stage, the first row that table ever carried. 0x7bf6c0 multiplies a tear parameter by 1.25 (DAT_00baa4c0) for zodiac 309; the isolated measurement gives fire delay 10 -> 8.295804, so the demo scales rate by 10/8.295804 and the item text states the difference. Items 149 -> 150.",
+ "ruleFiles": 127,
+ "ruleTests": 42897,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/zodiac-309.test.mjs": 5
+ },
+ "items": {
+  "before": 149,
+  "after": 150,
+  "added": [
+   309
+  ]
+ },
+ "conditionalTable": {
+  "rows": 1,
+  "item": 309,
+  "ratio": 1.20565
+ },
+ "evidence": "F:/xuhuohua/isaac-re-analysis/ghidra-dump/first-pass.txt",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "qa/native-item-stats/zodiac-solo-deltas.json",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 150,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9220199,
+  "sha256": "1299f7fef4030d419fdcdcfe0f93fd9e76ec1fa7cefe9d433c1f5f025ba97bf1",
+  "offlineRequests": 0,
+  "healthVersion": "1.01.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "1.01.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 150,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Native scales a different expression than the demo ratio, stated in the item text",
+  "Only 2 of the twelve signs have an effect",
+  "Milestones remain 0/5"
+ ]
+}

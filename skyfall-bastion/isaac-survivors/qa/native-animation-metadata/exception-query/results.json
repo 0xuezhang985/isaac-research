@@ -1,0 +1,247 @@
+{
+  "scope": "Conditional original x86 VCRUNTIME PTD initialization and uncaught_exception; FLS and last-error APIs explicitly emulated, no DLL startup or original-process runtime claim",
+  "cases": [
+    {
+      "case": "actual-PTD-initializer-then-zero-query",
+      "value": 0,
+      "instructions": 38,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 0,
+      "expected": 0,
+      "value": 0,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 1,
+      "expected": 1,
+      "value": 1,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 2,
+      "expected": 1,
+      "value": 1,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 2147483647,
+      "expected": 1,
+      "value": 1,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 2147483648,
+      "expected": 0,
+      "value": 0,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-exception-count",
+      "input": 4294967295,
+      "expected": 0,
+      "value": 0,
+      "instructions": 26,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-empty-FLS",
+      "input": 0,
+      "value": 0,
+      "instructions": 24,
+      "lastError": 17185
+    },
+    {
+      "case": "explicit-empty-FLS",
+      "input": 4294967295,
+      "value": 0,
+      "instructions": 24,
+      "lastError": 17185
+    }
+  ],
+  "exceptionRuntime": {
+    "path": "C:\\Windows\\SysWOW64\\vcruntime140.dll",
+    "sha256": "2fa6efc053203460a23d3a25158f227d895d2dadc63acc1a372da97c3a4281c3",
+    "bytes": 123328,
+    "base": "0x51000000",
+    "size": 118784,
+    "startupExecuted": false,
+    "initializer": "0x510051a0",
+    "query": "0x51004dc0",
+    "originalLoadedRuntimeVersionKnown": false
+  },
+  "visited": [
+    {
+      "address": "0x51004dc0",
+      "bytes": "e89b030000"
+    },
+    {
+      "address": "0x51004dc5",
+      "bytes": "8bc8"
+    },
+    {
+      "address": "0x51004dc7",
+      "bytes": "85c9"
+    },
+    {
+      "address": "0x51004dc9",
+      "bytes": "7409"
+    },
+    {
+      "address": "0x51004dcb",
+      "bytes": "33c0"
+    },
+    {
+      "address": "0x51004dcd",
+      "bytes": "394118"
+    },
+    {
+      "address": "0x51004dd0",
+      "bytes": "0f9fc0"
+    },
+    {
+      "address": "0x51004dd3",
+      "bytes": "c3"
+    },
+    {
+      "address": "0x51004dd4",
+      "bytes": "32c0"
+    },
+    {
+      "address": "0x51004dd6",
+      "bytes": "c3"
+    },
+    {
+      "address": "0x51005160",
+      "bytes": "833d00900151ff"
+    },
+    {
+      "address": "0x51005167",
+      "bytes": "7503"
+    },
+    {
+      "address": "0x5100516c",
+      "bytes": "56"
+    },
+    {
+      "address": "0x5100516d",
+      "bytes": "57"
+    },
+    {
+      "address": "0x5100516e",
+      "bytes": "ff1550a00151"
+    },
+    {
+      "address": "0x51005174",
+      "bytes": "ff3500900151"
+    },
+    {
+      "address": "0x5100517a",
+      "bytes": "8bf0"
+    },
+    {
+      "address": "0x5100517c",
+      "bytes": "ff1534a00151"
+    },
+    {
+      "address": "0x51005182",
+      "bytes": "56"
+    },
+    {
+      "address": "0x51005183",
+      "bytes": "8bf8"
+    },
+    {
+      "address": "0x51005185",
+      "bytes": "ff155ca00151"
+    },
+    {
+      "address": "0x5100518b",
+      "bytes": "33c0"
+    },
+    {
+      "address": "0x5100518d",
+      "bytes": "83ffff"
+    },
+    {
+      "address": "0x51005190",
+      "bytes": "0f44f8"
+    },
+    {
+      "address": "0x51005193",
+      "bytes": "8bc7"
+    },
+    {
+      "address": "0x51005195",
+      "bytes": "5f"
+    },
+    {
+      "address": "0x51005196",
+      "bytes": "5e"
+    },
+    {
+      "address": "0x51005197",
+      "bytes": "c3"
+    },
+    {
+      "address": "0x510051a0",
+      "bytes": "68b04f0051"
+    },
+    {
+      "address": "0x510051a5",
+      "bytes": "ff1538a00151"
+    },
+    {
+      "address": "0x510051ab",
+      "bytes": "a300900151"
+    },
+    {
+      "address": "0x510051b0",
+      "bytes": "83f8ff"
+    },
+    {
+      "address": "0x510051b3",
+      "bytes": "742b"
+    },
+    {
+      "address": "0x510051b5",
+      "bytes": "6828920151"
+    },
+    {
+      "address": "0x510051ba",
+      "bytes": "50"
+    },
+    {
+      "address": "0x510051bb",
+      "bytes": "ff1530a00151"
+    },
+    {
+      "address": "0x510051c1",
+      "bytes": "85c0"
+    },
+    {
+      "address": "0x510051c3",
+      "bytes": "751e"
+    },
+    {
+      "address": "0x510051e3",
+      "bytes": "b001"
+    },
+    {
+      "address": "0x510051e5",
+      "bytes": "c3"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,75 @@
+00a973a0: push ebp
+00a973a1: mov ebp, esp
+00a973a3: sub esp, 0xc
+00a973a6: push ebx
+00a973a7: push esi
+00a973a8: push edi
+00a973a9: xor edi, edi
+00a973ab: mov dword ptr [ebp - 0xc], ecx
+00a973ae: mov eax, edx
+00a973b0: mov dword ptr [ebp - 4], edi
+00a973b3: xor esi, esi
+00a973b5: mov dword ptr [ebp - 8], eax
+00a973b8: xor ebx, ebx
+00a973ba: test ecx, ecx
+00a973bc: je 0xa973c0
+00a973be: mov esi, dword ptr [ecx]
+00a973c0: test eax, eax
+00a973c2: je 0xa973c9
+00a973c4: mov edi, dword ptr [eax]
+00a973c6: mov dword ptr [ebp - 4], edi
+00a973c9: mov eax, dword ptr [ebp + 8]
+00a973cc: test eax, eax
+00a973ce: je 0xa973d2
+00a973d0: mov ebx, dword ptr [eax]
+00a973d2: push ebx
+00a973d3: mov edx, edi
+00a973d5: mov ecx, esi
+00a973d7: call 0xa97450
+00a973dc: add esp, 4
+00a973df: test edi, edi
+00a973e1: mov edi, dword ptr [0xb187dc]
+00a973e7: je 0xa9740f
+00a973e9: mov eax, dword ptr [ebp - 4]
+00a973ec: test esi, esi
+00a973ee: je 0xa97400
+00a973f0: mov ecx, dword ptr [eax + 0x38]
+00a973f3: test ecx, ecx
+00a973f5: je 0xa97400
+00a973f7: push ecx
+00a973f8: call edi
+00a973fa: mov eax, dword ptr [ebp - 4]
+00a973fd: add esp, 4
+00a97400: push eax
+00a97401: call edi
+00a97403: mov eax, dword ptr [ebp - 8]
+00a97406: add esp, 4
+00a97409: mov dword ptr [eax], 0
+00a9740f: test ebx, ebx
+00a97411: je 0xa97433
+00a97413: test esi, esi
+00a97415: je 0xa97424
+00a97417: mov eax, dword ptr [ebx + 0x38]
+00a9741a: test eax, eax
+00a9741c: je 0xa97424
+00a9741e: push eax
+00a9741f: call edi
+00a97421: add esp, 4
+00a97424: push ebx
+00a97425: call edi
+00a97427: mov eax, dword ptr [ebp + 8]
+00a9742a: add esp, 4
+00a9742d: mov dword ptr [eax], 0
+00a97433: test esi, esi
+00a97435: je 0xa97446
+00a97437: push esi
+00a97438: call edi
+00a9743a: mov eax, dword ptr [ebp - 0xc]
+00a9743d: add esp, 4
+00a97440: mov dword ptr [eax], 0
+00a97446: pop edi
+00a97447: pop esi
+00a97448: pop ebx
+00a97449: mov esp, ebp
+00a9744b: pop ebp
+00a9744c: ret 

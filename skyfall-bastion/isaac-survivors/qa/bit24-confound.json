@@ -1,0 +1,24 @@
+{
+ "schema": "tearflag-bit-confound@1",
+ "bit": 24,
+ "value": "0x1000000",
+ "totalSites": 126,
+ "byShape": {
+  "test": 46,
+  "push": 55,
+  "orField": 13,
+  "other": 12
+ },
+ "orTargetFields": {
+  "0x168": 9,
+  "0x438": 2,
+  "0x16c": 1
+ },
+ "conclusion": "0x1000000 is used as a generic bit in many unrelated structures (at least one OR targets +0x168), so matching this immediate alone cannot identify the tear-flag consumer",
+ "onlyTearRelevantSite": {
+  "address": "0x0079725d",
+  "reason": "it is the only site whose window also reads the tear-flag field +0x1488",
+  "applyHelper": "0x00456490 (OR into +0x438/+0x43c)"
+ },
+ "decision": "bit 24 stays out of the mask; naming it needs a reader of the +0x438 word inside tear update code, not more immediate scans"
+}

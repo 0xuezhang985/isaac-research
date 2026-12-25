@@ -1,0 +1,820 @@
+{
+  "targetSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "sourceRunnerSHA256": "8c1395f60e7ae0f8f0c6de41fbf1e2c75d25131546be4a86791eb4fffa9f3cad",
+  "itemXML": {
+    "cache": "tearflag tearcolor range",
+    "description": "#TELEPATHY_FOR_DUMMIES_DESCRIPTION",
+    "gfx": "Collectibles_192_TelepathyForDummies.png",
+    "id": "192",
+    "maxcharges": "2",
+    "name": "#TELEPATHY_FOR_DUMMIES_NAME"
+  },
+  "dispatch": {
+    "index": 48,
+    "handler": "0x5b3f2d"
+  },
+  "spans": [
+    {
+      "name": "telepathyHandler",
+      "start": "0x5b3f2d",
+      "endExclusive": "0x5b3f96",
+      "sha256": "72ae382bd74e3adbde143653fc343abceb2cc58e66817749ad9204abc0b24a2f",
+      "assembly": [
+        "0x5b3f2d: push ecx",
+        "0x5b3f2e: mov ecx, dword ptr [0xc7169c]",
+        "0x5b3f34: movaps xmm2, xmm0",
+        "0x5b3f37: mov dword ptr [esp], 0x3f800000",
+        "0x5b3f3e: push 0",
+        "0x5b3f40: push 2",
+        "0x5b3f42: push 0x423",
+        "0x5b3f47: call 0x9568e0",
+        "0x5b3f4c: mov edx, dword ptr [ebp - 0x5d0]",
+        "0x5b3f52: lea ecx, [ebp - 0x1448]",
+        "0x5b3f58: push 0xc34ba0",
+        "0x5b3f5d: lea edx, [edx + 0x1488]",
+        "0x5b3f63: call 0x417170",
+        "0x5b3f68: add esp, 4",
+        "0x5b3f6b: mov ecx, eax",
+        "0x5b3f6d: call 0x4171b0",
+        "0x5b3f72: test al, al",
+        "0x5b3f74: je 0x5b3e9f",
+        "0x5b3f7a: mov ecx, dword ptr [0xc7169c]",
+        "0x5b3f80: call 0x421800",
+        "0x5b3f85: push 0x185",
+        "0x5b3f8a: mov ecx, eax",
+        "0x5b3f8c: call 0x929a20",
+        "0x5b3f91: jmp 0x5b3e9f"
+      ]
+    },
+    {
+      "name": "ordinaryEffectAdd",
+      "start": "0x5c7246",
+      "endExclusive": "0x5c7295",
+      "sha256": "d313eed350b89ddd94d03a59e77a72ad28543fcf5631a80f00a25f4b78cff755",
+      "assembly": [
+        "0x5c7246: mov edi, dword ptr [ebp - 0x61c]",
+        "0x5c724c: mov eax, dword ptr [edi + 0x54]",
+        "0x5c724f: or dword ptr [esi + 0x1574], eax",
+        "0x5c7255: cmp byte ptr [ebp - 0x5fa], 0",
+        "0x5c725c: mov eax, dword ptr [esi + 0x1574]",
+        "0x5c7262: je 0x5c728a",
+        "0x5c7264: push 1",
+        "0x5c7266: push dword ptr [ebp - 0x84c]",
+        "0x5c726c: lea ecx, [ebp - 0x13f8]",
+        "0x5c7272: push edi",
+        "0x5c7273: call 0x435f80",
+        "0x5c7278: push eax",
+        "0x5c7279: lea ecx, [esi + 0x1508]",
+        "0x5c727f: call 0x930220",
+        "0x5c7284: mov eax, dword ptr [esi + 0x1574]",
+        "0x5c728a: test eax, eax",
+        "0x5c728c: je 0x5c7295",
+        "0x5c728e: mov ecx, esi",
+        "0x5c7290: call 0x763570"
+      ]
+    }
+  ],
+  "lifecycle": [
+    {
+      "starting": [],
+      "uses": 1,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [],
+      "uses": 2,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 2,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [],
+      "uses": 3,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 3,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [],
+      "uses": 5,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 4,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 5,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 5,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false,
+          "duration": 0
+        }
+      ],
+      "uses": 1,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 2,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false,
+          "duration": 0
+        }
+      ],
+      "uses": 2,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 3,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false,
+          "duration": 0
+        }
+      ],
+      "uses": 3,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 4,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 4,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false,
+          "duration": 0
+        }
+      ],
+      "uses": 5,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 4,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 5,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 6,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 6,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 300,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "uses": 1,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 270,
+          "varData": 0,
+          "persistent": false
+        },
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 1,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 300,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "uses": 2,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 270,
+          "varData": 0,
+          "persistent": false
+        },
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 2,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 300,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "uses": 3,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 270,
+          "varData": 0,
+          "persistent": false
+        },
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 3,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    },
+    {
+      "starting": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 300,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "uses": 5,
+      "afterEachAdd": [
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 2,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 3,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 4,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        [
+          {
+            "kind": 3,
+            "id": 58,
+            "count": 1,
+            "timeout": 300,
+            "varData": 0,
+            "persistent": false
+          },
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 5,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ]
+      ],
+      "after30Ticks": [
+        {
+          "kind": 3,
+          "id": 58,
+          "count": 1,
+          "timeout": 270,
+          "varData": 0,
+          "persistent": false
+        },
+        {
+          "kind": 3,
+          "id": 192,
+          "count": 5,
+          "timeout": 0,
+          "varData": 0,
+          "persistent": false
+        }
+      ],
+      "afterClear": []
+    }
+  ],
+  "executedInstructions": 19249,
+  "adapters": {
+    "costumeAdded": 8,
+    "CRTmemmove": 16,
+    "costumeRemoved": 16
+  },
+  "limitations": [
+    "Prepared XML fields and preallocated vector, not the full UseActiveItem call.",
+    "Costume add/remove and sound calls are recorded adapters, not executed presentation.",
+    "Same actual constructor/add/tick/clear as existing invulnerability evidence; no native scheduler or full world."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+ "schema": "charge-timing@1",
+ "sharedAlert": 0.35,
+ "sharedRecover": 0.4,
+ "kinds": 8,
+ "withEvents": [
+  "carrionRider"
+ ],
+ "rows": [
+  {
+   "kind": "oneTooth",
+   "animation": "Dash",
+   "lengthFrames": 3,
+   "fps": 30,
+   "lengthSeconds": 0.1,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "gurgling",
+   "animation": "ChargeUp",
+   "lengthFrames": 4,
+   "fps": 45,
+   "lengthSeconds": 0.089,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "fatBat",
+   "animation": "Dash",
+   "lengthFrames": 3,
+   "fps": 30,
+   "lengthSeconds": 0.1,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "wrinklyBaby",
+   "animation": "DashStart",
+   "lengthFrames": 7,
+   "fps": 30,
+   "lengthSeconds": 0.233,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "slog",
+   "animation": "ChargeStart",
+   "lengthFrames": 6,
+   "fps": 30,
+   "lengthSeconds": 0.2,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "bulb",
+   "animation": "Dash",
+   "lengthFrames": 2,
+   "fps": 30,
+   "lengthSeconds": 0.067,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "carrionRider",
+   "animation": "ChargeLeft",
+   "lengthFrames": 7,
+   "fps": 30,
+   "lengthSeconds": 0.233,
+   "events": [
+    {
+     "name": "Chomp",
+     "frame": 4
+    }
+   ],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  },
+  {
+   "kind": "blindBat",
+   "animation": "Dash",
+   "lengthFrames": 3,
+   "fps": 30,
+   "lengthSeconds": 0.1,
+   "events": [],
+   "windupSeconds": null,
+   "adaptedAlert": 0.35
+  }
+ ],
+ "reading": "windupSeconds is the frame where the Charge/Dash animation fires its own event divided by fps; null means the animation has no such event, so the kind keeps the shared .35 s alert window"
+}

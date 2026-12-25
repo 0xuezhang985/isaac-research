@@ -1,0 +1,45 @@
+00a114d0: push ebp
+00a114d1: mov ebp, esp
+00a114d3: mov eax, dword ptr [ebp + 8]
+00a114d6: mov edx, ecx
+00a114d8: sub eax, 0
+00a114db: je 0xa1155b
+00a114dd: sub eax, 1
+00a114e0: je 0xa11523
+00a114e2: sub eax, 1
+00a114e5: jne 0xa1157d
+00a114eb: mov ecx, dword ptr [0xc798e4]
+00a114f1: mov dword ptr [edx], eax
+00a114f3: and ecx, 4
+00a114f6: push esi
+00a114f7: mov dword ptr [edx + 8], 1
+00a114fe: mov esi, 1
+00a11503: mov eax, 6
+00a11508: mov dword ptr [edx + 0xc], 1
+00a1150f: cmovne eax, esi
+00a11512: mov dword ptr [edx + 0x10], 1
+00a11519: mov dword ptr [edx + 4], eax
+00a1151c: mov eax, edx
+00a1151e: pop esi
+00a1151f: pop ebp
+00a11520: ret 8
+00a11523: test byte ptr [0xc798e4], 4
+00a1152a: mov eax, 1
+00a1152f: mov ecx, 6
+00a11534: mov dword ptr [edx], 0
+00a1153a: cmove eax, ecx
+00a1153d: mov dword ptr [edx + 4], eax
+00a11540: mov eax, edx
+00a11542: mov dword ptr [edx + 8], 7
+00a11549: mov dword ptr [edx + 0xc], 1
+00a11550: mov dword ptr [edx + 0x10], 7
+00a11557: pop ebp
+00a11558: ret 8
+00a1155b: mov dword ptr [edx], 0
+00a11561: mov dword ptr [edx + 4], 1
+00a11568: mov dword ptr [edx + 8], 0
+00a1156f: mov dword ptr [edx + 0xc], 1
+00a11576: mov dword ptr [edx + 0x10], 0
+00a1157d: mov eax, edx
+00a1157f: pop ebp
+00a11580: ret 8

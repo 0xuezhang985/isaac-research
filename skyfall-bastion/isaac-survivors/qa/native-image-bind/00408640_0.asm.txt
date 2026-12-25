@@ -1,0 +1,49 @@
+00408640: push ebp
+00408641: mov ebp, esp
+00408643: push -1
+00408645: push 0xaf0b1d
+0040864a: mov eax, dword ptr fs:[0]
+00408650: push eax
+00408651: mov eax, dword ptr [0xbf93b4]
+00408656: xor eax, ebp
+00408658: push eax
+00408659: lea eax, [ebp - 0xc]
+0040865c: mov dword ptr fs:[0], eax
+00408662: mov dword ptr [ebp - 4], 0
+00408669: mov edx, dword ptr [ebp + 8]
+0040866c: test edx, edx
+0040866e: je 0x408688
+00408670: mov eax, dword ptr [edx + 0x30]
+00408673: mov dword ptr [ecx + 0x20], eax
+00408676: mov eax, dword ptr [edx + 0x34]
+00408679: mov dword ptr [ecx + 0x24], eax
+0040867c: mov eax, dword ptr [edx + 0x38]
+0040867f: mov dword ptr [ecx + 0x28], eax
+00408682: mov eax, dword ptr [edx + 0x3c]
+00408685: mov dword ptr [ecx + 0x2c], eax
+00408688: lea eax, [ebp + 8]
+0040868b: add ecx, 0x98
+00408691: push eax
+00408692: call 0x40c3b0
+00408697: mov dword ptr [ebp - 4], 1
+0040869e: mov ecx, dword ptr [ebp + 0xc]
+004086a1: test ecx, ecx
+004086a3: je 0x4086c2
+004086a5: mov eax, dword ptr [ecx]
+004086a7: mov eax, dword ptr [eax + 0xc]
+004086aa: call eax
+004086ac: test al, al
+004086ae: je 0x4086c2
+004086b0: mov eax, dword ptr [0xc7163c]
+004086b5: test eax, eax
+004086b7: je 0x4086c2
+004086b9: lea ecx, [ebp + 8]
+004086bc: push ecx
+004086bd: call eax
+004086bf: add esp, 4
+004086c2: mov ecx, dword ptr [ebp - 0xc]
+004086c5: mov dword ptr fs:[0], ecx
+004086cc: pop ecx
+004086cd: mov esp, ebp
+004086cf: pop ebp
+004086d0: ret 8

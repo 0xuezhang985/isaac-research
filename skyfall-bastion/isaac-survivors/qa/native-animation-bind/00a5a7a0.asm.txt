@@ -1,0 +1,166 @@
+00a5a7a0 push ebp
+00a5a7a1 mov ebp, esp
+00a5a7a3 and esp, 0xfffffff8
+00a5a7a6 sub esp, 0x14
+00a5a7a9 push ebx
+00a5a7aa mov eax, ecx
+00a5a7ac mov dword ptr [esp + 0x14], edx
+00a5a7b0 mov dword ptr [esp + 0x10], eax
+00a5a7b4 push esi
+00a5a7b5 push edi
+00a5a7b6 test eax, eax
+00a5a7b8 je 0xa5a7cb
+00a5a7ba mov esi, eax
+00a5a7bc lea ecx, [esi + 1]
+00a5a7bf nop 
+00a5a7c0 mov al, byte ptr [esi]
+00a5a7c2 inc esi
+00a5a7c3 test al, al
+00a5a7c5 jne 0xa5a7c0
+00a5a7c7 sub esi, ecx
+00a5a7c9 jmp 0xa5a7cd
+00a5a7cb xor esi, esi
+00a5a7cd test edx, edx
+00a5a7cf je 0xa5a7f4
+00a5a7d1 mov edi, edx
+00a5a7d3 lea ecx, [edi + 1]
+00a5a7d6 mov al, byte ptr [edi]
+00a5a7d8 inc edi
+00a5a7d9 test al, al
+00a5a7db jne 0xa5a7d6
+00a5a7dd sub edi, ecx
+00a5a7df je 0xa5a7f6
+00a5a7e1 mov al, byte ptr [edi + edx - 1]
+00a5a7e5 cmp al, 0x2f
+00a5a7e7 je 0xa5a7ed
+00a5a7e9 cmp al, 0x5c
+00a5a7eb jne 0xa5a7f6
+00a5a7ed mov byte ptr [esp + 0x13], 1
+00a5a7f2 jmp 0xa5a7fb
+00a5a7f4 xor edi, edi
+00a5a7f6 mov byte ptr [esp + 0x13], 0
+00a5a7fb test esi, esi
+00a5a7fd jne 0xa5a855
+00a5a7ff test edi, edi
+00a5a801 jne 0xa5a855
+00a5a803 mov esi, dword ptr [0xc7de78]
+00a5a809 test esi, esi
+00a5a80b je 0xa5a812
+00a5a80d add esi, 0x30
+00a5a810 jmp 0xa5a817
+00a5a812 mov esi, 0xc7f618
+00a5a817 push 5
+00a5a819 call dword ptr [0xb187e0]
+00a5a81f add esp, 4
+00a5a822 test eax, eax
+00a5a824 jne 0xa5a83b
+00a5a826 push 0x7fcb9dd6
+00a5a82b call 0xa23200
+00a5a830 xor eax, eax
+00a5a832 mov byte ptr [eax], al
+00a5a834 pop edi
+00a5a835 pop esi
+00a5a836 pop ebx
+00a5a837 mov esp, ebp
+00a5a839 pop ebp
+00a5a83a ret 
+00a5a83b add dword ptr [esi], 5
+00a5a83e mov dword ptr [eax], 5
+00a5a844 adc dword ptr [esi + 4], 0
+00a5a848 add eax, 4
+00a5a84b mov byte ptr [eax], 0
+00a5a84e pop edi
+00a5a84f pop esi
+00a5a850 pop ebx
+00a5a851 mov esp, ebp
+00a5a853 pop ebp
+00a5a854 ret 
+00a5a855 movzx eax, byte ptr [ebp + 0xc]
+00a5a859 xor edx, edx
+00a5a85b add eax, 2
+00a5a85e xor cl, cl
+00a5a860 add eax, edi
+00a5a862 add eax, esi
+00a5a864 push 0
+00a5a866 push eax
+00a5a867 mov dword ptr [esp + 0x1c], eax
+00a5a86b call 0xa648b0
+00a5a870 add esp, 8
+00a5a873 mov ebx, eax
+00a5a875 test edi, edi
+00a5a877 jne 0xa5a892
+00a5a879 lea ecx, [esi + 1]
+00a5a87c mov esi, dword ptr [esp + 0x14]
+00a5a880 push ecx
+00a5a881 push dword ptr [esp + 0x1c]
+00a5a885 push esi
+00a5a886 push ebx
+00a5a887 call dword ptr [0xb18938]
+00a5a88d add esp, 0x10
+00a5a890 jmp 0xa5a8d4
+00a5a892 test esi, esi
+00a5a894 mov esi, dword ptr [esp + 0x14]
+00a5a898 jne 0xa5a8af
+00a5a89a lea eax, [edi + 1]
+00a5a89d push eax
+00a5a89e push dword ptr [esp + 0x20]
+00a5a8a2 push esi
+00a5a8a3 push ebx
+00a5a8a4 call dword ptr [0xb18938]
+00a5a8aa add esp, 0x10
+00a5a8ad jmp 0xa5a8d4
+00a5a8af cmp byte ptr [esp + 0x13], 0
+00a5a8b4 push dword ptr [esp + 0x18]
+00a5a8b8 push dword ptr [esp + 0x20]
+00a5a8bc je 0xa5a8c5
+00a5a8be push 0xb60c28
+00a5a8c3 jmp 0xa5a8ca
+00a5a8c5 push 0xb9ee70
+00a5a8ca push esi
+00a5a8cb push ebx
+00a5a8cc call 0x652a30
+00a5a8d1 add esp, 0x14
+00a5a8d4 cmp byte ptr [ebx], 0
+00a5a8d7 mov ecx, ebx
+00a5a8d9 je 0xa5a901
+00a5a8db mov ah, byte ptr [ebp + 8]
+00a5a8de nop 
+00a5a8e0 test ah, ah
+00a5a8e2 je 0xa5a8f3
+00a5a8e4 mov dl, byte ptr [ecx]
+00a5a8e6 mov al, dl
+00a5a8e8 sub al, 0x41
+00a5a8ea cmp al, 0x19
+00a5a8ec ja 0xa5a8f3
+00a5a8ee add dl, 0x20
+00a5a8f1 mov byte ptr [ecx], dl
+00a5a8f3 cmp byte ptr [ecx], 0x5c
+00a5a8f6 jne 0xa5a8fb
+00a5a8f8 mov byte ptr [ecx], 0x2f
+00a5a8fb inc ecx
+00a5a8fc cmp byte ptr [ecx], 0
+00a5a8ff jne 0xa5a8e0
+00a5a901 cmp byte ptr [ebp + 0xc], 0
+00a5a905 je 0xa5a930
+00a5a907 mov ecx, ebx
+00a5a909 lea edx, [ecx + 1]
+00a5a90c nop dword ptr [eax]
+00a5a910 mov al, byte ptr [ecx]
+00a5a912 inc ecx
+00a5a913 test al, al
+00a5a915 jne 0xa5a910
+00a5a917 sub ecx, edx
+00a5a919 cmp byte ptr [ecx + ebx - 1], 0x2f
+00a5a91e je 0xa5a930
+00a5a920 push 0xb6db28
+00a5a925 push esi
+00a5a926 push ebx
+00a5a927 call dword ptr [0xb18930]
+00a5a92d add esp, 0xc
+00a5a930 pop edi
+00a5a931 pop esi
+00a5a932 mov eax, ebx
+00a5a934 pop ebx
+00a5a935 mov esp, ebp
+00a5a937 pop ebp
+00a5a938 ret 

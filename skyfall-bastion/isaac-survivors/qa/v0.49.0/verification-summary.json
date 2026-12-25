@@ -1,0 +1,142 @@
+{
+ "version": "0.49.0",
+ "verifiedAt": "2026-10-18T18:48:17.678Z",
+ "scope": "Batch A of the consumer pipeline. The generator now accepts, by RULE rather than a curated row, any passive whose only foreign consumers are the two ported tear functions (0x7bf6c0, 0x781b90). Three items landed: Mom's Contacts (110, range +60), Mom's Perfume (228, tears +1.7), Tropicamide (659, range +100). Three more were rejected by the gate and excluded with reasons (see limits).",
+ "ruleFiles": 100,
+ "ruleTests": 42581,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/game.test.mjs": "items 104 -> 107",
+  "test/migration-dashboard.test.mjs": "partial items 104 -> 107"
+ },
+ "updatedExpectations": [
+  "data.items 104 -> 107; treasure 55 -> 57, devil 15 -> 15, boss 34 -> 35",
+  "trial menu 107 -> 110 options",
+  "browser scripts relabelled to 0.49.0 with 107 items / 110 options"
+ ],
+ "evidence": "qa/v0.49.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py (TEAR_CONSUMERS rule added)",
+  "itemsXml": "repentance/resources-dlc3/items.xml",
+  "evidenceSha256": "2f2a7d50e9bdc7a204181bf7fecc95a7b67564efbf9058cd478bd5e832a32bea",
+  "modelSha256": "508fbd0aca467d532a8596b7cee7c30865ed490e2181f42964bdf3970d5e8c36",
+  "demoItems": 107,
+  "demoEntities": 50,
+  "ordinaryEnemies": 47,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "gate": {
+  "combos": "3000 native-vs-model combinations, 0 mismatches (generator output)",
+  "perItem": "each of the three items changes the demo stat its native sample predicts (range +60 / tears +1.7 / range +100)"
+ },
+ "browserChecks": {
+  "total": 3294
+ },
+ "totalBrowserChecks": 3294,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.49.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 8,
+ "naturalDeaths": 22,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 134.13,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "won",
+     "time": 159.17
+    },
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 134.13
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.62,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.62,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6626532,
+  "sha256": "efa5613d3544e2747e8b6fbcc540d5fbd220d8d0cea54d824df18da1059765e8",
+  "offlineRequests": 0,
+  "healthVersion": "0.49.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.49.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 107,
+  "ordinaryEnemies": 47,
+  "bosses": 3,
+  "actors": 92,
+  "layerTracks": 1485,
+  "backup": "qa/v0.48.0/backup-pre-batchA"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; this session restored nothing and edited no original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.49.0/enemies11/01-three-enemies.png"
+ ],
+ "visualFindings": [
+  "No visual change beyond the three extra pickup cards."
+ ],
+ "limits": [
+  "The additive fit cannot express three batch-A candidates, so they were rejected and excluded with reasons: Iron Bar 201 and Sulfuric Acid 463 (1 copy +0.58 but 2 copies +1.09) and Abaddon 230 (damage 5.85662 -> 7.506664)",
+  "Mom's Perfume is imported as a tears item; its extra consumer behaviour (if any) is not ported",
+  "The rule accepts only items whose foreign consumers are the two ported tear functions; everything else still needs its own chain"
+ ]
+}

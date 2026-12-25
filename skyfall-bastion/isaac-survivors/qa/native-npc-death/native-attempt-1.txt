@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 163, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 158, in main
+    q['damageSetup']=base;add(q,'actual NPC damage then lethal Update enters and executes death')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 131, in add
+    try:cases.append(dict(label=label,**h.run(q)))
+                                        ^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 97, in run
+    for request in base['damage']['requests']:self.damage(request)
+                                              ^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 97, in damage
+    return dict(returned=bool(self.u.reg_read(X.UC_X86_REG_EAX)&255),status=T.Harness.snapshot(self),damage=self.snapshot_damage())
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-poison-tick.py", line 62, in snapshot
+    return dict(entities=entities,events=copy.deepcopy(self.events),exit=self.exit)
+                                                                         ^^^^^^^^^
+AttributeError: 'Harness' object has no attribute 'exit'

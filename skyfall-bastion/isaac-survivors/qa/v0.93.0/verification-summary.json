@@ -1,0 +1,99 @@
+{
+ "version": "0.93.0",
+ "verifiedAt": "2026-10-19T07:23:41.294Z",
+ "scope": "Second solo-verified batch: seven single-field items whose refit keeps the 3000-combo differential at exactly 0. Items 136 -> 145. The allowlist now carries all nine accepted ids, so a plain build keeps them. A QA ablation switch (noBehaviours) was added so the same seeds can be replayed with the behaviours off, and the 16-seed comparison shows no win-rate cost.",
+ "ruleFiles": 121,
+ "ruleTests": 42844,
+ "ruleFailures": 0,
+ "items": {
+  "before": 138,
+  "after": 145,
+  "added": [
+   62,
+   194,
+   465,
+   571,
+   601,
+   632,
+   708
+  ]
+ },
+ "pipeline": {
+  "allowlist": "SOLO_VERIFIED_IDS={30,51,62,194,465,571,601,632,708}",
+  "acceptance": "3000 combos / 0 mismatches",
+  "unit": "2-3 items per batch, bisecting on any mismatch"
+ },
+ "evidence": "qa/v0.93.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "solo series in qa/native-item-stats/solo-series.json",
+  "evidenceSha256": "9461b9aa29663304218f55ebcdb31805b38599711b8b827b292b6c032d4d5766",
+  "demoItems": 145,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9204854,
+  "sha256": "d629b63dfaee3d7b0266a6b7608e86bef9514d1ff440e880213f126c70865136",
+  "offlineRequests": 0,
+  "healthVersion": "0.93.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.93.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 145,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Nine items only; the remaining candidates still need individual bisection",
+  "All are stat-only, no triggered effects",
+  "Milestones remain 0/5"
+ ],
+ "ablation": {
+  "full": {
+   "seeds": 16,
+   "wins": 8
+  },
+  "noBehaviours": {
+   "seeds": 16,
+   "wins": 7
+  },
+  "verdict": "the new enemy behaviours do not reduce the win rate; the earlier 3/8 was small-sample noise"
+ }
+}

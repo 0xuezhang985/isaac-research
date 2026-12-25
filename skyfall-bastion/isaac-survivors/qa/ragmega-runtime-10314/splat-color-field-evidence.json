@@ -1,0 +1,73 @@
+{
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "getterInstructions": [
+    {
+      "address": "0x4e47a0",
+      "instructions": [
+        {
+          "address": "0x4e47a0",
+          "bytes": "8d81e4010000",
+          "mnemonic": "lea",
+          "operands": "eax, [ecx + 0x1e4]"
+        },
+        {
+          "address": "0x4e47a6",
+          "bytes": "c3",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    },
+    {
+      "address": "0x505b60",
+      "instructions": [
+        {
+          "address": "0x505b60",
+          "bytes": "8d81f0000000",
+          "mnemonic": "lea",
+          "operands": "eax, [ecx + 0xf0]"
+        },
+        {
+          "address": "0x505b66",
+          "bytes": "c3",
+          "mnemonic": "ret",
+          "operands": ""
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\004e47a0.c",
+      "sha256": "fee7ebd985110fdbec40d7c8a627045b5c3588bc8aa0156e5672d49204e84318"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00456380.c",
+      "sha256": "8f02412b1cfdbe7a9e5c5618d1095d6f735cce355a267d2d17c1d112476569d1"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00505b60.c",
+      "sha256": "f9cf1852cd8ad46a443f5e4e2da7944c1dc499137a049b2de70c6ff7b7e38095"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00866960.c",
+      "sha256": "294e0f08d6e1def3edd83fdb41d4248ea92659ccf9e6eb405c58977f72941493"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006b45c0.c",
+      "sha256": "3d8ab521d52d482001bad9742b0b740b1d88be6e6de8d1a7f2336b80be03cc24"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00495610.c",
+      "sha256": "e70b31a4e632797a6cc3865cfdb17fa5f1c8dff21a18a5120020018ac63d2956"
+    }
+  ],
+  "registration": "0x866960 registers SplatColor getter 0x4e47a0/setter0x456380; GetColor getter0x505b60",
+  "splatOffset": "0x1e4",
+  "spriteColorOffset": "0xf0",
+  "deathConsumer": "0x6b45c0 sends +0x1e4 to effect1000:7 SetColor",
+  "runtimeFix": "Keep raw historic entityColor fixture key but store it as nativeSplatColor; do not tint body. Variant1 layer0 receives its own original layerColor.",
+  "limits": [
+    "Static semantic mapping and exact getter instructions, not complete original shader or death FX lifecycle."
+  ]
+}

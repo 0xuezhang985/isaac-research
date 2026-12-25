@@ -1,0 +1,23 @@
+from pathlib import Path
+R=Path('F:/xuhuohua/skyfall-bastion/isaac-survivors')
+def patch(name,a,b,all=False):
+ p=R/name;s=p.read_bytes();a=a.encode();b=b.encode()
+ assert s.count(a)>=1 if all else s.count(a)==1,(name,a)
+ p.write_bytes(s.replace(a,b))
+patch('room-bomb-runtime.js',"from './damage-clock.js'","from './native-damage.js'")
+patch('game.js',"import {walletPickupRow,", "import {chooseBombRoom,enterBombRoom,updateRewardBombs} from './room-bomb-runtime.js';\nimport {walletPickupRow,")
+patch('game.js','    beginFloorFeatures(this);this.roomFlight=false;','    this.goldenBomb=false;this.rewardBombs=[];this.rewardBlastFx=[];\n    beginFloorFeatures(this);this.roomFlight=false;')
+patch('game.js','const template=this.rng.pick(this.data.rooms);',"const originalTemplate=this.rng.pick(this.data.rooms),template=kind==='combat'?chooseBombRoom(this,id,originalTemplate):originalTemplate;")
+patch('game.js','r=>r.x>x+LEFT+24&&r.x<x+RIGHT-24&&r.y>y+TOP+24&&r.y<y+BOTTOM-24','r=>this.data.bombRoomTemplates?.includes(template)||(r.x>x+LEFT+24&&r.x<x+RIGHT-24&&r.y>y+TOP+24&&r.y<y+BOTTOM-24)')
+patch('game.js','room.visited=true;this.clearRoomHealthEffects();','room.visited=true;enterBombRoom(this,room);this.clearRoomHealthEffects();')
+patch('game.js',"this.mode!=='playing'||this.bombs<=0||frame<this.nextPlaceBombFrame","this.mode!=='playing'||(!this.goldenBomb&&this.bombs<=0)||frame<this.nextPlaceBombFrame")
+patch('game.js','const p=ordinaryPlacedBomb(this.items,flagWords[0]);','if(this.goldenBomb)flagWords[3]=(flagWords[3]|0x20000000)>>>0;\n    const p=ordinaryPlacedBomb(this.items,flagWords[0]);')
+patch('game.js','p.lockTicks+1;this.bombs--;','p.lockTicks+1;if(!this.goldenBomb)this.bombs--;')
+patch('game.js','this.bombEntities=this.bombEntities.filter(b=>b.t>0);this.updateBeams(dt);','this.bombEntities=this.bombEntities.filter(b=>b.t>0);updateRewardBombs(this,dt);if(this.mode!==\'playing\')return;this.updateBeams(dt);')
+patch('game.js','projectiles:{bombs:this.bombEntities.map','projectiles:{goldenBomb:this.goldenBomb,rewardBombs:this.rewardBombs.map(b=>({id:b.id,v:b.variant,x:b.x,y:b.y,fuse:b.fuse,anim:b.anim})),bombs:this.bombEntities.map')
+patch('wallet-pickup.js','const walletRows=new Map([...WALLET_PICKUPS,...SPECIAL_COIN_ROWS]',"export const GOLD_BOMB_ROW=walletTable([[40,4,'bomb',0,'pickupGoldenBomb',470]])[0];\nconst walletRows=new Map([...WALLET_PICKUPS,...SPECIAL_COIN_ROWS,GOLD_BOMB_ROW]")
+patch('wallet-pickup.js',"const key=row.kind==='coin'?'coins':'bombs';g[key]","if(row===GOLD_BOMB_ROW)g.goldenBomb=true;const key=row.kind==='coin'?'coins':'bombs';g[key]")
+patch('render.js',"    for(const b of game.bombEntities)if(!b.hidden", "    for(const b of game.rewardBombs)this.actor(b.actor,b.anim,b.animTick/game.data.actors[b.actor].fps,b.x,b.y);\n    for(const fx of game.rewardBlastFx)this.actor('bombExplosion','Explosion',fx.tick/game.data.actors.bombExplosion.fps,fx.x,fx.y);\n    for(const b of game.bombEntities)if(!b.hidden")
+patch('hud-canvas.js',"this.sprite('hudPickups','Idle',frame,x,y);","this.sprite('hudPickups','Idle',frame,x,y);if(frame===2&&game.goldenBomb)this.sprite('pickupGoldenBomb','Idle',0,x+6,y+6,{scale:.5});")
+for file in ['content.js','index.html','package.json']:patch(file,'1.03.58','1.03.59',True)
+

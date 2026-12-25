@@ -1,0 +1,218 @@
+{
+  "version": "1.03.70-bone.rc13",
+  "rea": "ev_1f81019c1060de7f6fe22f2c33b9c848cc09e44253211050edf6cffe5423e100",
+  "portableSha256": "3e5444e9be412821ab231caca048c6c69587b44685d0db43d71c3784bec1a248",
+  "officialSha256": "57b13b6e22539549feb145339fa553b5d7a62ec1abec44b9cccccf9426fa9e32",
+  "numeric": {
+    "marker": 3024,
+    "chances": 1680,
+    "suppress": 1152,
+    "sets": 324,
+    "changedRng": 432
+  },
+  "game": {
+    "count": 15,
+    "checks": [
+      "health loss without floor mark 32",
+      "health loss without floor mark 2080",
+      "health loss without floor mark 268435456",
+      "health loss without floor mark 268435488",
+      "normal hit sets floor+current room; pay never clears earlier mark",
+      "soul hit does not mark red; protected hit does nothing",
+      "payment prefers red without marking even with soul available",
+      "outside a room, red loss only marks floor",
+      "actual inventory change 51",
+      "actual inventory change 34",
+      "actual inventory change 78",
+      "resolve against boss room separate from player room; history only on successful opening",
+      "clean floor opens once; hurt markers reset, probability remembers last door",
+      "boss death outside player room resolves boss record, not player room record",
+      "a failed roll leaves sealed room and last-opened floor unchanged"
+    ]
+  },
+  "payment": {
+    "version": "rc13",
+    "health": [
+      6,
+      5,
+      4
+    ],
+    "floorRed": [
+      false,
+      false,
+      false
+    ],
+    "coinsSpawned": 1,
+    "mode": "normal RAF, machine trial, spawns zero, no debug, offline",
+    "errors": [],
+    "requests": []
+  },
+  "normal": {
+    "noTrial": true,
+    "normalSpawn": true,
+    "clock": "normal RAF, offline, file only",
+    "runs": [
+      {
+        "seed": 23,
+        "id": 34,
+        "drop": "red",
+        "spawnSeed": 1789030216,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 24,
+        "id": 41,
+        "drop": "bomb",
+        "spawnSeed": 1795875888,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 86,
+        "id": 45,
+        "drop": "card",
+        "spawnSeed": 27754661,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 129,
+        "id": 36,
+        "drop": "key",
+        "spawnSeed": 2386753993,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 152,
+        "id": 44,
+        "drop": "pill",
+        "spawnSeed": 447432458,
+        "trial": null,
+        "room": 0
+      }
+    ],
+    "errors": [],
+    "requests": []
+  },
+  "activeRegression": {
+    "active-pickup-loop.test.mjs": 3,
+    "active-pickup-expedition.test.mjs": 9,
+    "active-items.test.mjs": 14
+  },
+  "acceptedAdded": 0,
+  "naturalVictoryTested": false,
+  "newItems": 0,
+  "oldBrowser": {
+    "version": "rc12",
+    "health": [
+      6,
+      5,
+      4
+    ],
+    "floorRed": [
+      false,
+      true,
+      true
+    ],
+    "coinsSpawned": 1,
+    "mode": "normal RAF, machine trial, spawns zero, no debug, offline",
+    "errors": [],
+    "requests": []
+  },
+  "verifiedAt": "2026-11-20T09:12:38.421580+08:00",
+  "privateProof": "F:/xuhuohua/isaac-re-batch-paymentdeal-proof01",
+  "formalMilestoneAcceptance": false,
+  "originalGhidraFunctions": 4,
+  "originalExeSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "normalCombat": {
+    "trial": null,
+    "spawnRate": 1,
+    "clock": "normal RAF",
+    "health": [
+      6,
+      5
+    ],
+    "floorMarks": [
+      false,
+      true
+    ],
+    "room": 1,
+    "errors": [],
+    "requests": []
+  },
+  "dashboard": {
+    "detailChecks": 12,
+    "generalChecks": 23,
+    "ruleTests": 22,
+    "browserErrors": 0
+  },
+  "priorNumeric": {
+    "RC12": {
+      "momsBoxDistinct": 13,
+      "ivCases": 1056,
+      "ivCoinRequests": 1168,
+      "sackCases": 720,
+      "chestCases": 3192,
+      "bonusAwards": 1749,
+      "noBonus": 1443,
+      "ordinaryChestCategories": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "winningCharms": [
+        34,
+        36,
+        41,
+        44,
+        45
+      ],
+      "ordinaryNativeHealthReceiverTested": false
+    },
+    "RC11": {
+      "cardCases": 848,
+      "variants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        13,
+        16,
+        18
+      ],
+      "payments": 240,
+      "payoutSequences": 50,
+      "phdPayouts": 10,
+      "originalChildren": 66,
+      "cycleAwards": 62,
+      "consecutiveMachines": 6,
+      "prizeIdentities": [
+        "1000:1:0",
+        "5:100:119",
+        "5:100:135",
+        "5:20:0",
+        "5:350:34"
+      ],
+      "maxVelocityDelta": 0,
+      "trialCards": [
+        15
+      ],
+      "ordinaryCardsAdded": 0,
+      "profile": "ordinary Isaac with no trinket bonuses; x86 payment calls, not a native health receiver trace"
+    }
+  },
+  "priorCardAndBag": {
+    "pocket-cards.test.mjs": 51,
+    "pocket-pools.test.mjs": 4,
+    "sack-battery-10368.test.mjs": 5,
+    "mystery-sack-live.test.mjs": 34
+  },
+  "normalCombatRoute": "Second WASD route succeeded on default spawns. First route did not reach the hazard; not a pass."
+}

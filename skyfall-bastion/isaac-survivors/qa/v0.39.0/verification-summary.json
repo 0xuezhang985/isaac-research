@@ -1,0 +1,190 @@
+{
+ "version": "0.39.0",
+ "verifiedAt": "2026-10-18T14:50:48.697Z",
+ "scope": "Two more actives on the shared status layer: The Hourglass (66) slows every enemy in the room to 40% for 5 s (new slow timer plus an amber ring) and The Bean (111) poisons enemies within 64 px for 3 s through the existing poison path. 98 imported items.",
+ "ruleFiles": 100,
+ "ruleTests": 42524,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/status-actives.test.mjs": "6 checks (added the Hourglass slow comparison and the Bean radius case)",
+  "test/game.test.mjs": "mechanical-effect loop covers 66/111"
+ },
+ "updatedExpectations": [
+  "data.items 96 -> 98 and the treasure pool 50 -> 52",
+  "migration-dashboard partial items 96 -> 98",
+  "trial menu now offers 98 items + 3 combos = 101 options",
+  "pickup-items Pyro assertion restored to 99 bombs after a blanket count replacement touched it"
+ ],
+ "evidence": "qa/v0.39.0/status-actives/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "items.xml (#THE_HOURGLASS_DESCRIPTION \"Temporary enemy slowdown\"; #THE_BEAN_DESCRIPTION \"Toot on command\")",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 98,
+  "demoEntities": 39,
+  "ordinaryEnemies": 37,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 495,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "enemies6/report.json": 16,
+  "enemies7/report.json": 16,
+  "status-actives/report.json": 25,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 3076,
+ "browserScripts": 43,
+ "browserSuiteSummary": "qa/v0.39.0/browser-suite-summary.json (all 43 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 10,
+ "naturalDeaths": 20,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.32.0 pool policy; two more actives entered at half weight since",
+  "runs": 75,
+  "wins": 32,
+  "winRate": 42.7,
+  "evidence": "qa/v0.32.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 133.1,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 133.1
+    }
+   ]
+  },
+  "win": {
+   "character": "isaac",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.62,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 131.57,
+     "seed": 5
+    },
+    {
+     "character": "cain",
+     "screen": "dead",
+     "time": 133.1,
+     "seed": 5
+    },
+    {
+     "character": "isaac",
+     "screen": "won",
+     "time": 158.62,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6234681,
+  "sha256": "2ccedd78d1d03af965802734ebbf8dd32a60f68f2be5764a9da3e40da4d23d6f",
+  "offlineRequests": 0,
+  "healthVersion": "0.39.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.39.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 98,
+  "ordinaryEnemies": 37,
+  "bosses": 3,
+  "actors": 80,
+  "layerTracks": 1390,
+  "backup": "qa/v0.38.0/backup-pre-0.39"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.39.0/status-actives/05-hourglass-bean.png",
+  "qa/v0.39.0/status-actives/02-status-ring.png"
+ ],
+ "visualFindings": [
+  "A slowed enemy is visibly slower than the unslowed control in the same 1 s window.",
+  "The Bean poisons only the enemy inside 64 px; the far enemy keeps poison 0.",
+  "The amber ring marks slowed enemies next to the existing blue and violet rings."
+ ],
+ "limits": [
+  "Slow only scales the shared movement speed; source-derived state machines keep their own pace",
+  "The Bean radius (64 px) and the 40% slow factor are demo adapters",
+  "The 30-run natural sample (10/30) is existence evidence only"
+ ]
+}

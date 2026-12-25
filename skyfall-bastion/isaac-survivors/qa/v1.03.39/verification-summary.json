@@ -1,0 +1,242 @@
+{
+  "at": "2026-10-25T01:24:20.725656+00:00",
+  "version": "1.03.39",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 1,
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "ledgerAtRelease": 528,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "allReleaseChecksPassed": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24412818,
+    "sha256": "8e2b419b3e0ba564aa7c02a63c1d450ee9c3cebef319fbd5393f760b44ba8519"
+  },
+  "assets": {
+    "actors": 500,
+    "items": 167
+  },
+  "tests": {
+    "targeted": {
+      "tests": 2642,
+      "passed": 2642,
+      "failed": 0,
+      "log": "qa/number-one-10339/rules-final-corrected.tap",
+      "note": "This log also includes 5 migration-status checks; 2642 are Number One/unit checks."
+    },
+    "full": {
+      "tests": 78507,
+      "passed": 78507,
+      "failed": 0,
+      "log": "qa/number-one-10339/full-rules-post-render.tap",
+      "durationMs": 54238.7977
+    },
+    "browser": {
+      "number-one-http": {
+        "checks": 14,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/number-one-http/report.json"
+      },
+      "number-one-offline": {
+        "checks": 14,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/number-one-offline/report.json"
+      },
+      "mascara-http": {
+        "checks": 11,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/mascara-http/report.json"
+      },
+      "mascara-offline": {
+        "checks": 11,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/mascara-offline/report.json"
+      },
+      "http": {
+        "checks": 7,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/http/report.json"
+      },
+      "offline": {
+        "checks": 7,
+        "errors": 0,
+        "report": "qa/number-one-10339/post-render/offline/report.json"
+      }
+    },
+    "allItemsBrowser": {
+      "rows": 175,
+      "collectibles": 167,
+      "trinkets": 8,
+      "errors": 0,
+      "scope": "Wiring only, not full effect fidelity"
+    },
+    "naturalRun": {
+      "status": "completed-without-runtime-errors-not-a-clear",
+      "initialAttempt": "Game.text threw on missing deathAge; export now preserves null.",
+      "secondAttempt": {
+        "reason": "runtime-error",
+        "wallSeconds": 364.848,
+        "floor": 5,
+        "error": "Pending owned Ragling incorrectly used generic death renderer",
+        "report": "qa/number-one-10339/natural-final/natural-run.json"
+      },
+      "correction": "Use original family animation until finalization; no native AI changes. 7 new rendering regressions and both browser modes pass.",
+      "finalAttempt": "qa/number-one-10339/natural-post-render/natural-run.json",
+      "reason": "wall-limit-600s",
+      "wallSeconds": 600.463,
+      "gameSeconds": 600.53,
+      "finalFloor": 8,
+      "finalMode": "playing",
+      "kills": 142,
+      "errors": 0,
+      "externalNetworkRequests": 0,
+      "manualTime": false,
+      "debugHooks": false,
+      "preparedInventory": false,
+      "forcedDamageOrWin": false,
+      "naturalCompletion": false
+    },
+    "pendingDeathRegression": {
+      "newTests": 7,
+      "totalTests": 425,
+      "passed": 425,
+      "failed": 0,
+      "redLog": "qa/number-one-10339/pending-death-red.tap",
+      "greenLog": "qa/number-one-10339/pending-death-green-final.tap"
+    },
+    "normalClock": {
+      "wallSeconds": 45.173,
+      "manualTime": false,
+      "errors": 0,
+      "report": "qa/number-one-10339/normal-post-render/normal-clock.json"
+    },
+    "standardClient": {
+      "iterations": 2,
+      "errorArtifacts": 0,
+      "directory": "qa/number-one-10339/standard-post-render",
+      "warning": "External skill package MODULE_TYPELESS_PACKAGE_JSON warning only; no product error."
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": 0,
+      "report": "qa/number-one-10339/dashboard-final/browser-report.json",
+      "finalCatalogRetest": "passed"
+    },
+    "metadata": {
+      "tests": 2683,
+      "passed": 2683,
+      "failed": 0,
+      "log": "qa/number-one-10339/final-metadata-post-render.tap"
+    }
+  },
+  "nextWork": "道具/跟班接入优先：小号6属性、非线性射程、低空黄色泪弹、居中发射、普通外观与死亡血迹已接入，不重复1175旧属性/1368局部分支取证。下一单元优先核对已有跟班没有实际生效的共享继承/发射消费者，再批量接入有原生依据的被动和主动；本轮特殊动作、原HeadFrameDelay递减/调用时钟及激光完整颜色/生成链仍未知。敌人/Boss专项暂缓，最终全量范围不减，accepted0/5。",
+  "limits": [
+    "Native window not full weapon caller; HasCollectible adapter explicit.",
+    "Source3/null branch fixtures do not establish complete parent reachability.",
+    "Host CRT mapping, 30Hz presentation and dt head-delay adaptation not original clock/engine proof.",
+    "Full laser color/generation and special costume lifecycle remain incomplete."
+  ],
+  "verifiedAt": "2026-10-25T01:53:28.795594+00:00",
+  "nativeComparison": {
+    "casesNew": 1458,
+    "reusedStatCases": 1175,
+    "knownRawFlagDifferences": 5,
+    "fullNativePipeline": false,
+    "traces": [
+      {
+        "name": "weapon",
+        "sha256": "a3bc688925763dd67691b2e2259184adfd3dda93bda59ce7dcb1ff76a7f02a9d",
+        "cases": 1368,
+        "instructions": 37944,
+        "sameAcrossTwoRuns": true
+      },
+      {
+        "name": "flight",
+        "sha256": "b80d7a654df93771e4e5e2bdea9c69b046fa4fef00a431c7bc4d77d4ce9cda65",
+        "cases": 90,
+        "instructions": 865065,
+        "sameAcrossTwoRuns": true
+      }
+    ]
+  },
+  "integrity": {
+    "assets": {
+      "currentFiles": 738,
+      "oldFilesUnchanged": 730,
+      "newFiles": [
+        {
+          "source": "graphics/resources/gfx/items/collectibles/Collectibles_006_NumberOne.png",
+          "output": "assets/3fed533d9b9c-collectibles_006_numberone.png",
+          "bytes": 2968,
+          "sha256": "3fed533d9b9c06572c7765a068899e64cdf5c94f44ff2ed1eeafc810fbfb7998"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone.png",
+          "output": "assets/f0c6762504fe-costume_048_numberone.png",
+          "bytes": 1552,
+          "sha256": "f0c6762504fe5c3010d87b30528915f16c90d78b30af80b622617a3b90e769ce"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_white.png",
+          "output": "assets/bc0d08abb8ba-costume_048_numberone_white.png",
+          "bytes": 4209,
+          "sha256": "bc0d08abb8ba1335fe6e2111d50ca17003fbd889d3a77dcd60cb211a60513e0b"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_black.png",
+          "output": "assets/b5bd4fa6aea7-costume_048_numberone_black.png",
+          "bytes": 1334,
+          "sha256": "b5bd4fa6aea7f2cdb68444552b41e232e1d9e3934577360173a068e9c05f507f"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_blue.png",
+          "output": "assets/0be9e405f81d-costume_048_numberone_blue.png",
+          "bytes": 1364,
+          "sha256": "0be9e405f81d16d85170944ab4dfee5d9337b1a53c5afc80dac40ba58ad970bd"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_red.png",
+          "output": "assets/26a5b51e7097-costume_048_numberone_red.png",
+          "bytes": 1338,
+          "sha256": "26a5b51e70978fa35f265656bcff01231fa0c3a953ed6b7e9671e4180c74b5e5"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_green.png",
+          "output": "assets/d7999a34b711-costume_048_numberone_green.png",
+          "bytes": 1413,
+          "sha256": "d7999a34b711cdc42ce87fe8160673ec233a0425e34a8072a7fbcaab3454cba9"
+        },
+        {
+          "source": "afterbirthp/resources/gfx/characters/costumes/costume_048_numberone_grey.png",
+          "output": "assets/227e2b3c1c8b-costume_048_numberone_grey.png",
+          "bytes": 1378,
+          "sha256": "227e2b3c1c8b083acec02f799a47e965e6918bfea856dccfea5467089789595f"
+        }
+      ],
+      "failures": [],
+      "dataHashMatches": true
+    },
+    "priorImmutable": {
+      "checked": 500,
+      "failures": []
+    },
+    "finalReport": "qa/number-one-10339/integrity-final.json"
+  },
+  "visualInspection": [
+    "post-render/number-one-offline/yellow-tears.png",
+    "post-render/number-one-offline/revival-corpse.png",
+    "normal-post-render/normal-clock.png",
+    "standard-post-render/shot-1.png",
+    "natural-post-render/natural-run.png",
+    "dashboard-final/desktop.png",
+    "dashboard-final/mobile.png",
+    "post-render/number-one-http/preview-zh.png"
+  ],
+  "visualInspectionNotes": "Final desktop/mobile dashboard, Number One low yellow tear and original costume, pending revival corpse, Chinese preview, standard controls, 45s normal clock and 600s natural run inspected. No GPU pixel-equivalence claim."
+}

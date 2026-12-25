@@ -1,0 +1,99 @@
+{
+  "at": "2026-10-24T19:51:20.000962+00:00",
+  "version": "1.03.33",
+  "status": "verified-bounded-runtime",
+  "runtimeIntegrated": true,
+  "newGameplayFix": true,
+  "acceptedMilestonesAdded": 0,
+  "ledgerAtRelease": 518,
+  "allReleaseChecksPassed": false,
+  "nativeComplete": false,
+  "externalClaudeReview": false,
+  "naturalCompletion": false,
+  "naturalRunThisUnit": false,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 23853521,
+    "sha256": "6181918c013c679d6f4a621e02907345638801aae7961aab7e1205c6819aaec1",
+    "networkDependencies": 0,
+    "distribution": "local-only"
+  },
+  "assets": {
+    "items": 164,
+    "actors": 495
+  },
+  "tests": {
+    "targeted": 510,
+    "initialFull": {
+      "tests": 66406,
+      "pass": 66403,
+      "fail": 3,
+      "reason": "new version record was not yet created",
+      "log": "qa/item-effects-10333/rules.log"
+    },
+    "nativeAdmitted": 450,
+    "nativeAdmittedDifferences": 0,
+    "nativeDiagnostics": 30,
+    "nativeDiagnosticDifferences": 60,
+    "newNativeCases": 180,
+    "newNativeDoubleRunIdentical": true,
+    "onlineCards": 24,
+    "offlineCards": 24,
+    "browserInteractionChecksEach": 7,
+    "itemWiring": 172,
+    "normalClockSeconds": 45.191,
+    "standardClientIterations": 2,
+    "full": {
+      "tests": 66410,
+      "pass": 66410,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 47807.5425,
+      "log": "qa/item-effects-10333/rules-final.log"
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": [],
+      "log": "qa/item-effects-10333/dashboard.log"
+    },
+    "assetFingerprints": {
+      "checked": 717,
+      "passed": 717,
+      "failed": [],
+      "manifestSha256": "cd54c27e620ce46f8c1d06c260564a653afdde72f8962346942dcb2ab77ba6d7",
+      "report": "qa/item-effects-10333/asset-verification.json"
+    },
+    "historicalSkyfallBaseline": {
+      "passed": false,
+      "checked": 109,
+      "unchanged": 53,
+      "changed": 56,
+      "log": "qa/item-effects-10333/originals.log",
+      "previouslyDocumented": "docs/ITEM-FIXES-1.03.6.md:38",
+      "scope": "Historical original Skyfall baseline drift; no original files changed or restored by this unit. Not an Isaac asset check."
+    },
+    "finalMetadata": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "log": "qa/item-effects-10333/final-metadata.log"
+    }
+  },
+  "limits": [
+    "Partial original card effects, not full costumes/audio/UseCard lifecycle.",
+    "310 Mascara is unshipped; its diagnostic differences remain open.",
+    "No native full engine/world parity, natural completion or external Claude review.",
+    "Existing health endpoint version mismatch is not bypassed.",
+    "Original Skyfall historical baseline has 56 existing differences; verify-originals did not pass and those files were not restored."
+  ],
+  "goalPriority": "docs/GOAL-ITEMS-FIRST.md",
+  "verifiedAt": "2026-10-24T19:56:27.733084+00:00",
+  "screenshotsViewed": [
+    "qa/item-effects-10333/http/card-2-used.png",
+    "qa/item-effects-10333/http/card-4-used.png",
+    "qa/item-effects-10333/offline/card-2-used.png",
+    "qa/item-effects-10333/client/shot-1.png",
+    "qa/item-effects-10333/dashboard/desktop.png"
+  ]
+}

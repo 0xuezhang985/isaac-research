@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-25T05:26:49.880435+00:00",
+  "version": "1.03.44",
+  "status": "verified-evidence-runtime-gap",
+  "goalStatus": "active",
+  "priority": "items-first; enemy/Boss-specific work deferred",
+  "runtimeIntegrated": false,
+  "runtimeFixed": false,
+  "nativeComplete": false,
+  "newPlayableItems": 0,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "native": {
+    "targetSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "lifecycleSequences": 24,
+    "lifecycleStates": 96,
+    "contacts": 100,
+    "shoots": 156,
+    "speeds": 260,
+    "differences": 0
+  },
+  "doubleRunEqual": true,
+  "instructionsPerRun": 204982,
+  "wrongModelsRejected": 8,
+  "tests": {
+    "full": {
+      "tests": 80559,
+      "passed": 80559,
+      "failed": 0,
+      "log": "qa/unicorn-native-10344/full-final.log",
+      "concurrency": 4
+    },
+    "http": {
+      "checks": 11,
+      "gapsReproduced": 5,
+      "report": "qa/unicorn-native-10344/http/report.json"
+    },
+    "offline": {
+      "checks": 11,
+      "gapsReproduced": 5,
+      "report": "qa/unicorn-native-10344/offline/report.json"
+    },
+    "targeted": {
+      "tests": 1268,
+      "passed": 1268,
+      "failed": 0,
+      "log": "qa/unicorn-native-10344/targeted-final.log",
+      "concurrency": 4
+    },
+    "dashboard": {
+      "checks": 23,
+      "report": "qa/unicorn-native-10344/dashboard/browser-report.json"
+    },
+    "dashboard-item": {
+      "checks": 8,
+      "report": "qa/unicorn-native-10344/dashboard-item/report.json"
+    }
+  },
+  "standardClient": {
+    "iterations": 2,
+    "directory": "qa/unicorn-native-10344/standard"
+  },
+  "screenshotsReviewed": [
+    "http/active.png",
+    "offline/contact-40.png",
+    "http/responsive-zh.png",
+    "standard/shot-1.png",
+    "dashboard-item/detail-zh.png",
+    "dashboard/mobile.png"
+  ],
+  "portable": {
+    "bytes": 24662102,
+    "sha256": "79394155c3e7294d971871a90b966678ce7b8bc495afb136d06189517bc22536",
+    "rebuilt": false,
+    "networkBlockedTest": true
+  },
+  "freshReaAnalysisSucceeded": false,
+  "reaProviderBoundary": "Existing Ghidra provider unavailable; no new provider decompile. New pinned original-byte prepared execution and readonly prior pseudocode.",
+  "nativeBoundary": "UseItem post-callback block only; globals c7b640/c7b644 prepared zero, initializer not executed. Stop at actual NPC.TakeDamage entry with nonzero source; receiver, source callbacks, collision eligibility, native scheduler and visuals not completed.",
+  "naturalCompletion": false,
+  "naturalRunThisUnit": false,
+  "externalClaudeReview": "not performed",
+  "nextWork": "道具/跟班接入优先：77小独角兽原使用后效果生产、24生命周期序列/96状态、100接触请求、156射击门控和260速度窗口已取证，在线/断网各11检查复现旧计时重置、离房保留和固定8伤害缺口；不要重复此批隔离回放。下一单元补必要的原77服装/表现与到期缓存清理边界，直接把77接入既有临时效果/无敌查询、叠加、换房/到期清理、速度缓存和射击门控，保持时间充能；接触请求必须保留非零玩家EntityRef、flags64和15tick参数，原接收端来源回调/目标冷却未闭合前不得置零绕过或宣称完整。先代表闭环再扩同类；敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "evidenceDirectory": "F:\\xuhuohua\\isaac-re-unicorn-20261025",
+  "verifiedAt": "2026-10-25T05:30:43.643082+00:00",
+  "allReleaseChecksPassed": false,
+  "integrity": {
+    "previousSealFiles": 1927,
+    "plannedChanges": [
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\AGENTS.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+      "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md"
+    ],
+    "unexpectedChanges": [],
+    "unchangedRuntimeBaselineFiles": 169,
+    "assetsVerified": 740,
+    "originalSourceIdentitiesVerified": 13
+  },
+  "remainingGates": [
+    "Runtime77 still legacy; this unit is evidence only",
+    "Full source-entity NPC receiver/callbacks and original clock/collision not closed",
+    "Original77 costume/visual consumer not integrated",
+    "Natural completion not rerun and not accepted",
+    "Existing health-version gate remains failed; not changed in this unit",
+    "External review not performed"
+  ]
+}

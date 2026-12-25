@@ -1,0 +1,134 @@
+428590 push ebp
+428591 mov ebp, esp
+428593 sub esp, 0xc
+428596 push ebx
+428597 push esi
+428598 mov esi, ecx
+42859a push edi
+42859b mov edi, dword ptr [ebp + 8]
+42859e mov edx, dword ptr [esi]
+4285a0 sub edi, edx
+4285a2 mov eax, dword ptr [esi + 4]
+4285a5 sub eax, edx
+4285a7 sar edi, 2
+4285aa sar eax, 2
+4285ad cmp eax, 0x3fffffff
+4285b2 je 0x4286a4
+4285b8 mov ecx, dword ptr [esi + 8]
+4285bb lea ebx, [eax + 1]
+4285be sub ecx, edx
+4285c0 mov dword ptr [ebp - 8], ebx
+4285c3 sar ecx, 2
+4285c6 mov eax, 0x3fffffff
+4285cb mov edx, ecx
+4285cd shr edx, 1
+4285cf sub eax, edx
+4285d1 cmp ecx, eax
+4285d3 jbe 0x428618
+4285d5 mov ecx, 0x3fffffff
+4285da lea eax, [ecx*4]
+4285e1 mov ecx, eax
+4285e3 mov dword ptr [ebp - 0xc], eax
+4285e6 call 0x40cf00
+4285eb mov ecx, dword ptr [ebp + 0xc]
+4285ee mov ebx, eax
+4285f0 lea eax, [ebx + edi*4]
+4285f3 mov edi, dword ptr [ebp + 8]
+4285f6 mov dword ptr [ebp - 4], eax
+4285f9 mov ecx, dword ptr [ecx]
+4285fb mov dword ptr [eax], ecx
+4285fd mov eax, dword ptr [esi + 4]
+428600 mov ecx, dword ptr [esi]
+428602 cmp edi, eax
+428604 jne 0x42862c
+428606 sub eax, ecx
+428608 push eax
+428609 push ecx
+42860a push ebx
+42860b call 0xaf08bd
+428610 mov edi, dword ptr [ebp - 4]
+428613 add esp, 0xc
+428616 jmp 0x42864e
+428618 lea eax, [edx + ecx]
+42861b mov ecx, ebx
+42861d cmp eax, ebx
+42861f cmovae ecx, eax
+428622 cmp ecx, 0x3fffffff
+428628 ja 0x4286a9
+42862a jmp 0x4285da
+42862c mov eax, edi
+42862e sub eax, ecx
+428630 push eax
+428631 push ecx
+428632 push ebx
+428633 call 0xaf08bd
+428638 mov eax, dword ptr [esi + 4]
+42863b sub eax, edi
+42863d push eax
+42863e push edi
+42863f mov edi, dword ptr [ebp - 4]
+428642 lea eax, [edi + 4]
+428645 push eax
+428646 call 0xaf08bd
+42864b add esp, 0x18
+42864e mov eax, dword ptr [esi]
+428650 test eax, eax
+428652 je 0x428680
+428654 mov ecx, dword ptr [esi + 8]
+428657 sub ecx, eax
+428659 and ecx, 0xfffffffc
+42865c cmp ecx, 0x1000
+428662 jb 0x428676
+428664 mov edx, dword ptr [eax - 4]
+428667 add ecx, 0x23
+42866a sub eax, edx
+42866c add eax, -4
+42866f cmp eax, 0x1f
+428672 ja 0x42869e
+428674 mov eax, edx
+428676 push ecx
+428677 push eax
+428678 call 0xaef15c
+42867d add esp, 8
+428680 mov eax, dword ptr [ebp - 8]
+428683 mov dword ptr [esi], ebx
+428685 lea ecx, [ebx + eax*4]
+428688 mov eax, edi
+42868a mov dword ptr [esi + 4], ecx
+42868d mov ecx, dword ptr [ebp - 0xc]
+428690 add ecx, ebx
+428692 pop edi
+428693 mov dword ptr [esi + 8], ecx
+428696 pop esi
+428697 pop ebx
+428698 mov esp, ebp
+42869a pop ebp
+42869b ret 8
+42869e call dword ptr [0xb18894]
+4286a4 call 0x415bc0
+4286a9 call 0x40cee0
+4286ae int3 
+4286af int3 
+4286b0 push ebp
+4286b1 mov ebp, esp
+4286b3 push -1
+4286b5 push 0xaf1a2d
+4286ba mov eax, dword ptr fs:[0]
+4286c0 push eax
+4286c1 sub esp, 0x1c
+4286c4 push ebx
+4286c5 push esi
+4286c6 push edi
+4286c7 mov eax, dword ptr [0xbf93b4]
+4286cc xor eax, ebp
+4286ce push eax
+4286cf lea eax, [ebp - 0xc]
+4286d2 mov dword ptr fs:[0], eax
+4286d8 mov edi, ecx
+4286da mov ebx, dword ptr [ebp + 0xc]
+4286dd lea eax, [ebp - 0x18]
+4286e0 push ebx
+4286e1 push eax
+4286e2 call 0x4288a0
+4286e7 mov ecx, dword ptr [eax + 8]
+4286ea movq xmm0, qword ptr [eax]

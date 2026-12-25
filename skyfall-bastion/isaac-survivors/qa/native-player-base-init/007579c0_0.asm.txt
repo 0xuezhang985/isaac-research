@@ -1,0 +1,18 @@
+007579c0: push ebp
+007579c1: mov ebp, esp
+007579c3: movups xmm0, xmmword ptr [ecx + 0x1b8]
+007579ca: mov eax, dword ptr [ecx + 0x1e0]
+007579d0: lea edx, [ebp - 0x2c]
+007579d3: movups xmm1, xmmword ptr [ecx + 0x1c8]
+007579da: sub esp, 0x2c
+007579dd: movq xmm2, qword ptr [ecx + 0x1d8]
+007579e5: add ecx, 0xf0
+007579eb: cmp ecx, edx
+007579ed: je 0x7579fe
+007579ef: movq qword ptr [ecx + 0x20], xmm2
+007579f4: movups xmmword ptr [ecx], xmm0
+007579f7: mov dword ptr [ecx + 0x28], eax
+007579fa: movups xmmword ptr [ecx + 0x10], xmm1
+007579fe: mov esp, ebp
+00757a00: pop ebp
+00757a01: ret 

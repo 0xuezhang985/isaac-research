@@ -1,0 +1,51 @@
+healthy: false
+environment_healthy: false
+scope:
+  mode: audit-wide
+  clients: []
+  providers: []
+  skill: false
+  target: null
+  - name: ghidra
+    detail: "F:/xuhuohua/isaac-re-analysis/toolchain/ghidra_12.1.4_PUBLIC"
+  - name: ghidra-platform
+  - name: ghidra-architecture
+  - name: ghidra-installation
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\application.properties"
+  - name: ghidra-version
+  - name: ghidra-headless
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat"
+  - name: ghidra-native_decompiler
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\Features\\Decompiler\\os\\win_x86_64\\decompile.exe reports pe x86_64, which matches win32/x64"
+  - name: ghidra-java
+  - name: ghidra-native_authority
+  - name: "skill:identity"
+  - id: ghidra
+      GHIDRA_INSTALL_DIR: "F:/xuhuohua/isaac-re-analysis/toolchain/ghidra_12.1.4_PUBLIC"
+      configuration,true,null,"F:/xuhuohua/isaac-re-analysis/toolchain/ghidra_12.1.4_PUBLIC",null,config_drift
+      installation,true,null,"F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\application.properties",null,config_drift
+      headless,true,null,"F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat",null,config_drift
+      native_decompiler,true,null,"F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\Features\\Decompiler\\os\\win_x86_64\\decompile.exe reports pe x86_64, which matches win32/x64",null,config_drift
+      java,true,null,"21.0.12.1; 64-bit; JDK; F:\\xuhuohua\\isaac-re-analysis\\toolchain\\jdk-21.0.12.1+1; accepted a 64-bit full JDK 21 or newer",null,config_drift
+  - name: ghidra
+    detail: "F:/xuhuohua/isaac-re-analysis/toolchain/ghidra_12.1.4_PUBLIC"
+  - name: ghidra-platform
+  - name: ghidra-architecture
+  - name: ghidra-installation
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\application.properties"
+  - name: ghidra-version
+  - name: ghidra-headless
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\support\\analyzeHeadless.bat"
+  - name: ghidra-native_decompiler
+    detail: "F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC\\Ghidra\\Features\\Decompiler\\os\\win_x86_64\\decompile.exe reports pe x86_64, which matches win32/x64"
+  - name: ghidra-java
+  - name: ghidra-native_authority
+  - name: "skill:identity"
+      - name: analyze_javascript_application
+      - name: compare_javascript_export_shapes
+      - name: list_javascript_runtime_targets
+      - name: observe_javascript_runtime
+      - name: reconcile_javascript_runtime
+      - name: recover_javascript_sources
+      - name: trace_javascript_semantics
+  skill:

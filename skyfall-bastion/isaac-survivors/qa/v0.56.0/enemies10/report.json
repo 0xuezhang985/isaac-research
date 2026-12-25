@@ -1,0 +1,185 @@
+{
+ "version": "0.56.0",
+ "passed": 15,
+ "checks": [
+  "version 0.56.0",
+  "a real run is under way",
+  {
+   "name": "Tainted Hopper: native baseHP 80 and radius 18x0.8",
+   "detail": {
+    "kind": "taintedHopper",
+    "hp": 80.08,
+    "r": 14.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Wall Creep: native baseHP 10, radius 13x0.8",
+   "detail": {
+    "kind": "wallCreep",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Wrath: native baseHP 60, radius 13x0.8",
+   "detail": {
+    "kind": "wrath",
+    "hp": 60.06,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Tainted Hopper Hop/Hop2",
+   "detail": [
+    "Hop",
+    "Hop2",
+    "Bestiary",
+    "Idle",
+    "Idle2",
+    "Appear"
+   ]
+  },
+  {
+   "name": "Wall Creep Walk/Attack",
+   "detail": [
+    "Walk",
+    "Attack"
+   ]
+  },
+  {
+   "name": "Wrath WalkHori/Death",
+   "detail": [
+    "WalkHori",
+    "WalkVert",
+    "Appear",
+    "Attack",
+    "Death"
+   ]
+  },
+  {
+   "name": "Tainted Hopper hops",
+   "detail": {
+    "moved": 84.2,
+    "jumped": true
+   }
+  },
+  {
+   "name": "Wall Creep and Wrath walk in",
+   "detail": {
+    "taintedHopper": {
+     "moved": 84.2,
+     "jumped": true
+    },
+    "wallCreep": {
+     "moved": 133.5,
+     "jumped": false
+    },
+    "wrath": {
+     "moved": 150.4,
+     "jumped": false
+    }
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.56.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "taintedHopper": 80,
+    "wallCreep": 10,
+    "wrath": 60
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "taintedHopper",
+    "hp": 80.08,
+    "r": 14.4,
+    "damage": 1
+   },
+   {
+    "kind": "wallCreep",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "wrath",
+    "hp": 60.06,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "taintedHopper": [
+    "Hop",
+    "Hop2",
+    "Bestiary",
+    "Idle",
+    "Idle2",
+    "Appear"
+   ],
+   "wallCreep": [
+    "Walk",
+    "Attack"
+   ],
+   "wrath": [
+    "WalkHori",
+    "WalkVert",
+    "Appear",
+    "Attack",
+    "Death"
+   ]
+  },
+  "moved": {
+   "taintedHopper": {
+    "moved": 84.2,
+    "jumped": true
+   },
+   "wallCreep": {
+    "moved": 133.5,
+    "jumped": false
+   },
+   "wrath": {
+    "moved": 150.4,
+    "jumped": false
+   }
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "taintedHopper": 80,
+   "wallCreep": 10,
+   "wrath": 60
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

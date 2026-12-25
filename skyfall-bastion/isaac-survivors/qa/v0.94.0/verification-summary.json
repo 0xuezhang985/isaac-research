@@ -1,0 +1,79 @@
+{
+ "version": "0.94.0",
+ "verifiedAt": "2026-10-19T07:52:17.862Z",
+ "scope": "Active items become a data table. The 21 hand-written branches in useActive() were replaced by effect rows in active-effects.js plus one interpreter (Game.applyActiveEffect) that reuses the existing bomb, shot, health, status and floor paths. Adding an active whose effect kind already exists is now a row, not a branch; an unknown kind throws instead of silently doing nothing.",
+ "ruleFiles": 123,
+ "ruleTests": 42850,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/actives-094.test.mjs": 6
+ },
+ "system": {
+  "table": "active-effects.js -> ACTIVE_EFFECTS (21 rows)",
+  "kinds": 15,
+  "interpreter": "Game.applyActiveEffect",
+  "coverage": "every id in ACTIVE_COOLDOWNS has a row, and every row names a real active"
+ },
+ "evidence": "qa/v0.94.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "items.xml active ids and their descriptions",
+  "evidenceSha256": "9461b9aa29663304218f55ebcdb31805b38599711b8b827b292b6c032d4d5766",
+  "demoItems": 145,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence; 16-seed ablation recorded in 0.93.0",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9203969,
+  "sha256": "3f1459a6039e74d0e0d4859bd2a17fc0a89273168be055810e27cda609627c36",
+  "offlineRequests": 0,
+  "healthVersion": "0.94.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.94.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 145,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "No new actives were added: the framework landed first, and the 21 rows preserve existing behaviour",
+  "Effect kinds cover only what those 21 actives needed",
+  "Milestones remain 0/5"
+ ]
+}

@@ -1,0 +1,10 @@
+/* Static decompiler output; not original source. Address 0x00a32840 */
+
+void FUN_00a32840(undefined8 param_1)
+
+{
+  epoxy_glClearDepth = (undefined *)FUN_00a308f0();
+  (*(code *)epoxy_glClearDepth)(param_1);
+  return;
+}
+

@@ -1,0 +1,75 @@
+00408e00: push ebp
+00408e01: mov ebp, esp
+00408e03: sub esp, 8
+00408e06: push esi
+00408e07: push edi
+00408e08: mov edi, ecx
+00408e0a: movss dword ptr [ebp - 4], xmm1
+00408e0f: sub esp, 8
+00408e12: mov eax, dword ptr [edi + 4]
+00408e15: mov dword ptr [esp + 4], 0
+00408e1d: movd xmm0, dword ptr [eax + 0x30]
+00408e22: cvtdq2ps xmm0, xmm0
+00408e25: movss dword ptr [esp], xmm0
+00408e2a: call dword ptr [0xb18838]
+00408e30: fstp dword ptr [ebp - 8]
+00408e33: movss xmm0, dword ptr [ebp - 8]
+00408e38: add esp, 8
+00408e3b: minss xmm0, dword ptr [ebp - 4]
+00408e40: mov ecx, edi
+00408e42: mov dword ptr [edi + 0x18], 0
+00408e49: movss dword ptr [edi + 0x10], xmm0
+00408e4e: call 0x408c90
+00408e53: mov eax, dword ptr [edi + 4]
+00408e56: xor esi, esi
+00408e58: cmp dword ptr [eax + 0x1c], esi
+00408e5b: jbe 0x408e9c
+00408e5d: nop dword ptr [eax]
+00408e60: test eax, eax
+00408e62: je 0x408e6d
+00408e64: test esi, esi
+00408e66: js 0x408e6d
+00408e68: cmp esi, dword ptr [eax + 0x1c]
+00408e6b: jl 0x408e7c
+00408e6d: push 0xb1a4f0
+00408e72: push 0x10
+00408e74: call 0xa112c0
+00408e79: add esp, 8
+00408e7c: mov eax, dword ptr [edi + 8]
+00408e7f: mov ecx, edi
+00408e81: movss xmm2, dword ptr [ebp - 4]
+00408e86: push esi
+00408e87: mov dword ptr [eax + esi*4], 0
+00408e8e: call 0x408b90
+00408e93: mov eax, dword ptr [edi + 4]
+00408e96: inc esi
+00408e97: cmp esi, dword ptr [eax + 0x1c]
+00408e9a: jb 0x408e60
+00408e9c: xor esi, esi
+00408e9e: cmp dword ptr [eax + 0x24], esi
+00408ea1: jbe 0x408edf
+00408ea3: test eax, eax
+00408ea5: je 0x408eb0
+00408ea7: test esi, esi
+00408ea9: js 0x408eb0
+00408eab: cmp esi, dword ptr [eax + 0x24]
+00408eae: jl 0x408ebf
+00408eb0: push 0xb1a4f0
+00408eb5: push 0x10
+00408eb7: call 0xa112c0
+00408ebc: add esp, 8
+00408ebf: mov eax, dword ptr [edi + 0xc]
+00408ec2: mov ecx, edi
+00408ec4: movss xmm2, dword ptr [ebp - 4]
+00408ec9: push esi
+00408eca: mov dword ptr [eax + esi*4], 0
+00408ed1: call 0x408c10
+00408ed6: mov eax, dword ptr [edi + 4]
+00408ed9: inc esi
+00408eda: cmp esi, dword ptr [eax + 0x24]
+00408edd: jb 0x408ea3
+00408edf: pop edi
+00408ee0: pop esi
+00408ee1: mov esp, ebp
+00408ee3: pop ebp
+00408ee4: ret 

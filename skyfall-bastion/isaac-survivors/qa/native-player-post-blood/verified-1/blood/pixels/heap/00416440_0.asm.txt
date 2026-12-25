@@ -1,0 +1,29 @@
+00416440: push ebp
+00416441: mov ebp, esp
+00416443: mov ecx, dword ptr [ecx]
+00416445: mov edx, dword ptr [ebp + 8]
+00416448: mov eax, dword ptr [ecx + 4]
+0041644b: mov dword ptr [edx], eax
+0041644d: mov dword ptr [edx + 4], 0
+00416454: mov dword ptr [edx + 8], ecx
+00416457: cmp byte ptr [eax + 0xd], 0
+0041645b: jne 0x416485
+0041645d: mov ecx, dword ptr [ebp + 0xc]
+00416460: push esi
+00416461: mov esi, dword ptr [ecx]
+00416463: mov dword ptr [edx], eax
+00416465: cmp dword ptr [eax + 0x10], esi
+00416468: jae 0x416471
+0041646a: mov eax, dword ptr [eax + 8]
+0041646d: xor ecx, ecx
+0041646f: jmp 0x41647b
+00416471: mov dword ptr [edx + 8], eax
+00416474: mov ecx, 1
+00416479: mov eax, dword ptr [eax]
+0041647b: mov dword ptr [edx + 4], ecx
+0041647e: cmp byte ptr [eax + 0xd], 0
+00416482: je 0x416463
+00416484: pop esi
+00416485: mov eax, edx
+00416487: pop ebp
+00416488: ret 8

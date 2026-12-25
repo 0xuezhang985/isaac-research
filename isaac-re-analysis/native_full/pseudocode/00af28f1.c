@@ -1,0 +1,9 @@
+/* Static decompiler output; not original source. Address 0x00af28f1 */
+
+void Unwind_00af28f1(void)
+
+{
+  FUN_004175b0();
+  return;
+}
+

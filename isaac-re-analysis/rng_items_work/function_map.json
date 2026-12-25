@@ -1,0 +1,186 @@
+[
+  {
+    "feature": "RNG.GetSeed",
+    "address": "0x40c3a0",
+    "coverage": "绑定，未单独反编译",
+    "evidence_id": "ev_0d469d57f2d2b4a5cc65dfa20e3795d857bf677bfb1b9905f9d5cc3b94aeefff",
+    "evidence_label": "rng-008"
+  },
+  {
+    "feature": "RNG.SetSeed",
+    "address": "0x7e8fe0",
+    "coverage": "算法与指令",
+    "evidence_id": "ev_3aedd671e1dcf4cc0aaf0c913d5ec0594dc8752449770c7d1f5c31ada2dfc622",
+    "evidence_label": "rng-009"
+  },
+  {
+    "feature": "RNG.RandomInt",
+    "address": "0x7e9020",
+    "coverage": "算法、指令及零种子缺口",
+    "evidence_id": "ev_4cf2b5e2849d9199d1826722b64c934f47fcf6dcef2fd95a329e6796751e52ae",
+    "evidence_label": "rng-010"
+  },
+  {
+    "feature": "RNG.RandomFloat",
+    "address": "0x7e9080",
+    "coverage": "算法、指令、精确常量",
+    "evidence_id": "ev_29e442a9e9fb6b3848fda7604335238e409428bf846a0429230f3e088938ea0d",
+    "evidence_label": "rng-011"
+  },
+  {
+    "feature": "RNG.Next",
+    "address": "0x7e90f0",
+    "coverage": "算法与 EAX 返回指令",
+    "evidence_id": "ev_5d593bb2aca622ecc0baa0e2822280cc1a711c99e8b904b774c4e23a50cc4224",
+    "evidence_label": "rng-012"
+  },
+  {
+    "feature": "Seeds.String2Seed",
+    "address": "0x9eb6b0",
+    "coverage": "算法",
+    "evidence_id": "ev_5cbd7b01f70a19c89533b11ce7f7c33249bd0f7a27719fc6de8bc6cbe7d249b5",
+    "evidence_label": "rng-016"
+  },
+  {
+    "feature": "Seeds.Seed2String",
+    "address": "0x9eb5b0",
+    "coverage": "算法",
+    "evidence_id": "ev_30f2eb5bb6c914217c6d8c338640dfb2df83bda9009f4eda3b08c7c3d6e30488",
+    "evidence_label": "rng-015"
+  },
+  {
+    "feature": "Seeds.IsStringValidSeed",
+    "address": "0x9eb590",
+    "coverage": "算法",
+    "evidence_id": "ev_25bac8c46f081b381d444dcd66cc0af0937821005a2aaf5ccca3d9b00edc1cce",
+    "evidence_label": "rng-032"
+  },
+  {
+    "feature": "Seeds.SetStartSeed",
+    "address": "0x9eb7f0",
+    "coverage": "绑定与字符串解析调用",
+    "evidence_id": "ev_f68c5038a3be6f0ed12909d099d8806d7f31744712f627a4a0532b8c98b475f9",
+    "evidence_label": "rng-041"
+  },
+  {
+    "feature": "Seeds.InitializeNumericSeed（分析命名）",
+    "address": "0x9eb880",
+    "coverage": "算法",
+    "evidence_id": "ev_3469f1858c65dacaa59589efc446e4fa9d1f8d87df679b4ed45a1a837679b9d5",
+    "evidence_label": "rng-043"
+  },
+  {
+    "feature": "Seeds.GetStageSeed",
+    "address": "0x738280",
+    "coverage": "算法",
+    "evidence_id": "ev_76acd4c90d1e7805b17909d2a7102f32f46f602117cbba7aa6d5e4e412045e68",
+    "evidence_label": "rng-033"
+  },
+  {
+    "feature": "Seeds.GetNextSeed",
+    "address": "0x6ef890",
+    "coverage": "算法，签名恢复有限",
+    "evidence_id": "ev_f2f2ebf43a10f1fd986e7a743d6f71e215cf8a13bdc56e48499e957624998d2c",
+    "evidence_label": "rng-034"
+  },
+  {
+    "feature": "Seeds.ForgetStageSeed",
+    "address": "0x9eb980",
+    "coverage": "算法",
+    "evidence_id": "ev_b4611aabc712a45ae44b7b1ef10589846af8d4aa6e4767805dc0014105b2f29a",
+    "evidence_label": "rng-035"
+  },
+  {
+    "feature": "Seeds.GetPlayerInitSeed",
+    "address": "0x42a2d0",
+    "coverage": "字段 getter",
+    "evidence_id": "ev_da07e434495c0a55b3947f4c41e3e999ef512463d4c18170d2399192b3141a0a",
+    "evidence_label": "rng-050"
+  },
+  {
+    "feature": "ItemPool.GetCollectible",
+    "address": "0x733610",
+    "coverage": "主路径与指令",
+    "evidence_id": "ev_cb52e2074476c1ec9ec0dc73b843613451628aa25171267e62cbf2bc00a6fe04",
+    "evidence_label": "rng-013"
+  },
+  {
+    "feature": "ItemPool.SelectEntry（分析命名）",
+    "address": "0x732fa0",
+    "coverage": "核心及被排除后备路径",
+    "evidence_id": "ev_626a2c27a55766cb5a7662b2316a24901b2e076e78ffd37ed74d538f1955074a",
+    "evidence_label": "rng-014"
+  },
+  {
+    "feature": "ItemPool.LoadXML（分析命名）",
+    "address": "0x735a30",
+    "coverage": "资源字段到条目布局",
+    "evidence_id": "ev_a522e2e524348582d715b2f04e0ac11e49c554f549bdb2cb76aff567461f3ffb",
+    "evidence_label": "rng-049"
+  },
+  {
+    "feature": "ItemConfig.EntryEligibility（分析命名）",
+    "address": "0x7300d0",
+    "coverage": "主要过滤分支",
+    "evidence_id": "ev_201a5ec135a83b8c23aed6f920a3fb3918a8581074fa4a133adc63d0b28faeb0",
+    "evidence_label": "rng-028"
+  },
+  {
+    "feature": "ItemPool.ChaosPool（分析命名）",
+    "address": "0x737010",
+    "coverage": "修正副本和向量/权重助手已追踪；未做游戏运行统计",
+    "evidence_id": "ev_455c84455f9b9482b2bc60a9c4b238104cde8db815b20a67eb4efea769f74abb",
+    "evidence_label": "rng-029",
+    "additional_static_review": "corrected-static-review.json"
+  },
+  {
+    "feature": "ItemPool.RemoveCollectible",
+    "address": "0x733ff0",
+    "coverage": "算法",
+    "evidence_id": "ev_5515fd0022f12d86964d8133bcdaf57e5e37dafd1130f6510591e50771370216",
+    "evidence_label": "rng-039"
+  },
+  {
+    "feature": "ItemPool.AddRoomBlacklist",
+    "address": "0x5b14b0",
+    "coverage": "算法",
+    "evidence_id": "ev_8b36aadc60474c7b353fa864de204d0c62a162f3463129486b382fafaad9de09",
+    "evidence_label": "rng-037"
+  },
+  {
+    "feature": "ItemPool.ResetRoomBlacklist",
+    "address": "0x736f90",
+    "coverage": "算法",
+    "evidence_id": "ev_b31d9a0aa6237e53e8105c4bd4a872e49975408904f479809d2b61c34d4e490b",
+    "evidence_label": "rng-038"
+  },
+  {
+    "feature": "ItemPool.GetTrinket",
+    "address": "0x733ca0",
+    "coverage": "修正副本已补齐循环后备路径；回调完整副作用未覆盖",
+    "evidence_id": "ev_192036c817b73754779e216417976ab3a3f44eff9337e370fb436034beb0f47a",
+    "evidence_label": "rng-044",
+    "additional_static_review": "corrected-static-review.json"
+  },
+  {
+    "feature": "ItemPool.GetCard",
+    "address": "0x734870",
+    "coverage": "包装与下游映射",
+    "evidence_id": "ev_3c85f4d86c22fb42464dbc55b0a031b71e5c8f37bab56b03b107e3f3c707f445",
+    "evidence_label": "rng-045"
+  },
+  {
+    "feature": "ItemPool.GetPill",
+    "address": "0x734900",
+    "coverage": "颜色选择及变体分支",
+    "evidence_id": "ev_65c6f521f86c2782aa4ca75d1245ae62eb68e8cf515f6418e219055ba2576682",
+    "evidence_label": "rng-046"
+  },
+  {
+    "feature": "ItemPool.MagicSkinReplacement（分析命名）",
+    "address": "0x7333f0",
+    "coverage": "主要概率与场景过滤，状态计数含义未追写入",
+    "evidence_id": "ev_cfe9fabe3fe06102b530da7bab076bc8840cbbc568c26cb003a93f2d4d844ef5",
+    "evidence_label": "rng-042"
+  }
+]

@@ -1,0 +1,196 @@
+734900 push ebp
+734901 mov ebp, esp
+734903 sub esp, 0x18
+734906 movq xmm0, qword ptr [0xb1f558]
+73490e push ebx
+73490f mov ebx, dword ptr [ebp + 8]
+734912 movq qword ptr [ebp - 0x14], xmm0
+734917 push esi
+734918 push edi
+734919 mov edi, dword ptr [0xb1f560]
+73491f mov dword ptr [ebp - 8], edi
+734922 test ebx, ebx
+734924 jne 0x734936
+734926 push 0xb6bf54
+73492b push 0x10
+73492d call 0xa112c0
+734932 add esp, 8
+734935 int3 
+734936 mov ecx, dword ptr [ebp - 0x14]
+734939 mov edx, ebx
+73493b shr edx, cl
+73493d mov ecx, dword ptr [ebp - 0x10]
+734940 xor edx, ebx
+734942 mov eax, edx
+734944 shl eax, cl
+734946 mov ecx, edi
+734948 xor eax, edx
+73494a mov esi, eax
+73494c shr esi, cl
+73494e xor esi, eax
+734950 mov eax, 0x4ec4ec4f
+734955 mul esi
+734957 mov ebx, esi
+734959 shr edx, 2
+73495c imul eax, edx, 0xd
+73495f sub ebx, eax
+734961 inc ebx
+734962 test esi, esi
+734964 jne 0x734976
+734966 push 0xb6bf54
+73496b push 0x10
+73496d call 0xa112c0
+734972 add esp, 8
+734975 int3 
+734976 mov ecx, dword ptr [ebp - 0x14]
+734979 mov eax, esi
+73497b shr eax, cl
+73497d mov ecx, dword ptr [ebp - 0x10]
+734980 xor eax, esi
+734982 mov edx, eax
+734984 shl edx, cl
+734986 mov ecx, edi
+734988 xor edx, eax
+73498a mov eax, 0xd41d41d5
+73498f mov esi, edx
+734991 shr esi, cl
+734993 xor esi, edx
+734995 mul esi
+734997 mov eax, esi
+734999 mov ecx, esi
+73499b sub eax, edx
+73499d shr eax, 1
+73499f add eax, edx
+7349a1 shr eax, 7
+7349a4 imul eax, eax, 0x8c
+7349aa sub ecx, eax
+7349ac jne 0x7349df
+7349ae mov eax, dword ptr [0xc7169c]
+7349b3 cmp byte ptr [eax + 0x2a7], cl
+7349b9 jne 0x7349da
+7349bb cmp dword ptr [eax + 8], 2
+7349bf jne 0x7349df
+7349c1 mov eax, dword ptr [0xc71678]
+7349c6 test eax, eax
+7349c8 je 0x7349df
+7349ca cmp dword ptr [eax + 0x26630], ecx
+7349d0 ja 0x7349da
+7349d2 cmp byte ptr [eax + 0x26589], cl
+7349d8 je 0x7349df
+7349da mov ebx, 0xe
+7349df test esi, esi
+7349e1 jne 0x7349f3
+7349e3 push 0xb6bf54
+7349e8 push 0x10
+7349ea call 0xa112c0
+7349ef add esp, 8
+7349f2 int3 
+7349f3 mov ecx, dword ptr [ebp - 0x14]
+7349f6 mov edx, esi
+7349f8 shr edx, cl
+7349fa mov eax, 0xd41d41d5
+7349ff mov ecx, dword ptr [ebp - 0x10]
+734a02 xor edx, esi
+734a04 mov esi, edx
+734a06 shl esi, cl
+734a08 mov ecx, dword ptr [ebp - 8]
+734a0b xor esi, edx
+734a0d mov edi, esi
+734a0f shr edi, cl
+734a11 xor edi, esi
+734a13 mul edi
+734a15 mov eax, edi
+734a17 sub eax, edx
+734a19 shr eax, 1
+734a1b add eax, edx
+734a1d shr eax, 6
+734a20 imul eax, eax, 0x46
+734a23 sub edi, eax
+734a25 jne 0x734a5b
+734a27 mov eax, dword ptr [0xc7169c]
+734a2c cmp byte ptr [eax + 0x2aa], 0
+734a33 jne 0x734a55
+734a35 cmp dword ptr [eax + 8], 2
+734a39 jne 0x734a5b
+734a3b mov eax, dword ptr [0xc71678]
+734a40 test eax, eax
+734a42 je 0x734a5b
+734a44 cmp dword ptr [eax + 0x26630], edi
+734a4a ja 0x734a55
+734a4c cmp byte ptr [eax + 0x26589], 0
+734a53 je 0x734a5b
+734a55 or ebx, 0x800
+734a5b push dword ptr [ebp + 8]
+734a5e push ecx
+734a5f call 0x865c80
+734a64 test eax, eax
+734a66 pop edi
+734a67 cmovne ebx, eax
+734a6a pop esi
+734a6b mov eax, ebx
+734a6d pop ebx
+734a6e mov esp, ebp
+734a70 pop ebp
+734a71 ret 4
+734a74 int3 
+734a75 int3 
+734a76 int3 
+734a77 int3 
+734a78 int3 
+734a79 int3 
+734a7a int3 
+734a7b int3 
+734a7c int3 
+734a7d int3 
+734a7e int3 
+734a7f int3 
+734a80 push ebp
+734a81 mov ebp, esp
+734a83 and esp, 0xfffffff8
+734a86 push ecx
+734a87 mov eax, dword ptr [0xc71678]
+734a8c push ebx
+734a8d push esi
+734a8e mov esi, dword ptr [ebp + 8]
+734a91 and esi, 0x7ff
+734a97 cmp dword ptr [eax + 0x2663c], 0x29
+734a9e push edi
+734a9f mov edi, dword ptr [ebp + 0xc]
+734aa2 mov dword ptr [ebp + 8], esi
+734aa5 jne 0x734ab5
+734aa7 mov eax, 4
+734aac pop edi
+734aad pop esi
+734aae pop ebx
+734aaf mov esp, ebp
+734ab1 pop ebp
+734ab2 ret 8
+734ab5 mov esi, dword ptr [ecx + esi*4 + 0x7a4]
+734abc test edi, edi
+734abe je 0x734c25
+734ac4 push 0
+734ac6 push 0x4b
+734ac8 mov ecx, edi
+734aca call 0x7706e0
+734acf test al, al
+734ad1 jne 0x734bc2
+734ad7 push 0
+734ad9 push 0x12f
+734ade mov ecx, edi
+734ae0 call 0x7706e0
+734ae5 test al, al
+734ae7 jne 0x734bc2
+734aed push 0
+734aef push 0x2e
+734af1 mov ecx, edi
+734af3 call 0x7706e0
+734af8 test al, al
+734afa jne 0x734bc2
+734b00 mov ecx, edi
+734b02 call 0x7c7960
+734b07 cmp eax, 0x12f
+734b0c je 0x734bc2
+734b12 push 0
+734b14 push 0x28e
+734b19 mov ecx, edi
+734b1b call 0x7706e0

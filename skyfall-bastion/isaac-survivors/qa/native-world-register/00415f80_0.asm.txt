@@ -1,0 +1,37 @@
+00415f80: push ebp
+00415f81: mov ebp, esp
+00415f83: mov edx, dword ptr [ebp + 8]
+00415f86: push esi
+00415f87: mov esi, dword ptr [edx]
+00415f89: mov eax, dword ptr [esi + 8]
+00415f8c: mov dword ptr [edx], eax
+00415f8e: mov eax, dword ptr [esi + 8]
+00415f91: cmp byte ptr [eax + 0xd], 0
+00415f95: jne 0x415f9a
+00415f97: mov dword ptr [eax + 4], edx
+00415f9a: mov eax, dword ptr [edx + 4]
+00415f9d: mov dword ptr [esi + 4], eax
+00415fa0: mov eax, dword ptr [ecx]
+00415fa2: cmp edx, dword ptr [eax + 4]
+00415fa5: jne 0x415fb5
+00415fa7: mov dword ptr [eax + 4], esi
+00415faa: mov dword ptr [esi + 8], edx
+00415fad: mov dword ptr [edx + 4], esi
+00415fb0: pop esi
+00415fb1: pop ebp
+00415fb2: ret 4
+00415fb5: mov eax, dword ptr [edx + 4]
+00415fb8: cmp edx, dword ptr [eax + 8]
+00415fbb: jne 0x415fcb
+00415fbd: mov dword ptr [eax + 8], esi
+00415fc0: mov dword ptr [esi + 8], edx
+00415fc3: mov dword ptr [edx + 4], esi
+00415fc6: pop esi
+00415fc7: pop ebp
+00415fc8: ret 4
+00415fcb: mov dword ptr [eax], esi
+00415fcd: mov dword ptr [esi + 8], edx
+00415fd0: mov dword ptr [edx + 4], esi
+00415fd3: pop esi
+00415fd4: pop ebp
+00415fd5: ret 4

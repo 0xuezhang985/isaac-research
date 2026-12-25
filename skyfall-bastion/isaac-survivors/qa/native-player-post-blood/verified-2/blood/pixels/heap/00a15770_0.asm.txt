@@ -1,0 +1,30 @@
+00a15770: push ebp
+00a15771: mov ebp, esp
+00a15773: sub esp, 8
+00a15776: push esi
+00a15777: push edi
+00a15778: mov edi, ecx
+00a1577a: test byte ptr [edi + 4], 1
+00a1577e: jne 0xa157b0
+00a15780: push 0x1c
+00a15782: call 0xa0f4c0
+00a15787: mov esi, eax
+00a15789: add esp, 4
+00a1578c: mov dword ptr [ebp - 4], esi
+00a1578f: test esi, esi
+00a15791: je 0xa157a0
+00a15793: push esi
+00a15794: mov byte ptr [esi + 0x18], 0
+00a15798: call dword ptr [0xb18278]
+00a1579e: jmp 0xa157a2
+00a157a0: xor esi, esi
+00a157a2: movzx eax, byte ptr [edi + 4]
+00a157a6: bts eax, 0
+00a157aa: mov dword ptr [edi + 8], esi
+00a157ad: mov byte ptr [edi + 4], al
+00a157b0: pop edi
+00a157b1: mov al, 1
+00a157b3: pop esi
+00a157b4: mov esp, ebp
+00a157b6: pop ebp
+00a157b7: ret 

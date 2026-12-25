@@ -1,0 +1,180 @@
+{
+ "schema": "active-blocker@2",
+ "actives": {
+  "total": 171,
+  "shipped": 21,
+  "unshipped": 150
+ },
+ "nativeFacts": {
+  "rowsWithMaxCharges": 162,
+  "unshippedWithMaxCharges": 138,
+  "unshippedWithCache": 20,
+  "cacheTokens": [
+   "all",
+   "damage",
+   "familiars",
+   "firedelay",
+   "flying",
+   "range",
+   "speed",
+   "tearcolor",
+   "tearflag"
+  ],
+  "note": "items.xml gives maxcharges for nearly every active and a cache token for 27 actives, so charge counts and cache-derived effects are native data"
+ },
+ "cacheActives": [
+  {
+   "id": 107,
+   "name": "#THE_PINKING_SHEARS_NAME",
+   "cache": "familiars",
+   "maxcharges": 4
+  },
+  {
+   "id": 126,
+   "name": "#RAZOR_BLADE_NAME",
+   "cache": "damage",
+   "maxcharges": 0
+  },
+  {
+   "id": 192,
+   "name": "#TELEPATHY_FOR_DUMMIES_NAME",
+   "cache": "tearflag tearcolor range",
+   "maxcharges": 2
+  },
+  {
+   "id": 298,
+   "name": "#UNICORN_STUMP_NAME",
+   "cache": "speed",
+   "maxcharges": 1
+  },
+  {
+   "id": 325,
+   "name": "#SCISSORS_NAME",
+   "cache": "familiars",
+   "maxcharges": 4
+  },
+  {
+   "id": 357,
+   "name": "#BOX_OF_FRIENDS_NAME",
+   "cache": "familiars",
+   "maxcharges": 3
+  },
+  {
+   "id": 488,
+   "name": "#METRONOME_NAME",
+   "cache": "all",
+   "maxcharges": 2
+  },
+  {
+   "id": 504,
+   "name": "#BROWN_NUGGET_NAME",
+   "cache": "familiars",
+   "maxcharges": 250
+  },
+  {
+   "id": 516,
+   "name": "#SPRINKLER_NAME",
+   "cache": "familiars",
+   "maxcharges": 4
+  },
+  {
+   "id": 555,
+   "name": "#GOLDEN_RAZOR_NAME",
+   "cache": "damage",
+   "maxcharges": 0
+  },
+  {
+   "id": 577,
+   "name": "#DAMOCLES_NAME",
+   "cache": "familiars",
+   "maxcharges": 0
+  },
+  {
+   "id": 582,
+   "name": "#WAVY_CAP_NAME",
+   "cache": "firedelay damage speed",
+   "maxcharges": 900
+  },
+  {
+   "id": 605,
+   "name": "#THE_SCOOPER_NAME",
+   "cache": "familiars",
+   "maxcharges": 3
+  },
+  {
+   "id": 625,
+   "name": "#MEGA_MUSH_NAME",
+   "cache": "all",
+   "maxcharges": 12
+  },
+  {
+   "id": 635,
+   "name": "#STITCHES_NAME",
+   "cache": "familiars",
+   "maxcharges": 90
+  },
+  {
+   "id": 655,
+   "name": "#SPIN_TO_WIN_NAME",
+   "cache": "familiars",
+   "maxcharges": 90
+  },
+  {
+   "id": 704,
+   "name": "#BERSERK_NAME",
+   "cache": "all",
+   "maxcharges": 100000
+  },
+  {
+   "id": 705,
+   "name": "#DARK_ARTS_NAME",
+   "cache": "speed",
+   "maxcharges": 180
+  },
+  {
+   "id": 714,
+   "name": "#RECALL_NAME",
+   "cache": "flying",
+   "maxcharges": 90
+  },
+  {
+   "id": 729,
+   "name": "#DECAP_ATTACK_NAME",
+   "cache": "damage firedelay",
+   "maxcharges": 110
+  }
+ ],
+ "missingInputs": [
+  "the effect text for actives without a cache token (the pack ships no localization table, so the official pickup quote is not local)",
+  "the native item-use switch, needed only for actives whose effect is not a cache"
+ ],
+ "readySide": {
+  "dispatcher": "active-effects.js interprets declarative rows, so a known effect is a data row",
+  "charges": "active-items.js currently holds survivor-mode cooldowns; adopting maxcharges is a data change, not a new branch"
+ },
+ "plan": "add a charge-based slot (native maxcharges, refilled on room clear) plus a cacheStat effect kind, then batch the actives that have a cache token",
+ "verdict": "partially blocked: charge actives with a cache token are implementable from native data; the rest still need effect text or the use switch",
+ "nextBatch": "qa/native-item-stats/next-batch-ids.txt",
+ "nextBatchIds": [
+  107,
+  126,
+  192,
+  298,
+  325,
+  357,
+  488,
+  504,
+  516,
+  555,
+  577,
+  582,
+  605,
+  625,
+  635,
+  655,
+  704,
+  705,
+  714,
+  729
+ ]
+}

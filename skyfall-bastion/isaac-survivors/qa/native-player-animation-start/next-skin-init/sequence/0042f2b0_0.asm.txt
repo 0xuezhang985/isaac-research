@@ -1,0 +1,15 @@
+0042f2b0: push ebp
+0042f2b1: mov ebp, esp
+0042f2b3: mov eax, dword ptr [ebp + 8]
+0042f2b6: mov dword ptr [edx], 0
+0042f2bc: mov dword ptr [edx + 0x10], 0
+0042f2c3: mov dword ptr [edx + 0x14], 0
+0042f2ca: movups xmm0, xmmword ptr [eax]
+0042f2cd: movups xmmword ptr [edx], xmm0
+0042f2d0: movq xmm0, qword ptr [eax + 0x10]
+0042f2d5: movq qword ptr [edx + 0x10], xmm0
+0042f2da: mov dword ptr [eax + 0x10], 0
+0042f2e1: mov dword ptr [eax + 0x14], 0xf
+0042f2e8: mov byte ptr [eax], 0
+0042f2eb: pop ebp
+0042f2ec: ret 

@@ -1,0 +1,5 @@
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
+const [stage,out]=process.argv.slice(2).map(x=>path.resolve(x)),root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),results={};fs.mkdirSync(out);
+for(const n of ['active-pickup-loop.test.mjs','active-pickup-expedition.test.mjs','active-items.test.mjs']){
+ const src=fs.readFileSync(path.join(root,'test',n),'utf8').replace(/from (['"])\.\.\/([^'"]+\.js)\1/g,(_,q,f)=>'from '+JSON.stringify(pathToFileURL(path.join(stage,f)).href)).replaceAll('import.meta.url',JSON.stringify(pathToFileURL(path.join(stage,'test',n)).href));const dest=path.join(out,n);fs.writeFileSync(dest,src);const log=execFileSync(process.execPath,['--test','--test-reporter=tap',dest],{encoding:'utf8'});fs.writeFileSync(dest+'.tap',log);assert.ok(/^# fail 0$/m.test(log));results[n]=Number(log.match(/^# tests (\d+)/m)[1]);
+}fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(results,null,2));

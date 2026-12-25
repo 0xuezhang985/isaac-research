@@ -1,0 +1,70 @@
+00416dc0: push esi
+00416dc1: mov esi, ecx
+00416dc3: cmp edx, 0x80
+00416dc9: jae 0x416dd4
+00416dcb: mov eax, dword ptr [esi]
+00416dcd: mov byte ptr [eax], dl
+00416dcf: inc eax
+00416dd0: mov dword ptr [esi], eax
+00416dd2: pop esi
+00416dd3: ret 
+00416dd4: cmp edx, 0x800
+00416dda: jae 0x416df6
+00416ddc: mov ecx, dword ptr [esi]
+00416dde: mov al, dl
+00416de0: and al, 0x3f
+00416de2: shr edx, 6
+00416de5: or al, 0x80
+00416de7: or dl, 0xc0
+00416dea: mov byte ptr [ecx + 1], al
+00416ded: lea eax, [ecx + 2]
+00416df0: mov dword ptr [esi], eax
+00416df2: mov byte ptr [ecx], dl
+00416df4: pop esi
+00416df5: ret 
+00416df6: cmp edx, 0x10000
+00416dfc: jae 0x416e24
+00416dfe: mov ecx, dword ptr [esi]
+00416e00: mov al, dl
+00416e02: and al, 0x3f
+00416e04: shr edx, 6
+00416e07: or al, 0x80
+00416e09: mov byte ptr [ecx + 2], al
+00416e0c: mov al, dl
+00416e0e: and al, 0x3f
+00416e10: shr edx, 6
+00416e13: or al, 0x80
+00416e15: or dl, 0xe0
+00416e18: mov byte ptr [ecx + 1], al
+00416e1b: lea eax, [ecx + 3]
+00416e1e: mov dword ptr [esi], eax
+00416e20: mov byte ptr [ecx], dl
+00416e22: pop esi
+00416e23: ret 
+00416e24: cmp edx, 0x110000
+00416e2a: jae 0x416e5e
+00416e2c: mov ecx, dword ptr [esi]
+00416e2e: mov al, dl
+00416e30: and al, 0x3f
+00416e32: shr edx, 6
+00416e35: or al, 0x80
+00416e37: mov byte ptr [ecx + 3], al
+00416e3a: mov al, dl
+00416e3c: and al, 0x3f
+00416e3e: shr edx, 6
+00416e41: or al, 0x80
+00416e43: mov byte ptr [ecx + 2], al
+00416e46: mov al, dl
+00416e48: and al, 0x3f
+00416e4a: shr edx, 6
+00416e4d: or al, 0x80
+00416e4f: or dl, 0xf0
+00416e52: mov byte ptr [ecx + 1], al
+00416e55: lea eax, [ecx + 4]
+00416e58: mov dword ptr [esi], eax
+00416e5a: mov byte ptr [ecx], dl
+00416e5c: pop esi
+00416e5d: ret 
+00416e5e: mov dword ptr [0xc7de4c], 0xb1b704
+00416e68: pop esi
+00416e69: ret 

@@ -1,0 +1,2107 @@
+{
+  "at": "2026-10-25T00:33:52.396081+00:00",
+  "version": "1.03.37",
+  "status": "verified-bounded-evidence-and-disclosure",
+  "runtimeIntegrated": false,
+  "descriptionCorrected": true,
+  "acceptedMilestonesAdded": 0,
+  "ledgerAtRelease": 526,
+  "allReleaseChecksPassed": false,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24360889,
+    "sha256": "34f2d0c7d1bdcb70924c2b5dbdb1f5be094323e9375f233ba74d5d581d2800eb",
+    "distribution": "local-only"
+  },
+  "assets": {
+    "items": 166,
+    "actors": 499,
+    "verification": {
+      "currentFiles": 730,
+      "oldFilesUnchanged": 730,
+      "newFiles": 0,
+      "sourceAndCopyHashesMatch": true,
+      "dataHashMatches": true,
+      "failures": []
+    }
+  },
+  "priority": "items-first; enemy/boss-specific work deferred",
+  "goalStatus": "active",
+  "workUnits": 526,
+  "acceptedMilestones": 0,
+  "nextWork": "道具优先：更正310原血迹为普通泪弹死亡/消失路径，不按飞行每帧拖尾接线。接续Effect7图形载入边界后的Init、真实永久SetColor/Spawn世界登记与floor标志消费者，做普通泪弹和310/6共享死亡血迹代表闭环，再批量同类道具；不重复144例选择器和212例分离门槛。6的0xa0a720武器分支、特殊动作、122物理低血激活和力量牌生命仍未知。已有无效道具/跟班和共享消费者继续优先；敌人/Boss专项暂缓，全量范围不减，accepted0/5。",
+  "verification": "qa/tear-impact-10337/verification-summary.json",
+  "auditOutputSafetyFixed": true,
+  "nativeEvidence": {
+    "splats": {
+      "cases": 144,
+      "assertions": 93889,
+      "zeroMismatches": true,
+      "doubleRunIdentical": true,
+      "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "runSha256": "998d2bb1d1d5d642f67f296908a540b05a1dcc64eae2ee84a37324d4230ab3f7",
+      "modelSha256": "35b157837a65c905856c4ac57551d8b2257c57470ca1b2c975724ee9c578df09",
+      "instructions": 6002484,
+      "updateInstructions": 1767156,
+      "crtInstructions": 0,
+      "rejectedWrongModels": [
+        "keep-caller-scale",
+        "always-frame-zero",
+        "animate-stain",
+        "always-randomize-alpha",
+        "omit-floor-flag",
+        "never-flip-y",
+        "never-flip-x",
+        "alpha-strictly-greater-than-one",
+        "inclusive-size-threshold"
+      ],
+      "runtimeIntegrated": false,
+      "limits": [
+        "Prepared post-spawn SetColor and scale projection; original Effect.Init reaches graphics-load boundary, original first Update then runs separately. No claim of contiguous world or drawing.",
+        "Only alpha<=1 ordinary stains. Alpha>1 light/fade branch, renderer, floor baking and collection remain open.",
+        "Original global MT and animation selection/seek execute; standard heap, locks and empty OS stack trace are harness adapters."
+      ]
+    },
+    "gates": {
+      "cases": 212,
+      "assertions": 215,
+      "zeroMismatches": true,
+      "doubleRunIdentical": true,
+      "instructionsPerRun": 2931,
+      "rejectedWrongModels": [
+        "alwaysEmitForLive",
+        "ignoreVariantNine",
+        "allDeathVariantsSplat"
+      ],
+      "limits": [
+        "Two isolated gates on explicit entity/local state, not a contiguous complete Tear.Update.",
+        "The ordinary 0x668379 gate skips death effects for live tears and variant9. Other special entry paths and flag-dependent lifecycle remain open.",
+        "Second gate stops before count/RNG/Spawn. It does not execute the complete splat producer."
+      ]
+    }
+  },
+  "tests": {
+    "full": {
+      "tests": 75634,
+      "passed": 75634,
+      "failed": 0,
+      "log": "qa/tear-impact-10337/full-rules-restored.tap"
+    },
+    "initial": {
+      "tests": 75632,
+      "passed": 75629,
+      "failed": 3,
+      "log": "qa/tear-impact-10337/full-rules.tap"
+    },
+    "limitedBeforeRecovery": {
+      "tests": 75632,
+      "passed": 75630,
+      "failed": 2,
+      "log": "qa/tear-impact-10337/full-rules-limited.tap"
+    },
+    "recoveryAndMetadata": {
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "log": "qa/tear-impact-10337/recovery-and-metadata.tap"
+    },
+    "defaultConcurrencyRetry": "qa/tear-impact-10337/limited-retry-reason.json",
+    "finalMetadata": {
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "log": "qa/tear-impact-10337/final-metadata.tap"
+    }
+  },
+  "immutability": {
+    "previousImmutableAndQA": 326,
+    "previousFailures": [],
+    "changedWorkspaceBaselineFiles": [
+      "content.js",
+      "package.json",
+      "index.html",
+      "migration-progress.json",
+      "progress.md",
+      "migration/status.json",
+      "docs/GOAL-ITEMS-FIRST.md",
+      "docs/NATIVE-MECHANICS-NEXT.md"
+    ],
+    "sourceDataUnchanged": true,
+    "manifestUnchanged": true,
+    "noGameplayModulesChanged": true,
+    "legacyAuditDefaultPath": "Accidental default-output overwrite was recovered byte-for-byte against historical SHA256; see historical-report-recovery.json. Guard now requires explicit destination and refuses overwrites.",
+    "historicalAuditRestoredSha256": "0c54f89e70a7e0ee953ddbdd64b6152e7e6f5798d58931bbfcbc67b5e0787d24"
+  },
+  "historicalRecovery": {
+    "restoredFile": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\item-audit-1034\\runtime.json",
+    "expectedHistoricalSha256": "0c54f89e70a7e0ee953ddbdd64b6152e7e6f5798d58931bbfcbc67b5e0787d24",
+    "restoredSha256": "0c54f89e70a7e0ee953ddbdd64b6152e7e6f5798d58931bbfcbc67b5e0787d24",
+    "bytes": 532778,
+    "timestampRecovered": "2026-10-22T14:07:03.691Z",
+    "method": "Replayed original script reconstructed from this chat tool records against 12 hash-pinned historical sources and existing pre-1.03.5 module backup; timestamp searched only in original command window; entire report matches original SHA256.",
+    "originalRecord": "qa/item-audit-1034/verification-summary.json",
+    "sourceRecipe": "F:\\xuhuohua\\isaac-re-tear-trail-20261025\\historical-audit-recovery\\script-recovery.json",
+    "originalAssertionsUnchanged": true
+  },
+  "newPlayableItems": 0,
+  "enemyBossDevelopment": false,
+  "visualInspection": [
+    "English and Chinese impact-splat disclosure readable",
+    "Two standard-client game screenshots",
+    "Normal-RAF expedition frame",
+    "No-impact-splat counterexample",
+    "Task dashboard Chinese evidence detail"
+  ],
+  "limits": [
+    "No original impact-splat gameplay integration. Factory/Init/render and original clock/world remain incomplete.",
+    "Only disclosure changed in production content; evidence and audit-safety tooling are separate.",
+    "No new natural clear or external Claude review; five accepted nodes remain 0/5."
+  ],
+  "browser": {
+    "mascaraHTTP": {
+      "version": "1.03.37",
+      "offline": false,
+      "checks": [
+        "real-trial-wasd-touch-original-costume-stats",
+        "paused-costume-frozen",
+        "isaac-native-damage-and-costume",
+        "magdalene-native-damage-and-costume",
+        "cain-native-damage-and-costume",
+        "judas-native-damage-and-costume",
+        "samson-native-damage-and-costume",
+        "duplicate-no-multiplier-stack-and-purple-homing-beam",
+        "physical-item-persists-room-change",
+        "bilingual-description-discloses-partial-trail",
+        "death-and-restart-no-leak"
+      ],
+      "samples": [
+        {
+          "items": {
+            "310": 1
+          },
+          "damage": 7,
+          "rate": 2.0460000813007357,
+          "color": [
+            0.2,
+            0.2,
+            0.2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadRight",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "isaac",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "magdalene",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:7:0",
+                "actor": "maggyHair",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/c9f8b0e2684d-character_002_maggiesbeautifulgoldenlocks.png"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "cain",
+          "damage": 8.4,
+          "shotDamage": [
+            8.399999618530273
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:8:0",
+                "actor": "cainPatch",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/b08bf499acce-character_003_cainseyepatch.png"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "judas",
+          "damage": 9.450000000000001,
+          "shotDamage": [
+            9.449999809265137
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:9:0",
+                "actor": "judasFez",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/d0da6654c0d1-character_004_judasfez.png"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "samson",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:13:0",
+                "actor": "samsonHair",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/0c4d3180e2b5-character_007_samsonshairandbandanna.png"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "assets/05622e202d02-costume_310_evesmascara.png"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "items": {
+            "3": 1,
+            "118": 1,
+            "310": 2
+          },
+          "damage": 7,
+          "color": [
+            0.4,
+            0.15,
+            0.38,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.27843,
+            0,
+            0.4549
+          ],
+          "beams": [
+            {
+              "homing": true,
+              "color": "purple"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "network": []
+    },
+    "mascaraOffline": {
+      "version": "1.03.37",
+      "offline": true,
+      "checks": [
+        "real-trial-wasd-touch-original-costume-stats",
+        "paused-costume-frozen",
+        "isaac-native-damage-and-costume",
+        "magdalene-native-damage-and-costume",
+        "cain-native-damage-and-costume",
+        "judas-native-damage-and-costume",
+        "samson-native-damage-and-costume",
+        "duplicate-no-multiplier-stack-and-purple-homing-beam",
+        "physical-item-persists-room-change",
+        "bilingual-description-discloses-partial-trail",
+        "death-and-restart-no-leak"
+      ],
+      "samples": [
+        {
+          "items": {
+            "310": 1
+          },
+          "damage": 7,
+          "rate": 2.0460000813007357,
+          "color": [
+            0.2,
+            0.2,
+            0.2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadRight",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "isaac",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "magdalene",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:7:0",
+                "actor": "maggyHair",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "cain",
+          "damage": 8.4,
+          "shotDamage": [
+            8.399999618530273
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:8:0",
+                "actor": "cainPatch",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "judas",
+          "damage": 9.450000000000001,
+          "shotDamage": [
+            9.449999809265137
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:9:0",
+                "actor": "judasFez",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "hero": "samson",
+          "damage": 7,
+          "shotDamage": [
+            7
+          ],
+          "costume": {
+            "scope": "3/310/192/temporary122/base-headwear",
+            "specialFallback": false,
+            "headSkin": -1,
+            "bodySkin": -1,
+            "records": [
+              {
+                "identity": "none:13:0",
+                "actor": "samsonHair",
+                "priority": 99,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              },
+              {
+                "identity": "passive:310:0",
+                "actor": "costumeMascara",
+                "priority": 0,
+                "base": "HeadDown",
+                "baseFrame": 0,
+                "overlayFrame": 0,
+                "sheets": {
+                  "0": "[embedded original sheet]"
+                }
+              }
+            ],
+            "slots": [
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 0,
+                "layerId": 0,
+                "priority": 99,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": 1,
+                "layerId": 0,
+                "priority": 0,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": true
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              },
+              {
+                "index": -1,
+                "layerId": -1,
+                "priority": -1,
+                "body": false
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "items": {
+            "3": 1,
+            "118": 1,
+            "310": 2
+          },
+          "damage": 7,
+          "color": [
+            0.4,
+            0.15,
+            0.38,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0.27843,
+            0,
+            0.4549
+          ],
+          "beams": [
+            {
+              "homing": true,
+              "color": "purple"
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "network": []
+    },
+    "activeHTTP": {
+      "version": "1.03.37",
+      "offline": false,
+      "checks": [
+        "real-trial-wasd-pickup-no-passive-effect",
+        "q-native-effect-and-original-decoded-sound",
+        "cooldown-rejects-repeat",
+        "pause-freezes-cooldown",
+        "shared-brimstone-homing-color",
+        "chinese-description",
+        "room-clears-effect-without-cooldown-refill"
+      ],
+      "used": {
+        "homing": true,
+        "height": -47.5,
+        "color": "purple",
+        "effects": [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        "cooldown": 19.900000000000006,
+        "audioPlayed": true,
+        "audioSeconds": 1.9486666666666668,
+        "version": "1.03.37"
+      },
+      "errors": [],
+      "network": []
+    },
+    "activeOffline": {
+      "version": "1.03.37",
+      "offline": true,
+      "checks": [
+        "real-trial-wasd-pickup-no-passive-effect",
+        "q-native-effect-and-original-decoded-sound",
+        "cooldown-rejects-repeat",
+        "pause-freezes-cooldown",
+        "shared-brimstone-homing-color",
+        "chinese-description",
+        "room-clears-effect-without-cooldown-refill"
+      ],
+      "used": {
+        "homing": true,
+        "height": -47.5,
+        "color": "purple",
+        "effects": [
+          {
+            "kind": 3,
+            "id": 192,
+            "count": 1,
+            "timeout": 0,
+            "varData": 0,
+            "persistent": false
+          }
+        ],
+        "cooldown": 19.900000000000006,
+        "audioPlayed": true,
+        "audioSeconds": 1.9486666666666668,
+        "version": "1.03.37"
+      },
+      "errors": [],
+      "network": []
+    },
+    "impactGapHTTP": {
+      "version": "1.03.37",
+      "offline": false,
+      "cases": [
+        {
+          "ids": [],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        },
+        {
+          "ids": [
+            310
+          ],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        },
+        {
+          "ids": [
+            310,
+            3
+          ],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        }
+      ],
+      "errors": [],
+      "network": [],
+      "runtimeFixed": false,
+      "meaning": "Observed absence of bloodSplat drawing after controlled tears expire. Not same-seed original-world parity; original producer/render still incomplete."
+    },
+    "impactGapOffline": {
+      "version": "1.03.37",
+      "offline": true,
+      "cases": [
+        {
+          "ids": [],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        },
+        {
+          "ids": [
+            310
+          ],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        },
+        {
+          "ids": [
+            310,
+            3
+          ],
+          "created": 6,
+          "remainingAfterEachShot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bloodSplatDrawCalls": 0,
+          "bloodStains": 0,
+          "fault": null
+        }
+      ],
+      "errors": [],
+      "network": [],
+      "runtimeFixed": false,
+      "meaning": "Observed absence of bloodSplat drawing after controlled tears expire. Not same-seed original-world parity; original producer/render still incomplete."
+    },
+    "allItemWiring": {
+      "cases": 174,
+      "errors": [],
+      "proof": "qa/tear-impact-10337/browser/report.json"
+    },
+    "normalClock": {
+      "at": "2026-10-25T00:11:15.382Z",
+      "wallSeconds": 45.174,
+      "manualTime": false,
+      "samples": [
+        {
+          "version": "1.03.37",
+          "time": 5.1,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 10.12,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 15.13,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 20.15,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 25.15,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 30.17,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 35.18,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 40.2,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.37",
+          "time": 45.2,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        }
+      ],
+      "errors": []
+    },
+    "standardClient": {
+      "iterations": 2,
+      "screenshotsInspected": true,
+      "errorsFiles": []
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": [],
+      "proof": "qa/tear-impact-10337/dashboard-final/browser-report.json",
+      "latestVerifiedState": {
+        "row": "tear impact splats 10337\ntear-impact-splats-10337 · docs/TEAR-IMPACT-SPLATS-1.03.37.md\n\tVerified subset\tEvidence\t↗",
+        "counts": "0已完成\n526局部已验证\n0部分实现／试玩\n0未开始",
+        "originalProgressMutated": false,
+        "firstCaptureAttempt": "Language click was blocked by the open modal; corrected action order. No application code change."
+      },
+      "screenshotInspected": true
+    },
+    "cdp": {
+      "toolbar": "DEMO 1.03.37",
+      "fault": null,
+      "frameErrors": 0
+    }
+  }
+}

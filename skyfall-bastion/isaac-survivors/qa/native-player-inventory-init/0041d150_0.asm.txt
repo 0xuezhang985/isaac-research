@@ -1,0 +1,35 @@
+0041d150: push ebp
+0041d151: mov ebp, esp
+0041d153: push esi
+0041d154: mov esi, ecx
+0041d156: mov eax, dword ptr [esi]
+0041d158: test eax, eax
+0041d15a: je 0x41d188
+0041d15c: mov ecx, dword ptr [esi + 8]
+0041d15f: sub ecx, eax
+0041d161: and ecx, 0xfffffffc
+0041d164: cmp ecx, 0x1000
+0041d16a: jb 0x41d17e
+0041d16c: mov edx, dword ptr [eax - 4]
+0041d16f: add ecx, 0x23
+0041d172: sub eax, edx
+0041d174: add eax, -4
+0041d177: cmp eax, 0x1f
+0041d17a: ja 0x41d1a4
+0041d17c: mov eax, edx
+0041d17e: push ecx
+0041d17f: push eax
+0041d180: call 0xaef15c
+0041d185: add esp, 8
+0041d188: mov ecx, dword ptr [ebp + 8]
+0041d18b: mov eax, dword ptr [ebp + 0xc]
+0041d18e: mov dword ptr [esi], ecx
+0041d190: lea eax, [ecx + eax*4]
+0041d193: mov dword ptr [esi + 4], eax
+0041d196: mov eax, dword ptr [ebp + 0x10]
+0041d199: lea eax, [ecx + eax*4]
+0041d19c: mov dword ptr [esi + 8], eax
+0041d19f: pop esi
+0041d1a0: pop ebp
+0041d1a1: ret 0xc
+0041d1a4: call dword ptr [0xb18894]

@@ -1,0 +1,315 @@
+00741760: 8b0d7816c700 mov ecx, dword ptr [0xc71678]
+00741766: 8d8970af0100 lea ecx, [ecx + 0x1af70]
+0074176c: e84f6bffff call 0x7382c0
+00741771: 8b8de0fbffff mov ecx, dword ptr [ebp - 0x420]
+00741777: 8bc1 mov eax, ecx
+00741779: 41 inc ecx
+0074177a: 898de0fbffff mov dword ptr [ebp - 0x420], ecx
+00741780: 83f864 cmp eax, 0x64
+00741783: 720f jb 0x741794
+00741785: 6844a4b600 push 0xb6a444
+0074178a: 6a10 push 0x10
+0074178c: e82ffb2c00 call 0xa112c0
+00741791: 83c408 add esp, 8
+00741794: 68e8a5b600 push 0xb6a5e8
+00741799: 6a01 push 1
+0074179b: e820fb2c00 call 0xa112c0
+007417a0: 68a9000000 push 0xa9
+007417a5: 8d85c0feffff lea eax, [ebp - 0x140]
+007417ab: 6a00 push 0
+007417ad: 50 push eax
+007417ae: e832ee3a00 call 0xaf05e5
+007417b3: 8b157816c700 mov edx, dword ptr [0xc71678]
+007417b9: 83c414 add esp, 0x14
+007417bc: 8b8284650200 mov eax, dword ptr [edx + 0x26584]
+007417c2: 8985e4fbffff mov dword ptr [ebp - 0x41c], eax
+007417c8: 85c0 test eax, eax
+007417ca: 7508 jne 0x7417d4
+007417cc: 398230660200 cmp dword ptr [edx + 0x26630], eax
+007417d2: 766a jbe 0x74183e
+007417d4: 83ba3066020000 cmp dword ptr [edx + 0x26630], 0
+007417db: 7608 jbe 0x7417e5
+007417dd: 8d8240660200 lea eax, [edx + 0x26640]
+007417e3: eb49 jmp 0x74182e
+007417e5: 8b0d9c16c700 mov ecx, dword ptr [0xc7169c]
+007417eb: b83f06e763 mov eax, 0x63e7063f
+007417f0: 8bb164a60200 mov esi, dword ptr [ecx + 0x2a664]
+007417f6: 8b8968a60200 mov ecx, dword ptr [ecx + 0x2a668]
+007417fc: 2bce sub ecx, esi
+007417fe: f7e9 imul ecx
+00741800: 33c0 xor eax, eax
+00741802: c1fa06 sar edx, 6
+00741805: 8bca mov ecx, edx
+00741807: 4a dec edx
+00741808: c1e91f shr ecx, 0x1f
+0074180b: 03ca add ecx, edx
+0074180d: 3b85e4fbffff cmp eax, dword ptr [ebp - 0x41c]
+00741813: 8b157816c700 mov edx, dword ptr [0xc71678]
+00741819: 1bc0 sbb eax, eax
+0074181b: 2385e4fbffff and eax, dword ptr [ebp - 0x41c]
+00741821: 3bc1 cmp eax, ecx
+00741823: 0f43c1 cmovae eax, ecx
+00741826: 69c0a4000000 imul eax, eax, 0xa4
+0074182c: 03c6 add eax, esi
+0074182e: 83b88000000003 cmp dword ptr [eax + 0x80], 3
+00741835: c685fbfbffff00 mov byte ptr [ebp - 0x405], 0
+0074183c: 7507 jne 0x741845
+0074183e: c685fbfbffff01 mov byte ptr [ebp - 0x405], 1
+00741845: 8b82c8690200 mov eax, dword ptr [edx + 0x269c8]
+0074184b: 83f802 cmp eax, 2
+0074184e: 0f84cd000000 je 0x741921
+00741854: 83f803 cmp eax, 3
+00741857: 0f84c4000000 je 0x741921
+0074185d: 8b37 mov esi, dword ptr [edi]
+0074185f: 8d46ff lea eax, [esi - 1]
+00741862: 83f805 cmp eax, 5
+00741865: 7716 ja 0x74187d
+00741867: 8b8a4c650200 mov ecx, dword ptr [edx + 0x2654c]
+0074186d: 33c0 xor eax, eax
+0074186f: 81e100000100 and ecx, 0x10000
+00741875: 0bc1 or eax, ecx
+00741877: 0f85a4000000 jne 0x741921
+0074187d: 8b4704 mov eax, dword ptr [edi + 4]
+00741880: 83f804 cmp eax, 4
+00741883: 0f8498000000 je 0x741921
+00741889: 83f805 cmp eax, 5
+0074188c: 0f848f000000 je 0x741921
+00741892: 83fe06 cmp esi, 6
+00741895: 7434 je 0x7418cb
+00741897: 83fe05 cmp esi, 5
+0074189a: 0f8581000000 jne 0x741921
+007418a0: 8bb250650200 mov esi, dword ptr [edx + 0x26550]
+007418a6: 0b770c or esi, dword ptr [edi + 0xc]
+007418a9: e8527bfbff call 0x6f9400
+007418ae: 8bf8 mov edi, eax
+007418b0: 0bfe or edi, esi
+007418b2: e8e97cfbff call 0x6f95a0
+007418b7: f7d0 not eax
+007418b9: 23c7 and eax, edi
+007418bb: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+007418c1: a802 test al, 2
+007418c3: 745c je 0x741921
+007418c5: 8b157816c700 mov edx, dword ptr [0xc71678]
+007418cb: 80bdfbfbffff00 cmp byte ptr [ebp - 0x405], 0
+007418d2: 744d je 0x741921
+007418d4: a19c16c700 mov eax, dword ptr [0xc7169c]
+007418d9: 80b8c702000000 cmp byte ptr [eax + 0x2c7], 0
+007418e0: 7518 jne 0x7418fa
+007418e2: 83780802 cmp dword ptr [eax + 8], 2
+007418e6: 7539 jne 0x741921
+007418e8: 83ba3066020000 cmp dword ptr [edx + 0x26630], 0
+007418ef: 7709 ja 0x7418fa
+007418f1: 80ba8965020000 cmp byte ptr [edx + 0x26589], 0
+007418f8: 7427 je 0x741921
+007418fa: 51 push ecx
+007418fb: 8d85ccfbffff lea eax, [ebp - 0x434]
+00741901: c785ccfbffff06000000 mov dword ptr [ebp - 0x434], 6
+0074190b: 50 push eax
+0074190c: 8d8d08fcffff lea ecx, [ebp - 0x3f8]
+00741912: c785d0fbffff05000000 mov dword ptr [ebp - 0x430], 5
+0074191c: e8efff2600 call 0x9b1910
+00741921: a1205dc300 mov eax, dword ptr [0xc35d20]
+00741926: 0f280530afba00 movaps xmm0, xmmword ptr [0xbaaf30]
+0074192d: 8945c8 mov dword ptr [ebp - 0x38], eax
+00741930: a1245dc300 mov eax, dword ptr [0xc35d24]
+00741935: 6a14 push 0x14
+00741937: c645a001 mov byte ptr [ebp - 0x60], 1
+0074193b: 0f1145a8 movups xmmword ptr [ebp - 0x58], xmm0
+0074193f: c745b801000000 mov dword ptr [ebp - 0x48], 1
+00741946: c745bc00000000 mov dword ptr [ebp - 0x44], 0
+0074194d: c745c0ffffffff mov dword ptr [ebp - 0x40], 0xffffffff
+00741954: c745c4ffffffff mov dword ptr [ebp - 0x3c], 0xffffffff
+0074195b: 8945cc mov dword ptr [ebp - 0x34], eax
+0074195e: c745d000000000 mov dword ptr [ebp - 0x30], 0
+00741965: c745d400000000 mov dword ptr [ebp - 0x2c], 0
+0074196c: e84fdb2c00 call 0xa0f4c0
+00741971: 83c404 add esp, 4
+00741974: 8900 mov dword ptr [eax], eax
+00741976: 894004 mov dword ptr [eax + 4], eax
+00741979: 894008 mov dword ptr [eax + 8], eax
+0074197c: 66c7400c0101 mov word ptr [eax + 0xc], 0x101
+00741982: 8b0d84d3c500 mov ecx, dword ptr [0xc5d384]
+00741988: 8945d0 mov dword ptr [ebp - 0x30], eax
+0074198b: a180d3c500 mov eax, dword ptr [0xc5d380]
+00741990: c645dc00 mov byte ptr [ebp - 0x24], 0
+00741994: c745e000000000 mov dword ptr [ebp - 0x20], 0
+0074199b: c645e400 mov byte ptr [ebp - 0x1c], 0
+0074199f: 8945b0 mov dword ptr [ebp - 0x50], eax
+007419a2: 894db4 mov dword ptr [ebp - 0x4c], ecx
+007419a5: c645fc06 mov byte ptr [ebp - 4], 6
+007419a9: 8b357816c700 mov esi, dword ptr [0xc71678]
+007419af: 833f0c cmp dword ptr [edi], 0xc
+007419b2: 0f94c0 sete al
+007419b5: 8bb650650200 mov esi, dword ptr [esi + 0x26550]
+007419bb: 0b770c or esi, dword ptr [edi + 0xc]
+007419be: 8885f0fbffff mov byte ptr [ebp - 0x410], al
+007419c4: e8377afbff call 0x6f9400
+007419c9: 8bf8 mov edi, eax
+007419cb: 0bfe or edi, esi
+007419cd: e8ce7bfbff call 0x6f95a0
+007419d2: f7d0 not eax
+007419d4: 23c7 and eax, edi
+007419d6: a802 test al, 2
+007419d8: 7512 jne 0x7419ec
+007419da: a17816c700 mov eax, dword ptr [0xc71678]
+007419df: 83b88465020015 cmp dword ptr [eax + 0x26584], 0x15
+007419e6: 7404 je 0x7419ec
+007419e8: 32c9 xor cl, cl
+007419ea: eb02 jmp 0x7419ee
+007419ec: b101 mov cl, 1
+007419ee: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+007419f4: 8d55a0 lea edx, [ebp - 0x60]
+007419f7: 8bb5fcfbffff mov esi, dword ptr [ebp - 0x404]
+007419fd: 52 push edx
+007419fe: ffb5e8fbffff push dword ptr [ebp - 0x418]
+00741a04: 833f0b cmp dword ptr [edi], 0xb
+00741a07: 8d9504fcffff lea edx, [ebp - 0x3fc]
+00741a0d: 52 push edx
+00741a0e: ffb5f0fbffff push dword ptr [ebp - 0x410]
+00741a14: 0f94c0 sete al
+00741a17: 51 push ecx
+00741a18: 50 push eax
+00741a19: 56 push esi
+00741a1a: 8d8d08fcffff lea ecx, [ebp - 0x3f8]
+00741a20: e88bc12600 call 0x9adbb0
+00741a25: c645fc01 mov byte ptr [ebp - 4], 1
+00741a29: 8b45d0 mov eax, dword ptr [ebp - 0x30]
+00741a2c: ff7004 push dword ptr [eax + 4]
+00741a2f: 8d45d0 lea eax, [ebp - 0x30]
+00741a32: 50 push eax
+00741a33: 8bc8 mov ecx, eax
+00741a35: e8062bceff call 0x424540
+00741a3a: 6a14 push 0x14
+00741a3c: ff75d0 push dword ptr [ebp - 0x30]
+00741a3f: e818d73a00 call 0xaef15c
+00741a44: 83c408 add esp, 8
+00741a47: 807d9b00 cmp byte ptr [ebp - 0x65], 0
+00741a4b: 7514 jne 0x741a61
+00741a4d: 68c8a5b600 push 0xb6a5c8
+00741a52: 6a01 push 1
+00741a54: e867f82c00 call 0xa112c0
+00741a59: 83c408 add esp, 8
+00741a5c: e9fffcffff jmp 0x741760
+00741a61: 8b857cffffff mov eax, dword ptr [ebp - 0x84]
+00741a67: 2b8578ffffff sub eax, dword ptr [ebp - 0x88]
+00741a6d: 8b8de8fbffff mov ecx, dword ptr [ebp - 0x418]
+00741a73: c1f802 sar eax, 2
+00741a76: 3bc1 cmp eax, ecx
+00741a78: 7d4a jge 0x741ac4
+00741a7a: 51 push ecx
+00741a7b: 50 push eax
+00741a7c: 680ca6b600 push 0xb6a60c
+00741a81: 6a01 push 1
+00741a83: e838f82c00 call 0xa112c0
+00741a88: 8b8de0fbffff mov ecx, dword ptr [ebp - 0x420]
+00741a8e: 83c410 add esp, 0x10
+00741a91: 83f90a cmp ecx, 0xa
+00741a94: 0f82c6fcffff jb 0x741760
+00741a9a: b8cdcccccc mov eax, 0xcccccccd
+00741a9f: f7e1 mul ecx
+00741aa1: c1ea02 shr edx, 2
+00741aa4: 8d0492 lea eax, [edx + edx*4]
+00741aa7: 2bc8 sub ecx, eax
+00741aa9: 0f85b1fcffff jne 0x741760
+00741aaf: 83fe40 cmp esi, 0x40
+00741ab2: 0f8da8fcffff jge 0x741760
+00741ab8: 46 inc esi
+00741ab9: 89b5fcfbffff mov dword ptr [ebp - 0x404], esi
+00741abf: e99cfcffff jmp 0x741760
+00741ac4: 68f8a5b600 push 0xb6a5f8
+00741ac9: 6a01 push 1
+00741acb: e8f0f72c00 call 0xa112c0
+00741ad0: 83c408 add esp, 8
+00741ad3: 83c8ff or eax, 0xffffffff
+00741ad6: 81c7dc7a0100 add edi, 0x17adc
+00741adc: b9fb010000 mov ecx, 0x1fb
+00741ae1: f3ab rep stosd dword ptr es:[edi], eax
+00741ae3: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+00741ae9: 8d8508fcffff lea eax, [ebp - 0x3f8]
+00741aef: ffb5ecfbffff push dword ptr [ebp - 0x414]
+00741af5: 8bcf mov ecx, edi
+00741af7: ffb5f4fbffff push dword ptr [ebp - 0x40c]
+00741afd: c787cc82010000000000 mov dword ptr [edi + 0x182cc], 0
+00741b07: 50 push eax
+00741b08: e86378ffff call 0x739370
+00741b0d: 84c0 test al, al
+00741b0f: 750e jne 0x741b1f
+00741b11: 6a00 push 0
+00741b13: 8bcf mov ecx, edi
+00741b15: e8366bffff call 0x738650
+00741b1a: e941fcffff jmp 0x741760
+00741b1f: 8b157816c700 mov edx, dword ptr [0xc71678]
+00741b25: 8b82c8690200 mov eax, dword ptr [edx + 0x269c8]
+00741b2b: 83f802 cmp eax, 2
+00741b2e: 746c je 0x741b9c
+00741b30: 83f803 cmp eax, 3
+00741b33: 7467 je 0x741b9c
+00741b35: 8b37 mov esi, dword ptr [edi]
+00741b37: 8d46ff lea eax, [esi - 1]
+00741b3a: 83f805 cmp eax, 5
+00741b3d: 7712 ja 0x741b51
+00741b3f: 8b8a4c650200 mov ecx, dword ptr [edx + 0x2654c]
+00741b45: 33c0 xor eax, eax
+00741b47: 81e100000100 and ecx, 0x10000
+00741b4d: 0bc1 or eax, ecx
+00741b4f: 754b jne 0x741b9c
+00741b51: 8b4704 mov eax, dword ptr [edi + 4]
+00741b54: 83f804 cmp eax, 4
+00741b57: 7405 je 0x741b5e
+00741b59: 83f805 cmp eax, 5
+00741b5c: 753e jne 0x741b9c
+00741b5e: 83fe02 cmp esi, 2
+00741b61: 742a je 0x741b8d
+00741b63: 83fe01 cmp esi, 1
+00741b66: 7534 jne 0x741b9c
+00741b68: 8bb250650200 mov esi, dword ptr [edx + 0x26550]
+00741b6e: 0b770c or esi, dword ptr [edi + 0xc]
+00741b71: e88a78fbff call 0x6f9400
+00741b76: 8bf8 mov edi, eax
+00741b78: 0bfe or edi, esi
+00741b7a: e8217afbff call 0x6f95a0
+00741b7f: f7d0 not eax
+00741b81: 23c7 and eax, edi
+00741b83: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+00741b89: a802 test al, 2
+00741b8b: 7409 je 0x741b96
+00741b8d: 8bcf mov ecx, edi
+00741b8f: e82cd50000 call 0x74f0c0
+00741b94: eb75 jmp 0x741c0b
+00741b96: 8b157816c700 mov edx, dword ptr [0xc71678]
+00741b9c: 8b82c8690200 mov eax, dword ptr [edx + 0x269c8]
+00741ba2: 83f802 cmp eax, 2
+00741ba5: 7464 je 0x741c0b
+00741ba7: 83f803 cmp eax, 3
+00741baa: 745f je 0x741c0b
+00741bac: 8b37 mov esi, dword ptr [edi]
+00741bae: 8d46ff lea eax, [esi - 1]
+00741bb1: 83f805 cmp eax, 5
+00741bb4: 7712 ja 0x741bc8
+00741bb6: 8b8a4c650200 mov ecx, dword ptr [edx + 0x2654c]
+00741bbc: 33c0 xor eax, eax
+00741bbe: 81e100000100 and ecx, 0x10000
+00741bc4: 0bc1 or eax, ecx
+00741bc6: 7543 jne 0x741c0b
+00741bc8: 8b4704 mov eax, dword ptr [edi + 4]
+00741bcb: 83f804 cmp eax, 4
+00741bce: 7405 je 0x741bd5
+00741bd0: 83f805 cmp eax, 5
+00741bd3: 7536 jne 0x741c0b
+00741bd5: 83fe04 cmp esi, 4
+00741bd8: 742a je 0x741c04
+00741bda: 83fe03 cmp esi, 3
+00741bdd: 752c jne 0x741c0b
+00741bdf: 8bb250650200 mov esi, dword ptr [edx + 0x26550]
+00741be5: 0b770c or esi, dword ptr [edi + 0xc]
+00741be8: e81378fbff call 0x6f9400
+00741bed: 8bf8 mov edi, eax
+00741bef: 0bfe or edi, esi
+00741bf1: e8aa79fbff call 0x6f95a0
+00741bf6: f7d0 not eax
+00741bf8: 23c7 and eax, edi
+00741bfa: a802 test al, 2
+00741bfc: 740d je 0x741c0b
+00741bfe: 8bbd00fcffff mov edi, dword ptr [ebp - 0x400]
+00741c04: 8bcf mov ecx, edi
+00741c06: e855d70000 call 0x74f360

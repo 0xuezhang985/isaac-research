@@ -1,0 +1,92 @@
+{
+ "version": "0.70.0",
+ "verifiedAt": "2026-10-18T23:44:28.689Z",
+ "scope": "Five more shooter familiars from the candidate report: Little Chubby (88), Robo-Baby 2.0 (267), Headless Baby (269), Lil Brimstone (275), Incubus (360). Familiar total 18, items 126 -> 131. No behaviour code changed: the registry plus imported actors were enough.",
+ "ruleFiles": 104,
+ "ruleTests": 42727,
+ "ruleFailures": 0,
+ "newFamiliars": [
+  88,
+  267,
+  269,
+  275,
+  360
+ ],
+ "familiarsTotal": 18,
+ "items": 131,
+ "note": "Per the agreed cadence this round ran the rules and the page probe only; the browser suite and the win-rate sample were skipped.",
+ "evidence": "qa/v0.70.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "familiarActors": [
+   "003.003_little chubby.anm2",
+   "003.267_robobaby20.anm2",
+   "003.269_headlessbaby.anm2",
+   "003.275_lilbrimstone.anm2",
+   "003.080_incubus.anm2"
+  ],
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 131,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "pageProbe": "errors [] before the suite",
+ "browserSuite": "skipped this round by cadence",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 8995566,
+  "sha256": "3f019d4f3600d4b2b338fee4bc02091be29e42eba3d9553d6405aa415aa31a07",
+  "offlineRequests": 0,
+  "healthVersion": "0.70.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.70.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 131,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 147,
+  "layerTracks": 1979
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "18 familiars of 126 (14%)",
+  "All of them share one hover-and-fire loop with per-item interval/offset",
+  "Per-familiar native damage is not modelled",
+  "Milestones remain 0/5"
+ ]
+}

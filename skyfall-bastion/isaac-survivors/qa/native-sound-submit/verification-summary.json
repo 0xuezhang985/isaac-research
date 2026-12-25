@@ -1,0 +1,191 @@
+{
+  "unit": "native-sound-submit",
+  "recordedAt": "2026-10-16T00:42:49.272916+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "nativeCases": 133,
+  "nativeSubmissions": 199,
+  "sharedMemoryDeathContinuations": 3,
+  "executedInstructions": 995148,
+  "audioInstructions": 140061,
+  "crtInstructions": 55224,
+  "preparationInstructions": 816620,
+  "deathSeedInstructions": 18705,
+  "inheritedDeathInstructions": 19762,
+  "loadedCodeRanges": 139,
+  "loadedCodeBytes": 32627,
+  "observedBranchDirections": 243,
+  "totalBranchDirections": 2018,
+  "helperCalls": {
+    "0x6ad500": 133,
+    "0x6acd10": 133,
+    "0x6ad350": 133,
+    "0x771550": 133,
+    "0x7cb6e0": 532,
+    "0x7706e0": 2128,
+    "0x72fd10": 2128,
+    "0x7db8d0": 2128,
+    "0x7db860": 4256,
+    "0x4288a0": 8518,
+    "0xaef12b": 4921,
+    "0x771200": 2128,
+    "0x9e0650": 2128,
+    "0x7307b0": 2128,
+    "0x7911c0": 2128,
+    "0x9305f0": 2128,
+    "0x6a8db0": 133,
+    "0x92dc30": 199,
+    "0xa9feb0": 166,
+    "0xaa0050": 330,
+    "0xa9ff10": 330,
+    "0xa9fa00": 166,
+    "0xa9fe40": 166,
+    "0xa9fb80": 166,
+    "0xa9fde0": 166,
+    "0x85e1b0": 164,
+    "0xa9ff90": 329,
+    "0x41d520": 327,
+    "0xaf0905": 327,
+    "0x41d540": 327,
+    "0xaf08e7": 327,
+    "0xa2ac20": 168,
+    "0xa7b920": 166,
+    "0x85e160": 1,
+    "0x6eef20": 3,
+    "0x6be6f0": 3,
+    "0x4aab30": 3,
+    "0x4aac80": 3,
+    "0x4aaaf0": 3,
+    "0x6ac920": 3,
+    "0x6b8470": 4,
+    "0x6b45c0": 3,
+    "0x6ac530": 1,
+    "0x417430": 1,
+    "0x6b6470": 1,
+    "0x956780": 3,
+    "0x6eef60": 2
+  },
+  "deviceCalls": {
+    "alGetSourcei": 430,
+    "alGetError": 1153,
+    "alSourceStop": 205,
+    "alSourcePlay": 164,
+    "alSourcei": 492,
+    "alSourcef": 414,
+    "alSource3f": 327,
+    "alBufferData": 164
+  },
+  "deviceAdapter": {
+    "api": "OpenAL32",
+    "state": "explicit fixture source states, mutating on Stop/Play, error always AL_NO_ERROR",
+    "audiblePlayback": false
+  },
+  "iatOverrides": [
+    {
+      "address": "0xb18504",
+      "name": "alBufferData",
+      "target": "0x30003000"
+    },
+    {
+      "address": "0xb18518",
+      "name": "alGetError",
+      "target": "0x30003010"
+    },
+    {
+      "address": "0xb18520",
+      "name": "alGetSourcei",
+      "target": "0x30003020"
+    },
+    {
+      "address": "0xb18530",
+      "name": "alSource3f",
+      "target": "0x30003030"
+    },
+    {
+      "address": "0xb18538",
+      "name": "alSourcePlay",
+      "target": "0x30003040"
+    },
+    {
+      "address": "0xb18540",
+      "name": "alSourceStop",
+      "target": "0x30003050"
+    },
+    {
+      "address": "0xb18548",
+      "name": "alSourcef",
+      "target": "0x30003060"
+    },
+    {
+      "address": "0xb1854c",
+      "name": "alSourcei",
+      "target": "0x30003070"
+    }
+  ],
+  "gameplayAdapters": [],
+  "boundaries": {
+    "0x92cfb0": "preload",
+    "0xa2b1e0": "stream-load",
+    "0xa2abd0": "stream-reset",
+    "0xa112c0": "logger"
+  },
+  "limits": [
+    "Prepared non-streaming preloaded WAV object with synthetic PCM; no actual file decoding or driver",
+    "TLS epoch and xorshift shifts 5/27/8 initialized explicitly; actual boot and seed production not recovered",
+    "Resource loading, streaming reset/factory and diagnostic logger stop before execution without fabricated returns",
+    "Native device commands execute into explicit deterministic OpenAL environment, not physical audible playback or driver-error coverage",
+    "Three same-memory death/audio continuations stop at first audio return, before later gore/spawn/update",
+    "No runtime integration, native real-time scheduler, new content, offline acceptance or 1:1 claim"
+  ],
+  "targetedNodeTests": 142,
+  "ruleFiles": 54,
+  "ruleTests": 40062,
+  "browserChecks": 10,
+  "chromiumComparisons": 133,
+  "nativeMismatches": 0,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 25,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "nativeRunFailures": 0,
+  "targetedMismatches": 0,
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

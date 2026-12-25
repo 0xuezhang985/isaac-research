@@ -1,0 +1,159 @@
+{
+ "version": "0.25.0",
+ "verifiedAt": "2026-10-18T11:45:13.873Z",
+ "scope": "Bug fix plus one item: the generator SUPPORTED_FLAGS mask was missing the poison bit (0x10) even though poison tears have been simulated since 0.19.0, so Scorpio (305) was rejected as \"unsupported tear flags\" while poison is its only flag. Fixing the mask and reviewing 305 into the tear allow-list wires it: every tear carries the native poison flag and green tint, and poisoned enemies keep losing health. 89 wired items.",
+ "ruleFiles": 100,
+ "ruleTests": 42438,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/scorpio.test.mjs": 3
+ },
+ "updatedExpectations": [
+  "game.test: wired items 88 -> 89",
+  "migration-dashboard: partial wired collectibles 88 -> 89",
+  "trial menu 91 -> 92 options in check-v0250-trial-browser, native-stats-browser and tear-system-browser",
+  "LanaPixel glyph subset re-imported for the new 蝎 character in 天蝎座"
+ ],
+ "evidence": "qa/v0.25.0/scorpio/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py (SUPPORTED_FLAGS now includes 0x10 poison)",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 89,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1430,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 460,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2714,
+ "browserScripts": 31,
+ "browserSuiteSummary": "qa/v0.25.0/browser-suite-summary.json (all 31 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 9,
+ "naturalDeaths": 21,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "judas": {
+   "screen": "dead",
+   "seconds": 143.7,
+   "floor": 2
+  },
+  "isaac": {
+   "screen": "won",
+   "seconds": 158.7,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 143.73,
+   "floor": 2
+  },
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 158.67,
+   "floor": 2
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5663497,
+  "sha256": "20fdd7482e3e505012ef74e79b14860232ac6b7573d9b91c5a0eb4b47f100a50",
+  "offlineRequests": 0,
+  "healthVersion": "0.25.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.25.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 89,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 179,
+  "previousItems": 88,
+  "previousSourceRecords": 178,
+  "backup": "qa/v0.24.0/backup-pre-0.25"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.25.0/scorpio/01-poison-tick.png",
+  "qa/v0.25.0/scorpio/02-preview-zh.png",
+  "qa/v0.25.0/scorpio/03-offline.png"
+ ],
+ "visualFindings": [
+  "Scorpio tears render green and the poisoned gaper keeps losing health after the hit frame.",
+  "The Chinese preview reads 天蝎座 / 毒性泪弹：每发泪弹携带原生中毒标志并变为绿色。"
+ ],
+ "limits": [
+  "Scorpio's tint comes from the poison branch rather than a separate tear colour field",
+  "The remaining 32 unsupported-flag items still need their own branches; 149 Ipecac also sets bit 12",
+  "The 30-run natural sample (9/30) is existence evidence only; difficulty follows the five-seed study"
+ ]
+}

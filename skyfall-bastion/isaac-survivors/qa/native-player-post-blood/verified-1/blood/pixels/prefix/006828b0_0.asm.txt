@@ -1,0 +1,98 @@
+006828b0: push ebx
+006828b1: mov ebx, esp
+006828b3: sub esp, 8
+006828b6: and esp, 0xfffffff8
+006828b9: add esp, 4
+006828bc: push ebp
+006828bd: mov ebp, dword ptr [ebx + 4]
+006828c0: mov dword ptr [esp + 4], ebp
+006828c4: mov ebp, esp
+006828c6: sub esp, 8
+006828c9: movss xmm5, dword ptr [0xbacb40]
+006828d1: movaps xmm3, xmm0
+006828d4: movss xmm4, dword ptr [0xbaab30]
+006828dc: movss dword ptr [ebp - 8], xmm2
+006828e1: movaps xmm2, xmm1
+006828e4: movaps xmm1, xmm3
+006828e7: movss dword ptr [ebp - 4], xmm2
+006828ec: andps xmm1, xmm5
+006828ef: comiss xmm1, xmm4
+006828f2: jbe 0x682914
+006828f4: movaps xmm1, xmm4
+006828f7: call 0x499d20
+006828fc: movss xmm2, dword ptr [ebp - 4]
+00682901: movaps xmm3, xmm0
+00682904: movss xmm4, dword ptr [0xbaab30]
+0068290c: movss xmm5, dword ptr [0xbacb40]
+00682914: movss xmm1, dword ptr [0xbaaa78]
+0068291c: comiss xmm3, xmm1
+0068291f: jbe 0x682927
+00682921: subss xmm3, xmm4
+00682925: jmp 0x682938
+00682927: movss xmm0, dword ptr [0xbaae7c]
+0068292f: comiss xmm0, xmm3
+00682932: jbe 0x682938
+00682934: addss xmm3, xmm4
+00682938: movaps xmm0, xmm2
+0068293b: movss dword ptr [ebp - 4], xmm3
+00682940: andps xmm0, xmm5
+00682943: comiss xmm0, xmm4
+00682946: jbe 0x682973
+00682948: movaps xmm1, xmm4
+0068294b: movaps xmm0, xmm2
+0068294e: call 0x499d20
+00682953: movss xmm3, dword ptr [ebp - 4]
+00682958: movaps xmm2, xmm0
+0068295b: movss xmm4, dword ptr [0xbaab30]
+00682963: movss xmm1, dword ptr [0xbaaa78]
+0068296b: movss xmm5, dword ptr [0xbacb40]
+00682973: comiss xmm2, xmm1
+00682976: jbe 0x68297e
+00682978: subss xmm2, xmm4
+0068297c: jmp 0x68298f
+0068297e: movss xmm0, dword ptr [0xbaae7c]
+00682986: comiss xmm0, xmm2
+00682989: jbe 0x68298f
+0068298b: addss xmm2, xmm4
+0068298f: movaps xmm0, xmm2
+00682992: subss xmm0, xmm3
+00682996: andps xmm0, xmm5
+00682999: comiss xmm0, xmm1
+0068299c: jbe 0x6829ad
+0068299e: comiss xmm2, xmm3
+006829a1: jbe 0x6829a9
+006829a3: addss xmm3, xmm4
+006829a7: jmp 0x6829ad
+006829a9: addss xmm2, xmm4
+006829ad: subss xmm2, xmm3
+006829b1: mulss xmm2, dword ptr [ebp - 8]
+006829b6: addss xmm2, xmm3
+006829ba: movaps xmm0, xmm2
+006829bd: andps xmm0, xmm5
+006829c0: comiss xmm0, xmm4
+006829c3: jbe 0x6829e3
+006829c5: movaps xmm1, xmm4
+006829c8: movaps xmm0, xmm2
+006829cb: call 0x499d20
+006829d0: movss xmm4, dword ptr [0xbaab30]
+006829d8: movaps xmm2, xmm0
+006829db: movss xmm1, dword ptr [0xbaaa78]
+006829e3: comiss xmm2, xmm1
+006829e6: jbe 0x6829f6
+006829e8: subss xmm2, xmm4
+006829ec: movaps xmm0, xmm2
+006829ef: mov esp, ebp
+006829f1: pop ebp
+006829f2: mov esp, ebx
+006829f4: pop ebx
+006829f5: ret 
+006829f6: movss xmm0, dword ptr [0xbaae7c]
+006829fe: comiss xmm0, xmm2
+00682a01: jbe 0x682a07
+00682a03: addss xmm2, xmm4
+00682a07: movaps xmm0, xmm2
+00682a0a: mov esp, ebp
+00682a0c: pop ebp
+00682a0d: mov esp, ebx
+00682a0f: pop ebx
+00682a10: ret 

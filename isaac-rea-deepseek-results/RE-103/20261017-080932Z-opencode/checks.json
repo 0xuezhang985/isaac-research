@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-103",
+  "runId": "20261017-080932Z-opencode",
+  "checks": [
+    { "name": "target sha256 matches card", "status": "passed", "evidenceFile": "report.md header" },
+    { "name": "BitSet128 constants 0x00c34bb0=0x00000001 / 0x00c34b50=0x00000002 byte-verified", "status": "passed", "evidenceFile": "evidence/constants-RE103.txt, evidence/const-tearflag-table-00c34b00.txt" },
+    { "name": "shotspeed coefficient 0x00baa280=0.4 byte-verified", "status": "passed", "evidenceFile": "evidence/constants-RE103.txt" },
+    { "name": "range coefficient 0x00baa950=60.0 and floor 0x00baa904=40.0 byte-verified", "status": "passed", "evidenceFile": "evidence/constants-RE103.txt" },
+    { "name": "336 grants TEAR_SPECTRAL (OR 0xc34bb0) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-tearflag-007692a9.txt (0x0076951d..0x007695f6)" },
+    { "name": "336 grants TEAR_PIERCING (OR 0xc34b50) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-tearflag-007692a9.txt (0x0076965b..0x00769676)" },
+    { "name": "336 shot-speed term (-0.4*count -> [EBP-0x460] -> player+0x1464) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-shotspeed-00767333.txt (0x007675b5..0x007676c0)" },
+    { "name": "336 range term (-60*count -> [EBP-0x468] -> player+0x1480) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-range-00767a2e.txt (0x00767e87..0x00767f36)" },
+    { "name": "336 colour SET (0.5,0.25,0.1,0.9) + offset (0,0,0) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-tearcolor-00769c80.txt (0x0076a727..0x0076a775)" },
+    { "name": "336 has no fire-delay contribution (whole-stream PUSH 0x150 scan: only 5 sites, all in shotspeed/range/tearflag/tearcolor)", "status": "passed", "evidenceFile": "report.md §4" },
+    { "name": "range floor 40.0 (0x00768639) and ShotSpeed^2->TearFallingAcceleration coupling (0x00768653-0x00768663) instruction-verified", "status": "passed", "evidenceFile": "evidence/section-range-00767a2e.txt" },
+    { "name": "FireTear copies player+0x1480 verbatim to tear+0x820 (dword idx 0x208)", "status": "passed", "evidenceFile": "report.md §2 (00790af0.c line 150)" },
+    { "name": "colour-helper identities (00682f20/00682fb0/00682fe0/00683010) resolved to exact field writes", "status": "passed", "evidenceFile": "sources.json S5-S8" },
+    { "name": "336 id-0x150 references outside 0x00763570 resolved", "status": "failed", "evidenceFile": "report.md §4 U1", "limitation": "4 sites (0x007c0359, 0x0091f2f0, 0x00929f1f, 0x00a25e64) are in unrelated functions and were NOT analysed this card" },
+    { "name": "primary physics consumer of tear+0x820 isolated and its unit closed", "status": "failed", "evidenceFile": "report.md §2 / §4 U2", "limitation": "three consumer reads located (0x00667353, 0x0066d7ee, 0x00672eec) but the owning routine's full semantics and the unit of TearRange are unnamed" },
+    { "name": "FUN_0041cb60 semantic name", "status": "failed", "evidenceFile": "report.md §4 U3", "limitation": "2-slot struct accessor; purpose unnamed; only its return is re-read by [EAX]" },
+    { "name": "FUN_007c7960 / FUN_00930680 / FUN_009305f0 / FUN_00930a70 semantics", "status": "failed", "evidenceFile": "report.md §4 U4", "limitation": "used as boolean predicates/container/trinket queries in the 336-adjacent chains; return values not fully proven for every branch" },
+    { "name": "cache-bit clear sites for 0x4/0x8/0x20/0x40", "status": "not-run", "evidenceFile": "report.md §4 U5", "limitation": "needs caller analysis of 0x00763570; same open item as RE-101/RE-102" },
+    { "name": "natural runtime / game launch", "status": "not-run", "evidenceFile": null, "limitation": "not authorized by the task package" },
+    { "name": "prepared-execution experiment", "status": "not-run", "evidenceFile": null, "limitation": "not required for a static answer; no isolated harness built" },
+    { "name": "no original file modified; all new files under the new run dir", "status": "passed", "evidenceFile": "report.md §5" }
+  ]
+}

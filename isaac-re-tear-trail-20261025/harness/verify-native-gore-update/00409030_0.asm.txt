@@ -1,0 +1,68 @@
+00409030: push ebp
+00409031: mov ebp, esp
+00409033: sub esp, 0x10
+00409036: push esi
+00409037: mov esi, ecx
+00409039: push edi
+0040903a: mov edi, dword ptr [esi + 4]
+0040903d: test edi, edi
+0040903f: je 0x4090eb
+00409045: cmp byte ptr [esi + 0x14], 0
+00409049: je 0x4090eb
+0040904f: mov eax, dword ptr [esi]
+00409051: sub esp, 8
+00409054: movss xmm0, dword ptr [esi + 0x10]
+00409059: movss dword ptr [ebp - 0xc], xmm0
+0040905e: addss xmm0, dword ptr [eax + 0x104]
+00409066: movss dword ptr [ebp - 4], xmm0
+0040906b: fld dword ptr [ebp - 4]
+0040906e: fstp qword ptr [esp]
+00409071: call 0xaf0917
+00409076: mov ecx, dword ptr [edi + 0x30]
+00409079: add esp, 8
+0040907c: fstp dword ptr [ebp - 8]
+0040907f: fld dword ptr [ebp - 8]
+00409082: fstp dword ptr [ebp - 8]
+00409085: cvttss2si eax, dword ptr [ebp - 8]
+0040908a: cmp eax, ecx
+0040908c: jl 0x4090d9
+0040908e: cmp byte ptr [edi + 0x34], 0
+00409092: je 0x4090a1
+00409094: mov ecx, esi
+00409096: call 0x40a1b0
+0040909b: pop edi
+0040909c: pop esi
+0040909d: mov esp, ebp
+0040909f: pop ebp
+004090a0: ret 
+004090a1: fld dword ptr [ebp - 0xc]
+004090a4: lea edi, [ecx - 1]
+004090a7: sub esp, 8
+004090aa: fstp qword ptr [esp]
+004090ad: call 0xaf0917
+004090b2: fstp dword ptr [ebp - 0xc]
+004090b5: fld dword ptr [ebp - 0xc]
+004090b8: add esp, 8
+004090bb: fstp dword ptr [ebp - 0xc]
+004090be: cvttss2si eax, dword ptr [ebp - 0xc]
+004090c3: cmp edi, eax
+004090c5: jl 0x4090cf
+004090c7: push edi
+004090c8: mov ecx, esi
+004090ca: call 0x408d00
+004090cf: mov byte ptr [esi + 0x14], 0
+004090d3: pop edi
+004090d4: pop esi
+004090d5: mov esp, ebp
+004090d7: pop ebp
+004090d8: ret 
+004090d9: push eax
+004090da: mov ecx, esi
+004090dc: call 0x408d00
+004090e1: movss xmm0, dword ptr [ebp - 4]
+004090e6: movss dword ptr [esi + 0x10], xmm0
+004090eb: pop edi
+004090ec: pop esi
+004090ed: mov esp, ebp
+004090ef: pop ebp
+004090f0: ret 

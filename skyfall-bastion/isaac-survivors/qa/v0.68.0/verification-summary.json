@@ -1,0 +1,140 @@
+{
+ "version": "0.68.0",
+ "verifiedAt": "2026-10-18T23:27:30.172Z",
+ "scope": "The font-safe shooter subset lands: Robo-Baby (95), Ghost Baby (163) and Rainbow Baby (174) join the familiar framework, and three brittle browser checks were replaced by invariants instead of being force-fitted to new numbers.",
+ "ruleFiles": 104,
+ "ruleTests": 42703,
+ "ruleFailures": 0,
+ "newFamiliars": [
+  95,
+  163,
+  174
+ ],
+ "familiarsTotal": 10,
+ "items": 123,
+ "gate": {
+  "font": "the three official names use only glyphs the shipped fonts carry (机/器, 幽/灵, 彩/虹)",
+  "tests": "the mechanical-effect loop now derives its familiar ids from FAMILIARS, so a new familiar cannot be forgotten"
+ },
+ "fixedChecks": [
+  "trial menu counts now compare 123 items + 3 combos = 126 options in all four places",
+  "the damage clock no longer asserts transient counters (123/30 ticks); it asserts a cooldown started and keeps ticking",
+  "the Wafer check asserts the heart-loss reduction and that the cooldown is not halved, not a fixed counter value"
+ ],
+ "evidence": "qa/v0.68.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "familiarActors": [
+   "003.006_robo-baby.anm2",
+   "003.009_ghost baby.anm2",
+   "003.011_rainbow baby.anm2"
+  ],
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 123,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3503
+ },
+ "totalBrowserChecks": 3503,
+ "browserScripts": 48,
+ "pageProbe": "errors [] before the suite",
+ "browserSuiteSummary": "qa/v0.68.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 2,
+ "naturalDeaths": 28,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 230.05,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 230.05
+    }
+   ]
+  },
+  "win": {
+   "character": "cain",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 184.05,
+   "tried": [
+    {
+     "character": "cain",
+     "screen": "won",
+     "time": 184.05,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 8023081,
+  "sha256": "0e438b2a8a85224afb4279fa22b5b7b8d9ba15366d5d94f5e6db2280e702c993",
+  "offlineRequests": 0,
+  "healthVersion": "0.68.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.68.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 123,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 139,
+  "layerTracks": 1817
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Ten familiars of 126",
+  "167/188/268 still blocked on font glyphs (丑/伯/腐)",
+  "Per-familiar damage and interval remain demo values",
+  "2/30 is one sample at n=30 and is the lowest recorded so far; it is reported, not tuned",
+  "Milestones remain 0/5"
+ ]
+}

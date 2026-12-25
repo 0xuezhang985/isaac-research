@@ -1,0 +1,58 @@
+{
+ "schema": "enemy-plan-555-diagnosis@1",
+ "rows": [
+  {
+   "kind": "fleshdeathshead",
+   "file": "286.000_fleshdeathshead.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "dukie",
+   "file": "288.000_dukie.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "gridTntPushable",
+   "file": "grid_tnt_pushable.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "gridTntMinecrafter",
+   "file": "grid_tnt_minecrafter.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "cornmine",
+   "file": "295.000_cornmine.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "portal",
+   "file": "306.000_portal.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "tarBoy",
+   "file": "307.000_tar boy.anm2",
+   "inActorMap": true
+  },
+  {
+   "kind": "fistuloid",
+   "file": "308.000_fistuloid.anm2",
+   "inActorMap": true
+  }
+ ],
+ "inMapAsFamiliar": [
+  "fleshdeathshead",
+  "dukie",
+  "gridTntPushable",
+  "gridTntMinecrafter",
+  "cornmine",
+  "portal",
+  "tarBoy",
+  "fistuloid"
+ ],
+ "neverAdded": [],
+ "conclusion": "the batch was invalid at plan time: fistuloid/tarBoy/portal are familiar actors that already exist and were skipped by the prepare stage, and the remaining five were never written into the actor map, so the importer had nothing to add",
+ "fix": "plan-enemy-batch must reject rows whose kind already exists in the actor map or in content, and must reject files that have no entities2 body (the grid_tnt_* props)"
+}

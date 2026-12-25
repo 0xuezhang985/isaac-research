@@ -1,0 +1,57 @@
+006b1000: push esi
+006b1001: mov esi, ecx
+006b1003: mov eax, dword ptr [esi + 0x35c]
+006b1009: test eax, eax
+006b100b: jne 0x6b1034
+006b100d: mov edx, dword ptr [esi + 0x20]
+006b1010: mov ecx, 0x1387
+006b1015: mov eax, dword ptr [esi + 0x354]
+006b101b: and edx, 0x3ff
+006b1021: add eax, 0x64
+006b1024: add eax, edx
+006b1026: cmp eax, ecx
+006b1028: pop esi
+006b1029: cmovl ecx, eax
+006b102c: xor eax, eax
+006b102e: test ecx, ecx
+006b1030: cmovg eax, ecx
+006b1033: ret 
+006b1034: cmp eax, 1
+006b1037: jne 0x6b1065
+006b1039: mov ecx, dword ptr [esi + 0x20]
+006b103c: mov eax, dword ptr [esi + 0x354]
+006b1042: and ecx, 0x3ff
+006b1048: add eax, 0x13ec
+006b104d: add eax, ecx
+006b104f: mov ecx, 0x270f
+006b1054: cmp eax, ecx
+006b1056: pop esi
+006b1057: cmovl ecx, eax
+006b105a: mov eax, 0x1388
+006b105f: cmp ecx, eax
+006b1061: cmovg eax, ecx
+006b1064: ret 
+006b1065: mov eax, dword ptr [0xc71678]
+006b106a: mov eax, dword ptr [eax + 0x18300]
+006b1070: cmp dword ptr [eax + 8], 0x10
+006b1074: jne 0x6b1098
+006b1076: mov ecx, dword ptr [esi + 0x20]
+006b1079: mov eax, dword ptr [esi + 0x354]
+006b107f: and ecx, 0x3ff
+006b1085: add eax, 0x272e
+006b108a: add ecx, eax
+006b108c: mov eax, 0x2710
+006b1091: cmp ecx, eax
+006b1093: pop esi
+006b1094: cmovg eax, ecx
+006b1097: ret 
+006b1098: movss xmm0, dword ptr [esi + 0x358]
+006b10a0: addss xmm0, dword ptr [esi + 0x340]
+006b10a8: call 0x6a8120
+006b10ad: mov ecx, dword ptr [esi + 0x354]
+006b10b3: add ecx, eax
+006b10b5: mov eax, 0x2710
+006b10ba: cmp ecx, eax
+006b10bc: pop esi
+006b10bd: cmovg eax, ecx
+006b10c0: ret 

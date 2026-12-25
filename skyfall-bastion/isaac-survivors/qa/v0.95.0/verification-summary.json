@@ -1,0 +1,91 @@
+{
+ "version": "0.95.0",
+ "verifiedAt": "2026-10-19T08:24:29.622Z",
+ "scope": "Full sweep of the 281 items that were blocked only by a foreign consumer: 280 sampled solo, 25 single-field, 17 multi-field, 238 with no stat change at all. A greedy auto-batcher then probed the 25 single-field ids in one run (0 mismatches) and only 208 and 438 actually entered the model, so the demo grew 145 -> 147.",
+ "ruleFiles": 123,
+ "ruleTests": 42856,
+ "ruleFailures": 0,
+ "items": {
+  "before": 145,
+  "after": 147,
+  "added": [
+   208,
+   438
+  ]
+ },
+ "sweep": {
+  "blocked": 281,
+  "sampled": 280,
+  "errors": 1,
+  "singleField": 25,
+  "multiField": 17,
+  "noStatChange": 238
+ },
+ "batcher": {
+  "runs": 1,
+  "acceptedIds": 25,
+  "entered": 2,
+  "artifact": "qa/items-batch/auto-batch.json"
+ },
+ "evidence": "qa/v0.95.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "qa/native-item-stats/unshipped-solo-deltas.json",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 147,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request; resume once the porting pass is complete",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9213468,
+  "sha256": "3ffa9016c7aaaa4d411138084e0633bb772340fd20e3e725fe745275f3a57d68",
+  "offlineRequests": 0,
+  "healthVersion": "0.95.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.95.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 147,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "238 of the 281 blocked items change no modelled stat at all: they are event-driven and cannot enter through this pipeline",
+  "The 23 other single-field ids never reach rule D because a second exclusion reason applies to them",
+  "Milestones remain 0/5"
+ ]
+}

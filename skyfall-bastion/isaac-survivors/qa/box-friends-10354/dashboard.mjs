@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';import {once} from 'node:events';import fs from 'node:fs';import assert from 'node:assert/strict';
+import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const root='http://127.0.0.1:8162', health=async()=>{try{return await(await fetch(root+'/health',{signal:AbortSignal.timeout(500)})).json()}catch{return null}};
+let srv,b;try{if(!await health()){srv=spawn(process.execPath,['server.mjs'],{windowsHide:true,stdio:'ignore'});for(let i=0;i<50&&!await health();i++)await new Promise(r=>setTimeout(r,100));}
+ assert.equal((await health())?.version,'1.03.54');const pr=spawn(process.execPath,['qa/migration-dashboard/browser.mjs','../box-friends-10354/dashboard/'],{windowsHide:true,stdio:'inherit'});const [code]=await once(pr,'exit');assert.equal(code,0);
+ b=await chromium.launch();const page=await b.newPage({viewport:{width:1220,height:820}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(root+'/migration.html');await page.locator('#rows tr').first().waitFor();await page.locator('#language').click();
+ for(const [c,id,word] of [['familiars','familiars:collectible:57@55','第 2 层轨道'],['actives','actives:collectible:357@353','30 秒']]){
+  await page.locator('[data-category="'+c+'"]').click();await page.locator('#search').fill(id);await page.locator('.task-open[data-id="'+id+'"]').click();assert.ok((await page.locator('#detail-body').innerText()).includes(word));const link=page.locator('#detail a[href="qa/v1.03.54/verification-summary.json"]');assert.ok(await link.isVisible());assert.equal((await(await page.request.get(new URL(await link.getAttribute('href'),root).href)).json()).workUnit,'box-friends-10354');await page.screenshot({path:'qa/box-friends-10354/dashboard/'+c+'.png'});await page.keyboard.press('Escape');
+ }assert.deepEqual(errors,[]);console.log('2 scoped evidence links verified');
+}finally{await b?.close();if(srv&&srv.exitCode===null){const stopped=once(srv,'exit');srv.kill();await stopped;}}

@@ -1,0 +1,23 @@
+009665e0: push ebp
+009665e1: mov ebp, esp
+009665e3: push ecx
+009665e4: movss xmm0, dword ptr [ecx + 0x434]
+009665ec: sub esp, 8
+009665ef: addss xmm0, dword ptr [ecx + 0x340]
+009665f7: mulss xmm0, dword ptr [0xbaa9d0]
+009665ff: addss xmm0, dword ptr [0xbaac38]
+00966607: addss xmm0, dword ptr [0xbaa2d0]
+0096660f: movss dword ptr [ebp - 4], xmm0
+00966614: fld dword ptr [ebp - 4]
+00966617: fstp qword ptr [esp]
+0096661a: call 0xaf0917
+0096661f: fstp dword ptr [ebp - 4]
+00966622: fld dword ptr [ebp - 4]
+00966625: add esp, 8
+00966628: fstp dword ptr [ebp - 4]
+0096662b: movss xmm0, dword ptr [ebp - 4]
+00966630: maxss xmm0, dword ptr [0xbaac34]
+00966638: call 0xaefca0
+0096663d: mov esp, ebp
+0096663f: pop ebp
+00966640: ret 

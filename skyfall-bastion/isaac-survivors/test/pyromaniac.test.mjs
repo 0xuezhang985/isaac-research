@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {Game} from '../game.js';
+import {DAMAGE_FLAGS as F} from '../native-damage.js';
+import {itemDetails} from '../hud.js';
+const data=JSON.parse(fs.readFileSync(new URL('../assets/data.json',import.meta.url),'utf8'));
+function fresh(owned=true){const g=new Game(data,42);for(const r of g.rooms){r.enemies=[];r.spawn=999;r.rocks=[];}g.world.invalidate();g.player.invuln=0;if(owned)g.addItem(223);g.events=[];return g;}
+test('pickup grants five bombs each time with ordinary cap 99',()=>{const g=fresh();assert.equal(g.bombs,6);g.addItem(223);assert.equal(g.bombs,11);g.bombs=98;g.addItem(223);assert.equal(g.bombs,99);assert.equal(g.stats.maxHp,6);});
+test('explosion heals one half heart regardless of incoming damage and copies',()=>{const g=fresh();g.player.hp=2;g.hurt(24,F.EXPLOSION);assert.equal(g.player.hp,3);assert.equal(g.player.invuln,0);g.addItem(223);g.hurt(24,F.EXPLOSION);assert.equal(g.player.hp,4);assert.equal(g.events.filter(e=>e.kind==='heal').length,2);assert.ok(!g.events.some(e=>e.kind==='hurt'));});
+test('healing happens before the existing invulnerability gate',()=>{const g=fresh();g.player.hp=2;g.player.invuln=.5;g.hurt(2,F.EXPLOSION);assert.equal(g.player.hp,3);assert.equal(g.player.invuln,.5);});
+test('fire immunity takes precedence over combined fire and explosion flags',()=>{const g=fresh();g.player.hp=2;g.hurt(2,F.FIRE);g.hurt(2,F.FIRE|F.EXPLOSION);assert.equal(g.player.hp,2);assert.equal(g.events.length,0);});
+test('full red still blocks explosion and does not fill soul hearts',()=>{const g=fresh();g.changeHealth('black',3);g.hurt(2,F.EXPLOSION);assert.deepEqual(g.health,{maxRed:6,red:6,soul:3,blackMask:3});assert.equal(g.events.length,0);});
+test('explosion heals red through soul shield without triggering black burst',()=>{const g=fresh();g.player.hp=2;g.changeHealth('black',3);g.hurt(4,F.EXPLOSION);assert.deepEqual(g.health,{maxRed:6,red:3,soul:3,blackMask:3});assert.ok(!g.events.some(e=>e.kind==='blackHeart'));});
+test('ordinary contact and projectiles are not explosion immunity',()=>{const g=fresh();g.hurt(2);assert.equal(g.player.hp,4);assert.equal(g.player.damageCooldown,120);assert.equal(g.player.invuln,2);g.hurt(2);assert.equal(g.player.hp,4);});
+test('without the item both fire and explosion still hurt',()=>{const g=fresh(false);g.hurt(2,F.FIRE);g.player.invuln=0;g.hurt(2,F.EXPLOSION);assert.equal(g.player.hp,2);});
+test('Wafer and Pyromaniac have distinct routes, no stacked blast healing',()=>{const g=fresh();g.addItem(108);g.player.hp=2;g.hurt(8,F.EXPLOSION);assert.equal(g.player.hp,3);g.hurt(4);assert.equal(g.player.hp,2);});
+test('actual bomb consumes a resource, heals on explosion and still damages enemy',()=>{const g=fresh();g.player.hp=2;const e=g.spawn('monstro',{x:g.player.x+60,y:g.player.y});const hp=e.hp;assert.equal(g.bomb(),true);assert.equal(g.bombs,5);g.explodeBomb(g.bombEntities[0]);assert.equal(g.player.hp,3);assert.equal(e.hp,hp-100);g.explodeBomb(g.bombEntities[0]);assert.equal(g.player.hp,3);});
+test('distant blast never heals the player',()=>{const g=fresh();g.player.hp=2;g.explodeBomb({x:g.player.x+46,y:g.player.y,t:1});assert.equal(g.player.hp,2);});
+test('paused, dead and won modes cannot be revived by blast healing',()=>{for(const mode of ['paused','dead','won']){const g=fresh();g.player.hp=0;g.mode=mode;g.hurt(2,F.EXPLOSION);assert.equal(g.player.hp,0);assert.equal(g.events.length,0);}});
+test('red priority only selects red when it can cover the entire hit',()=>{const g=fresh(false);g.changeHealth('black',4);g.player.hp=2;g.hurt(2,F.RED_HEARTS);assert.equal(g.player.hp,0);assert.equal(g.player.soul,4);assert.equal(g.mode,'playing');g.player.invuln=0;g.hurt(3,F.RED_HEARTS);assert.equal(g.player.soul,1);assert.equal(g.events.filter(e=>e.kind==='blackHeart').length,1);});
+test('trial pickup is contact-based and preview describes resource repeat behavior',()=>{const g=new Game(data,42,'isaac',223);const p=g.room.pickups.find(p=>p.id===223);g.player.x=p.x;g.player.y=p.y;g.step(1/60,{});assert.equal(g.items[223],1);assert.equal(g.bombs,6);for(const lang of ['en','zh']){const c=itemDetails(g,223,lang);assert.ok(c.description);assert.ok(c.notes.length);assert.ok(!c.notes.some(s=>s.includes('no further effect')||s.includes('此副本不再')));}});

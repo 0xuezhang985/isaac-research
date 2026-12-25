@@ -1,0 +1,208 @@
+006670f0 push ebx
+006670f1 mov ebx, esp
+006670f3 sub esp, 8
+006670f6 and esp, 0xfffffff8
+006670f9 add esp, 4
+006670fc push ebp
+006670fd mov ebp, dword ptr [ebx + 4]
+00667100 mov dword ptr [esp + 4], ebp
+00667104 mov ebp, esp
+00667106 push -1
+00667108 push 0xaf78c4
+0066710d mov eax, dword ptr fs:[0]
+00667113 push eax
+00667114 push ebx
+00667115 mov eax, 0x25c8
+0066711a call 0xaeff60
+0066711f mov eax, dword ptr [0xbf93b4]
+00667124 xor eax, ebp
+00667126 mov dword ptr [ebp - 0x14], eax
+00667129 push esi
+0066712a push edi
+0066712b push eax
+0066712c lea eax, [ebp - 0xc]
+0066712f mov dword ptr fs:[0], eax
+00667135 mov edi, ecx
+00667137 mov dword ptr [ebp - 0x874], edi
+0066713d xor eax, eax
+0066713f mov dword ptr [ebp - 0x86c], eax
+00667145 mov dword ptr [ebp - 0x8e8], eax
+0066714b cmp byte ptr [edi + 0x46a], al
+00667151 je 0x66715f
+00667153 call 0x666d40
+00667158 mov byte ptr [edi + 0x46a], 0
+0066715f lea eax, [edi + 0x428]
+00667165 push 0xc34c50
+0066716a mov edx, eax
+0066716c mov dword ptr [ebp - 0x8f8], eax
+00667172 lea ecx, [ebp - 0x18d8]
+00667178 call 0x417170
+0066717d add esp, 4
+00667180 mov ecx, dword ptr [eax]
+00667182 or ecx, dword ptr [eax + 4]
+00667185 jne 0x66718f
+00667187 mov ecx, dword ptr [eax + 8]
+0066718a or ecx, dword ptr [eax + 0xc]
+0066718d je 0x6671a2
+0066718f test byte ptr [edi + 0x30], 4
+00667193 je 0x6671a2
+00667195 cmp dword ptr [edi + 0x3bc], 0
+0066719c je 0x6684e5
+006671a2 mov eax, dword ptr [edi + 0x3c8]
+006671a8 mov ecx, edi
+006671aa test eax, eax
+006671ac je 0x6671ca
+006671ae nop 
+006671b0 mov edi, eax
+006671b2 mov dword ptr [ebp - 0x8c8], edi
+006671b8 mov eax, dword ptr [edi + 0x3c8]
+006671be test eax, eax
+006671c0 jne 0x6671b0
+006671c2 mov edi, ecx
+006671c4 mov ecx, dword ptr [ebp - 0x8c8]
+006671ca xor eax, eax
+006671cc lea esi, [edi + 0x33c]
+006671d2 cmp dword ptr [ecx + 0x28], 1
+006671d6 push edi
+006671d7 cmovne ecx, eax
+006671da mov dword ptr [ebp - 0x8d8], esi
+006671e0 mov eax, dword ptr [0xc71678]
+006671e5 mov dword ptr [ebp - 0x8c8], ecx
+006671eb push esi
+006671ec mov ecx, dword ptr [eax + 0x18300]
+006671f2 call 0x7ea3e0
+006671f7 mov eax, dword ptr [0xc71678]
+006671fc lea ecx, [edi + 0x39c]
+00667202 movss xmm1, dword ptr [0xbaa380]
+0066720a movss dword ptr [ecx], xmm0
+0066720e mov dword ptr [ebp - 0x8c0], ecx
+00667214 mov eax, dword ptr [eax + 0x18300]
+0066721a movss dword ptr [ebp - 0x8dc], xmm1
+00667222 cmp dword ptr [eax + 0x722c], 0
+00667229 jle 0x667233
+0066722b mulss xmm0, xmm1
+0066722f movss dword ptr [ecx], xmm0
+00667233 mov eax, dword ptr [edi + 0x7fc]
+00667239 test eax, eax
+0066723b jle 0x667264
+0066723d add eax, -1
+00667240 mov dword ptr [edi + 0x7fc], eax
+00667246 jne 0x66746d
+0066724c mov eax, dword ptr [edi + 0x808]
+00667252 mov dword ptr [edi + 0x360], eax
+00667258 mov eax, dword ptr [edi + 0x80c]
+0066725e mov dword ptr [edi + 0x364], eax
+00667264 lea esi, [edi + 0x428]
+0066726a push 0xc34800
+0066726f mov edx, esi
+00667271 lea ecx, [ebp - 0x2298]
+00667277 call 0x417170
+0066727c add esp, 4
+0066727f mov ecx, eax
+00667281 call 0x4171b0
+00667286 movss xmm0, dword ptr [0xbaa6fc]
+0066728e movss dword ptr [ebp - 0x880], xmm0
+00667296 test al, al
+00667298 je 0x66731c
+0066729e mov eax, dword ptr [ebp - 0x8c8]
+006672a4 test eax, eax
+006672a6 je 0x66731c
+006672a8 mov ecx, eax
+006672aa call 0x4361c0
+006672af push 0x89
+006672b4 mov ecx, eax
+006672b6 call 0x9305f0
+006672bb test al, al
+006672bd je 0x66731c
+006672bf lea eax, [ebp - 0x22a8]
+006672c5 mov ecx, 0xc34800
+006672ca push eax
+006672cb call 0x592200
+006672d0 push eax
+006672d1 mov ecx, esi
+006672d3 call 0x5cd430
+006672d8 push 0xc34bc0
+006672dd mov ecx, esi
+006672df call 0x435bf0
+006672e4 movss xmm0, dword ptr [edi + 0x388]
+006672ec mulss xmm0, dword ptr [ebp - 0x880]
+006672f4 mov eax, dword ptr [edi]
+006672f6 push ecx
+006672f7 mov ecx, edi
+006672f9 addss xmm0, dword ptr [0xbaa804]
+00667301 mov eax, dword ptr [eax + 0x40]
+00667304 movss dword ptr [esp], xmm0
+00667309 call eax
+0066730b mov ecx, edi
+0066730d call 0x444c60
+00667312 mov dword ptr [edi + 0x474], 0x40
+0066731c mov ecx, dword ptr [0xc71678]
+00667322 call 0x407480
+00667327 mov ecx, eax
+00667329 call 0x7ea190
+0066732e movss xmm2, dword ptr [0xbaa304]
+00667336 movss dword ptr [ebp - 0x8e0], xmm2
+0066733e test al, al
+00667340 je 0x66739d
+00667342 movss xmm0, dword ptr [edi + 0x410]
+0066734a comiss xmm0, dword ptr [0xbaada4]
+00667351 jb 0x66739d
+00667353 movss xmm1, dword ptr [edi + 0x820]
+0066735b movss xmm0, dword ptr [edi + 0x3a4]
+00667363 mulss xmm1, xmm2
+00667367 comiss xmm0, xmm1
+0066736a jbe 0x66739d
+0066736c push 0xc34c50
+00667371 mov edx, esi
+00667373 lea ecx, [ebp - 0x22b8]
+00667379 call 0x417170
+0066737e add esp, 4
+00667381 mov ecx, eax
+00667383 call 0x592230
+00667388 test al, al
+0066738a je 0x66739d
+0066738c mov ecx, edi
+0066738e call 0x444c60
+00667393 mov dword ptr [edi + 0x474], 0x40
+0066739d mov eax, dword ptr [edi + 0x2c]
+006673a0 cmp eax, 0xd
+006673a3 je 0x6673aa
+006673a5 cmp eax, 0x17
+006673a8 jne 0x6673db
+006673aa mov ecx, dword ptr [0xc71678]
+006673b0 call 0x42a340
+006673b5 push 0x4f
+006673b7 mov ecx, eax
+006673b9 call 0x456750
+006673be test al, al
+006673c0 je 0x6673db
+006673c2 lea eax, [ebp - 0x22c8]
+006673c8 mov ecx, 0xc345d0
+006673cd push eax
+006673ce call 0x592200
+006673d3 push eax
+006673d4 mov ecx, esi
+006673d6 call 0x5cd430
+006673db movss xmm0, dword ptr [0xbaa454]
+006673e3 lea ecx, [ebp - 0x22d8]
+006673e9 push 0xc34b40
+006673ee mov edx, esi
+006673f0 movss dword ptr [ebp - 0x898], xmm0
+006673f8 movss dword ptr [ebp - 0x8cc], xmm0
+00667400 call 0x417170
+00667405 add esp, 4
+00667408 mov ecx, eax
+0066740a call 0x4171b0
+0066740f movss xmm0, dword ptr [0xbaa2d0]
+00667417 movss dword ptr [ebp - 0x8a8], xmm0
+0066741f test al, al
+00667421 je 0x667518
+00667427 lea eax, [ebp - 0x22e8]
+0066742d mov dword ptr [edi + 0x438], 0x5a
+00667437 push eax
+00667438 mov ecx, 0xc34b40
+0066743d call 0x592200
+00667442 push eax
+00667443 mov ecx, esi
+00667445 call 0x5cd430
+0066744a lea esi, [edi + 0x360]

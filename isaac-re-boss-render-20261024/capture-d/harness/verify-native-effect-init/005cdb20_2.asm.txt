@@ -1,0 +1,74 @@
+005ceaea: cmp ecx, 0x29
+005ceaed: jne 0x5cec10
+005ceaf3: mov eax, dword ptr [0xc71678]
+005ceaf8: mov eax, dword ptr [eax]
+005ceafa: cmp eax, 7
+005ceafd: jl 0x5ceb18
+005ceaff: push 0xb63458
+005ceb04: lea ecx, [ebp - 0x98]
+005ceb0a: call 0x40c340
+005ceb0f: mov dword ptr [ebp - 4], 0xd
+005ceb16: jmp 0x5ceb44
+005ceb18: cmp eax, 5
+005ceb1b: je 0x5ceb22
+005ceb1d: cmp eax, 6
+005ceb20: jne 0x5ceb67
+005ceb22: mov eax, dword ptr [0xc71678]
+005ceb27: cmp dword ptr [eax + 4], 2
+005ceb2b: jne 0x5ceb67
+005ceb2d: push 0xb63388
+005ceb32: lea ecx, [ebp - 0x98]
+005ceb38: call 0x40c340
+005ceb3d: mov dword ptr [ebp - 4], 0xe
+005ceb44: lea eax, [ebp - 0x98]
+005ceb4a: push eax
+005ceb4b: push 0
+005ceb4d: lea ecx, [edi + 0x48]
+005ceb50: call 0x40bf30
+005ceb55: lea ecx, [ebp - 0x98]
+005ceb5b: mov dword ptr [ebp - 4], 0xffffffff
+005ceb62: call 0x40d040
+005ceb67: call 0x6eef60
+005ceb6c: xor edx, edx
+005ceb6e: mov ecx, 3
+005ceb73: div ecx
+005ceb75: lea ecx, [edi + 0x48]
+005ceb78: mov dword ptr [edi + 0x450], edx
+005ceb7e: push 0
+005ceb80: test edx, edx
+005ceb82: jne 0x5cebe8
+005ceb84: push 0xb633ac
+005ceb89: call 0x40a380
+005ceb8e: call 0x6eef60
+005ceb93: movd xmm0, eax
+005ceb97: cvtdq2pd xmm0, xmm0
+005ceb9b: shr eax, 0x1f
+005ceb9e: addsd xmm0, qword ptr [eax*8 + 0xbacb00]
+005ceba7: cvtpd2ps xmm1, xmm0
+005cebab: mulss xmm1, dword ptr [0xba9ff4]
+005cebb3: mulss xmm1, dword ptr [0xbaa2d0]
+005cebbb: addss xmm1, dword ptr [0xbaa2d0]
+005cebc3: movaps xmm0, xmm1
+005cebc6: mulss xmm1, dword ptr [0xc37940]
+005cebce: mulss xmm0, dword ptr [0xc3793c]
+005cebd6: movss dword ptr [edi + 0xe8], xmm1
+005cebde: movss dword ptr [edi + 0xe4], xmm0
+005cebe6: jmp 0x5cebf2
+005cebe8: push 0xb633b8
+005cebed: call 0x40a380
+005cebf2: mov dword ptr [edi + 0x410], 0xc1200000
+005cebfc: call 0x6eef60
+005cec01: xor al, 0xff
+005cec03: and al, 1
+005cec05: mov byte ptr [edi + 0x148], al
+005cec0b: jmp 0x5d03cf
+005cec10: cmp ecx, 0x41
+005cec13: jne 0x5cee5f
+005cec19: mov ecx, dword ptr [0xc71678]
+005cec1f: push 0
+005cec21: call 0x738470
+005cec26: add eax, -0xa
+005cec29: cmp eax, 0x18
+005cec2c: ja 0x5cedaa
+005cec32: movzx eax, byte ptr [eax + 0x5d20b4]
+005cec39: jmp dword ptr [eax*4 + 0x5d20a4]

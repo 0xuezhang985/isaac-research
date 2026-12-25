@@ -1,0 +1,132 @@
+00a17180 push ebp
+00a17181 mov ebp, esp
+00a17183 push -1
+00a17185 push 0xb10fc0
+00a1718a mov eax, dword ptr fs:[0]
+00a17190 push eax
+00a17191 push ebx
+00a17192 push esi
+00a17193 push edi
+00a17194 mov eax, dword ptr [0xbf93b4]
+00a17199 xor eax, ebp
+00a1719b push eax
+00a1719c lea eax, [ebp - 0xc]
+00a1719f mov dword ptr fs:[0], eax
+00a171a5 mov esi, dword ptr [ebp + 8]
+00a171a8 test esi, esi
+00a171aa je 0xa17220
+00a171ac mov edx, esi
+00a171ae lea edi, [edx + 1]
+00a171b1 mov al, byte ptr [edx]
+00a171b3 inc edx
+00a171b4 test al, al
+00a171b6 jne 0xa171b1
+00a171b8 sub edx, edi
+00a171ba cmp edx, 2
+00a171bd jbe 0xa17220
+00a171bf cmp byte ptr [esi + 1], 0x3a
+00a171c3 jne 0xa17220
+00a171c5 mov al, byte ptr [esi + 2]
+00a171c8 cmp al, 0x5c
+00a171ca je 0xa171d0
+00a171cc cmp al, 0x2f
+00a171ce jne 0xa17220
+00a171d0 push 0
+00a171d2 push 0
+00a171d4 xor edx, edx
+00a171d6 mov ecx, esi
+00a171d8 call 0xa5a7a0
+00a171dd add esp, 8
+00a171e0 mov esi, eax
+00a171e2 mov ecx, esi
+00a171e4 call 0xa524b0
+00a171e9 test al, al
+00a171eb jne 0xa1720a
+00a171ed test esi, esi
+00a171ef je 0xa1720a
+00a171f1 push 0
+00a171f3 push 0
+00a171f5 mov edx, esi
+00a171f7 mov dword ptr [ebp - 4], 0
+00a171fe mov cl, 1
+00a17200 call 0xa648b0
+00a17205 add esp, 8
+00a17208 xor esi, esi
+00a1720a mov eax, esi
+00a1720c mov ecx, dword ptr [ebp - 0xc]
+00a1720f mov dword ptr fs:[0], ecx
+00a17216 pop ecx
+00a17217 pop edi
+00a17218 pop esi
+00a17219 pop ebx
+00a1721a mov esp, ebp
+00a1721c pop ebp
+00a1721d ret 4
+00a17220 lea eax, [ebp + 0xb]
+00a17223 mov byte ptr [ebp + 0xb], 0
+00a17227 push eax
+00a17228 push esi
+00a17229 call 0xa16c60
+00a1722e mov edi, eax
+00a17230 test edi, edi
+00a17232 je 0xa172c0
+00a17238 cmp byte ptr [ebp + 0xb], 0
+00a1723c mov ecx, esi
+00a1723e push 0
+00a17240 push 0
+00a17242 je 0xa17263
+00a17244 mov edx, dword ptr [edi + 0xc]
+00a17247 call 0xa5a7a0
+00a1724c add esp, 8
+00a1724f mov ecx, dword ptr [ebp - 0xc]
+00a17252 mov dword ptr fs:[0], ecx
+00a17259 pop ecx
+00a1725a pop edi
+00a1725b pop esi
+00a1725c pop ebx
+00a1725d mov esp, ebp
+00a1725f pop ebp
+00a17260 ret 4
+00a17263 xor edx, edx
+00a17265 call 0xa5a7a0
+00a1726a add esp, 8
+00a1726d mov esi, eax
+00a1726f mov ecx, edi
+00a17271 push esi
+00a17272 call 0xa68790
+00a17277 mov ebx, eax
+00a17279 test esi, esi
+00a1727b je 0xa1729b
+00a1727d push 0
+00a1727f push 0
+00a17281 mov edx, esi
+00a17283 mov dword ptr [ebp - 4], 1
+00a1728a mov cl, 1
+00a1728c call 0xa648b0
+00a17291 add esp, 8
+00a17294 mov dword ptr [ebp - 4], 0xffffffff
+00a1729b mov edx, dword ptr [edi + 0xc]
+00a1729e mov ecx, ebx
+00a172a0 push 0
+00a172a2 push 0
+00a172a4 call 0xa5a7a0
+00a172a9 add esp, 8
+00a172ac mov ecx, dword ptr [ebp - 0xc]
+00a172af mov dword ptr fs:[0], ecx
+00a172b6 pop ecx
+00a172b7 pop edi
+00a172b8 pop esi
+00a172b9 pop ebx
+00a172ba mov esp, ebp
+00a172bc pop ebp
+00a172bd ret 4
+00a172c0 xor eax, eax
+00a172c2 mov ecx, dword ptr [ebp - 0xc]
+00a172c5 mov dword ptr fs:[0], ecx
+00a172cc pop ecx
+00a172cd pop edi
+00a172ce pop esi
+00a172cf pop ebx
+00a172d0 mov esp, ebp
+00a172d2 pop ebp
+00a172d3 ret 4

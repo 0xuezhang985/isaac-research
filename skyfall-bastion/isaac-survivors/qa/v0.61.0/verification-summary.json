@@ -1,0 +1,160 @@
+{
+ "version": "0.61.0",
+ "verifiedAt": "2026-10-18T21:48:32.264Z",
+ "scope": "The appear phase ships: an enemy spawned by a wave plays its Appear animation for 0.45 s, during which it cannot move, attack or touch the player. It covers all 66 kinds whose actor carries an Appear animation. Unreferenced animations dropped from 116 to 50.",
+ "ruleFiles": 102,
+ "ruleTests": 42668,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-061.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/animation-coverage.test.mjs": "Appear is now referenced; the shared groups must have no unreferenced animation"
+ },
+ "updatedExpectations": [
+  "no enemy count change",
+  "qa/animation-coverage/report.json regenerated"
+ ],
+ "system": {
+  "name": "appear phase",
+  "duration": "Game.APPEAR_SECONDS = 0.45 s",
+  "gate": "spawn(...,withAppear) - only the wave spawner passes true, so scripted placements and tests keep their timing",
+  "effects": [
+   "no movement",
+   "no contact damage",
+   "no attacks",
+   "renders Appear"
+  ],
+  "coverage": 66
+ },
+ "measured": {
+  "before": {
+   "enemiesWithUnused": 71,
+   "unusedAnimations": 116
+  },
+  "after": {
+   "enemiesWithUnused": 19,
+   "unusedAnimations": 50
+  }
+ },
+ "gate": {
+  "coverage": "test asserts every kind with an Appear animation gets the hold and gaper (no Appear) does not",
+  "behaviour": "test asserts no damage and no movement during the hold, and both after it"
+ },
+ "evidence": "qa/v0.61.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "pageProbe": "errors [] before the suite",
+ "browserSuiteSummary": "qa/v0.61.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 9,
+ "naturalDeaths": 20,
+ "naturalStillPlaying": 1,
+ "naturalTimedOut": 0,
+ "attribution": {
+  "runs": 30,
+  "note": "one run was still playing at the frame cap"
+ },
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 168.73,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 168.73
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 159.17,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 159.17,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 7781472,
+  "sha256": "c3c3b892704c3e19af16deb380e1cf7975f40e7a791ed160e66a3ab1bafb39b4",
+  "offlineRequests": 0,
+  "healthVersion": "0.61.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.61.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 129,
+  "layerTracks": 1710,
+  "backup": "qa/v0.60.0/backup-pre-appear"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The hold is a fixed 0.45 s, not the native per-animation length",
+  "Only wave-spawned enemies get it; scripted spawns (boss parts, fly splits) keep their instant entrance",
+  "19 kinds still carry animations no code references (spider variants, boss sub-animations)",
+  "Milestones remain 0/5"
+ ]
+}

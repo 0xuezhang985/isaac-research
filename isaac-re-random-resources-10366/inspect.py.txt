@@ -1,0 +1,12 @@
+from pathlib import Path
+import sys,runpy
+p=Path(__file__).parent
+old=p.parent/'isaac-re-mystery-resources-10361/explicit.py';c=runpy.run_path(str(old))['scope'];f=c['machine']()
+for kind in (10,30):
+ for seed in (1,2,3,45678,65535):
+  try:print(kind,seed,f(kind,0,seed,0,0,[],0,0,0))
+  except Exception as e:print(kind,seed,e,'cause:',e.__cause__)
+sys.path.insert(0,str(p.parent/'isaac-re-familiar-rewards-10355'))
+from inspect_native import cs,base,b
+with (p/'selector.asm').open('x') as out:
+ for i in cs.disasm(b[0x6ddcd0-base:0x6dff90-base],0x6ddcd0):print(f'{i.address:x} {i.mnemonic} {i.op_str}',file=out)

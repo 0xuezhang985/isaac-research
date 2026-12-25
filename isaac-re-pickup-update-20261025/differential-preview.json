@@ -1,0 +1,185 @@
+{
+  "capturedCases": 29,
+  "capturedSteps": 1152,
+  "modeledCases": 28,
+  "modeledSteps": 1137,
+  "diagnosticCases": [
+    {
+      "label": "flags-0-256",
+      "steps": 15,
+      "stop": "new-world-entity",
+      "boundary": {
+        "address": "0x6fe410",
+        "reason": "new-world-entity",
+        "caller": "0x428b42",
+        "args": [
+          5,
+          10,
+          536968972,
+          13088320,
+          0,
+          1,
+          2588892940
+        ],
+        "spawn": {
+          "type": 5,
+          "variant": 10,
+          "subtype": 1,
+          "seed": 2588892940,
+          "positionBits": {
+            "x": 1128439009,
+            "y": 1128404468
+          },
+          "velocityBits": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "reason": "Duplication branch: native Seek/stop, RNG, flash, reset and second-pickup factory boundary captured; complete duplicate lifecycle and independent branch model remain open."
+    }
+  ],
+  "assertions": 48509,
+  "differences": 46,
+  "firstDifferences": [
+    {
+      "path": "appearance-wait-1.0.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "appearance-wait-5.0.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "appearance-wait-5.1.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "appearance-wait-5.2.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "appearance-wait-5.3.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "appearance-wait-5.4.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.0.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.1.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.2.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.3.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.4.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.5.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.6.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.7.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.8.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.9.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.10.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.11.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.12.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.13.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.14.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.15.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.16.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.17.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    },
+    {
+      "path": "flags-16384-0.18.clockBits.1",
+      "actual": 3072837036,
+      "expected": 0
+    }
+  ],
+  "soundCalls": 19,
+  "deviceCommands": 323,
+  "wrongModelsRejected": {
+    "instantCollision": 699,
+    "skipWaitOnLastTick": 132,
+    "ignoreFreeze": 46,
+    "sameDropSound": 48,
+    "collisionOnlyAtEnd": 213,
+    "removeCollectImmediately": 90
+  },
+  "repeatByteIdentical": false,
+  "sourceSha256": "f06f43d638c8df50267d0eaa22da98babdb4a6b713eb97f1c0e2e5804788f8aa",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "scope": "Prepared stationary hearts: real Spawn/Init then full Pickup.Update/base animation and SFX/OpenAL-device commands. Collect is prepared, removal stops at real entry; rotten heart stops before 1000:7 Init. Duplication is diagnostic only. No health/collision consumer, full engine, runtime repair or milestone acceptance."
+}

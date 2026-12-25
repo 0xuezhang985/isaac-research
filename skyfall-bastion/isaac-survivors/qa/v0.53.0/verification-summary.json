@@ -1,0 +1,134 @@
+{
+ "version": "0.53.0",
+ "verifiedAt": "2026-10-18T20:08:41.721Z",
+ "scope": "Enemy batch by ANIMATION FAMILY instead of one at a time. New planner scripts/plan-enemy-batches.py reads entities2.xml plus every .anm2 (XML) and groups candidates by animation set; the largest unshipped family (Head+WalkHori+WalkVert) was imported whole: Skinny 226:0 hp10, Rotty 226:1 hp16, Nulls 252:0 hp30, Wraith 807:0 hp10, Level 2 Gaper 850:0 hp40 radius 16.",
+ "ruleFiles": 100,
+ "ruleTests": 42609,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/animation-timeline.test.mjs": "tracks 1485 -> 1515",
+  "test/migration-dashboard.test.mjs": "partial entities 50 -> 54; item count stays 114"
+ },
+ "updatedExpectations": [
+  "ordinary enemies 47 -> 52",
+  "actors 92 -> 97, layer tracks 1485 -> 1515",
+  "qa/v0.53.0/tear-traits-browser.mjs: the Boom Fly wave check samples 80 late waves instead of 40 fixed ones, because more kinds dilute any single wave"
+ ],
+ "gate": {
+  "familyPlan": "qa/enemy-families/plan.json",
+  "perItem": "each of the five spawns with its entities2 baseHP and its own radius (Level 2 Gaper 16 -> 12.8), walks on WalkHori and draws its Head layer"
+ },
+ "evidence": "qa/v0.53.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml",
+  "anm2": "read directly as XML (no import) to classify animation sets",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 55,
+  "ordinaryEnemies": 52,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.53.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 9,
+ "naturalDeaths": 21,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 143.22,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 143.22
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.85,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.85,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6799228,
+  "sha256": "a1fbc54b94ae4cb3c4c6785eae6c85004e95947c67a15b8142b41c0a7070d403",
+  "offlineRequests": 0,
+  "healthVersion": "0.53.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.53.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 52,
+  "bosses": 3,
+  "actors": 97,
+  "previousActors": 92,
+  "layerTracks": 1515,
+  "previousLayerTracks": 1485,
+  "backup": "qa/v0.52.0/backup-pre-family"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The family planner maps only the seven branch signatures learned so far; 15 Idle-only, 12 Appear+Fly and other groups stay unmapped until their behaviour exists",
+  "These five enemies reuse the gaper walk branch; they have no variant-specific behaviour",
+  "Milestones remain 0/5"
+ ]
+}

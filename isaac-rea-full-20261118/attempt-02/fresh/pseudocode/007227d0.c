@@ -1,0 +1,106 @@
+/* Static decompiler output; not original source. Address 0x007227d0 */
+
+void FUN_007227d0(void)
+
+{
+  undefined4 *puVar1;
+  undefined4 *in_ECX;
+  undefined4 *puVar2;
+  int iVar3;
+  
+  puVar2 = in_ECX + 6;
+  *in_ECX = 0x40000000;
+  in_ECX[1] = 0x40400000;
+  iVar3 = 2;
+  in_ECX[2] = 0x3dcccccd;
+  in_ECX[3] = 0x3f800000;
+  in_ECX[4] = 0x41f00000;
+  *(undefined1 *)(in_ECX + 5) = 1;
+  puVar1 = in_ECX + 0xb;
+  do {
+    *puVar2 = 0x3f800000;
+    puVar2 = puVar2 + 0x12;
+    puVar1[-4] = 0x3f333333;
+    puVar1[-3] = 0;
+    puVar1[-2] = 0x3f800000;
+    puVar1[-1] = 0x3f800000;
+    *puVar1 = 0x3f800000;
+    puVar1[1] = 0x3f800000;
+    puVar1[2] = 0;
+    puVar1[3] = 0;
+    puVar1[4] = 0;
+    puVar1[5] = 0;
+    puVar1[6] = 0;
+    puVar1[7] = 0;
+    puVar1[8] = 0;
+    puVar1[9] = 0;
+    puVar1[10] = 0;
+    puVar1[0xb] = 0;
+    puVar1[0xc] = 0;
+    iVar3 = iVar3 + -1;
+    puVar1 = puVar1 + 0x12;
+  } while (iVar3 != 0);
+  in_ECX[0x2a] = 0x3dcccccd;
+  in_ECX[0x2b] = 0x3f800000;
+  in_ECX[0x2c] = 0x3f800000;
+  in_ECX[0x2d] = 0x3f800000;
+  in_ECX[0x2e] = 0x3f800000;
+  in_ECX[0x2f] = 0;
+  in_ECX[0x30] = 0;
+  in_ECX[0x31] = 0;
+  in_ECX[0x32] = 0;
+  in_ECX[0x33] = 0;
+  in_ECX[0x34] = 0;
+  in_ECX[0x35] = 0;
+  in_ECX[0x36] = 0x3f800000;
+  in_ECX[0x37] = 0x3f800000;
+  in_ECX[0x38] = 0x3f800000;
+  in_ECX[0x39] = 0x3f800000;
+  in_ECX[0x3a] = 0;
+  in_ECX[0x3b] = 0;
+  in_ECX[0x3c] = 0;
+  in_ECX[0x3d] = 0;
+  in_ECX[0x3e] = 0;
+  in_ECX[0x3f] = 0;
+  in_ECX[0x40] = 0;
+  in_ECX[0x41] = 0x3f800000;
+  in_ECX[0x42] = 0x3f800000;
+  in_ECX[0x43] = 0x3f800000;
+  in_ECX[0x44] = 0x3f800000;
+  in_ECX[0x45] = 0;
+  in_ECX[0x46] = 0;
+  in_ECX[0x47] = 0;
+  in_ECX[0x48] = 0;
+  in_ECX[0x49] = 0;
+  in_ECX[0x4a] = 0;
+  in_ECX[0x4b] = 0;
+  in_ECX[0x4c] = 0x3f800000;
+  in_ECX[0x4d] = 0x3f800000;
+  in_ECX[0x4e] = 0x3f800000;
+  in_ECX[0x4f] = 0x3f800000;
+  in_ECX[0x50] = 0;
+  in_ECX[0x51] = 0;
+  in_ECX[0x52] = 0;
+  in_ECX[0x53] = 0;
+  in_ECX[0x54] = 0;
+  in_ECX[0x55] = 0;
+  in_ECX[0x56] = 0;
+  in_ECX[0x57] = 0;
+  in_ECX[0x5b] = 0;
+  in_ECX[0x5c] = 0xf;
+  *(undefined1 *)(in_ECX + 0x57) = 0;
+  in_ECX[0x5d] = 0;
+  in_ECX[0x61] = 0;
+  in_ECX[0x62] = 0xf;
+  *(undefined1 *)(in_ECX + 0x5d) = 0;
+  in_ECX[99] = 1;
+  *(undefined2 *)(in_ECX + 100) = 1;
+  in_ECX[0x4f] = &DAT_bf800000;
+  in_ECX[0x44] = &DAT_bf800000;
+  in_ECX[0x18] = &DAT_bf800000;
+  in_ECX[0x19] = &DAT_bf800000;
+  in_ECX[0x1a] = 0xffffffff;
+  in_ECX[0x1e] = &DAT_bf800000;
+  return;
+}
+

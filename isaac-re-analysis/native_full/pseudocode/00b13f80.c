@@ -1,0 +1,15 @@
+/* Static decompiler output; not original source. Address 0x00b13f80 */
+
+void Unwind_00b13f80(void)
+
+{
+  int unaff_EBP;
+  
+  if ((*(uint *)(unaff_EBP + -0x40) & 1) != 0) {
+    *(uint *)(unaff_EBP + -0x40) = *(uint *)(unaff_EBP + -0x40) & 0xfffffffe;
+    thunk_FUN_0040d040();
+    return;
+  }
+  return;
+}
+

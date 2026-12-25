@@ -1,0 +1,10 @@
+0060dab0: cmp dword ptr [ecx + 0x2c], 0xf2
+0060dab7: jne 0x60dace
+0060dab9: cmp dword ptr [ecx + 0xd7c], 0
+0060dac0: je 0x60dace
+0060dac2: cmp byte ptr [ecx + 0x171], 0
+0060dac9: je 0x60dace
+0060dacb: mov al, 1
+0060dacd: ret 
+0060dace: xor al, al
+0060dad0: ret 

@@ -1,0 +1,92 @@
+{
+  "unit": "native-player-base-init",
+  "recordedAt": "2026-10-16T04:21:09.269126+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "totalCases": 12,
+  "phases": {
+    "returned-to-player-init": 10,
+    "cold-resource": 2
+  },
+  "baseInitReturns": 10,
+  "playerInitCompletions": 0,
+  "normalFrameReturns": 0,
+  "nativeConfigConstructions": 12,
+  "nativeShapeGrowthCalls": 100,
+  "baseInstructions": 114078,
+  "configInstructions": 888,
+  "executedInstructions": 5666766,
+  "newCodeBytes": 672,
+  "loadedCodeRanges": 340,
+  "observedBranchDirections": 468,
+  "totalBranchDirections": 5320,
+  "gameplayAdapters": [],
+  "xmlLoaderExecuted": false,
+  "semanticCorrections": {
+    "+0x24": "shadowSize / 100",
+    "+0x4c": "friction, not speed"
+  },
+  "targetedNodeTests": 34,
+  "ruleFiles": 69,
+  "ruleTests": 41782,
+  "browserChecks": 10,
+  "chromiumComparisons": 10,
+  "chromiumColdRejections": 2,
+  "nativeMismatches": 0,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "realtimeKills": 3,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 173,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "serviceHealthVersionStale": true,
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "nativeFailedRuns": [],
+  "targetedFailedRuns": [],
+  "finalNativeRun": 2,
+  "prototypeRefinement": "Tightened Base.Init write guard after successful first run; repeated native execution and all rule/browser checks.",
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "screenshotScope": "Existing playable regression only, not native Player rendering",
+  "limits": [
+    "XML assignment, warm resources and initial manager remain prepared",
+    "Input beforeWords is actual pre-Base.Init snapshot, not a full independent Player constructor",
+    "Full Player.Init, manager/world registration, normal native frame incomplete",
+    "No Game integration or recovered complete input/clock/collision/weapon pipeline"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

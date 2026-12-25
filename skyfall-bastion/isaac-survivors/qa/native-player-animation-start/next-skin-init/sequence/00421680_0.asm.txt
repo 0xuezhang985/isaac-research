@@ -1,0 +1,53 @@
+00421680: push ebp
+00421681: mov ebp, esp
+00421683: push ecx
+00421684: mov eax, dword ptr [ebp + 0x14]
+00421687: add eax, dword ptr [ebp + 0x1c]
+0042168a: push ebx
+0042168b: push esi
+0042168c: push edi
+0042168d: mov edi, ecx
+0042168f: mov dword ptr [ebp - 4], eax
+00421692: mov esi, 0xf
+00421697: mov ebx, edi
+00421699: mov dword ptr [edi], 0
+0042169f: mov dword ptr [edi + 0x10], 0
+004216a6: mov dword ptr [edi + 0x14], 0
+004216ad: cmp eax, esi
+004216af: jbe 0x4216de
+004216b1: mov esi, eax
+004216b3: or esi, 0xf
+004216b6: cmp esi, 0x7fffffff
+004216bc: jbe 0x4216c5
+004216be: mov esi, 0x7fffffff
+004216c3: jmp 0x4216cf
+004216c5: mov eax, 0x16
+004216ca: cmp esi, eax
+004216cc: cmovb esi, eax
+004216cf: lea ecx, [esi + 1]
+004216d2: call 0x40cf00
+004216d7: mov ebx, eax
+004216d9: mov eax, dword ptr [ebp - 4]
+004216dc: mov dword ptr [edi], ebx
+004216de: mov dword ptr [edi + 0x14], esi
+004216e1: mov esi, dword ptr [ebp + 0x14]
+004216e4: push esi
+004216e5: push dword ptr [ebp + 0x10]
+004216e8: mov dword ptr [edi + 0x10], eax
+004216eb: push ebx
+004216ec: call 0xaf05df
+004216f1: push dword ptr [ebp + 0x1c]
+004216f4: lea eax, [ebx + esi]
+004216f7: push dword ptr [ebp + 0x18]
+004216fa: push eax
+004216fb: call 0xaf05df
+00421700: mov eax, dword ptr [ebp - 4]
+00421703: add esp, 0x18
+00421706: mov byte ptr [ebx + eax], 0
+0042170a: mov eax, edi
+0042170c: pop edi
+0042170d: pop esi
+0042170e: pop ebx
+0042170f: mov esp, ebp
+00421711: pop ebp
+00421712: ret 0x18

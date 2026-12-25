@@ -1,0 +1,150 @@
+{
+ "version": "0.48.0",
+ "passed": 17,
+ "checks": [
+  "version 0.48.0",
+  "a real run is under way",
+  {
+   "name": "Attack Fly native baseHP 5 (scaled by the live difficulty) and radius 17x0.8",
+   "detail": {
+    "kind": "attackFly",
+    "hp": 5.005000119011733,
+    "r": 13.6,
+    "damage": 1.0006666666666668
+   }
+  },
+  {
+   "name": "Frowning Gaper native baseHP 10 (scaled by the live difficulty) and radius 13x0.8",
+   "detail": {
+    "kind": "frowningGaper",
+    "hp": 10.010000238023466,
+    "r": 10.4,
+    "damage": 1.0006666666666668
+   }
+  },
+  {
+   "name": "both deal native contact damage 1 (difficulty-scaled)",
+   "detail": [
+    {
+     "kind": "attackFly",
+     "hp": 5.005000119011733,
+     "r": 13.6,
+     "damage": 1.0006666666666668
+    },
+    {
+     "kind": "frowningGaper",
+     "hp": 10.010000238023466,
+     "r": 10.4,
+     "damage": 1.0006666666666668
+    }
+   ]
+  },
+  {
+   "name": "Attack Fly carries Fly/Die",
+   "detail": [
+    "Fly",
+    "Die",
+    "Appear"
+   ]
+  },
+  {
+   "name": "Frowning Gaper carries WalkHori",
+   "detail": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ]
+  },
+  "a frame with both kinds renders without throwing",
+  "both actors are in the asset pack",
+  {
+   "name": "both chase (they move)",
+   "detail": []
+  },
+  {
+   "name": "both count as kills",
+   "detail": {
+    "before": 2,
+    "after": 4,
+    "alive": 0
+   }
+  },
+  {
+   "name": "trial menu still holds 104 items + 3 combos",
+   "detail": 107
+  },
+  "Chinese names still render",
+  "offline file is 0.48.0",
+  {
+   "name": "offline spawns both with native HP",
+   "detail": {
+    "a": 5,
+    "f": 10
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "attackFly",
+    "hp": 5.005000119011733,
+    "r": 13.6,
+    "damage": 1.0006666666666668
+   },
+   {
+    "kind": "frowningGaper",
+    "hp": 10.010000238023466,
+    "r": 10.4,
+    "damage": 1.0006666666666668
+   }
+  ],
+  "anims": {
+   "attackFly": [
+    "Fly",
+    "Die",
+    "Appear"
+   ],
+   "frowningGaper": [
+    "WalkHori",
+    "WalkVert",
+    "Head"
+   ]
+  },
+  "moved": [],
+  "kills": {
+   "before": 2,
+   "after": 4,
+   "alive": 0
+  },
+  "offline": {
+   "a": 5,
+   "f": 10
+  }
+ },
+ "screenshots": [
+  "01-both-enemies.png",
+  "01-host-closed.png",
+  "02-death.png",
+  "02-host-open.png",
+  "03-host-fire.png",
+  "03-offline.png",
+  "04-host-close.png",
+  "05-host-bombed.png",
+  "06-host-death.png",
+  "07-charger-charge.png",
+  "08-charger-recovery.png",
+  "09-chinese.png",
+  "10-offline-host.png"
+ ]
+}

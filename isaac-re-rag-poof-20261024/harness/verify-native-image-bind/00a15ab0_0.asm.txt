@@ -1,0 +1,37 @@
+00a15ab0: test ecx, ecx
+00a15ab2: jne 0xa15ab7
+00a15ab4: xor eax, eax
+00a15ab6: ret 
+00a15ab7: mov ah, byte ptr [ecx]
+00a15ab9: inc ecx
+00a15aba: push esi
+00a15abb: mov esi, 0x5bb2220e
+00a15ac0: test ah, ah
+00a15ac2: je 0xa15b05
+00a15ac4: push ebx
+00a15ac5: push edi
+00a15ac6: mov edi, 0x2f
+00a15acb: nop dword ptr [eax + eax]
+00a15ad0: mov dl, ah
+00a15ad2: lea ecx, [ecx + 1]
+00a15ad5: mov al, ah
+00a15ad7: sub dl, 0x41
+00a15ada: add al, 0x20
+00a15adc: cmp dl, 0x19
+00a15adf: movzx ebx, al
+00a15ae2: movzx eax, ah
+00a15ae5: cmova ebx, eax
+00a15ae8: cmp bl, 0x5c
+00a15aeb: movzx eax, bl
+00a15aee: cmove eax, edi
+00a15af1: movzx eax, al
+00a15af4: xor eax, esi
+00a15af6: imul esi, eax, 0x1000193
+00a15afc: mov ah, byte ptr [ecx - 1]
+00a15aff: test ah, ah
+00a15b01: jne 0xa15ad0
+00a15b03: pop edi
+00a15b04: pop ebx
+00a15b05: mov eax, esi
+00a15b07: pop esi
+00a15b08: ret 

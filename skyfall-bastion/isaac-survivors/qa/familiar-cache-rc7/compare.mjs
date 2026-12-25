@@ -1,0 +1,20 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
+const [raw,st]=process.argv.slice(2).map(v=>path.resolve(v)),mod=n=>import(pathToFileURL(path.join(st,n+'.js')).href);
+const {nativeBodyRows}=await mod('native-cache-rows'),{cacheFamilyCount,reconcileBodyCache,ordinaryBodyPlacement}=await mod('body-cache'),{advancePlayerItemStream,createPlayerItemStreams}=await mod('player-item-streams'),{Game}=await mod('game'),{FAMILIARS}=await mod('content'),{familiarVariant}=await mod('familiar-variants'),{isCommonShooter}=await mod('native-familiar-shooting');
+const read=n=>JSON.parse(fs.readFileSync(path.join(raw,n+'-a.json'))),quantity=read('cache'),bodies=read('bodies'),place=read('positions'),data=JSON.parse(fs.readFileSync(path.join(st,'assets/data.json')));
+assert.equal(quantity.sites,151);assert.equal(quantity.rows.length,113);assert.equal(new Set([...quantity.rows.map(r=>r.site),...quantity.exceptions.map(r=>r[0])]).size,151);
+let samples=0;for(const r of quantity.rows)for(const [n,e,slots,v,c] of r.samples){samples++;assert.equal(nativeBodyRows[r.id].variant,v);assert.equal(cacheFamilyCount(r.id,n,[{id:r.id,kind:r.active?3:4,count:e}],slots),c);}
+for(const [seed,n,sub,spec,out] of bodies.rows){const bank=new Uint32Array([seed]),p=bodies.owner,ent=spec.map(([a,b,s,live,ignore,skip],i)=>({i,variant:40,cacheOwner:a,cacheOtherOwner:b,cacheSubtype:s,cacheAlive:!!live,cacheDetached:!!ignore,cacheSuppressed:!!skip})),res=reconcileBodyCache(ent,40,n,p,sub,()=>advancePlayerItemStream(bank,0));assert.deepEqual(res.kept.map(f=>f.i),out.kept);assert.deepEqual(res.removed.map(f=>f.i),out.removed);assert.deepEqual(res.born.map(f=>[f.subtype,f.seed]),out.born);assert.equal(bank[0],out.endSeed);}
+for(const [v,[x,y],word,room,[count,px,py]] of place.rows){let uses=0;const p=ordinaryBodyPlacement(v,x,y,room?place.bounds:null,()=>{uses++;return word;});assert.deepEqual([uses,...p],[count,px,py]);}
+let bound=0,placed=0;const applied=[],enrolled=[];for(const [key,config] of Object.entries(FAMILIARS)){
+ const id=Number(key),row=nativeBodyRows[id];if(!row)continue;bound++;applied.push(id);
+ const g=new Game(data,42,'isaac'),bank=createPlayerItemStreams(42,data.playerItemStreamCounts),stream=()=>advancePlayerItemStream(bank.collectibles,id),body=()=>g.familiars.filter(f=>f.variant===row.variant);
+ assert.equal(familiarVariant(id),row.variant);g.addItem(id);const initial=g.playerItemStreams.collectibles[id],first=body()[0];assert.equal(body().length,1);assert.equal(first.initSeed,stream());assert.equal(first.cacheSource,id);
+ if(['clearReward','reviveFollower'].includes(config.mode)||isCommonShooter(row.variant)){placed++;enrolled.push(id);assert.ok(Math.abs(Math.hypot(first.x-g.player.x,first.y-g.player.y)-16)<.001,id);}
+ first.cd=.37;first.x+=7;const x=first.x;g.syncFamiliarQuantity(id);assert.equal(body()[0],first);assert.equal(first.x,x);assert.equal(first.cd,.37);assert.equal(g.playerItemStreams.collectibles[id],initial);
+ g.addItem(id);const second=body()[1];assert.equal(second.initSeed,stream());assert.equal(body()[0],first);
+ g.temporaryEffects.push({id,kind:4,count:1});g.syncFamiliarQuantity(id);assert.equal(body().length,2+row.effect);if(row.effect)assert.equal(body()[2].initSeed,stream());
+ const before=bank.collectibles[id];g.clearRoomHealthEffects();assert.deepEqual(body(),[first,second]);assert.equal(g.playerItemStreams.collectibles[id],before);
+ assert.equal(g.useReverseStars(),true);assert.deepEqual(body(),[first]);assert.equal(g.playerItemStreams.collectibles[id],before);assert.equal(first.cd,.37);
+}assert.equal(bound,36);assert.ok(placed>10);assert.ok(applied.includes(81)&&applied.includes(11));
+console.log(JSON.stringify({sites:quantity.sites,proven:quantity.rows.length,exceptions:quantity.exceptions.length,samples,bodyFixtures:bodies.rows.length,placements:place.rows.length,bound,placed,applied,enrolled,notBound:Object.keys(FAMILIARS).map(Number).filter(i=>!nativeBodyRows[i])}));

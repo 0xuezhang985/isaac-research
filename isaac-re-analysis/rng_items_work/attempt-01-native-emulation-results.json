@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "kind": "Original x86 instructions in Unicorn; not native game execution",
+  "source_path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+  "source_sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "emulator": {
+    "name": "Unicorn",
+    "version": "2.1.4",
+    "arch": "x86-32"
+  },
+  "limits": {
+    "per_call_instructions": 250000,
+    "per_call_microseconds": 1000000,
+    "whole_suite_seconds": 90
+  },
+  "floating_environment": {
+    "mxcsr": "0x1f80",
+    "x87_control_word": "0x037f"
+  },
+  "limitations": [
+    "No operating system, imports, actual game process, or real DLLs are executed.",
+    "Synthetic objects, stack, input bytes and loader-zero-filled BSS only.",
+    "Zero-seed RNG logging is deliberately blocked at the external function boundary.",
+    "Only the five declared functions are admissible instruction addresses per call.",
+    "Differential success does not validate full game sequencing or save acceptance."
+  ],
+  "function_bytes": [
+    {
+      "name": "SetSeed",
+      "start": "0x7e8fe0",
+      "end_exclusive": "0x7e901b",
+      "file_offset": "0x3e83e0",
+      "bytes": 59,
+      "sha256": "ede69150770b15bf1345c2c5191a63979f4bbb625655b04637e25e1b663c91bd"
+    },
+    {
+      "name": "RandomInt",
+      "start": "0x7e9020",
+      "end_exclusive": "0x7e9078",
+      "file_offset": "0x3e8420",
+      "bytes": 88,
+      "sha256": "fb4de0b31c9b8470c6b6a041fa98ab1fd8e83d83a1e23e4b5c910ace9e5568a2"
+    },
+    {
+      "name": "RandomFloat",
+      "start": "0x7e9080",
+      "end_exclusive": "0x7e90ed",
+      "file_offset": "0x3e8480",
+      "bytes": 109,
+      "sha256": "a0b4c018b5718cc325e35e2eb48eba42fe110664376f8de98b8f0ddb1bf7b0e8"
+    },
+    {
+      "name": "Next",
+      "start": "0x7e90f0",
+      "end_exclusive": "0x7e912e",
+      "file_offset": "0x3e84f0",
+      "bytes": 62,
+      "sha256": "63ef94ea98d75a0b2c5be6e9733e3ca1da8b6be74546f5226cc3f70f8da1e5c4"
+    },
+    {
+      "name": "ChecksumUpdate",
+      "start": "0x683410",
+      "end_exclusive": "0x68357b",
+      "file_offset": "0x282810",
+      "bytes": 363,
+      "sha256": "1c30f1a32d833cf5e3893ab5271b08e7b124c18aec1fc7912eafa4d86341b5c7"
+    }
+  ],
+  "failure": {
+    "type": "TimeoutError",
+    "message": "Whole-suite wall-time limit reached"
+  },
+  "duration_seconds": 90.031,
+  "execution": {
+    "calls": 5912,
+    "instructions": 166702,
+    "max_instructions_one_call": 34
+  },
+  "samples": {
+    "rng_groups": 591,
+    "checksum_cases": 0,
+    "guard_checks": 0
+  },
+  "source_sha256_after": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "source_unchanged": true
+}

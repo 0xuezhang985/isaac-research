@@ -1,0 +1,129 @@
+{
+  "version": "1.03.63",
+  "workUnit": "pill-pocket-10363",
+  "status": "local development build, not milestone delivery",
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": [],
+  "nativeComplete": false,
+  "ledgerAtRelease": 563,
+  "assets": {
+    "items": 187,
+    "actors": 559,
+    "sounds": 45
+  },
+  "portable": {
+    "bytes": 30353813,
+    "sha256": "6b8178abc278a9e60966ad8164255e4c399ffdff368f7981f1898dc5dea546b2"
+  },
+  "pills": {
+    "mapped": 50,
+    "consumers": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "unimplemented": 45,
+    "groundAppearances": 28,
+    "nativePoolCases": 96,
+    "ownerContexts": 56,
+    "nativeUseCases": 160
+  },
+  "qa": "qa/pill-lifecycle-10362/",
+  "shippedAuditDir": "qa/pill-lifecycle-10362/shipped/",
+  "itemAudit": {
+    "runtime": "qa/pill-lifecycle-10362/item-runtime/runtime.json",
+    "browser": "qa/pill-lifecycle-10362/release-item-browser/report.json",
+    "scope": {
+      "collectibles": 187,
+      "passives": 122,
+      "actives": 26,
+      "familiars": 39,
+      "trinkets": 8,
+      "characters": 5,
+      "enemyRegistered": 374
+    },
+    "browserPickupRows": 195,
+    "boundary": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+  },
+  "nativeEvidence": {
+    "pe": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "ghidraEvidenceId": "ev_fe500634c83dbe55121f42431a3627d4c5747469f49a219c2c1e94d0005e73a3",
+    "rawManifestSha256": "cbeb0eb90bc81fa44a891cf37634e093005ae6484322958da6e32863d777cbf2",
+    "runTableAndMutations": "fd051a81102480921d82098e853107638387dfca3c138752eddf515f0abedd82",
+    "useRequestMatrix": "d88fa56e5b4b01fb1d54cfe8abe9151ff16381f493a2ebbffb8e2086adce2499",
+    "limits": "Prepared offline base config, no mods; five resource dispatch branches, not entire UsePill or original engine."
+  },
+  "offlineIsolation": {
+    "report": "qa/pill-lifecycle-10362/browser.json",
+    "pocketRoutes": 6,
+    "networkRequests": 0,
+    "errors": 0
+  },
+  "family": {
+    "report": "qa/pill-lifecycle-10362/family/verification.json",
+    "active": [
+      94,
+      96,
+      98,
+      131,
+      271
+    ],
+    "blocked": [
+      362,
+      389,
+      500
+    ]
+  },
+  "scopeDashboard": {
+    "report": "qa/pill-lifecycle-10362/dashboard.json",
+    "englishAndChinese": true,
+    "boundary": "in-process browser request fixture; not a localhost service check"
+  },
+  "normalClock": {
+    "wallSeconds": 45.175,
+    "seed": 17,
+    "debug": false,
+    "kind": "normal RAF expedition; not a completion gate",
+    "start": {
+      "floor": 1
+    },
+    "end": {
+      "mode": "playing",
+      "time": 45.08,
+      "kills": 3,
+      "floor": 1,
+      "autonomy": true
+    },
+    "errors": [],
+    "net": []
+  },
+  "naturalWinVerified": false,
+  "sourceCheck": {
+    "assetRecordsChecked": 824,
+    "allLocalOutputsMatchSelectedSource": true,
+    "skyfallHistoricalBaseline": {
+      "checked": 109,
+      "unchanged": 53,
+      "samePreviouslyDivergentPaths": 56,
+      "boundary": "Not proof of identical current bytes to previous run."
+    }
+  },
+  "fullRegression": {
+    "tests": 87827,
+    "pass": 87827,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report": "qa/pill-lifecycle-10362/regression.log"
+  },
+  "screenshotReview": [
+    "offline-held.png",
+    "offline-used.png",
+    "dashboard-zh.png"
+  ],
+  "localhost": "No persistent listener verified; run npm start locally for the dedicated task webpage."
+}

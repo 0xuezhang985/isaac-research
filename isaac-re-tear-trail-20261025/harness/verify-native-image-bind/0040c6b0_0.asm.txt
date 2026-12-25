@@ -1,0 +1,25 @@
+0040c6b0: push esi
+0040c6b1: push edi
+0040c6b2: mov edi, ecx
+0040c6b4: push -1
+0040c6b6: mov eax, dword ptr [edi + 8]
+0040c6b9: lea ecx, [edi + 8]
+0040c6bc: call dword ptr [eax + 0xc]
+0040c6bf: mov eax, dword ptr [edi + 8]
+0040c6c2: lea ecx, [edi + 8]
+0040c6c5: add eax, 0x10
+0040c6c8: cmp word ptr [edi + 4], 0
+0040c6cd: jne 0x40c6d6
+0040c6cf: call dword ptr [eax]
+0040c6d1: pop edi
+0040c6d2: xor al, al
+0040c6d4: pop esi
+0040c6d5: ret 
+0040c6d6: call dword ptr [eax]
+0040c6d8: mov eax, dword ptr [edi]
+0040c6da: mov ecx, edi
+0040c6dc: call dword ptr [eax + 8]
+0040c6df: pop edi
+0040c6e0: mov al, 1
+0040c6e2: pop esi
+0040c6e3: ret 

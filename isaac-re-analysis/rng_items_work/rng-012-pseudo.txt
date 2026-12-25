@@ -1,0 +1,18 @@
+
+void FUN_007e90f0(void)
+
+{
+  uint uVar1;
+  uint *in_ECX;
+  
+  uVar1 = *in_ECX;
+  if (uVar1 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar1 = uVar1 >> ((byte)in_ECX[1] & 0x1f) ^ uVar1;
+  uVar1 = uVar1 << ((byte)in_ECX[2] & 0x1f) ^ uVar1;
+  *in_ECX = uVar1 >> ((byte)in_ECX[3] & 0x1f) ^ uVar1;
+  return;
+}
+

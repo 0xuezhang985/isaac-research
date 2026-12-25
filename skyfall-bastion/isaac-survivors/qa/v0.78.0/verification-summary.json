@@ -1,0 +1,84 @@
+{
+ "version": "0.78.0",
+ "verifiedAt": "2026-10-19T00:07:02.608Z",
+ "scope": "blackMaw charges: Charge Shake (windup, stationary), Charge (dash), then Walk. Its four animations were never used before; Summon remains unported because the entity it summons is not established, and that is recorded rather than guessed.",
+ "ruleFiles": 111,
+ "ruleTests": 42769,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-078.test.mjs": 4
+ },
+ "system": {
+  "set": "CHARGERS_V2 = blackMaw",
+  "timing": {
+   "range": 170,
+   "shake": 0.5,
+   "dash": 0.36,
+   "rest": 2.1,
+   "dashSpeed": 3.4
+  },
+  "render": "Charge Shake / Charge / Walk"
+ },
+ "evidence": "qa/v0.78.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "animation set: Walk/Charge/Charge Shake/Summon on blackMaw",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "demoItems": 136,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9172496,
+  "sha256": "a86631af85c65652845a7ff1203ce02fcf92b12bb15f8194ed7880e592755f75",
+  "offlineRequests": 0,
+  "healthVersion": "0.78.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.78.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 136,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Summon is not ported: the animation exists but the summoned entity is unproven",
+  "Charge timing and speed are demo values",
+  "Milestones remain 0/5"
+ ]
+}

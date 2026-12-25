@@ -1,0 +1,27 @@
+004149d0: push esi
+004149d1: mov esi, ecx
+004149d3: mov eax, dword ptr [esi]
+004149d5: test eax, eax
+004149d7: je 0x414a19
+004149d9: mov ecx, dword ptr [esi + 8]
+004149dc: sub ecx, eax
+004149de: and ecx, 0xfffffffc
+004149e1: cmp ecx, 0x1000
+004149e7: jb 0x4149fb
+004149e9: mov edx, dword ptr [eax - 4]
+004149ec: add ecx, 0x23
+004149ef: sub eax, edx
+004149f1: add eax, -4
+004149f4: cmp eax, 0x1f
+004149f7: ja 0x414a1b
+004149f9: mov eax, edx
+004149fb: push ecx
+004149fc: push eax
+004149fd: call 0xaef15c
+00414a02: mov dword ptr [esi], 0
+00414a08: add esp, 8
+00414a0b: mov dword ptr [esi + 4], 0
+00414a12: mov dword ptr [esi + 8], 0
+00414a19: pop esi
+00414a1a: ret 
+00414a1b: call dword ptr [0xb18894]

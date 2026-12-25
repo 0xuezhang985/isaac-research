@@ -1,0 +1,126 @@
+00416770: push ebp
+00416771: mov ebp, esp
+00416773: push ecx
+00416774: push ebx
+00416775: push esi
+00416776: mov esi, dword ptr [ebp + 0xc]
+00416779: push edi
+0041677a: mov edi, dword ptr [ebp + 8]
+0041677d: mov dword ptr [ebp - 4], ecx
+00416780: mov ebx, dword ptr [edi]
+00416782: mov ecx, ebx
+00416784: movzx eax, byte ptr [ecx]
+00416787: cmp byte ptr [eax + 0xb1b060], 0
+0041678e: je 0x41679e
+00416790: movzx eax, byte ptr [ecx + 1]
+00416794: inc ecx
+00416795: cmp byte ptr [eax + 0xb1b060], 0
+0041679c: jne 0x416790
+0041679e: mov dword ptr [edi], ecx
+004167a0: mov al, byte ptr [ecx]
+004167a2: test al, al
+004167a4: je 0x4167ef
+004167a6: cmp al, 0x3c
+004167a8: jne 0x4167f9
+004167aa: mov ecx, dword ptr [edi]
+004167ac: cmp byte ptr [ecx + 1], 0x2f
+004167b0: lea eax, [ecx + 1]
+004167b3: je 0x4168af
+004167b9: mov ecx, dword ptr [ebp - 4]
+004167bc: push edi
+004167bd: mov dword ptr [edi], eax
+004167bf: call 0x416040
+004167c4: mov ecx, eax
+004167c6: test ecx, ecx
+004167c8: je 0x416780
+004167ca: cmp dword ptr [esi + 0x18], 0
+004167ce: je 0x416893
+004167d4: mov eax, dword ptr [esi + 0x1c]
+004167d7: mov dword ptr [ecx + 0x28], eax
+004167da: mov eax, dword ptr [esi + 0x1c]
+004167dd: mov dword ptr [eax + 0x2c], ecx
+004167e0: mov dword ptr [esi + 0x1c], ecx
+004167e3: mov dword ptr [ecx + 0x10], esi
+004167e6: mov dword ptr [ecx + 0x2c], 0
+004167ed: jmp 0x416780
+004167ef: mov dword ptr [0xc7de4c], 0xb1b678
+004167f9: mov ecx, edi
+004167fb: mov dword ptr [edi], ebx
+004167fd: call 0x416e80
+00416802: mov ecx, dword ptr [ebp - 4]
+00416805: push 0x30
+00416807: mov dword ptr [ebp + 0xc], eax
+0041680a: lea ecx, [ecx + 0x30]
+0041680d: call 0x416510
+00416812: mov edx, dword ptr [ebp + 0xc]
+00416815: mov ecx, eax
+00416817: sub edx, ebx
+00416819: mov dword ptr [ecx], 0
+0041681f: mov dword ptr [ecx + 0x10], 0
+00416826: mov dword ptr [ecx + 0x14], 2
+0041682d: mov dword ptr [ecx + 0x18], 0
+00416834: mov dword ptr [ecx + 0x20], 0
+0041683b: mov dword ptr [ecx + 4], ebx
+0041683e: mov dword ptr [ecx + 0xc], edx
+00416841: cmp dword ptr [esi + 0x18], 0
+00416845: je 0x416855
+00416847: mov eax, dword ptr [esi + 0x1c]
+0041684a: mov dword ptr [ecx + 0x28], eax
+0041684d: mov eax, dword ptr [esi + 0x1c]
+00416850: mov dword ptr [eax + 0x2c], ecx
+00416853: jmp 0x41685f
+00416855: mov dword ptr [ecx + 0x28], 0
+0041685c: mov dword ptr [esi + 0x18], ecx
+0041685f: mov dword ptr [esi + 0x1c], ecx
+00416862: mov dword ptr [ecx + 0x10], esi
+00416865: mov dword ptr [ecx + 0x2c], 0
+0041686c: mov ecx, 0xc71640
+00416871: mov eax, dword ptr [esi + 4]
+00416874: test eax, eax
+00416876: cmovne ecx, eax
+00416879: cmp byte ptr [ecx], 0
+0041687c: jne 0x416884
+0041687e: mov dword ptr [esi + 4], ebx
+00416881: mov dword ptr [esi + 0xc], edx
+00416884: mov eax, dword ptr [edi]
+00416886: mov ecx, dword ptr [ebp + 0xc]
+00416889: mov al, byte ptr [eax]
+0041688b: mov byte ptr [ecx], 0
+0041688e: jmp 0x4167a2
+00416893: mov dword ptr [ecx + 0x28], 0
+0041689a: mov dword ptr [esi + 0x18], ecx
+0041689d: mov dword ptr [esi + 0x1c], ecx
+004168a0: mov dword ptr [ecx + 0x10], esi
+004168a3: mov dword ptr [ecx + 0x2c], 0
+004168aa: jmp 0x416780
+004168af: add ecx, 2
+004168b2: mov dword ptr [edi], ecx
+004168b4: movzx eax, byte ptr [ecx]
+004168b7: cmp byte ptr [eax + 0xb1ae60], 0
+004168be: je 0x4168ce
+004168c0: movzx eax, byte ptr [ecx + 1]
+004168c4: inc ecx
+004168c5: cmp byte ptr [eax + 0xb1ae60], 0
+004168cc: jne 0x4168c0
+004168ce: mov dword ptr [edi], ecx
+004168d0: movzx eax, byte ptr [ecx]
+004168d3: cmp byte ptr [eax + 0xb1b060], 0
+004168da: je 0x4168ee
+004168dc: nop dword ptr [eax]
+004168e0: movzx eax, byte ptr [ecx + 1]
+004168e4: inc ecx
+004168e5: cmp byte ptr [eax + 0xb1b060], 0
+004168ec: jne 0x4168e0
+004168ee: mov dword ptr [edi], ecx
+004168f0: mov eax, 0xb1b6a8
+004168f5: cmp byte ptr [ecx], 0x3e
+004168f8: cmove eax, dword ptr [0xc7de4c]
+004168ff: mov dword ptr [0xc7de4c], eax
+00416904: lea eax, [ecx + 1]
+00416907: mov dword ptr [edi], eax
+00416909: pop edi
+0041690a: pop esi
+0041690b: pop ebx
+0041690c: mov esp, ebp
+0041690e: pop ebp
+0041690f: ret 8

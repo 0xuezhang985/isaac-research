@@ -1,0 +1,36 @@
+00a64820: push ebp
+00a64821: mov ebp, esp
+00a64823: push -1
+00a64825: push 0xaf0c50
+00a6482a: mov eax, dword ptr fs:[0]
+00a64830: push eax
+00a64831: mov eax, dword ptr [0xbf93b4]
+00a64836: xor eax, ebp
+00a64838: push eax
+00a64839: lea eax, [ebp - 0xc]
+00a6483c: mov dword ptr fs:[0], eax
+00a64842: mov eax, dword ptr [ebp + 0xc]
+00a64845: test al, al
+00a64847: je 0xa64863
+00a64849: push eax
+00a6484a: push dword ptr [ebp + 8]
+00a6484d: call 0xa6f270
+00a64852: mov ecx, dword ptr [ebp - 0xc]
+00a64855: mov dword ptr fs:[0], ecx
+00a6485c: pop ecx
+00a6485d: mov esp, ebp
+00a6485f: pop ebp
+00a64860: ret 8
+00a64863: mov edx, dword ptr [ebp + 8]
+00a64866: mov cl, 1
+00a64868: push 0
+00a6486a: push 0
+00a6486c: mov dword ptr [ebp - 4], 0
+00a64873: call 0xa648b0
+00a64878: add esp, 8
+00a6487b: mov ecx, dword ptr [ebp - 0xc]
+00a6487e: mov dword ptr fs:[0], ecx
+00a64885: pop ecx
+00a64886: mov esp, ebp
+00a64888: pop ebp
+00a64889: ret 8

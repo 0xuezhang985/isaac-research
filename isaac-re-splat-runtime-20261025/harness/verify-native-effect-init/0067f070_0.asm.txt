@@ -1,0 +1,25 @@
+0067f070: push ebp
+0067f071: mov ebp, esp
+0067f073: sub esp, 8
+0067f076: push esi
+0067f077: call 0x6eef60
+0067f07c: movd xmm0, eax
+0067f080: cvtdq2pd xmm0, xmm0
+0067f084: shr eax, 0x1f
+0067f087: addsd xmm0, qword ptr [eax*8 + 0xbacb00]
+0067f090: cvtpd2ps xmm0, xmm0
+0067f094: mulss xmm0, dword ptr [0xba9ff4]
+0067f09c: mulss xmm0, dword ptr [0xbaa704]
+0067f0a4: addss xmm0, xmm0
+0067f0a8: movss dword ptr [ebp - 4], xmm0
+0067f0ad: call 0x41d540
+0067f0b2: mov esi, dword ptr [ebp + 8]
+0067f0b5: movss dword ptr [esi], xmm0
+0067f0b9: movss xmm0, dword ptr [ebp - 4]
+0067f0be: call 0x41d520
+0067f0c3: movss dword ptr [esi + 4], xmm0
+0067f0c8: mov eax, esi
+0067f0ca: pop esi
+0067f0cb: mov esp, ebp
+0067f0cd: pop ebp
+0067f0ce: ret 

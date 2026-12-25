@@ -1,0 +1,51 @@
+/* Static decompiler output; not original source. Address 0x0041d030 */
+
+void FUN_0041d030(undefined4 param_1,int *param_2)
+
+{
+  uint uVar1;
+  char cVar2;
+  int *piVar3;
+  int iVar4;
+  uint uVar5;
+  void **ppvVar6;
+  uint uVar7;
+  uint *puVar8;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 uStack_8;
+  
+  uStack_8 = 0xffffffff;
+  puStack_c = &LAB_00af1360;
+  uVar7 = DAT_00bf93b4 ^ (uint)&stack0xfffffffc;
+  cVar2 = *(char *)((int)param_2 + 0xd);
+  ppvVar6 = &local_10;
+  local_10 = ExceptionList;
+  while (ExceptionList = ppvVar6, cVar2 == '\0') {
+    FUN_0041d030(param_1,param_2[2]);
+    piVar3 = (int *)*param_2;
+    if ((char)param_2[7] == '\0') {
+      iVar4 = param_2[8];
+      if (DAT_00c7de78 == 0) {
+        puVar8 = &DAT_00c7f618;
+      }
+      else {
+        puVar8 = (uint *)(DAT_00c7de78 + 0x30);
+      }
+      if (iVar4 != 0) {
+        uVar5 = *(uint *)(iVar4 + -4);
+        uVar1 = *puVar8;
+        *puVar8 = *puVar8 - uVar5;
+        puVar8[1] = puVar8[1] - (uint)(uVar1 < uVar5);
+        free((void *)(iVar4 + -4));
+      }
+    }
+    FUN_00aef15c(param_2,0x2c,uVar7);
+    ppvVar6 = ExceptionList;
+    param_2 = piVar3;
+    cVar2 = *(char *)((int)piVar3 + 0xd);
+  }
+  ExceptionList = local_10;
+  return;
+}
+

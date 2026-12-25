@@ -1,0 +1,12 @@
+00a62f90: push ebp
+00a62f91: mov ebp, esp
+00a62f93: cmp dword ptr [ebp + 8], 0
+00a62f97: je 0xa62faa
+00a62f99: mov eax, dword ptr [ebp + 0xc]
+00a62f9c: test eax, eax
+00a62f9e: je 0xa62faa
+00a62fa0: push eax
+00a62fa1: call dword ptr [0xb187dc]
+00a62fa7: add esp, 4
+00a62faa: pop ebp
+00a62fab: ret 

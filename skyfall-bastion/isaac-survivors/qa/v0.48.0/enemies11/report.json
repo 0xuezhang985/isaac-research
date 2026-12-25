@@ -1,0 +1,151 @@
+{
+ "version": "0.48.0",
+ "passed": 16,
+ "checks": [
+  "version 0.48.0",
+  "a real run is under way",
+  "Maw: native baseHP 20, radius 13x0.8",
+  "Red Maw: native baseHP 20, radius 13x0.8",
+  "Black Maw: native baseHP 20 and radius 20x0.8",
+  "Maw Shoot/Idle",
+  "Red Maw Shoot",
+  "Black Maw Walk/Charge",
+  {
+   "name": "the two Maws hold their ground",
+   "detail": {
+    "maw": {
+     "moved": 0,
+     "shots": 1
+    },
+    "redMaw": {
+     "moved": 0,
+     "shots": 2
+    },
+    "blackMaw": {
+     "moved": 133.7,
+     "shots": 1
+    }
+   }
+  },
+  {
+   "name": "the two Maws fire",
+   "detail": {
+    "maw": {
+     "moved": 0,
+     "shots": 1
+    },
+    "redMaw": {
+     "moved": 0,
+     "shots": 2
+    },
+    "blackMaw": {
+     "moved": 133.7,
+     "shots": 1
+    }
+   }
+  },
+  {
+   "name": "Black Maw walks in",
+   "detail": {
+    "moved": 133.7,
+    "shots": 1
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.48.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "maw": 20,
+    "redMaw": 20,
+    "blackMaw": 20
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "maw",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "redMaw",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "blackMaw",
+    "hp": 20.02,
+    "r": 16,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "maw": [
+    "Idle",
+    "Appear",
+    "Shoot",
+    "BodySegment"
+   ],
+   "redMaw": [
+    "Idle",
+    "Appear",
+    "Shoot"
+   ],
+   "blackMaw": [
+    "Walk",
+    "Charge",
+    "Charge Shake",
+    "Summon"
+   ]
+  },
+  "moved": {
+   "maw": {
+    "moved": 0,
+    "shots": 1
+   },
+   "redMaw": {
+    "moved": 0,
+    "shots": 2
+   },
+   "blackMaw": {
+    "moved": 133.7,
+    "shots": 1
+   }
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "maw": 20,
+   "redMaw": 20,
+   "blackMaw": 20
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

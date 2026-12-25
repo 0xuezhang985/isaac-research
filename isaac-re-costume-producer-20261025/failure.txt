@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 174, in <module>
+    try:main()
+        ^^^^^^
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 170, in main
+    outputs.append(h.add_tail(q))
+                   ^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 134, in add_tail
+    self.execute(0x75d66f,0x75c6b2,'split-and-select')
+  File "F:\xuhuohua\isaac-re-costume-producer-20261025\probe.py", line 90, in execute
+    self.done=False;self.stop=stop;self.phase=phase;self.u.emu_start(start,stop+1 if stop>start else 0xffffffff,count=3000000)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid memory read (UC_ERR_READ_UNMAPPED)

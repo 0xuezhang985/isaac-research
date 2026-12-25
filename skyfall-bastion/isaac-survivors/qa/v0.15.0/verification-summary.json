@@ -1,0 +1,101 @@
+{
+  "version": "0.15.0",
+  "dashboardVersion": "0.2.0",
+  "verifiedAt": "2026-10-16T07:10:41.783267+00:00",
+  "scope": "User-requested demo spawn controls, production AI expedition, larger rooms and responsive viewport; NOT full native migration acceptance",
+  "ruleFiles": 76,
+  "ruleTests": 41978,
+  "regressionBrowserChecks": {
+    "active-time": 68,
+    "chub": 22,
+    "contact-corridors": 23,
+    "continuous": 23,
+    "damage-clock": 15,
+    "enemies": 21,
+    "health": 19,
+    "horf": 18,
+    "item-stats": 590,
+    "pyromaniac": 19,
+    "samson": 23,
+    "shadows": 32,
+    "trial": 160
+  },
+  "newFeatureBrowserChecks": 35,
+  "normalClockAndOfflineChecks": 11,
+  "dashboardBrowserChecks": 23,
+  "naturalRuns": 30,
+  "naturalWins": 11,
+  "naturalDeaths": 19,
+  "naturalTimedOut": 0,
+  "realClock": {
+    "manualTimeCalls": 0,
+    "frames": 729,
+    "p95FrameMs": 16.700000000000728
+  },
+  "offline": {
+    "copiedTo": "qa/v0.15.0/isolated/SKYFALL-DESCENT.html",
+    "networkBlocked": true,
+    "httpDependencies": 0,
+    "version": "0.15.0"
+  },
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3875198,
+    "sha256": "e85631aab6fb9e27e8f1f4ae1423a3564ee7b1f4a94cb24319b3cd71e5aa5ff5",
+    "reproducible": true
+  },
+  "sourceReferences": "qa/v0.15.0/skyfall-reference.json",
+  "servedFiles": "qa/v0.15.0/served-files.json",
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "visualReview": [
+    "desktop-game.png",
+    "desktop-settings.png",
+    "viewport-390x844.png",
+    "viewport-568x320.png",
+    "item-stats/09-landscape-568x320.png",
+    "item-stats/11-portrait-320x568.png",
+    "shadows/04-touch-844x390.png",
+    "offline.png",
+    "standard-client/shot-1.png",
+    "dashboard/desktop.png"
+  ],
+  "standardClient": "qa/v0.15.0/standard-client/",
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "reports": [
+    "qa\\v0.15.0\\active-time\\report.json",
+    "qa\\v0.15.0\\chub\\results.json",
+    "qa\\v0.15.0\\contact-corridors\\report.json",
+    "qa\\v0.15.0\\continuous\\report.json",
+    "qa\\v0.15.0\\damage-clock\\report.json",
+    "qa\\v0.15.0\\enemies\\results.json",
+    "qa\\v0.15.0\\health\\report.json",
+    "qa\\v0.15.0\\horf\\report.json",
+    "qa\\v0.15.0\\item-stats\\report.json",
+    "qa\\v0.15.0\\pyromaniac\\report.json",
+    "qa\\v0.15.0\\samson\\report.json",
+    "qa\\v0.15.0\\shadows\\report.json",
+    "qa\\v0.15.0\\trial\\report.json"
+  ],
+  "review": "Current assistant rules/browser/visual review only; external Claude review not performed",
+  "limits": [
+    "Original engine and 1:1 feel not recovered",
+    "Only current 5 heroes / 29 item effects / 8 ordinary enemies / 3 bosses / 2 floors integrated",
+    "AI can die; no guaranteed success",
+    "500 ordinary cap is bounded and unit-tested, not an all-device full-frame-rate guarantee",
+    "Native metadata WIP at 0x685b61 is not accepted"
+  ]
+}

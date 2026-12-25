@@ -1,0 +1,217 @@
+{
+  "taskId": "RE-105",
+  "subjectKey": "enemies:25:0:0@317",
+  "basisNote": "所有向量 basis 均为 static-prediction：来自反编译文本的表达式 + 本卡逐字节读取的常量。没有任何 expected 来自运行时观测、内存转储或动态插桩；未闭合项一律写入 limitations，未使用“应该/大概”等推断值填补 expected。",
+  "vectors": [
+    {
+      "id": "V1-death-entry",
+      "inputs": {
+        "removedByte_0x173": 1,
+        "variant_0x2c": 0,
+        "flags_0x168_bit24": "clear"
+      },
+      "expected": {
+        "branch": "0x5100a3 → (flags&0x1000000)==0 → 0x5100fe",
+        "explosionParam2": 40.0,
+        "explosionParam9": 1.0,
+        "returnsImmediatelyAfter": true
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S2",
+        "S20",
+        "S22"
+      ],
+      "calculation": "0x510089 CMP byte [EDI+0x173],0 → JZ 活体；0x510090 MOV EAX,[EDI+0x2c]；0x510099 TEST/JNZ variant≠0；0x5100a3 AND EAX,0x1000000；0x5100ab JNZ 0x510ab4（函数尾 RET）；否则 0x5100b1.. 建栈并 CALL 0x00700060",
+      "limitations": "不验证 +0x173 的来源（外部杀死 vs 自毁），只验证分支条件"
+    },
+    {
+      "id": "V2-argslot-40",
+      "inputs": {
+        "callSite": "0x5100fe",
+        "pushSequence": "0x0,0x0,0x4,0x1,[1.0f],EDI,&(EDI+0x1b8),[16B zeros],[40.0f],&(EDI+0x33c)"
+      },
+      "expected": {
+        "param_1": "&(entity+0x33c) 位置",
+        "param_2": "40.0f",
+        "param_3..param_6": "0,0,0,0",
+        "param_7": "&(entity+0x1b8)",
+        "param_8": "entity(owner)",
+        "param_9": "1.0f",
+        "param_10": 1,
+        "param_11": 4,
+        "param_12": 0,
+        "param_13": 0
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S2",
+        "S20",
+        "S29"
+      ],
+      "calculation": "thiscall 参数从右到左压栈 → 最后压入的最低地址是 param_1；0x5100ba 与 0x5100f6 用 `MOV dword ptr [ESP],imm` 覆盖前一占位 PUSH，故 1.0f 属 param_9、40.0f 属 param_2；被调方 [EBP+0xc] 即 param_2 = 与 175.0 比较的浮点",
+      "limitations": "若 0x5100ce 的 PUSH ECX 与 0x5100f6 的覆盖之间存在编译器重排，则槽位映射需以 0x700060 的 [EBP+n] 读取为准（本 vector 两者已互相印证）"
+    },
+    {
+      "id": "V3-radius-tiers",
+      "inputs": {
+        "param_2": 40.0,
+        "param_9": 1.0,
+        "players": 1
+      },
+      "expected": {
+        "fStack_fc": 75.0,
+        "radius_to_0x6ff2a0": 75.0,
+        "effectiveHitRadius": "75.0 + target+0x370"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S3",
+        "S28",
+        "S1",
+        "S17"
+      ],
+      "calculation": "L77 `param_2 < 175.0` 真、L78 `140.0 < param_2` 假 → fStack_fc 保持 75.0；L135 `fStack_fc = fStack_fc * param_9` = 75.0；asm `MULSS XMM1,XMM0` 的结果进 [ESP+4]；0x6ff2a0 侧 L109 `local_44 + target+0x370`",
+      "limitations": "75/90/105 的 .rdata 地址已逐字节读到，但档表选择比较用的是口味相同的三对常量；多人缩放见 V8"
+    },
+    {
+      "id": "V4-npc-damage",
+      "inputs": {
+        "targetType": "非 1/3/1000",
+        "param_2": 40.0,
+        "count": 0
+      },
+      "expected": {
+        "amount": 40.0,
+        "call": "CALL [vtable+0x20] = Entity::TakeDamage 0x6ace60",
+        "flagsArg": "param_10 = 4",
+        "sourceArg": "param_11 = 0"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S4",
+        "S27",
+        "S11",
+        "S6"
+      ],
+      "calculation": "L352-376 `local_3c = param_2 / (1<<count)`；XMM0=[EBP-0x2c]=local_3c 进 [ESP]；`CALL ESI`，ESI=[EAX+0x20]",
+      "limitations": "count 的语义未闭合，只在 count=0 时可得 40.0（本调用来源为自身、参数 0 的来源指针不进入计数循环）"
+    },
+    {
+      "id": "V5-player-damage",
+      "inputs": {
+        "targetType": 1,
+        "param_2": 40.0,
+        "players": 1,
+        "param_10": 4
+      },
+      "expected": {
+        "amount": 1.0,
+        "why": "param_2 < 85.0 → 1.0f；param_10&0x10000000==0 不强制；players<=1 不替换"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S4",
+        "S27",
+        "S1"
+      ],
+      "calculation": "L219 `if ((float)piVar7 < 85.0) local_24 = 0x3f800000`；L228 `if (1 < *(int*)(DAT_00c71678+0x26614)) local_24 = param_2*0.2`；asm XMM0=[EBP-0x14] → [ESP] → CALL [EAX+0x20]",
+      "limitations": "1.0/2.0 的生命单位不作结论；多人分支的实际玩家计数全局未运行时验证"
+    },
+    {
+      "id": "V6-knockback",
+      "inputs": {
+        "v_before": "(vx,vy)",
+        "d": "target-center 向量",
+        "distSq": "|d|^2",
+        "targetRadius": "+0x370",
+        "mass_at_0x37c": "m"
+      },
+      "expected": {
+        "impulseDir": "d/distSq * f",
+        "f": "min(15.0, (radius+targetRadius)-distSq)（玩家分支 min(10.0, ...)）",
+        "massFactor": "m<=20→1.0; m<=30→0.5; m<=50→0.2; m<=150→0.015; m>150→0.005",
+        "v_after": "0.5*v + impulse（非玩家）；玩家走 LAB_006ff827 的 10.0 上限路径"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S4"
+      ],
+      "calculation": "L147-174 求 fVar18；L179-211 写 +0x360/+0x364（[0xd8]/[0xd9]）；L173 fVar14=0.5",
+      "limitations": "+0x37c 的字段名未闭合（本卡按“质量档”描述其数值分支）"
+    },
+    {
+      "id": "V7-chain-geometry",
+      "inputs": {
+        "flagsHit": false,
+        "param_9": 1.0,
+        "center": "(x,y)"
+      },
+      "expected": {
+        "subExplosions": 0,
+        "ifFlagsHit": "8 个候选点 = (x±50*1*1, y), (x, y±50*1*1), 再乘 ringIndex=2 → ±100；子爆炸 param_2 与 fStack_fc 保持、缩放 = fStack_108*param_9"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S3",
+        "S30"
+      ],
+      "calculation": "L226-258；方向表 0x00c5d01c = {-50,0,+50,0,0,-50,0,+50}；每点先 FUN_00812f50 夹取，未被夹动才递归",
+      "limitations": "fStack_108 的默认值未读到（仅见条件赋值 0.45）"
+    },
+    {
+      "id": "V8-coop-radius-scale",
+      "inputs": {
+        "sourceIsPlayerType1": false,
+        "players": 2
+      },
+      "expected": {
+        "radius_to_0x6ff2a0": "param_3 * 0.75 = 56.25",
+        "players>2": "param_3 * 0.5 = 37.5"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S4",
+        "S3"
+      ],
+      "calculation": "0x6ff2a0 L69-80（来源非玩家时生效）；0x700060 L125-134 的同形缩写在传参之后、不影响半径",
+      "limitations": "FUN_009bea80 的计数语义未闭合"
+    },
+    {
+      "id": "V9-rng-budget",
+      "inputs": {
+        "path": "死+FLAG_SHRINK 清+无 flag 命中+variant0"
+      },
+      "expected": {
+        "rng_total_in_0x700060": 1,
+        "rng_instruction": "0x0070034d",
+        "rng_in_0x6ff2a0": 0
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S12",
+        "S3",
+        "S4"
+      ],
+      "calculation": "scan_refs CALL 0x006eef60：00700061 组内 3 处（0x70011e/0x70034d/0x7005fe），前两处分别在 flag 命中路径（L91 与 L221）；0x70034d 位于 L139。0x6ff2a0 的三处（0x6ff376/0x6ff781/0x6ff971）对应用例 param_2>=166、0x4a 分支、另一分支——本用例均不成立",
+      "limitations": "Entity::Die 内部 0x6b45c0/0x866140 是否消耗 RNG 未测"
+    },
+    {
+      "id": "V10-grid-destruction",
+      "inputs": {
+        "gridClass": 3,
+        "inRadius": true
+      },
+      "expected": {
+        "action": "以固定 0x42200000(40.0) 触发破坏（FUN_00a104e0/FUN_00a10420/FUN_00812c90/FUN_0081e6e0）",
+        "independentOf": "爆炸自己的 param_2"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S4"
+      ],
+      "calculation": "L491 `if (local_28 == (int *)0x3) { … local_28 = (int *)0x42200000; … }`",
+      "limitations": "类别 3 的文本名（岩石/障碍）未闭合"
+    }
+  ]
+}

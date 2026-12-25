@@ -1,0 +1,155 @@
+{
+  "taskId": "RE-104",
+  "subjectKey": "enemies:25:0:0@317",
+  "basisNote": "全部 basis=static-prediction：本卡不做动态实验（不启动原 EXE、不插桩、不写内存）。expected 只给可由既有反编译/原生字节推出的表达式与算式；算式里用到的常量已在 evidence/constants-pe_rva_read.txt 逐字节读取。未知项一律记 null 或明确标注未闭合，不冒充实测。",
+  "vectors": [
+    {
+      "id": "V1-init-direction",
+      "inputs": {
+        "state": "+0xb64 == 0（出生首帧）",
+        "rng_u32": "r (uint32, 0x006eef60 一次抽样)",
+        "one_over_2pow32": "0x00ba9ff4 = 0x2f800000 = 2.3283064e-10",
+        "pi": "0x00baa704 = 0x4048f5c3 = 3.14159274",
+        "variant": 0
+      },
+      "expected": {
+        "angle_rad": "((double)r) * 2.3283064e-10 * 2*pi",
+        "velocity_x_0x360": "cos(angle)",
+        "velocity_y_0x364": "sin(angle)",
+        "speed_magnitude": 1.0,
+        "state_0xb64_after": 4,
+        "grid_mode_0x184_after": 3,
+        "rng_draws": 1
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S3", "S17", "S19"],
+      "calculation": "0x0050f29e CMP [EDI+0xb64],0 ; 0x0050f330 MOV [EDI+0xb64],4 ; 0x0050f33a MOV [EDI+0x184],3 ; 0x0050f344 CALL 0x006eef60 ; 0x0050f361 MULSS [0x00ba9ff4] ; 0x0050f369 MULSS [0x00baa704] ; 0x0050f37b CALL 0x0041d540(cos) -> [EDI+0x360] ; 0x0050f38c CALL 0x0041d520(sin) -> [EDI+0x364]",
+      "limitations": "cos/sin 的命名来自既有反编译导出的函数名（未逐指令核对 libm 内部实现）；×2 出现在 pi 的乘法之后，C 导出写作 * 6.2831855；未做运行时观测验证角度分布。"
+    },
+    {
+      "id": "V2-empty-room-cruise",
+      "inputs": {
+        "state": 4,
+        "variant": 0,
+        "baseFriction_0x368": 1.0,
+        "frictionUsed_0x36c": 0.9,
+        "speed": 0.45,
+        "q_0x39c": 1.0,
+        "target_0xf1c": -1,
+        "flag_009be080": 0,
+        "collision": "无墙、无岩石命中"
+      },
+      "expected": {
+        "recurrence": "V_{n+1} = 0.9 * V_n + 0.45 * sign(V_n)（按分量；sign 取该分量符号）",
+        "closed_form": "V_n = 4.5 - 3.5 * 0.9^n（同号分量）",
+        "sample_values": { "V_0": 1.0, "V_1": 1.35, "V_2": 1.665, "V_3": 1.9485, "V_4": 2.20365, "V_5": 2.433285 },
+        "terminal_speed": 4.5,
+        "position_step": "p_{n+1} = p_n + q * V_{n+1}"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S8", "S12", "S17"],
+      "calculation": "AI 先 f = 0.9（0x0050f636 MULSS [0x00baa3e0]），再把加速项加到速度：V_a = V + speed*q/f = V + 0.5*sign(V)（0x0050feb0..0x0050fef1）。随后 0x006ae820 用 q=+0x39c：a = f/((f+q)-f*q)；q=1 ⇒ a=f=0.9；V' = a*V_a = 0.9V + 0.45*sign(V)；p += q*V'；末尾 [+0x36c]=[+0x368]。不动点 = 0.45/(1-0.9) = 4.5。",
+      "limitations": "成立前提：baseFriction 恰为 1.0、+0xf1c==-1、无可命中格、0x009be080(9,..)==0；若宿主未在 AI 之前把 +0x36c 回填为 +0x368，则 0.9 会逐帧连乘、闭式不成立。0x39c 的来源按卡片要求不猜。"
+    },
+    {
+      "id": "V3-horizontal-wall-bounce",
+      "inputs": {
+        "grid_mode_0x184": 3,
+        "normal": "n̂ = 归一化后的 (±1,0)（由 0x006aaa52 的 0x00a0ffc0 就地归一化保证）",
+        "velocity_in": "(4.5, 0)，朝 +x 墙",
+        "ring": "12 点 / radius 13（config 缩放）"
+      },
+      "expected": {
+        "dot": "dot = -(n̂·v) = -4.5（dot>=0 时不反弹直接返回）",
+        "restitution": "dot*1.8 - 0.1 = -8.2",
+        "velocity_after_add": "v1 = v + restitution*n̂ ⇒ v1x = 4.5 - 8.2 = -3.7",
+        "abs_v1_sq": 13.69,
+        "global_damping": "1 - 0.5*(-dot)/|v1|² = 1 - 0.5*4.5/13.69 = 0.83564",
+        "velocity_final": "v2x = -3.7 * 0.83564 ≈ -3.0919（以约 3.09 反向离开；入 4.5 / 出约 3.09 ≈ 69%）",
+        "position": "沿 n̂ 用二分法纠偏（模式 3 走默认分支：8 次迭代），把位置推回墙内",
+        "flags": "+0x190 = 1；+0x194/+0x198 保存反弹前速度；+0x19c/+0x1a0 = n̂"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S4", "S17"],
+      "calculation": "0x006a9c90：安装碰撞点环后先做房间矩形夹取（0x006a9d23 CALL 0x00812f50），环采样命中时进入响应体；0x006aaa52 CALL 0x00a0ffc0 归一化法向并写 +0x19c/+0x1a0；dot = -(n·v)；dot>=0 ⇒ return；restitution = dot*1.8-0.1；0x006aad37/0x006aad4a/0x006aad5a 把 restitution*n̂ 加到速度；末尾做 1-0.5*(-dot)/|v|² 的整体衰减。",
+      "limitations": "1.8 / 0.1 / 0.5 三个常量取自反编译字面值，未逐字节读其 .rdata 地址；若环采样未命中（只被矩形夹取命中），0x006a9c90 会在“无接触点”早退分支里只写 +0x19c/+0x1a0 而完全不改速度。"
+    },
+    {
+      "id": "V4-vertical-wall-bounce",
+      "inputs": { "grid_mode_0x184": 3, "normal": "n̂ = (0,±1)", "velocity_in": "(0, 4.5)" },
+      "expected": {
+        "dot": -4.5,
+        "restitution": -8.2,
+        "velocity_after_add": "v1y = -3.7",
+        "velocity_final": "v2y ≈ -3.0919"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "与 V3 同式，仅换成 y 分量（0x006a9c90 对两轴分别累加法向、分别反弹）。",
+      "limitations": "同 V3。"
+    },
+    {
+      "id": "V5-corner-bounce",
+      "inputs": {
+        "grid_mode_0x184": 3,
+        "normal": "n = 两轴累加和（模式 3/5/6/7 分支对 x、y 各累加一次），随后被 0x00a0ffc0 归一化",
+        "velocity_in": "(vx, vy)，指向角落"
+      },
+      "expected": {
+        "dot": "dot = -(n̂·v)",
+        "restitution": "dot*1.8 - 0.1",
+        "velocity_after_add": "v += restitution*n̂ ⇒ 两个分量同时被削弱/反向",
+        "global_damping": "1 - 0.5*(-dot)/|v1|²（整体再衰减一次）",
+        "quality": "角落命中不会退化成贴墙滑动：两轴都参与法向，方向发生反转并衰减"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "0x006a9c90 模式 3 分支按轴累加符号（C 行 129-146），0x006aaa52 归一化，0x006aad37+ 反弹。",
+      "limitations": "n̂ 是“被阻断环点偏移之和”的方向，不是几何角平分线；因此不给具体数值 expected，也不能断言 n̂ == (±1,±1)/√2。"
+    },
+    {
+      "id": "V6-rock-pass-through",
+      "inputs": {
+        "grid_mode_0x184": 3,
+        "ring": "12 点 / radius 13",
+        "cell_class": "0=空(id<1000) / 1=id 3000..3999 / 3=id>=4000 / 4=越界(p<0) / 5=活体网格实体 +0x3c==5"
+      },
+      "expected": {
+        "blocking_predicate_mode3": "仅 class == 4 或 class == 5 计入阻挡（默认分支谓词：class != 4 && class != 5 视为可通行）",
+        "result": "环点落在 class 1 / 3 的格子时不累加法向、不参与二分阻断 ⇒ 飞过岩石；同时靠 0x00812f50 的矩形夹取保证不出房间"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S11"],
+      "calculation": "0x006a9c90 默认（含模式 3）环采样：if ((iVar7 == 4) || (iVar7 == 5)) 累加；二分判定 if ((iVar9 != 4) && (iVar9 != 5)) 视为可通行。0x007f0800 的返回分支见 S11。",
+      "limitations": "把 0/1/3 命名回“空/岩石/墙”需要网格实体侧的类别表，本卡未闭合；本条只证明“0/1/3 被放行、4/5 被阻挡”，不能凭 walls 标签推断出“所有网格实体都碰撞”。"
+    },
+    {
+      "id": "V7-spawn-inside-wall",
+      "inputs": {
+        "grid_mode_0x184": 3,
+        "spawn": "位于墙格内",
+        "flag_0x3d4": 0,
+        "ring": "非空"
+      },
+      "expected": {
+        "step1": "0x00812f50 把位置夹回房间内矩形（+0x190=1，法向按轴记录）",
+        "step2": "环采样命中时用二分沿 -n̂ 把位置推出，并按 V3/V4 公式改速度",
+        "step2_alt": "环采样未命中时走 0x006a9c90 的“无接触点”早退：只写 +0x19c/+0x1a0，位置已被夹取、速度不变",
+        "early_out": "+0x3d4 != 0 ⇒ 本帧完全不处理（连 +0x190 的清理之外的逻辑都跳过）"
+      },
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S5"],
+      "calculation": "0x006a9c90 开头（清 +0x190；+0x3d4!=0 return；+0x184==0 return）→ 0x006a9d23 CALL 0x00812f50 → 环采样 → 早退分支 / 响应体。",
+      "limitations": "+0x3d4 的写入者与语义未闭合；出生瞬间与碰撞遍历的先后顺序未做运行时观察。"
+    },
+    {
+      "id": "V8-rng-budget",
+      "inputs": { "path": "spawn → state 4 巡航（无目标、无死亡、无投射物）", "frames": "n" },
+      "expected": { "rng_total": 1, "rng_per_cruise_frame": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S17"],
+      "calculation": "0x0050f280 内 CALL 0x006eef60 的站点：0x0050f344（init）；0x0050f856/0x0050f8ba/0x0050f8c1（state 9 投射物，每份 3 次）；0x0050f94b/0x0050f988/0x0050fa79/0x00510362（变体/死亡分支）。state 4 巡航帧无站点。",
+      "limitations": "若进入 state 9 或其它变体路径会额外消耗；那些路径不在本卡范围（本卡只覆盖 variant 0 的巡航与碰墙）。"
+    }
+  ]
+}

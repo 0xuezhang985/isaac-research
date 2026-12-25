@@ -1,0 +1,55 @@
+007684aa push 0
+007684ac push 6
+007684ae mov ecx, edi
+007684b0 call 0x7706e0
+007684b5 test al, al
+007684b7 jne 0x7684f9
+007684b9 push 6
+007684bb mov ecx, esi
+007684bd call 0x9305f0
+007684c2 test al, al
+007684c4 jne 0x7684f9
+007684c6 push 0
+007684c8 push 0x1b8
+007684cd mov ecx, edi
+007684cf call 0x7706e0
+007684d4 test al, al
+007684d6 je 0x768571
+007684dc movss xmm0, dword ptr [edi + 0x1474]
+007684e4 addss xmm0, dword ptr [0xbaa868]
+007684ec movss dword ptr [edi + 0x1474], xmm0
+007684f4 jmp 0x768571
+007684f9 movss xmm0, dword ptr [edi + 0x1474]
+00768501 lea edx, [ebp - 0x508]
+00768507 addss xmm0, dword ptr [0xbaa868]
+0076850f lea ecx, [ebp - 0x50c]
+00768515 movss dword ptr [edi + 0x1474], xmm0
+0076851d mov dword ptr [ebp - 0x508], 0x43480000
+00768527 movss xmm0, dword ptr [edi + 0x1480]
+0076852f subss xmm0, dword ptr [0xbaa950]
+00768537 movss dword ptr [ebp - 0x50c], xmm0
+0076853f call 0x41cb70
+00768544 lea edx, [ebp - 0x510]
+0076854a lea ecx, [edi + 0x1480]
+00768550 movss xmm0, dword ptr [eax]
+00768554 mulss xmm0, dword ptr [0xbaa3a4]
+0076855c movss dword ptr [ebp - 0x510], xmm0
+00768564 call 0x40c780
+00768569 mov eax, dword ptr [eax]
+0076856b mov dword ptr [edi + 0x1480], eax
+00768571 push 0
+00768573 push 5
+00768575 mov ecx, edi
+00768577 call 0x7706e0
+0076857c test al, al
+0076857e jne 0x76858d
+00768580 push 5
+00768582 mov ecx, esi
+00768584 call 0x9305f0
+00768589 test al, al
+0076858b je 0x7685a9
+0076858d movss xmm0, dword ptr [edi + 0x1480]
+00768595 addss xmm0, xmm0
+00768599 addss xmm0, dword ptr [0xbaa950]
+007685a1 movss dword ptr [edi + 0x1480], xmm0
+007685a9 mov ecx, edi

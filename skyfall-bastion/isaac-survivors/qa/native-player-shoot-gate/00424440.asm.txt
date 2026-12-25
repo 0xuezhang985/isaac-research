@@ -1,0 +1,42 @@
+00424440: push ebx
+00424441: push esi
+00424442: mov ebx, ecx
+00424444: mov esi, dword ptr [ebx + 0x18]
+00424447: push edi
+00424448: lea edi, [ebx + 0x18]
+0042444b: mov ecx, edi
+0042444d: push dword ptr [esi + 4]
+00424450: push edi
+00424451: call 0x424540
+00424456: mov dword ptr [esi + 4], esi
+00424459: mov dword ptr [esi], esi
+0042445b: mov dword ptr [esi + 8], esi
+0042445e: mov dword ptr [edi + 4], 0
+00424465: mov eax, dword ptr [ebx + 0x20]
+00424468: mov dword ptr [ebx + 0x24], eax
+0042446b: mov eax, dword ptr [ebx + 0x2c]
+0042446e: pop edi
+0042446f: mov dword ptr [ebx + 0x30], eax
+00424472: mov eax, dword ptr [ebx + 0x98]
+00424478: pop esi
+00424479: mov dword ptr [ebx + 0x40], 0
+00424480: mov dword ptr [ebx + 0x84], 0
+0042448a: mov dword ptr [ebx + 0x88], 0
+00424494: mov dword ptr [ebx + 0x44], 0
+0042449b: mov dword ptr [ebx + 0x38], 0xffffffff
+004244a2: mov dword ptr [ebx + 0x3c], 0
+004244a9: mov dword ptr [ebx + 0x58], 0
+004244b0: mov dword ptr [ebx + 0x54], 0
+004244b7: mov dword ptr [ebx + 0x64], 0
+004244be: mov byte ptr [ebx + 0x6c], 1
+004244c2: mov dword ptr [ebx + 0x7c], 0
+004244c9: mov dword ptr [ebx + 0x78], 0
+004244d0: mov dword ptr [ebx + 0x60], 0
+004244d7: mov dword ptr [ebx + 0x5c], 0
+004244de: mov dword ptr [ebx + 0x70], 0
+004244e5: mov byte ptr [ebx + 0x74], 0
+004244e9: mov dword ptr [ebx + 0x68], 0
+004244f0: mov dword ptr [ebx + 0x80], 0
+004244fa: mov dword ptr [ebx + 0x9c], eax
+00424500: pop ebx
+00424501: ret 

@@ -1,0 +1,34 @@
+00abd900: push ebp
+00abd901: mov ebp, esp
+00abd903: sub esp, 0x40
+00abd906: mov eax, edx
+00abd908: mov dword ptr [ebp - 8], ecx
+00abd90b: mov edx, dword ptr [ecx + 0x20]
+00abd90e: push ebx
+00abd90f: mov dword ptr [ebp - 0x14], edx
+00abd912: mov edx, dword ptr [ecx + 0x34]
+00abd915: mov ebx, dword ptr [eax + 4]
+00abd918: push esi
+00abd919: mov esi, dword ptr [ecx + 0x1c]
+00abd91c: mov dword ptr [ebp - 0xc], edx
+00abd91f: mov edx, dword ptr [ecx + 0x30]
+00abd922: mov dword ptr [ebp - 0x18], ebx
+00abd925: mov ebx, dword ptr [ebp - 0xc]
+00abd928: mov dword ptr [ebp - 4], eax
+00abd92b: push edi
+00abd92c: mov edi, dword ptr [eax]
+00abd92e: mov dword ptr [ebp - 0x10], edi
+00abd931: cmp ebx, edx
+00abd933: jae 0xabd93a
+00abd935: sub edx, ebx
+00abd937: dec edx
+00abd938: jmp 0xabd93f
+00abd93a: mov edx, dword ptr [ecx + 0x2c]
+00abd93d: sub edx, ebx
+00abd93f: cmp dword ptr [ecx], 9
+00abd942: mov ebx, dword ptr [ebp - 0x18]
+00abd945: mov dword ptr [ebp - 0x1c], edx
+00abd948: mov edx, dword ptr [ebp - 0x14]
+00abd94b: ja 0xabe231
+00abd951: mov edi, dword ptr [ecx]
+00abd953: jmp dword ptr [edi*4 + 0xabe4b8]

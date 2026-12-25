@@ -1,0 +1,103 @@
+{
+  "totalCases": 1903,
+  "codeBytes": 7006,
+  "executedInstructions": 1389292,
+  "counts": {
+    "roomTimeScale": 1161,
+    "playerStep": 575,
+    "findCollectibleOwner": 79,
+    "seedLevelTotal": 46,
+    "roomCollectibleEffect": 42
+  },
+  "coverage": {
+    "playerStep": {
+      "covered": 2,
+      "total": 2,
+      "missing": []
+    },
+    "roomTimeScale": {
+      "covered": 23,
+      "total": 24,
+      "missing": [
+        {
+          "address": "0x7ea473",
+          "function": "roomTimeScale",
+          "taken": false,
+          "fallthrough": true
+        }
+      ]
+    },
+    "seedLevelTotal": {
+      "covered": 13,
+      "total": 18,
+      "missing": [
+        {
+          "address": "0x70828a",
+          "function": "seedLevelTotal",
+          "taken": false,
+          "fallthrough": true
+        },
+        {
+          "address": "0x708296",
+          "function": "seedLevelTotal",
+          "taken": false,
+          "fallthrough": true
+        },
+        {
+          "address": "0x7082b8",
+          "function": "seedLevelTotal",
+          "taken": false,
+          "fallthrough": true
+        },
+        {
+          "address": "0x7082c9",
+          "function": "seedLevelTotal",
+          "taken": true,
+          "fallthrough": false
+        },
+        {
+          "address": "0x7082f4",
+          "function": "seedLevelTotal",
+          "taken": false,
+          "fallthrough": true
+        }
+      ]
+    },
+    "roomCollectibleEffect": {
+      "covered": 14,
+      "total": 14,
+      "missing": []
+    },
+    "findCollectibleOwner": {
+      "covered": 19,
+      "total": 20,
+      "missing": [
+        {
+          "address": "0x9be0d3",
+          "function": "findCollectibleOwner",
+          "taken": false,
+          "fallthrough": true
+        }
+      ]
+    },
+    "sqrt": {
+      "covered": 1,
+      "total": 2,
+      "missing": [
+        {
+          "address": "0x435a61",
+          "function": "sqrt",
+          "taken": false,
+          "fallthrough": true
+        }
+      ]
+    }
+  },
+  "hashes": {
+    "native-time-scale.js": "03ff35c4a32e621de4a770ff0aa802711bf7729dbac19d805bb7cfa99292df43",
+    "native-stopwatch.js": "008eeb15f308b90c66ff002c959626ef0f178d8b0f25f604dd8f4f9d3fb4da47",
+    "scripts/native_query_harness.py": "490996f3d6fc65a480ff28c4f183f579753af53cdde67631188f8d6c43eb6151",
+    "scripts/verify-native-time-scale.py": "951149142d1699ce8b3220175086f4b63bc380144145bfdd157303a49b28303a",
+    "qa/native-time-scale-evidence.json": "7cdb9c8b296724a124af7aaec1634b32d9a9f1520838d5f3d8c4633166c1ab79"
+  }
+}

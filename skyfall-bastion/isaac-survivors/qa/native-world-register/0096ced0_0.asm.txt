@@ -1,0 +1,23 @@
+0096ced0: push ebp
+0096ced1: mov ebp, esp
+0096ced3: push ecx
+0096ced4: movss xmm0, dword ptr [ecx + 0x358]
+0096cedc: sub esp, 8
+0096cedf: addss xmm0, dword ptr [ecx + 0x340]
+0096cee7: mulss xmm0, dword ptr [0xbaa9d0]
+0096ceef: addss xmm0, dword ptr [0xbaac38]
+0096cef7: addss xmm0, dword ptr [0xbaa2d0]
+0096ceff: movss dword ptr [ebp - 4], xmm0
+0096cf04: fld dword ptr [ebp - 4]
+0096cf07: fstp qword ptr [esp]
+0096cf0a: call 0xaf0917
+0096cf0f: fstp dword ptr [ebp - 4]
+0096cf12: fld dword ptr [ebp - 4]
+0096cf15: add esp, 8
+0096cf18: fstp dword ptr [ebp - 4]
+0096cf1b: movss xmm0, dword ptr [ebp - 4]
+0096cf20: maxss xmm0, dword ptr [0xbaac34]
+0096cf28: call 0xaefca0
+0096cf2d: mov esp, ebp
+0096cf2f: pop ebp
+0096cf30: ret 

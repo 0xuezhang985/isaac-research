@@ -1,0 +1,36 @@
+00402090: push ebp
+00402091: mov ebp, esp
+00402093: push -1
+00402095: push 0xb10b2f
+0040209a: mov eax, dword ptr fs:[0]
+004020a0: push eax
+004020a1: push ecx
+004020a2: mov eax, dword ptr [0xbf93b4]
+004020a7: xor eax, ebp
+004020a9: push eax
+004020aa: lea eax, [ebp - 0xc]
+004020ad: mov dword ptr fs:[0], eax
+004020b3: push 0x1c
+004020b5: mov dword ptr [ebp - 4], 0
+004020bc: call 0xa0f4c0
+004020c1: push 0xb16b70
+004020c6: mov dword ptr [eax], eax
+004020c8: mov dword ptr [eax + 4], eax
+004020cb: mov dword ptr [eax + 8], eax
+004020ce: mov word ptr [eax + 0xc], 0x101
+004020d4: mov dword ptr [0xc37988], eax
+004020d9: mov byte ptr [0xc37994], 0
+004020e0: mov dword ptr [0xc37990], 0xb81c0c
+004020ea: mov dword ptr [0xc37998], 0
+004020f4: mov dword ptr [0xc3799c], 0
+004020fe: mov dword ptr [0xc379a0], 0
+00402108: mov dword ptr [0xc379a4], 1
+00402112: mov dword ptr [0xc379a8], 1
+0040211c: call 0xaef5af
+00402121: add esp, 8
+00402124: mov ecx, dword ptr [ebp - 0xc]
+00402127: mov dword ptr fs:[0], ecx
+0040212e: pop ecx
+0040212f: mov esp, ebp
+00402131: pop ebp
+00402132: ret 

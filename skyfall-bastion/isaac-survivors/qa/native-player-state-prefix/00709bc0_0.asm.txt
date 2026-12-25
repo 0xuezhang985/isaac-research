@@ -1,0 +1,21 @@
+00709bc0: push ebp
+00709bc1: mov ebp, esp
+00709bc3: and esp, 0xfffffff8
+00709bc6: push dword ptr [ebp + 0xc]
+00709bc9: push 0
+00709bcb: push dword ptr [ebp + 8]
+00709bce: push edx
+00709bcf: push ecx
+00709bd0: call 0x41d4c0
+00709bd5: mov ecx, dword ptr [eax]
+00709bd7: push dword ptr [eax + 4]
+00709bda: or ecx, 2
+00709bdd: push ecx
+00709bde: call dword ptr [0xb18904]
+00709be4: or ecx, 0xffffffff
+00709be7: add esp, 0x1c
+00709bea: test eax, eax
+00709bec: cmovs eax, ecx
+00709bef: mov esp, ebp
+00709bf1: pop ebp
+00709bf2: ret 

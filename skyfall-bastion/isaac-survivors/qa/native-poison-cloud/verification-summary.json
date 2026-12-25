@@ -1,0 +1,135 @@
+{
+  "unit": "native-poison-cloud",
+  "recordedAt": "2026-10-15T23:51:38.020466+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "nativeCases": 479,
+  "nativeTrajectorySteps": 122,
+  "executedInstructions": 304579,
+  "loadedCodeBytes": 3530,
+  "loadedCodeRanges": 37,
+  "adapters": [
+    {
+      "address": "0x41a790",
+      "service": "nearby"
+    },
+    {
+      "address": "0x30000000",
+      "service": "damage"
+    },
+    {
+      "address": "0x6ad500",
+      "service": "poison"
+    },
+    {
+      "address": "0x30000010",
+      "service": "remove"
+    }
+  ],
+  "limits": [
+    "Starts at post-common-update dispatch; no common prefix, constructor or Effect.Init",
+    "Only subtype 0, ordinary game mode 1, finite bounded floats, Lua callback registry disabled",
+    "Nearby query is an explicit nonowning ordered snapshot; no spatial discovery or result allocation",
+    "Damage/AddPoison/Remove endpoints only capture requests and declared damage return; no HP, status, world or RNG side effects",
+    "Pause fixture uses game+264f4; other pause flags explicitly zero, app mode 2",
+    "Native trajectories preserve cloud/history memory, but advance external clocks by fixture, stop at first remove request",
+    "No real frame scheduling or native process execution; not Game-integrated"
+  ],
+  "serviceCounts": {
+    "nearby": 505,
+    "damage": 200,
+    "poison": 181,
+    "remove": 4
+  },
+  "helperCalls": {
+    "0x407410": 1940,
+    "0x407270": 1339,
+    "0x40c780": 1064,
+    "0x407280": 601,
+    "0x417430": 1146,
+    "0x417200": 505,
+    "0x407480": 576,
+    "0x428a60": 515,
+    "0x4176f0": 1343,
+    "0x417620": 838,
+    "0x4173b0": 838,
+    "0x6ac560": 802,
+    "0x6ac760": 437,
+    "0x6fd350": 348,
+    "0x9b7650": 339,
+    "0x838210": 339,
+    "0x4561a0": 220,
+    "0x456190": 238,
+    "0x42c710": 238,
+    "0x431310": 381,
+    "0x4175b0": 505,
+    "0x6a9c10": 601,
+    "0x7dd3b0": 601,
+    "0x861410": 601,
+    "0x417470": 28,
+    "0x41cb70": 177,
+    "0x436080": 61,
+    "0x456540": 10,
+    "0x417290": 36,
+    "0xa0ff90": 36,
+    "0x417380": 21,
+    "0x40c3a0": 188,
+    "0x4a11b0": 18
+  },
+  "targetedNodeTests": 491,
+  "ruleFiles": 49,
+  "ruleTests": 38881,
+  "browserChecks": 10,
+  "chromiumComparisons": 601,
+  "nativeMismatches": 0,
+  "observedBranchDirections": 127,
+  "totalBranchDirections": 188,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 35,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "retainedNativeRuns": [
+    "native-attempt-1.txt",
+    "native-attempt-2.txt"
+  ],
+  "nativeRunFailures": 0,
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

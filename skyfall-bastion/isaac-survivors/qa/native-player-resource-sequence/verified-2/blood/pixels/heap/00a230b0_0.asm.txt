@@ -1,0 +1,59 @@
+00a230b0: push ebp
+00a230b1: mov ebp, esp
+00a230b3: sub esp, 0x18
+00a230b6: push esi
+00a230b7: push edi
+00a230b8: lea eax, [ebp - 1]
+00a230bb: mov dword ptr [ebp - 8], 0
+00a230c2: push eax
+00a230c3: lea eax, [ebp - 0xc]
+00a230c6: mov dword ptr [ebp - 0xc], 0
+00a230cd: push eax
+00a230ce: lea eax, [ebp - 8]
+00a230d1: mov byte ptr [ebp - 1], 0
+00a230d5: push eax
+00a230d6: mov eax, dword ptr [0xc37964]
+00a230db: mov ecx, 0xc37964
+00a230e0: push dword ptr [ebp + 8]
+00a230e3: call dword ptr [eax + 0x10]
+00a230e6: mov esi, dword ptr [ebp - 8]
+00a230e9: lea eax, [ebp + 8]
+00a230ec: push eax
+00a230ed: lea eax, [ebp - 0x18]
+00a230f0: mov dword ptr [ebp + 8], esi
+00a230f3: push eax
+00a230f4: mov ecx, 0xc3796c
+00a230f9: call 0x416440
+00a230fe: mov ecx, dword ptr [ebp - 0x10]
+00a23101: cmp byte ptr [ecx + 0xd], 0
+00a23105: jne 0xa23138
+00a23107: cmp esi, dword ptr [ecx + 0x10]
+00a2310a: jb 0xa23138
+00a2310c: cmp ecx, dword ptr [0xc3796c]
+00a23112: je 0xa23138
+00a23114: mov ecx, dword ptr [ecx + 0x14]
+00a23117: push dword ptr [ebp - 0xc]
+00a2311a: push dword ptr [ebp + 0xc]
+00a2311d: mov eax, dword ptr [ecx]
+00a2311f: call dword ptr [eax + 4]
+00a23122: mov edi, eax
+00a23124: test edi, edi
+00a23126: jne 0xa2312e
+00a23128: push esi
+00a23129: call 0xa23200
+00a2312e: mov eax, edi
+00a23130: pop edi
+00a23131: pop esi
+00a23132: mov esp, ebp
+00a23134: pop ebp
+00a23135: ret 8
+00a23138: push 0xb82d18
+00a2313d: push 0x10
+00a2313f: call 0xa112c0
+00a23144: add esp, 8
+00a23147: xor eax, eax
+00a23149: pop edi
+00a2314a: pop esi
+00a2314b: mov esp, ebp
+00a2314d: pop ebp
+00a2314e: ret 8

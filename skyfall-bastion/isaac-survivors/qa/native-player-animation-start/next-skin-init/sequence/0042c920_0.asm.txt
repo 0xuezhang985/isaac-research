@@ -1,0 +1,85 @@
+0042c920: push ebp
+0042c921: mov ebp, esp
+0042c923: sub esp, 0xc
+0042c926: push ebx
+0042c927: mov ebx, dword ptr [ebp + 8]
+0042c92a: push esi
+0042c92b: mov esi, ecx
+0042c92d: push edi
+0042c92e: mov edx, dword ptr [esi]
+0042c930: sub ebx, edx
+0042c932: mov eax, dword ptr [esi + 4]
+0042c935: sub eax, edx
+0042c937: sar ebx, 2
+0042c93a: sar eax, 2
+0042c93d: cmp eax, 0x3fffffff
+0042c942: je 0x42c9f3
+0042c948: mov ecx, dword ptr [esi + 8]
+0042c94b: lea edi, [eax + 1]
+0042c94e: sub ecx, edx
+0042c950: mov dword ptr [ebp - 8], edi
+0042c953: sar ecx, 2
+0042c956: mov eax, 0x3fffffff
+0042c95b: mov edx, ecx
+0042c95d: shr edx, 1
+0042c95f: sub eax, edx
+0042c961: cmp ecx, eax
+0042c963: jbe 0x42c9a4
+0042c965: mov edi, 0x3fffffff
+0042c96a: lea ecx, [edi*4]
+0042c971: call 0x40cf00
+0042c976: mov ecx, dword ptr [ebp + 0xc]
+0042c979: mov dword ptr [ebp - 0xc], eax
+0042c97c: lea edx, [eax + ebx*4]
+0042c97f: mov ebx, dword ptr [ebp + 8]
+0042c982: mov ecx, dword ptr [ecx]
+0042c984: mov dword ptr [edx], ecx
+0042c986: mov ecx, dword ptr [esi + 4]
+0042c989: mov dword ptr [ebp - 4], edx
+0042c98c: mov edx, dword ptr [esi]
+0042c98e: cmp ebx, ecx
+0042c990: jne 0x42c9b6
+0042c992: sub ecx, edx
+0042c994: push ecx
+0042c995: push edx
+0042c996: push eax
+0042c997: call 0xaf08bd
+0042c99c: mov ebx, dword ptr [ebp - 4]
+0042c99f: add esp, 0xc
+0042c9a2: jmp 0x42c9da
+0042c9a4: lea eax, [edx + ecx]
+0042c9a7: cmp eax, edi
+0042c9a9: cmovae edi, eax
+0042c9ac: cmp edi, 0x3fffffff
+0042c9b2: ja 0x42c9f8
+0042c9b4: jmp 0x42c96a
+0042c9b6: mov eax, ebx
+0042c9b8: sub eax, edx
+0042c9ba: push eax
+0042c9bb: push edx
+0042c9bc: push dword ptr [ebp - 0xc]
+0042c9bf: call 0xaf08bd
+0042c9c4: mov eax, dword ptr [esi + 4]
+0042c9c7: sub eax, ebx
+0042c9c9: push eax
+0042c9ca: push ebx
+0042c9cb: mov ebx, dword ptr [ebp - 4]
+0042c9ce: lea eax, [ebx + 4]
+0042c9d1: push eax
+0042c9d2: call 0xaf08bd
+0042c9d7: add esp, 0x18
+0042c9da: push edi
+0042c9db: push dword ptr [ebp - 8]
+0042c9de: mov ecx, esi
+0042c9e0: push dword ptr [ebp - 0xc]
+0042c9e3: call 0x41d150
+0042c9e8: pop edi
+0042c9e9: pop esi
+0042c9ea: mov eax, ebx
+0042c9ec: pop ebx
+0042c9ed: mov esp, ebp
+0042c9ef: pop ebp
+0042c9f0: ret 8
+0042c9f3: call 0x415bc0
+0042c9f8: call 0x40cee0
+0042c9fd: int3 

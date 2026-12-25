@@ -1,0 +1,137 @@
+006ac2a0: push ebp
+006ac2a1: mov ebp, esp
+006ac2a3: and esp, 0xfffffff8
+006ac2a6: movss xmm2, dword ptr [ebp + 0xc]
+006ac2ab: sub esp, 0x1c
+006ac2ae: movss xmm0, dword ptr [0xbaad50]
+006ac2b6: movss xmm1, dword ptr [ebp + 0x10]
+006ac2bb: ucomiss xmm2, xmm0
+006ac2be: push ebx
+006ac2bf: push esi
+006ac2c0: push edi
+006ac2c1: mov edi, ecx
+006ac2c3: lahf 
+006ac2c4: test ah, 0x44
+006ac2c7: jp 0x6ac2ec
+006ac2c9: ucomiss xmm1, xmm0
+006ac2cc: lahf 
+006ac2cd: test ah, 0x44
+006ac2d0: jp 0x6ac2ec
+006ac2d2: mov eax, dword ptr [edi + 0x330]
+006ac2d8: movss xmm2, dword ptr [eax + 0x3c]
+006ac2dd: movss dword ptr [ebp + 0xc], xmm2
+006ac2e2: movss xmm1, dword ptr [eax + 0x40]
+006ac2e7: movss dword ptr [ebp + 0x10], xmm1
+006ac2ec: mov ebx, dword ptr [ebp + 0x14]
+006ac2ef: cmp ebx, -1
+006ac2f2: jne 0x6ac300
+006ac2f4: mov eax, dword ptr [edi + 0x330]
+006ac2fa: mov ebx, dword ptr [eax + 0x48]
+006ac2fd: mov dword ptr [ebp + 0x14], ebx
+006ac300: movss xmm0, dword ptr [edi + 0x370]
+006ac308: movss xmm3, dword ptr [ebp + 8]
+006ac30d: ucomiss xmm0, xmm3
+006ac310: lahf 
+006ac311: test ah, 0x44
+006ac314: jp 0x6ac33c
+006ac316: movss xmm0, dword ptr [edi + 0x374]
+006ac31e: ucomiss xmm0, xmm2
+006ac321: lahf 
+006ac322: test ah, 0x44
+006ac325: jp 0x6ac33c
+006ac327: movss xmm0, dword ptr [edi + 0x378]
+006ac32f: ucomiss xmm0, xmm1
+006ac332: lahf 
+006ac333: test ah, 0x44
+006ac336: jnp 0x6ac51c
+006ac33c: movss dword ptr [edi + 0x370], xmm3
+006ac344: lea esi, [edi + 0x178]
+006ac34a: mov eax, dword ptr [esi]
+006ac34c: mov dword ptr [esi + 4], eax
+006ac34f: xor eax, eax
+006ac351: movss dword ptr [edi + 0x374], xmm2
+006ac359: movss xmm2, dword ptr [0xbaa708]
+006ac361: movss dword ptr [edi + 0x378], xmm1
+006ac369: mov dword ptr [esp + 0xc], eax
+006ac36d: test ebx, ebx
+006ac36f: jle 0x6ac444
+006ac375: movd xmm1, ebx
+006ac379: cvtdq2ps xmm1, xmm1
+006ac37c: movss dword ptr [esp + 0x14], xmm1
+006ac382: xorps xmm0, xmm0
+006ac385: cvtsi2ss xmm0, eax
+006ac389: addss xmm0, xmm0
+006ac38d: mulss xmm0, xmm2
+006ac391: divss xmm0, xmm1
+006ac395: cvtps2pd xmm0, xmm0
+006ac398: movsd qword ptr [esp + 0x20], xmm0
+006ac39e: call 0xaf08e7
+006ac3a3: movss xmm1, dword ptr [edi + 0x370]
+006ac3ab: mulss xmm1, dword ptr [edi + 0x374]
+006ac3b3: cvtsd2ss xmm0, xmm0
+006ac3b7: mulss xmm0, xmm1
+006ac3bb: movss dword ptr [esp + 0x10], xmm0
+006ac3c1: movss dword ptr [esp + 0x18], xmm0
+006ac3c7: movsd xmm0, qword ptr [esp + 0x20]
+006ac3cd: call 0xaf0905
+006ac3d2: mov eax, dword ptr [edi + 0x17c]
+006ac3d8: xorps xmm1, xmm1
+006ac3db: cvtsd2ss xmm1, xmm0
+006ac3df: movss xmm0, dword ptr [edi + 0x370]
+006ac3e7: mulss xmm0, dword ptr [edi + 0x378]
+006ac3ef: mulss xmm1, xmm0
+006ac3f3: movss dword ptr [esp + 0x1c], xmm1
+006ac3f9: cmp eax, dword ptr [edi + 0x180]
+006ac3ff: je 0x6ac416
+006ac401: movss xmm0, dword ptr [esp + 0x10]
+006ac407: movss dword ptr [eax], xmm0
+006ac40b: movss dword ptr [eax + 4], xmm1
+006ac410: add dword ptr [esi + 4], 8
+006ac414: jmp 0x6ac423
+006ac416: lea ecx, [esp + 0x18]
+006ac41a: push ecx
+006ac41b: push eax
+006ac41c: mov ecx, esi
+006ac41e: call 0x42f430
+006ac423: mov eax, dword ptr [esp + 0xc]
+006ac427: movss xmm1, dword ptr [esp + 0x14]
+006ac42d: add eax, 2
+006ac430: movss xmm2, dword ptr [0xbaa708]
+006ac438: mov dword ptr [esp + 0xc], eax
+006ac43c: cmp eax, ebx
+006ac43e: jl 0x6ac382
+006ac444: mov eax, dword ptr [ebp + 0x14]
+006ac447: mov ebx, 1
+006ac44c: cmp eax, ebx
+006ac44e: jle 0x6ac51c
+006ac454: movd xmm1, eax
+006ac458: cvtdq2ps xmm1, xmm1
+006ac45b: movss dword ptr [esp + 0x10], xmm1
+006ac461: xorps xmm0, xmm0
+006ac464: cvtsi2ss xmm0, ebx
+006ac468: addss xmm0, xmm0
+006ac46c: mulss xmm0, xmm2
+006ac470: divss xmm0, xmm1
+006ac474: cvtps2pd xmm0, xmm0
+006ac477: movsd qword ptr [esp + 0x20], xmm0
+006ac47d: call 0xaf08e7
+006ac482: movss xmm1, dword ptr [edi + 0x370]
+006ac48a: mulss xmm1, dword ptr [edi + 0x374]
+006ac492: cvtsd2ss xmm0, xmm0
+006ac496: mulss xmm0, xmm1
+006ac49a: movss dword ptr [esp + 0x14], xmm0
+006ac4a0: movss dword ptr [esp + 0x18], xmm0
+006ac4a6: movsd xmm0, qword ptr [esp + 0x20]
+006ac4ac: call 0xaf0905
+006ac4b1: mov eax, dword ptr [edi + 0x17c]
+006ac4b7: xorps xmm1, xmm1
+006ac4ba: cvtsd2ss xmm1, xmm0
+006ac4be: movss xmm0, dword ptr [edi + 0x370]
+006ac4c6: mulss xmm0, dword ptr [edi + 0x378]
+006ac4ce: mulss xmm1, xmm0
+006ac4d2: movss dword ptr [esp + 0x1c], xmm1
+006ac4d8: cmp eax, dword ptr [edi + 0x180]
+006ac4de: je 0x6ac4f5
+006ac4e0: movss xmm0, dword ptr [esp + 0x14]
+006ac4e6: movss dword ptr [eax], xmm0
+006ac4ea: movss dword ptr [eax + 4], xmm1

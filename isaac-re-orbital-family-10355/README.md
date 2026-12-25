@@ -1,0 +1,1 @@
+本地原生证据：原样本 SHA-256 3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b。REA 证据见 rea.json；Ghidra 只读副本的脚本、运行日志及导出见 ghidra-script、ghidra.log、ghidra-export。目录仅供本机审查，不随独立包分发。SHA256SUMS.txt 涵盖直接证据，不含 Ghidra 项目缓存。

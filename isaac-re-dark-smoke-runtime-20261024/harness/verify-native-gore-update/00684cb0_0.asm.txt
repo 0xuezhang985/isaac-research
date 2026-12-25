@@ -1,0 +1,13 @@
+00684cb0: movaps xmm3, xmm1
+00684cb3: movaps xmm2, xmm0
+00684cb6: ucomiss xmm3, dword ptr [0xbaa454]
+00684cbd: lahf 
+00684cbe: test ah, 0x44
+00684cc1: jnp 0x684cd9
+00684cc3: movaps xmm1, xmm2
+00684cc6: mulss xmm0, xmm3
+00684cca: addss xmm1, xmm3
+00684cce: subss xmm1, xmm0
+00684cd2: divss xmm2, xmm1
+00684cd6: movaps xmm0, xmm2
+00684cd9: ret 

@@ -1,0 +1,101 @@
+{
+  "unit": "native-global-rng",
+  "recordedAt": "2026-10-15T23:14:43.683573+00:00",
+  "previousGoalTurn": "progress",
+  "playableVersion": "0.14.0",
+  "runtimeIntegrated": false,
+  "seedCases": 32,
+  "sequenceCases": 68,
+  "nativeDraws": 2337,
+  "floatCases": 140,
+  "executedInstructionCallbacks": 1160760,
+  "codeBytes": 736,
+  "adapters": [
+    {
+      "address": "0xaf05e5",
+      "service": "memset"
+    },
+    {
+      "address": "0xa0f4c0",
+      "service": "allocate"
+    },
+    {
+      "address": "0xaef15c",
+      "service": "free"
+    },
+    {
+      "address": "0x30001000",
+      "service": "stackTrace"
+    }
+  ],
+  "limits": [
+    "Synthetic allocator arena; no original heap or OS stack capture",
+    "Only normal global RNG mode; CRT rand fallback excluded",
+    "Logging allocation failure/maximum-list exception excluded",
+    "No native scheduler, Jupiter spawn pipeline or runtime integration"
+  ],
+  "fileImageGlobals": {
+    "index": 625,
+    "randFallbackRawBytes": null,
+    "modeBoundary": "0xc7ac68 has no raw PE bytes; the fixture explicitly initializes it to zero"
+  },
+  "serviceCounts": {
+    "memset": 4674,
+    "allocate": 2337,
+    "free": 1932,
+    "stackTrace": 2337
+  },
+  "targetedNodeTests": 248,
+  "ruleFiles": 46,
+  "ruleTests": 37557,
+  "browserChecks": 10,
+  "chromiumComparisons": 240,
+  "nativeMismatches": 0,
+  "observedBranchDirections": 17,
+  "totalBranchDirections": 20,
+  "standardClientIterations": 2,
+  "realtimeSeconds": 8,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 4,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "retainedFailures": [
+    "native-attempt-1.txt"
+  ],
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "previousWorkUnchangedExceptNewLedgerEntries": true
+}

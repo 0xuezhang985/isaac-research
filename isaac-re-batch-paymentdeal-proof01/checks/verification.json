@@ -1,0 +1,107 @@
+{
+  "version": "1.03.70-bone.rc13",
+  "rea": "ev_1f81019c1060de7f6fe22f2c33b9c848cc09e44253211050edf6cffe5423e100",
+  "portableSha256": "3e5444e9be412821ab231caca048c6c69587b44685d0db43d71c3784bec1a248",
+  "officialSha256": "57b13b6e22539549feb145339fa553b5d7a62ec1abec44b9cccccf9426fa9e32",
+  "numeric": {
+    "marker": 3024,
+    "chances": 1680,
+    "suppress": 1152,
+    "sets": 324,
+    "changedRng": 432
+  },
+  "game": {
+    "count": 15,
+    "checks": [
+      "health loss without floor mark 32",
+      "health loss without floor mark 2080",
+      "health loss without floor mark 268435456",
+      "health loss without floor mark 268435488",
+      "normal hit sets floor+current room; pay never clears earlier mark",
+      "soul hit does not mark red; protected hit does nothing",
+      "payment prefers red without marking even with soul available",
+      "outside a room, red loss only marks floor",
+      "actual inventory change 51",
+      "actual inventory change 34",
+      "actual inventory change 78",
+      "resolve against boss room separate from player room; history only on successful opening",
+      "clean floor opens once; hurt markers reset, probability remembers last door",
+      "boss death outside player room resolves boss record, not player room record",
+      "a failed roll leaves sealed room and last-opened floor unchanged"
+    ]
+  },
+  "payment": {
+    "version": "rc13",
+    "health": [
+      6,
+      5,
+      4
+    ],
+    "floorRed": [
+      false,
+      false,
+      false
+    ],
+    "coinsSpawned": 1,
+    "mode": "normal RAF, machine trial, spawns zero, no debug, offline",
+    "errors": [],
+    "requests": []
+  },
+  "normal": {
+    "noTrial": true,
+    "normalSpawn": true,
+    "clock": "normal RAF, offline, file only",
+    "runs": [
+      {
+        "seed": 23,
+        "id": 34,
+        "drop": "red",
+        "spawnSeed": 1789030216,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 24,
+        "id": 41,
+        "drop": "bomb",
+        "spawnSeed": 1795875888,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 86,
+        "id": 45,
+        "drop": "card",
+        "spawnSeed": 27754661,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 129,
+        "id": 36,
+        "drop": "key",
+        "spawnSeed": 2386753993,
+        "trial": null,
+        "room": 0
+      },
+      {
+        "seed": 152,
+        "id": 44,
+        "drop": "pill",
+        "spawnSeed": 447432458,
+        "trial": null,
+        "room": 0
+      }
+    ],
+    "errors": [],
+    "requests": []
+  },
+  "activeRegression": {
+    "active-pickup-loop.test.mjs": 3,
+    "active-pickup-expedition.test.mjs": 9,
+    "active-items.test.mjs": 14
+  },
+  "acceptedAdded": 0,
+  "naturalVictoryTested": false,
+  "newItems": 0
+}

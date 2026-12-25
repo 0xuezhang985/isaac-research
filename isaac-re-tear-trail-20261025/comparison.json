@@ -1,0 +1,29 @@
+{
+  "cases": 144,
+  "assertions": 93889,
+  "zeroMismatches": true,
+  "doubleRunIdentical": true,
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "runSha256": "998d2bb1d1d5d642f67f296908a540b05a1dcc64eae2ee84a37324d4230ab3f7",
+  "modelSha256": "35b157837a65c905856c4ac57551d8b2257c57470ca1b2c975724ee9c578df09",
+  "instructions": 6002484,
+  "updateInstructions": 1767156,
+  "crtInstructions": 0,
+  "rejectedWrongModels": [
+    "keep-caller-scale",
+    "always-frame-zero",
+    "animate-stain",
+    "always-randomize-alpha",
+    "omit-floor-flag",
+    "never-flip-y",
+    "never-flip-x",
+    "alpha-strictly-greater-than-one",
+    "inclusive-size-threshold"
+  ],
+  "runtimeIntegrated": false,
+  "limits": [
+    "Prepared post-spawn SetColor and scale projection; original Effect.Init reaches graphics-load boundary, original first Update then runs separately. No claim of contiguous world or drawing.",
+    "Only alpha<=1 ordinary stains. Alpha>1 light/fade branch, renderer, floor baking and collection remain open.",
+    "Original global MT and animation selection/seek execute; standard heap, locks and empty OS stack trace are harness adapters."
+  ]
+}

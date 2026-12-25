@@ -1,0 +1,15 @@
+00a115c0: push ebp
+00a115c1: mov ebp, esp
+00a115c3: mov edx, dword ptr [ebp + 8]
+00a115c6: mov eax, dword ptr [edx]
+00a115c8: mov dword ptr [ecx], eax
+00a115ca: mov eax, dword ptr [edx + 4]
+00a115cd: mov dword ptr [ecx + 4], eax
+00a115d0: mov eax, dword ptr [edx + 8]
+00a115d3: mov dword ptr [ecx + 8], eax
+00a115d6: mov eax, dword ptr [edx + 0xc]
+00a115d9: mov dword ptr [ecx + 0xc], eax
+00a115dc: mov eax, dword ptr [edx + 0x10]
+00a115df: mov dword ptr [ecx + 0x10], eax
+00a115e2: pop ebp
+00a115e3: ret 4

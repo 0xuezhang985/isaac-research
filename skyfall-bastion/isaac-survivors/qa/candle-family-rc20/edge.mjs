@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
+const st=path.resolve(process.argv[2]),mod=n=>import(pathToFileURL(path.join(st,n+'.js'))),{Game}=await mod('game'),{itemEntitiesStep}=await mod('item-effects'),data=JSON.parse(fs.readFileSync(path.join(st,'assets/data.json')));
+function run(id,fps,battery){const g=new Game(data,3,'isaac',null,{roomSize:'large'});g.addItem(id);if(battery)g.items[356]=battery;g.player.vx=24;g.player.vy=-48;g.spawn('gaper',{x:g.player.x+50,y:g.player.y},g.room);assert.ok(g.useActive());for(let i=0;i<fps/2;i++)itemEntitiesStep(g,1/fps);return {g,rows:g.itemEntities.map(e=>({id:e.candleId,variant:e.variant,ticks:e.ticks,remaining:e.remaining,x:e.x,y:e.y,seed:e.seed,strength:e.strength}))};}
+const out=[];for(const id of [164,289])for(const battery of [0,1,2]){const ref=run(id,30,battery);assert.equal(ref.rows.length,battery?2:1);if(battery)assert.notEqual(ref.rows[0].seed,ref.rows[1].seed);
+ for(const hz of [60,120])assert.deepEqual(run(id,hz,battery).rows,ref.rows);
+ assert.ok(ref.rows.every(e=>e.ticks===15));ref.g.floor++;ref.g.newFloor();assert.equal(ref.g.candleHeld,null);assert.equal(ref.g.itemEntities.length,0);out.push({id,preparedBattery:battery,shots:ref.rows.length,logicTicks:15});}
+console.log(JSON.stringify({out,dt:[30,60,120],scope:'Fixed half-second partitions and floor cleanup; prepared battery inventory only, not a shipped collectible'}));

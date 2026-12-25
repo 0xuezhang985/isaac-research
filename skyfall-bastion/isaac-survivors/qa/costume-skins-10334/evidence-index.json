@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-24T22:32:57.567678+00:00",
+  "rea": {
+    "path": "F:\\xuhuohua\\isaac-re-costume-skins-20261025\\skin-path-rea.json",
+    "sha256": "670b02ffb4fc57b560504628b50b7f2a9dc8dfeecc0dc44d65bd638f393a26d6",
+    "evidenceId": "ev_62730149375ee4d15617c841f054d36c651d0953d45aa7fe6130b07114b052d8",
+    "relationshipCoverage": {
+      "status": "complete",
+      "diagnostics": [
+        "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+      ]
+    },
+    "valueFlow": {
+      "available": true,
+      "truncated": true,
+      "omitted_operations_lower_bound": 1,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0
+    },
+    "limitations": [
+      "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+      "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+      "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+      "Ghidra Listing reports a terminal call at 0x75b713 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75b994 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75ba07 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75ba7b to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75bcfd to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75bd96 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75be3a to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Ghidra Listing reports a terminal call at 0x75be98 to EXTERNAL:0x220 API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_invalid_parameter_noinfo_noreturn (external=true, thunk=false, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.",
+      "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+      "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+      "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+      "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion."
+    ]
+  },
+  "native": {
+    "firstSha256": "d13afd77a252293b5553572b4eace6ac8a70bfe89389b6da94d31e505699abc1",
+    "repeatSha256": "d13afd77a252293b5553572b4eace6ac8a70bfe89389b6da94d31e505699abc1",
+    "byteIdentical": true,
+    "preparedFileExists": 3597
+  },
+  "sourceFiles": {
+    "afterbirthp/resources/players.xml": "cae5b4fbd29968cfec5ba128706318b97161976b9a1f99346efa32a14e1298ef",
+    "afterbirthp/resources/costumes2.xml": "e6f647953e412a47063ac647f09d78aba8f41dc1d560fae681111e0c4aded010",
+    "afterbirthp/resources/gfx/characters/003_Spoon Bender.anm2": "08e35433a154447ef2d1f92fa2bb992cddc86e7d3555aef9725304f077d97419",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender.png": "59d4fca7a854c3515efa77333951778a9b5cedba69b5c372fc590151ba3a9a95",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_black.png": "73e223609e56ce38e3ffb64bf49644158cb5cc6ef6a98c7d40b2564726142c3e",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_blue.png": "be2e265c9a4a6561d955512c1499386b338a03fd2bf33621cba999873aea93b4",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_green.png": "e72adebe6e7ffde3f23b2f708578103d8201d112a8aee3397b06cc19ce7e4e39",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_grey.png": "bb0fdd773247f8b534d33a99fc9ff2333584dcc2b0d5ffb5ab61c1771e3a5eb2",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_red.png": "c5be81706aaa2dcf3cfd9b4037bd08c3a9f381b9b66c356090566a143a4b2ad7",
+    "afterbirthp/resources/gfx/characters/costumes/costume_065_spoonbender_white.png": "3fb8274ce1e76e87a027b4aaa12218acfc1338238635e13f31da75fea1fec5e7",
+    "graphics/resources/gfx/characters/costumes/costume_065_spoonbender.png": "d503f0648477d81d4b00db6a1f8f3a0c9270b0c2db7d2581a7fab9d179402d6a",
+    "afterbirthp/resources/gfx/characters/192_Telepathy for Dummies.anm2": "08e35433a154447ef2d1f92fa2bb992cddc86e7d3555aef9725304f077d97419",
+    "afterbirthp/resources/gfx/characters/122_Whore of Babylon.anm2": "b92f0780ff668d3304ec592f1fb47e8ff7cff7cb52c721e276945fac9b36fe0a",
+    "graphics/resources/gfx/characters/costumes/costume_019_brimstone body.png": "919be46301c578ea5ab931b9a8c71548a3e71bf09357cf3f828b904cdec91b12",
+    "afterbirthp/resources/gfx/characters/costumes/costume_073_whoreofbabylon.png": "555d3f70b83e00984f36f62b1b6544a3d0e40ebfbb513c550c5424d2a7d2712f",
+    "graphics/resources/gfx/characters/costumes/costume_073_whoreofbabylon.png": "66aada95e5669ded513f3fbdb5e6a03ed69bf86aed12c15b5653ee5103166a30"
+  },
+  "staticConsumers": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006998d0.c",
+      "sha256": "f024d0f06e4701b6d1609670004dbe308b6241dc917dbb37e7fe3bd8fa47c265",
+      "note": "costumeSuffix source field; not replayed"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0075d1d0.c",
+      "sha256": "0fab2c7fa8e0bcff2648ce9a597aecd81689efcec283339835b3900282e3a3f7",
+      "note": "0x75d206 checks +0x2c, not player ID +0x13c0"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0077b020.c",
+      "sha256": "4eee42f29109f09b6c505dc0dd87df15be8c0a01dbbc636dd7e4e77ed2924ac3",
+      "note": "ordinary head animation sync, static only"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00782af0.c",
+      "sha256": "ab48f695a31778fc8f2caaf1e0219b5e6344772727a559e2390c47baa63749a3",
+      "note": "ordinary body animation sync, static only"
+    }
+  ],
+  "runtimeIntegrated": false
+}

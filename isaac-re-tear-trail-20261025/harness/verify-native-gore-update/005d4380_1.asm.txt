@@ -1,0 +1,62 @@
+00606e88: mov ecx, dword ptr [ebp - 0xf4c]
+00606e8e: cmp dword ptr [ecx + 0x45c], 0
+00606e95: jle 0x606ece
+00606e97: mov edx, dword ptr [ebp - 0xf4c]
+00606e9d: mov eax, dword ptr [edx + 0x45c]
+00606ea3: sub eax, 1
+00606ea6: mov ecx, dword ptr [ebp - 0xf4c]
+00606eac: mov dword ptr [ecx + 0x45c], eax
+00606eb2: mov edx, dword ptr [ebp - 0xf4c]
+00606eb8: cmp dword ptr [edx + 0x45c], 0
+00606ebf: jg 0x606ece
+00606ec1: mov eax, dword ptr [ebp - 0xf4c]
+00606ec7: mov byte ptr [eax + 0x173], 1
+00606ece: mov ecx, dword ptr [ebp - 0xf4c]
+00606ed4: add ecx, 0x33c
+00606eda: push ecx
+00606edb: mov ecx, dword ptr [ebp - 0xf4c]
+00606ee1: add ecx, 0x314
+00606ee7: call 0x7dd3b0
+00606eec: mov edx, dword ptr [ebp - 0xf4c]
+00606ef2: cmp dword ptr [edx + 0x34], 3
+00606ef6: jne 0x606f5a
+00606ef8: mov eax, dword ptr [ebp - 0xf4c]
+00606efe: cmp dword ptr [eax + 0x38], 0x7d
+00606f02: jne 0x606f5a
+00606f04: mov ecx, dword ptr [ebp - 0xf4c]
+00606f0a: cmp dword ptr [ecx + 0x2c], 0x35
+00606f0e: je 0x606f4f
+00606f10: mov edx, dword ptr [ebp - 0xf4c]
+00606f16: cmp dword ptr [edx + 0x2c], 0x2c
+00606f1a: je 0x606f4f
+00606f1c: mov eax, dword ptr [ebp - 0xf4c]
+00606f22: cmp dword ptr [eax + 0x2c], 0x2e
+00606f26: je 0x606f4f
+00606f28: mov ecx, dword ptr [ebp - 0xf4c]
+00606f2e: cmp dword ptr [ecx + 0x2c], 0x2d
+00606f32: je 0x606f4f
+00606f34: mov edx, dword ptr [ebp - 0xf4c]
+00606f3a: cmp dword ptr [edx + 0x2c], 0x20
+00606f3e: je 0x606f4f
+00606f40: mov eax, dword ptr [ebp - 0xf4c]
+00606f46: cmp dword ptr [eax + 0x2c], 0xcc
+00606f4d: jne 0x606f5a
+00606f4f: mov ecx, dword ptr [ebp - 0xf4c]
+00606f55: call 0x5d4010
+00606f5a: mov ecx, dword ptr [ebp - 0xf4c]
+00606f60: push ecx
+00606f61: mov ecx, dword ptr [0xc71690]
+00606f67: call 0x861410
+00606f6c: mov ecx, dword ptr [ebp - 0xc]
+00606f6f: mov dword ptr fs:[0], ecx
+00606f76: pop ecx
+00606f77: pop edi
+00606f78: pop esi
+00606f79: mov ecx, dword ptr [ebp - 0x14]
+00606f7c: xor ecx, ebp
+00606f7e: call 0xaef12b
+00606f83: mov esp, ebp
+00606f85: pop ebp
+00606f86: mov esp, ebx
+00606f88: pop ebx
+00606f89: ret 

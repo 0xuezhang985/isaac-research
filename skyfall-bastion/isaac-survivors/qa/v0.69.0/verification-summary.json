@@ -1,0 +1,97 @@
+{
+ "version": "0.69.0",
+ "verifiedAt": "2026-10-18T23:42:36.857Z",
+ "scope": "The glyph gate is gone: the importer now ships the whole LanaPixel CJK table (19,436 glyphs) instead of only the glyphs today text uses. Three items that were blocked purely by missing glyphs (小丑宝宝 167, 亚伯 188, 腐烂宝宝 268) ship now. data.json grows once by ~675 KB and no future item can be blocked this way.",
+ "ruleFiles": 104,
+ "ruleTests": 42712,
+ "ruleFailures": 0,
+ "fontGate": {
+  "before": "lana kept only shown|ASCII glyphs; 丑/伯/腐 were absent so three names could not ship",
+  "after": "the full BMFont table; 镰/陨 remain the only two the font itself lacks and the test still allows exactly those",
+  "glyphs": 19436,
+  "dataJsonGrowthBytes": 674885
+ },
+ "newFamiliars": [
+  167,
+  188,
+  268
+ ],
+ "familiarsTotal": 13,
+ "items": 126,
+ "note": "Per the request to prioritise porting, this round skipped the 30-run autoplay sample; the rules, page probe and full browser suite still ran.",
+ "evidence": "qa/v0.69.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "fontSource": "repentance/resources-dlc3/font/cjk/lanapixel.fnt",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 126,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3503
+ },
+ "totalBrowserChecks": 3503,
+ "browserScripts": 48,
+ "pageProbe": "errors [] before the suite",
+ "browserSuiteSummary": "qa/v0.69.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": null,
+ "naturalWins": null,
+ "naturalDeaths": null,
+ "autoplaySkipped": "prioritising port content over repeated win-rate sampling",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 8773348,
+  "sha256": "ab79f0bfe6edf65c27230592f07c5b1f1e890fc92f72b007203218733d505191",
+  "offlineRequests": 0,
+  "healthVersion": "0.69.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.69.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 126,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 142,
+  "layerTracks": 1853
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "13 familiars of 126",
+  "Full glyph table adds ~675 KB to data.json and ~540 KB to the artifact",
+  "Per-familiar damage and interval remain demo values",
+  "Milestones remain 0/5"
+ ]
+}

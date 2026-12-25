@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 146, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 131, in main
+    for subtype in [0,1]:add(fixture(variant,seed,subtype),'same stack default playback and variant dispatch')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 126, in add
+    try:cases.append(dict(label=label,**h.run_effect(q)))
+                                        ^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 101, in run_effect
+    self.bindActive=self.effectActive=True;self.u.emu_start(0x5cdba5,0xffffffff,count=500000);self.effectActive=self.bindActive=False
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1063, in __hook_code_cb
+    callback(uc, address, size, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 72, in hook
+    before=self.instructions;result=super().hook(u,a,size,_);self.effectInstructions+=self.instructions-before;return result
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 115, in hook
+    if a not in self.pc:raise RuntimeError(f'Unrecovered bind instruction {a:#x}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unrecovered bind instruction 0x5cdbb8

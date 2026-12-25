@@ -1,0 +1,88 @@
+{
+ "version": "1.00.0",
+ "verifiedAt": "2026-10-19T09:50:39.130Z",
+ "scope": "Virgo (303) ships as the first zodiac with a working effect. The luck bands (10/20/35/50%) and the grant of collectible 58 were read from 0x7729d0; the demo applies the roll when a hit lands, because the native per-frame context is not verified. Items 148 -> 149.",
+ "ruleFiles": 126,
+ "ruleTests": 42892,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/virgo-100.test.mjs": 4
+ },
+ "items": {
+  "before": 148,
+  "after": 149,
+  "added": [
+   303
+  ]
+ },
+ "verified": {
+  "bands": "10/20/35/50 by luck",
+  "measuredBlockRate": "9.1% at luck 0 over 2000 hits"
+ },
+ "evidence": "qa/event-items/zodiac-handlers.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "F:/xuhuohua/isaac-re-analysis/ghidra-dump/first-pass.txt",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 149,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9220199,
+  "sha256": "1299f7fef4030d419fdcdcfe0f93fd9e76ec1fa7cefe9d433c1f5f025ba97bf1",
+  "offlineRequests": 0,
+  "healthVersion": "1.00.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "1.00.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 149,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Trigger context differs from native: on hit instead of per frame, stated in the item text",
+  "Only 303 of the twelve signs has an effect",
+  "Milestones remain 0/5"
+ ],
+ "glyphFallback": [
+  "帧",
+  "镰",
+  "陨"
+ ]
+}

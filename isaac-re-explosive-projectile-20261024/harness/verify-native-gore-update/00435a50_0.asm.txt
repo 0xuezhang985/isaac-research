@@ -1,0 +1,17 @@
+00435a50: push ebp
+00435a51: mov ebp, esp
+00435a53: and esp, 0xfffffff8
+00435a56: cvtss2sd xmm0, xmm0
+00435a5a: xorps xmm1, xmm1
+00435a5d: ucomisd xmm1, xmm0
+00435a61: ja 0x435a6f
+00435a63: sqrtsd xmm0, xmm0
+00435a67: cvtsd2ss xmm0, xmm0
+00435a6b: mov esp, ebp
+00435a6d: pop ebp
+00435a6e: ret 
+00435a6f: call 0xaf090b
+00435a74: cvtsd2ss xmm0, xmm0
+00435a78: mov esp, ebp
+00435a7a: pop ebp
+00435a7b: ret 

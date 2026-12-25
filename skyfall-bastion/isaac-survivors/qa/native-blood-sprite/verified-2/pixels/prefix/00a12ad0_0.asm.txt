@@ -1,0 +1,51 @@
+00a12ad0: push ebp
+00a12ad1: mov ebp, esp
+00a12ad3: push -1
+00a12ad5: push 0xaf81c0
+00a12ada: mov eax, dword ptr fs:[0]
+00a12ae0: push eax
+00a12ae1: push esi
+00a12ae2: mov eax, dword ptr [0xbf93b4]
+00a12ae7: xor eax, ebp
+00a12ae9: push eax
+00a12aea: lea eax, [ebp - 0xc]
+00a12aed: mov dword ptr fs:[0], eax
+00a12af3: mov esi, ecx
+00a12af5: mov edx, dword ptr [esi + 0x40]
+00a12af8: test edx, edx
+00a12afa: je 0xa12b1f
+00a12afc: push 0
+00a12afe: push 0
+00a12b00: mov cl, 1
+00a12b02: mov dword ptr [ebp - 4], 0
+00a12b09: call 0xa648b0
+00a12b0e: mov dword ptr [ebp - 4], 0xffffffff
+00a12b15: add esp, 8
+00a12b18: mov dword ptr [esi + 0x40], 0
+00a12b1f: mov edx, dword ptr [esi + 0x44]
+00a12b22: test edx, edx
+00a12b24: je 0xa12b42
+00a12b26: push 0
+00a12b28: push 0
+00a12b2a: mov cl, 1
+00a12b2c: mov dword ptr [ebp - 4], 1
+00a12b33: call 0xa648b0
+00a12b38: add esp, 8
+00a12b3b: mov dword ptr [esi + 0x44], 0
+00a12b42: mov ecx, dword ptr [esi + 0x2c]
+00a12b45: test ecx, ecx
+00a12b47: je 0xa12b57
+00a12b49: mov eax, dword ptr [ecx]
+00a12b4b: push 1
+00a12b4d: call dword ptr [eax + 0x34]
+00a12b50: mov dword ptr [esi + 0x2c], 0
+00a12b57: mov eax, dword ptr [esi + 0xc]
+00a12b5a: and dword ptr [esi + 8], 0xfffffffe
+00a12b5e: mov dword ptr [esi + 0xc], eax
+00a12b61: mov ecx, dword ptr [ebp - 0xc]
+00a12b64: mov dword ptr fs:[0], ecx
+00a12b6b: pop ecx
+00a12b6c: pop esi
+00a12b6d: mov esp, ebp
+00a12b6f: pop ebp
+00a12b70: ret 

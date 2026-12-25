@@ -1,0 +1,182 @@
+{
+ "version": "0.45.0",
+ "verifiedAt": "2026-10-18T15:46:46.162Z",
+ "scope": "Two actives on existing state: My Little Unicorn (77) grants 6 s of player invulnerability and The Candle (164) fires one extra forward tear. 102 imported items.",
+ "ruleFiles": 100,
+ "ruleTests": 42556,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/game.test.mjs": "mechanical-effect loop covers 77/164; item total 100 -> 102"
+ },
+ "updatedExpectations": [
+  "data.items 100 -> 102; treasure 53 -> 54, shop 4 -> 5",
+  "migration-dashboard partial items 100 -> 102",
+  "trial menu 103 -> 105 options"
+ ],
+ "evidence": "qa/v0.45.0/status-actives/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "items.xml (#MY_LITTLE_UNICORN_DESCRIPTION \"Temporary badass\"; #THE_CANDLE_DESCRIPTION \"Reusable flames\")",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 102,
+  "demoEntities": 47,
+  "ordinaryEnemies": 44,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 495,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "enemies6/report.json": 16,
+  "enemies7/report.json": 16,
+  "enemies8/report.json": 17,
+  "enemies9/report.json": 14,
+  "enemies10/report.json": 15,
+  "status-actives/report.json": 36,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 3209,
+ "browserScripts": 46,
+ "browserSuiteSummary": "qa/v0.45.0/browser-suite-summary.json (all 46 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 13,
+ "naturalDeaths": 17,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.42.0 (100 items); two actives added since at half weight",
+  "runs": 75,
+  "wins": 30,
+  "winRate": 40,
+  "evidence": "qa/v0.42.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 136.37,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "won",
+     "time": 210.8
+    },
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 136.37
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.65,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.65,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6569287,
+  "sha256": "e607786a95b6151ee43fd81c13e9e9f582b9c0efe7796124d83b14872a4f2d26",
+  "offlineRequests": 0,
+  "healthVersion": "0.45.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.45.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 102,
+  "ordinaryEnemies": 44,
+  "bosses": 3,
+  "actors": 89,
+  "layerTracks": 1474,
+  "backup": "qa/v0.44.0/backup-pre-0.45"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.45.0/status-actives/08-unicorn-candle.png"
+ ],
+ "visualFindings": [
+  "Invulnerability holds: the player takes no damage for the 30-frame window after activation.",
+  "The Candle adds exactly one tear to the shot list."
+ ],
+ "limits": [
+  "My Little Unicorn only grants invincibility; the native contact damage is not modelled",
+  "The Candle fires a normal tear, not a distinct flame projectile",
+  "The 30-run natural sample (13/30) is existence evidence only"
+ ]
+}

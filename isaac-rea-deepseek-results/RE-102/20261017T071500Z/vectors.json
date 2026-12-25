@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-102",
+  "runId": "20261017T071500Z",
+  "note": "vectors are static predictions; no vector was executed against original bytes",
+  "vectors": [
+    {
+      "id": "V1",
+      "inputs": {
+        "has115": false,
+        "count115": 0,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 0.0,
+        "D": 10.0,
+        "R": 2.7272727,
+        "R_bits": "0x402e8ba3",
+        "color1498": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tearflag_bit0": 0
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "0x007692d6 clears TearFlags then no 0xc34bb0 OR; 0x0076a3da resets 0x1498 to default; no firedelay term -> T=0 -> D=16-6*1=10 -> R=30/11"
+    },
+    {
+      "id": "V2",
+      "inputs": {
+        "has115": true,
+        "count115": 1,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 0.5,
+        "D": 8.29286,
+        "R": 3.2282848,
+        "R_bits": "0x404e9c38",
+        "color1498": [
+          1.5,
+          2.0,
+          2.0,
+          0.5
+        ],
+        "color14c4_base": [
+          1.5,
+          2.0,
+          2.0,
+          0.5
+        ],
+        "tearflag_bit0": 1
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "0.5*count(115)=0.5 into T; 0x0076abc6 and 0x0076abfa multiply both ColorMods by (1.5,2.0,2.0,0.5); 0x007695f6 ORs 0x00000001"
+    },
+    {
+      "id": "V3",
+      "inputs": {
+        "has115": true,
+        "count115": 2,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 1.0,
+        "D": 6.9005489,
+        "R": 3.7972045,
+        "R_bits": "0x40730566",
+        "color1498": [
+          1.5,
+          2.0,
+          2.0,
+          0.5
+        ],
+        "color_identical_to_V2": true,
+        "tearflag_bit0": 1
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S12"
+      ],
+      "calculation": "count-based term doubles (1.0) but flag and color are boolean -> identical to V2 on those fields"
+    },
+    {
+      "id": "V4",
+      "inputs": {
+        "has115": true,
+        "count115": 1,
+        "has3_spoonBender": true,
+        "cacheTearcolorDirty": true,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 0.5,
+        "D": 8.29286,
+        "R": 3.2282848,
+        "color1498": [
+          0.6,
+          0.3,
+          0.76,
+          0.5
+        ],
+        "color14c4_colorize": [
+          3.0,
+          1.0,
+          3.5,
+          1.0
+        ],
+        "color14c4_base": [
+          1.5,
+          2.0,
+          2.0,
+          0.5
+        ],
+        "tearflag_bit0": 1
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "item3 pass2 0x0076a922 sets 0x1498=(0.4,0.15,0.38,1.0); 115 multiplies -> (0.6,0.3,0.76,0.5). item3 pass1 0x0076a2e1 sets 0x14c4 colorize=(3.0,1.0,3.5,1.0); 115 leaves colorize untouched. item3 has no firedelay term (only PUSH 0x3 in the section is 0x00765033 = HasPlayerForm arg)"
+    },
+    {
+      "id": "V5",
+      "inputs": {
+        "had115": true,
+        "has115": false,
+        "cacheTearflagDirty": true,
+        "cacheTearcolorDirty": true,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 0.0,
+        "D": 10.0,
+        "R": 2.7272727,
+        "color1498": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tearflag_bit0": 0
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "calculation": "removal only takes effect when the three cache bits are dirty: TearFlags is fully cleared first, 0x1498/0x14c4 are reset to default at the section head"
+    },
+    {
+      "id": "V6",
+      "inputs": {
+        "has115": true,
+        "count115": 1,
+        "weaponType": 2,
+        "cacheFiredelayDirty": true
+      },
+      "expected": {
+        "T": 0.5,
+        "note": "115's +0.5 enters T before any weapon-type multiplier; weaponType 2 divides the post-curve rate at 0x007651c6, so the final MaxFireDelay differs from V2 even though the T contribution is identical"
+      },
+      "basis": "static-prediction",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S18"
+      ],
+      "calculation": "T accumulation happens at 0x00764419..0x007645ae, weapon-type rate division at 0x007651c6+; no ordering ambiguity"
+    }
+  ]
+}

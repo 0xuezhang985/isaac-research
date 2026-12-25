@@ -1,0 +1,114 @@
+{
+ "version": "0.19.0",
+ "verifiedAt": "2026-10-18T06:58:28.857Z",
+ "scope": "System port: shared native FireProjectiles modes 0-9, ProjectileParams defaults, projectile height/landing, fire waves / fire jets / explosion waves and child spawns; Horf and Host use them; Boom Fly variants 25:1-6 and Drowned Charger 23:1 added. Not full native NPC or engine parity.",
+ "ruleFiles": 97,
+ "ruleTests": 42304,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/native-projectiles.test.mjs": 8,
+  "test/boom-fly-variants.test.mjs": 11
+ },
+ "updatedExpectations": [
+  "animation-timeline: 1244 tracks (+68 from 14 new actors)",
+  "migration-dashboard: 19 partial enemy entries (+7 audited kinds; Dragon Fly X tracked in status.json)"
+ ],
+ "evidence": "qa/native-projectiles/evidence.json",
+ "browserChecks": {
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "runtime-offline-results.json": 11,
+  "multibeam-results.json": 27,
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 996,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 305,
+  "dashboard/browser-report.json": 23,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser-results.json": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19
+ },
+ "totalBrowserChecks": 2000,
+ "qaScriptChanges": [
+  "all 0.18.0 browser scripts copied to check-v0190 / v0.19.0 with version changes only",
+  "new v0.19.0/boom-fly-browser.mjs (19 checks); kill scenarios lower enemy HP to 1 in the fixture so the first real auto-fire tear kills"
+ ],
+ "naturalRuns": 30,
+ "naturalWins": 17,
+ "naturalDeaths": 13,
+ "naturalTimedOut": 0,
+ "naturalEvents": {
+  "fireWave": 21,
+  "explosion": 54,
+  "enemyShoot": 53
+ },
+ "gameplayChanges": [
+  "Horf / Host projectiles now land by the native height rule (about 31 / 36 ticks) instead of a 4 s demo lifetime; Host fan is 1.2x faster (mode 2)",
+  "Caves (floor 2) waves add 25:1-4 and 23:1 after 60 s and 25:5-6 after 120 s"
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5464843,
+  "sha256": "d64da786a76436a6a60e7e7df61a3348725e142e35882edcf2b4ae98b3b23987",
+  "offlineRequests": 0
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.19.0"
+ },
+ "assets": {
+  "actors": 57,
+  "items": 58,
+  "sourceRecords": 147,
+  "previousSourceRecords": 135,
+  "backup": "qa/v0.19.0/backup-from-0.18.0",
+  "backupNote": "content.js and enemy-behaviors.js rebuilt by reversing the edits and verified; see RECONSTRUCTED.txt"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 101,
+  "changed": [
+   "src\\catalog.js",
+   "src\\expedition.js",
+   "src\\floors.js",
+   "src\\survival.js",
+   "src\\pixel\\pixel-game-view.js",
+   "src\\pixel\\pixel-view.js",
+   "index.html",
+   "package.json"
+  ]
+ },
+ "acceptedMilestonesAdded": 0,
+ "externalClaudeReview": false,
+ "visualReview": [
+  "boom-fly/01-variants.png",
+  "boom-fly/02-red-ring.png",
+  "boom-fly/03-fire-waves.png",
+  "boom-fly/04-bone-shot.png",
+  "boom-fly/05-tainted-tracers.png",
+  "boom-fly/06-tainted-waves.png",
+  "boom-fly/07-sick.png",
+  "boom-fly/08-caves-wave.png",
+  "boom-fly/09-offline.png"
+ ],
+ "limits": [
+  "Projectile horizontal friction and whether new entities update in their spawn frame are not verified",
+  "Fire waves also start when a FIRE_WAVE shot hits a wall or the player (same death path; those two entries not traced)",
+  "Colorize shader approximated; new sounds 249/471/483 not imported",
+  "Boss projectiles keep the old demo rule; champions, Sick subtype 910, splat colours and native grid collision not ported",
+  "Sick and Tainted are placed on floor 2 after 120 s (their native chapters do not exist in the demo)"
+ ]
+}

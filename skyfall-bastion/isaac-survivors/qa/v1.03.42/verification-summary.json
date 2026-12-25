@@ -1,0 +1,198 @@
+{
+  "at": "2026-10-25T03:08:49.964803+00:00",
+  "version": "1.03.42",
+  "status": "verified-partial-runtime",
+  "runtimeIntegrated": true,
+  "newPlayableItems": 1,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "externalClaudeReview": false,
+  "goalStatus": "active",
+  "priority": "items-first",
+  "tests": {
+    "targeted": {
+      "tests": 1109,
+      "passed": 1109,
+      "failed": 0,
+      "log": "qa/babylon-10342/targeted-final.log"
+    },
+    "full": {
+      "tests": 79861,
+      "passed": 79861,
+      "failed": 0,
+      "log": "qa/babylon-10342/full-release-record.log"
+    },
+    "dashboardRules": {
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "log": "qa/babylon-10342/dashboard-rules.log"
+    },
+    "babylonOnline": {
+      "checks": 14,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/babylon-10342/babylon-http/report.json"
+    },
+    "babylonOffline": {
+      "checks": 14,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/babylon-10342/babylon-offline/report.json"
+    },
+    "numberOneOnline": {
+      "checks": 13,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/babylon-10342/number-one-http/report.json"
+    },
+    "numberOneOffline": {
+      "checks": 13,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/babylon-10342/number-one-offline/report.json"
+    },
+    "lilMonstroOnline": {
+      "checks": 16,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/babylon-10342/lil-monstro-http/report.json"
+    },
+    "lilMonstroOffline": {
+      "checks": 16,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/babylon-10342/lil-monstro-offline/report.json"
+    },
+    "mascaraOnline": {
+      "checks": 11,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/babylon-10342/mascara-http/report.json"
+    },
+    "mascaraOffline": {
+      "checks": 11,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/babylon-10342/mascara-offline/report.json"
+    },
+    "telepathyOnline": {
+      "checks": 7,
+      "errors": 0,
+      "offline": false,
+      "report": "qa/babylon-10342/http/report.json"
+    },
+    "telepathyOffline": {
+      "checks": 7,
+      "errors": 0,
+      "offline": true,
+      "report": "qa/babylon-10342/offline/report.json"
+    },
+    "allItemsWiring": {
+      "rows": 176,
+      "collectibles": 168,
+      "trinkets": 8,
+      "report": "qa/babylon-10342/browser/report.json",
+      "scope": "Pickup/use/render smoke only, not original-effect or full-fidelity acceptance."
+    },
+    "runtimeAudit": {
+      "report": "qa/babylon-10342/audit-post-preview/runtime.json",
+      "scope": {
+        "collectibles": 168,
+        "passives": 113,
+        "actives": 25,
+        "familiars": 30,
+        "trinkets": 8,
+        "characters": 5,
+        "enemyRegistered": 374
+      }
+    },
+    "normalClock": {
+      "wallSeconds": 45.236,
+      "errors": 0,
+      "manualTime": false,
+      "report": "qa/babylon-10342/normal-clock-final.json"
+    },
+    "natural": {
+      "wallSeconds": 601.149,
+      "reason": "wall-limit-600s",
+      "naturalCompletion": false,
+      "floor": 8,
+      "kills": 141,
+      "report": "qa/babylon-10342/natural-final-run.json"
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": 0,
+      "report": "qa/babylon-10342/dashboard-final/browser-report.json",
+      "finalCatalogRetest": "passed"
+    },
+    "standardClient": {
+      "iterations": 2,
+      "screenshotsReviewed": true,
+      "directory": "qa/babylon-10342/standard"
+    }
+  },
+  "portable": {
+    "bytes": 24656105,
+    "sha256": "0e3d00e472f646c22cd7ec5adb992212b611ca850ee6130e11b1a142c066e4f4"
+  },
+  "assets": {
+    "items": 168,
+    "actors": 500,
+    "manifestFiles": 740
+  },
+  "ledgerAtRelease": 531,
+  "allReleaseChecksPassed": false,
+  "nextWork": "道具/跟班接入优先：实体122原低血量触发、当房回血保留、离房清除/重建、共享属性与原服装已接通；共享预览不再丢弃临时效果。下一单元核对力量牌117的生命容器生命周期与原清理消费者，优先能解锁同类道具的实际链路。不重复122局部条件/属性回放。原表现请求0x9ad210、特殊跟班、完整Init/Update/原时钟/碰撞及全部联动仍开放。敌人/Boss专项延期，全量范围不减，accepted0/5。",
+  "verifiedAt": "2026-10-25T03:22:32.702655+00:00",
+  "nativeComparison": {
+    "preparedCases": 1006,
+    "sequenceStates": 16,
+    "instructions": 530535,
+    "doubleReplayIdentical": true,
+    "statsCases": 90,
+    "flightCacheCases": 5,
+    "nativeComplete": false
+  },
+  "runtimeChecksPassed": true,
+  "localValidationPassed": true,
+  "integrity": {
+    "previousEvidenceFiles": 188,
+    "previousEvidenceChanges": [],
+    "oldAssets": 739,
+    "currentAssets": 740,
+    "assetFailures": [],
+    "newSources": 28,
+    "newSourceFailures": [],
+    "doubleNativeReplayIdentical": true
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "1.03.5"
+  },
+  "healthExpectedVersion": "1.03.42",
+  "healthVersionMatches": false,
+  "serviceGate": "failed-version-mismatch-preserved-without-service-restart",
+  "parentBaselineGate": "historical-parent-baseline-drift",
+  "visualInspection": [
+    "babylon-http/active.png",
+    "babylon-offline/preview-zh.png",
+    "babylon-http/responsive.png",
+    "standard/shot-1.png",
+    "normal-clock-final.png",
+    "dashboard/desktop.png",
+    "natural-final-run.png"
+  ],
+  "failureHistory": [
+    "Native fixture setup initially double-added PE image base and omitted BSS global pointers; fail-closed before execution, then corrected.",
+    "Two runtime tests had incorrect blue-string and JS-double expectations; confirmed null tint and native f32 shot damage.",
+    "Browser screenshot caught preview dropping temporary effects; fixed shared consumer, added mutation-free and duplicate counterexamples, reran online/offline.",
+    "First full run failed 15 live-census/cache/release conditions. New census files, real native cache samples, conditional-item tests and current release docs corrected; no old native report edited.",
+    "Old parent Skyfall baseline has 56 differences; all changed mtimes predate this turn. No inferred author and no parent file restoration.",
+    "First sealing attempt rejected while the last full test log was incomplete; no seal was created until the process exited and final totals passed."
+  ]
+}

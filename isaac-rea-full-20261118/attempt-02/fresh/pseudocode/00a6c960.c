@@ -1,0 +1,112 @@
+/* Static decompiler output; not original source. Address 0x00a6c960 */
+
+void FUN_00a6c960(void)
+
+{
+  uint uVar1;
+  undefined1 *puVar2;
+  char *pcVar3;
+  char cVar4;
+  
+  memset(&DAT_00c75db0,0,0x2ba0);
+  uVar1 = 0x41;
+  puVar2 = &DAT_00c765d0;
+  do {
+    *puVar2 = (char)uVar1;
+    puVar2 = puVar2 + 0x20;
+    uVar1 = uVar1 + 1;
+  } while (uVar1 < 0x5b);
+  cVar4 = '\0';
+  pcVar3 = &DAT_00c763b0;
+  do {
+    *pcVar3 = cVar4 + '0';
+    cVar4 = cVar4 + '\x01';
+    pcVar3 = pcVar3 + 0x20;
+  } while ((int)pcVar3 < 0xc764d1);
+  strcpy_s(&DAT_00c761b0,0x20,"Space");
+  strcpy_s(&DAT_00c76290,0x20,"Quote");
+  strcpy_s(&DAT_00c76330,0x20,"Comma");
+  strcpy_s(&DAT_00c76350,0x20,"Minus");
+  strcpy_s(&DAT_00c76370,0x20,"Period");
+  strcpy_s(&DAT_00c76390,0x20,"Slash");
+  strcpy_s(&DAT_00c76510,0x20,"Semicolon");
+  strcpy_s(&DAT_00c76550,0x20,"Equals");
+  strcpy_s(&DAT_00c76910,0x20,"L Curly");
+  strcpy_s(&DAT_00c76930,0x20,"Backslash");
+  strcpy_s(&DAT_00c76950,0x20,"R Brace");
+  strcpy_s(&DAT_00c769b0,0x20,"Grave");
+  strcpy_s(&DAT_00c771d0,0x20,"SQUIGGLE!");
+  strcpy_s(&DAT_00c771f0,0x20,"World");
+  strcpy_s(&DAT_00c77db0,0x20,"Esc");
+  strcpy_s(&DAT_00c77dd0,0x20,"Enter");
+  strcpy_s(&DAT_00c77df0,0x20,"Tab");
+  strcpy_s(&DAT_00c77e10,0x20,"Backspace");
+  strcpy_s(&DAT_00c77e30,0x20,"Insert");
+  strcpy_s(&DAT_00c77e50,0x20,"Delete");
+  strcpy_s(&DAT_00c77e70,0x20,"Right");
+  strcpy_s(&DAT_00c77e90,0x20,"Left");
+  strcpy_s(&DAT_00c77eb0,0x20,"Down");
+  strcpy_s(&DAT_00c77ed0,0x20,"Up");
+  strcpy_s(&DAT_00c77ef0,0x20,"PgUp");
+  strcpy_s(&DAT_00c77f10,0x20,"PgDn");
+  strcpy_s(&DAT_00c77f30,0x20,"Home");
+  strcpy_s(&DAT_00c77f50,0x20,"End");
+  strcpy_s(&DAT_00c780b0,0x20,"CAPS LOCK");
+  strcpy_s(&DAT_00c780d0,0x20,"Squirrel");
+  strcpy_s(&DAT_00c780f0,0x20,"Num Lock");
+  strcpy_s(&DAT_00c78110,0x20,"PRTSCN");
+  strcpy_s(&DAT_00c78130,0x20,"Pause");
+  strcpy_s(&DAT_00c781f0,0x20,"F1");
+  strcpy_s(&DAT_00c78210,0x20,"F2");
+  strcpy_s(&DAT_00c78230,0x20,"F3");
+  strcpy_s(&DAT_00c78250,0x20,"F4");
+  strcpy_s(&DAT_00c78270,0x20,"F5");
+  strcpy_s(&DAT_00c78290,0x20,"F6");
+  strcpy_s(&DAT_00c782b0,0x20,"F7");
+  strcpy_s(&DAT_00c782d0,0x20,"F8");
+  strcpy_s(&DAT_00c782f0,0x20,"F9");
+  strcpy_s(&DAT_00c78310,0x20,"F10");
+  strcpy_s(&DAT_00c78330,0x20,"F11");
+  strcpy_s(&DAT_00c78350,0x20,"F12");
+  strcpy_s(&DAT_00c78370,0x20,"F13");
+  strcpy_s(&DAT_00c78390,0x20,"F14");
+  strcpy_s(&DAT_00c783b0,0x20,"F15");
+  strcpy_s(&DAT_00c783d0,0x20,"F16");
+  strcpy_s(&DAT_00c783f0,0x20,"F17");
+  strcpy_s(&DAT_00c78410,0x20,"F18");
+  strcpy_s(&DAT_00c78430,0x20,"F19");
+  strcpy_s(&DAT_00c78450,0x20,"F20");
+  strcpy_s(&DAT_00c78470,0x20,"F21");
+  strcpy_s(&DAT_00c78490,0x20,"F22");
+  strcpy_s(&DAT_00c784b0,0x20,"F23");
+  strcpy_s(&DAT_00c784d0,0x20,"F24");
+  strcpy_s(&DAT_00c784f0,0x20,"F25");
+  strcpy_s(&DAT_00c785b0,0x20,"Numpad 0");
+  strcpy_s(&DAT_00c785d0,0x20,"Numpad 1");
+  strcpy_s(&DAT_00c785f0,0x20,"Numpad 2");
+  strcpy_s(&DAT_00c78610,0x20,"Numpad 3");
+  strcpy_s(&DAT_00c78630,0x20,"Numpad 4");
+  strcpy_s(&DAT_00c78650,0x20,"Numpad 5");
+  strcpy_s(&DAT_00c78670,0x20,"Numpad 6");
+  strcpy_s(&DAT_00c78690,0x20,"Numpad 7");
+  strcpy_s(&DAT_00c786b0,0x20,"Numpad 8");
+  strcpy_s(&DAT_00c786d0,0x20,"Numpad 9");
+  strcpy_s(&DAT_00c786f0,0x20,"Numpad .");
+  strcpy_s(&DAT_00c78710,0x20,"Numpad /");
+  strcpy_s(&DAT_00c78730,0x20,"Numpad x");
+  strcpy_s(&DAT_00c78750,0x20,"Numpad -");
+  strcpy_s(&DAT_00c78770,0x20,"Numpad +");
+  strcpy_s(&DAT_00c78790,0x20,"Num Enter");
+  strcpy_s(&DAT_00c787b0,0x20,"Numpad =");
+  strcpy_s(&DAT_00c78830,0x20,"L Shift");
+  strcpy_s(&DAT_00c78850,0x20,"L Ctrl");
+  strcpy_s(&DAT_00c78870,0x20,"L Alt");
+  strcpy_s(&DAT_00c78890,0x20,"L OS Key");
+  strcpy_s(&DAT_00c788b0,0x20,"R Shift");
+  strcpy_s(&DAT_00c788d0,0x20,"R Ctrl");
+  strcpy_s(&DAT_00c788f0,0x20,"R Alt");
+  strcpy_s(&DAT_00c78910,0x20,"R OS Key");
+  strcpy_s(&DAT_00c78930,0x20,"Menu");
+  return;
+}
+

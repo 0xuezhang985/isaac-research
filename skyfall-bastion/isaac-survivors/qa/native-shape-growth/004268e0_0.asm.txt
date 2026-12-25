@@ -1,0 +1,35 @@
+004268e0: push ebp
+004268e1: mov ebp, esp
+004268e3: push esi
+004268e4: mov esi, ecx
+004268e6: mov eax, dword ptr [esi]
+004268e8: test eax, eax
+004268ea: je 0x426918
+004268ec: mov ecx, dword ptr [esi + 8]
+004268ef: sub ecx, eax
+004268f1: and ecx, 0xfffffff8
+004268f4: cmp ecx, 0x1000
+004268fa: jb 0x42690e
+004268fc: mov edx, dword ptr [eax - 4]
+004268ff: add ecx, 0x23
+00426902: sub eax, edx
+00426904: add eax, -4
+00426907: cmp eax, 0x1f
+0042690a: ja 0x426934
+0042690c: mov eax, edx
+0042690e: push ecx
+0042690f: push eax
+00426910: call 0xaef15c
+00426915: add esp, 8
+00426918: mov ecx, dword ptr [ebp + 8]
+0042691b: mov eax, dword ptr [ebp + 0xc]
+0042691e: mov dword ptr [esi], ecx
+00426920: lea eax, [ecx + eax*8]
+00426923: mov dword ptr [esi + 4], eax
+00426926: mov eax, dword ptr [ebp + 0x10]
+00426929: lea eax, [ecx + eax*8]
+0042692c: mov dword ptr [esi + 8], eax
+0042692f: pop esi
+00426930: pop ebp
+00426931: ret 0xc
+00426934: call dword ptr [0xb18894]

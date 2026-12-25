@@ -1,0 +1,13 @@
+0067f010: push esi
+0067f011: mov esi, ecx
+0067f013: test esi, esi
+0067f015: jne 0x67f01b
+0067f017: xor eax, eax
+0067f019: pop esi
+0067f01a: ret 
+0067f01b: call 0x6eef60
+0067f020: xor edx, edx
+0067f022: div esi
+0067f024: pop esi
+0067f025: mov eax, edx
+0067f027: ret 

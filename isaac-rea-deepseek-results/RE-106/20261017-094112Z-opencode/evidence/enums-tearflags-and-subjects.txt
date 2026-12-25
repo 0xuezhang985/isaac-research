@@ -1,0 +1,39 @@
+# RE-106 evidence: enums.lua TearFlags / subject identification / dispatch
+# source: F:\xuhuohua\isaac-re-analysis\resource_work\all_assets_by_pack\afterbirthp\resources\scripts\enums.lua
+# sha256: 9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0
+# captured: (this run) read-only
+
+## A. Subject items identified (enums.lua CollectibleType block)
+3099: COLLECTIBLE_MY_REFLECTION = 5
+3142: COLLECTIBLE_CUPIDS_ARROW = 48      -> subject passives:collectible:48@46  (piercing tears)
+3208: COLLECTIBLE_MOMS_KNIFE = 114
+3209: COLLECTIBLE_OUIJA_BOARD = 115     -> subject passives:collectible:115@112 (spectral tears)
+3300: COLLECTIBLE_GUILLOTINE = 206
+3400: COLLECTIBLE_SAGITTARIUS = 306
+3409: COLLECTIBLE_STRANGE_ATTRACTOR = 315
+3430: COLLECTIBLE_DEAD_ONION = 336      -> subject passives:collectible:336@332 (piercing + spectral, reduced damage/speed)
+
+## B. TEARFLAG macro (enums.lua L4281-4283) -- 128-bit set, NOT 64-bit
+local function TEARFLAG(x)
+    return x >= 64 and BitSet128(0,1<<(x-64)) or BitSet128(1<<x,0)
+end
+=> bits 0..63 live in low qword, 64..127 in the high qword of a 128-bit BitSet.
+
+## C. TearFlags bit table (enums.lua L4285+) -- the consumers' input contract
+TEAR_NORMAL                = BitSet128(0,0)
+TEAR_SPECTRAL  = TEARFLAG(0)  -- Ouija board type tear (goes thru obstacles)
+TEAR_PIERCING  = TEARFLAG(1)  -- Cupid's arrow type tear (goes thru enemy)
+TEAR_HOMING    = TEARFLAG(2)  -- Spoon bender
+TEAR_BOOMERANG = TEARFLAG(8)  -- My reflection type tear (returns back)
+TEAR_PERSISTENT= TEARFLAG(9)  -- Polyphemus type tear (Damages the entity and if the damage is more then enemy hp it continues with less damage)
+TEAR_QUADSPLIT = TEARFLAG(18) -- Splits into 4 smaller tears if it hits the ground
+TEAR_BOUNCE    = TEARFLAG(19) -- Bounce off of enemies, walls, rocks (Higher priority than PERSISTENT & PIERCING)
+TEAR_ATTRACTOR = TEARFLAG(23)
+TEAR_TRACTOR_BEAM = TEARFLAG(42)
+(full table continues past L4337; see enums.lua for the remaining bits)
+
+## D. Tear entry dispatch (independent re-check of the RE-104 reading)
+0x006c2990 switch, byte table at 0x006c4598, index = EntityType + 2.
+type 25 -> index 27 -> byte 0x0c  (matches RE-104's verified value)
+type  2 (TEAR) -> index 4 -> byte 0xd9  (case id 217; the tear handler dispatch)
+table dump: base 0x006c4598, first 0x80 bytes; 0xf1 appears to be the 'no handler' case id.

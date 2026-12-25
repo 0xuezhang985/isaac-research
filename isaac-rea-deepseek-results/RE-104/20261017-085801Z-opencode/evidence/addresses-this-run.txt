@@ -1,0 +1,87 @@
+RE-104 交叉地址索引（本次新生成，只读来源均为既有导出/native-target）
+目标: F:\xuhuohua\isaac-re-analysis\native_target\isaac-ng.exe
+SHA-256: 3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b
+image base: 0x00400000
+
+[A] 分派
+  0x006c2990  NPC AI 分派（jump table 0x006c4598，index = type + 2）
+  0x006c2d16  CALL 0x0050f280   （0x0050f280 的唯一调用点）
+  table 解码: case 0x0c -> only type 25  (evidence/dispatch-table-decode.txt)
+
+[B] 普通变体初始化（0x0050f280，state 0 分支，+0xb64==0）
+  0x0050f29e  CMP dword ptr [EDI+0xb64],0x0
+  0x0050f330  MOV dword ptr [EDI+0xb64],0x4
+  0x0050f33a  MOV dword ptr [EDI+0x184],0x3
+  0x0050f344  CALL 0x006eef60            ; RNG #1（本函数初始化唯一一次）
+  0x0050f361  MULSS XMM0,[0x00ba9ff4]    ; * 1/2^32
+  0x0050f369  MULSS XMM0,[0x00baa704]    ; * pi（配合 *2 得 2*pi）
+  0x0050f37b  CALL 0x0041d540            ; cos(angle)
+  0x0050f38c  CALL 0x0041d520            ; sin(angle)
+  0x0050f397  MOVSS dword ptr [EDI+0x360],XMM1   ; velocity.x = cos
+  0x0050f39f  MOVSS dword ptr [EDI+0x364],XMM0   ; velocity.y = sin
+
+[C] 每帧公共部分（0x0050f280）
+  0x0050f4ca  CMP byte ptr [EDI+0x173],0x0       ; 死亡字节 -> 跳过状态分支
+  0x0050f4e7  MOV EAX,dword ptr [EDI+0xb64]      ; 状态分派 #1
+  0x0050f4ed  CMP EAX,0x5
+  0x0050f546  CMP EAX,0x10
+  0x0050f62e  MOVSS XMM1,dword ptr [EDI+0x36c]   ; friction
+  0x0050f636  MULSS XMM1,dword ptr [0x00baa3e0]  ; * 0.9
+  0x0050f63d  MOVSS dword ptr [EDI+0x36c],XMM1   ; 写回
+  0x0050f641  MOV EAX,dword ptr [EDI+0xb64]      ; 状态分派 #2
+  0x0050f655  CMP EAX,0x8
+  0x0050f7bf  (state 9 区)
+  0x0050f798  MOV dword ptr [EDI+0xb64],0x4
+  0x0050fd74  MOV dword ptr [EDI+0xb64],0x8      ; 仅 variant 4 路径
+  0x005106f9  MOV dword ptr [EDI+0xb64],0x9
+
+[D] 巡航尾部（state 4，入口 0x0050fd83）
+  0x0050fd83  MOV EAX,dword ptr [EDI+0x168]; AND EAX,0x200   ; 冻结位
+  0x0050fdae  CMP dword ptr [EDI+0x2c],0x2                    ; variant==2 ?
+  0x0050fdb2  MOVSS XMM0,dword ptr [0x00baa2b8]               ; speed = 0.45
+  0x0050fdc2  MOVSS XMM0,dword ptr [0x00baa280]               ; speed = 0.4（variant 2）
+  0x0050fde1  CALL 0x009be080                                 ; 判据未闭合
+  0x0050fdfa  MOVSS XMM2,dword ptr [0x00baa1d4]               ; speed = 0.25
+  0x0050fe10  （取 sign(v)）
+  0x0050fe26  XORPS XMM0,xmmword ptr [0x00bacb70]              ; -0.0 符号掩码
+  0x0050fe4a  CMP dword ptr [EDI+0xf1c],-0x1                   ; 无目标则跳过 seek
+  0x0050fe7a  CALL 0x006d82d0                                  ; 目标方向（语义未闭合）
+  0x0050fe9c  MULSS XMM1,dword ptr [EAX+0x4]
+  0x0050feb0  MOVSS XMM4,dword ptr [EDI+0x36c]                 ; friction 作为除数
+  0x0050fee9  MOVSS dword ptr [EDI+0x360],XMM3                 ; v.x += speed*q/f
+  0x0050fef1  MOVSS dword ptr [EDI+0x364],XMM2                 ; v.y += speed*q/f
+
+[E] 通用积分（0x006ae820，LAB_006aeb95 起）
+  行 221-224: f = [+0x36c]; q = [+0x39c]; if(q!=1) f = f/((f+q)-f*q)
+  行 225-233: v.x*=f; v.y*=f; pos.y += q*v.y; pos.x += q*v.x
+  行 235:     [+0x36c] = [+0x368]  （回填基准摩擦）
+
+[F] 碰撞遍历与响应
+  0x00419e70  逐实体碰撞遍历（参数含实体表 base=+0x44 / count=+0x4c）
+  0x0041a760  MOV EAX,dword ptr [ESI+0x44]
+  0x0041a766  MOV EAX,dword ptr [ECX+0x28]        ; type
+  0x0041a769  CMP EAX,0x7  ; JZ 跳过
+  0x0041a76e  PUSH 0x0                            ; param_1 = 0（非 queryOnly）
+  0x0041a770  CMP EAX,0x1
+  0x0041a775  CALL 0x006ab440                     ; 玩家路径
+  0x0041a77c  CALL 0x006a9c90                     ; NPC 路径（entity 25 走这里）
+  0x006b0ff1  CALL 0x006a9c90                     ; 半步步进助手的非玩家分支
+
+  0x006a9c90  开始: 清 +0x190; +0x3d4!=0 返回; +0x184==0 返回
+  0x006a9d23  CALL 0x00812f50                     ; 位置夹到房间内矩形
+  0x006aa01c  CALL 0x00812f50                     ; 模式 4 分支内的第二次夹取
+  0x006a9fc9  CALL 0x007f0780                     ; 格类别（模式 4）
+  0x006aa964  CALL 0x00812c90                     ; 位置→格索引（模式 3 网格贴合分支）
+  0x006aab6d  CALL 0x006ac530                     ; 房间/门相关判定（未闭合）
+  0x006aaa52  CALL 0x00a0ffc0                     ; 法向就地归一化 (v /= sqrt(v.v))
+  0x006aad37  restitution 乘法：MULSS XMM0,dword ptr [EDI+0x19c]
+  0x006aad4a  ADDSS XMM0,dword ptr [EDI+0x360]    ; v.x += rest*nx
+  0x006aad5a  ADDSS XMM2,dword ptr [EDI+0x364]    ; v.y += rest*ny
+
+[G] 模式字段来源（0x006a98b0，从 config 记录初始化）
+  none  -> +0x184 = 0     (0x00b671d0, len 4)
+  walls -> +0x184 = 3     (len 5)
+  ground-> +0x184 = 5     (len 6)
+  nopits-> +0x184 = 6     (len 6)
+  无字符串: (有碰撞点环 ? 5 : 3)
+  碰撞点环: 0x006ac2a0(radius, scaleX, scaleY, numGridCollisionPoints) -> +0x178 生成 n 个点

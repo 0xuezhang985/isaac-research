@@ -1,0 +1,33 @@
+{
+ "schema": "content-recovery@1",
+ "whatHappened": [
+  "scripts/add-enemy-batch-536.mjs searched for the FAMILIARS marker before the ENEMIES block, found an earlier occurrence, and wrote a truncated file over content.js",
+  "before that, scripts/import-assets.py regenerated assets/data.json from its own selection, dropping the three items shipped in earlier rounds (439, 130, 181)",
+  "the eight walker rows had no sheet work behind them, so the batch could not stand anyway"
+ ],
+ "recovery": [
+  "content.js was rebuilt from the last portable build, which embeds the shipped object literals, and the missing TEXT/word/VERSION exports were pulled back from the same build",
+  "the three item rows and their treasure-pool entries were restored with the exact verified values, and the manifest data hash was refreshed",
+  "the eight walker actors and content rows were backed out, so the roster is the shipped 178 again"
+ ],
+ "verification": {
+  "rules": 43577,
+  "items": 164,
+  "enemies": 178,
+  "actors": 266,
+  "exports": [
+   "CHARACTERS",
+   "ITEMS",
+   "FAMILIARS",
+   "ENEMIES",
+   "TEXT",
+   "VERSION",
+   "word"
+  ]
+ },
+ "lessons": [
+  "batch scripts must locate the ENEMIES object by brace matching, never by a marker that can appear earlier in the file",
+  "scripts/import-assets.py is a regenerator: it must not be run once data.json has hand-verified rows, or those rows are lost",
+  "a rebuilt file needs export-completeness checked by the suite, not by eyeballing"
+ ]
+}

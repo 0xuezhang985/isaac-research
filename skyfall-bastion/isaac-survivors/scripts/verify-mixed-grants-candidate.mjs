@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';
+const [raw,out]=process.argv.slice(2).map(x=>path.resolve(x)),html=process.env.ISAAC_BATCH_HTML;if(!html||fs.existsSync(out))throw Error('Fresh private candidate required');fs.mkdirSync(out);
+const stage=path.join(path.dirname(html),'stage'),read=p=>JSON.parse(fs.readFileSync(p)),sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex'),R=(...a)=>execFileSync(process.execPath,a,{encoding:'utf8'}),gh=read(path.join(raw,'ghidra.json'));
+assert.equal(gh.analysis_profile.parameters.upstream_analysis_profile.provider.id,'ghidra');assert.deepEqual(gh.normalized_result.items.map(r=>r.status),['ok','ok','ok','ok']);
+const a=path.join(raw,'grant-a.json'),bb=path.join(raw,'grant-b.json'),sa=path.join(raw,'special-a.json'),sb=path.join(raw,'special-b.json');
+const numeric=JSON.parse(R('scripts/compare-mixed-grants.mjs',a,bb,stage)),special=JSON.parse(R('scripts/compare-marrow-family.mjs',sa,sb,stage));
+R('qa/mixed-grants-rc2/browser.mjs',html,a,out);R('qa/mixed-grants-rc2/boss-route.mjs',html,out);
+const browser=read(path.join(out,'browser.json')),route=read(path.join(out,'route.json'));assert.equal(browser.physicalCopies,76);assert.equal(route.held.held,1);
+fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify({rea:gh.evidence_id,numeric,special,captureHashes:[a,bb,sa,sb].map(sha),portableSha256:sha(html),baseVersion:'1.03.69',version:'1.03.70-bone.rc2',mainAdded:0,candidateAdded:[541],candidateItems:read(path.join(stage,'assets/data.json')).items.length,members:browser.members,physicalCopies:browser.physicalCopies,bossPool:{seed:13,floor:route.held.floor,kills:route.held.kills},nativeComplete:false,acceptedMilestonesAdded:0},null,2)+'\n');

@@ -1,0 +1,3746 @@
+{
+ "schema": "item-coverage@5",
+ "buckets": {
+  "covered": 170,
+  "xmlCacheCoarse": 6,
+  "cacheOnUse": 5,
+  "conditional": 1
+ },
+ "shipped": 182,
+ "declaredStatItems": 89,
+ "fullyCovered": 77,
+ "partlyCovered": 5,
+ "notCovered": 7,
+ "notCoveredItems": [
+  {
+   "id": 3,
+   "name": "Spoon Bender",
+   "declared": [
+    "speed"
+   ],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "id": 33,
+   "name": "The Bible",
+   "declared": [
+    "flying"
+   ],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "id": 34,
+   "name": "The Book of Belial",
+   "declared": [
+    "damage"
+   ],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "id": 77,
+   "name": "My Little Unicorn",
+   "declared": [
+    "speed"
+   ],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "id": 83,
+   "name": "The Nail",
+   "declared": [
+    "speed",
+    "damage"
+   ],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "id": 157,
+   "name": "Bloody Lust",
+   "declared": [
+    "damage"
+   ],
+   "bucket": "conditional"
+  },
+  {
+   "id": 192,
+   "name": "Telepathy For Dummies",
+   "declared": [
+    "range"
+   ],
+   "bucket": "cacheOnUse"
+  }
+ ],
+ "missingItems": [],
+ "partlyItems": [
+  {
+   "id": 2,
+   "name": "The Inner Eye",
+   "missing": [
+    "damage"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Cricket’s Head",
+   "missing": [
+    "shotspeed"
+   ]
+  },
+  {
+   "id": 153,
+   "name": "Mutant Spider",
+   "missing": [
+    "damage"
+   ]
+  },
+  {
+   "id": 245,
+   "name": "20/20",
+   "missing": [
+    "firedelay"
+   ]
+  },
+  {
+   "id": 339,
+   "name": "Safety Pin",
+   "missing": [
+    "damage"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "activation": "pickup",
+   "id": 1,
+   "name": "The Sad Onion",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 2,
+   "name": "The Inner Eye",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "damage"
+   ],
+   "statCaches": [
+    "firedelay",
+    "damage"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [
+    "damage"
+   ],
+   "diff": [
+    "rate",
+    "count"
+   ],
+   "behaviourCaches": [],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 3,
+   "name": "Spoon Bender",
+   "method": "passive",
+   "caches": [
+    "speed",
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [],
+   "missing": [
+    "speed"
+   ],
+   "diff": [
+    "nativeFlags",
+    "homing"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 4,
+   "name": "Cricket’s Head",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "shotspeed"
+   ],
+   "statCaches": [
+    "damage",
+    "shotspeed"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [
+    "shotspeed"
+   ],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 5,
+   "name": "My Reflection",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "luck",
+    "tearflag",
+    "shotspeed",
+    "range"
+   ],
+   "statCaches": [
+    "damage",
+    "luck",
+    "shotspeed",
+    "range"
+   ],
+   "covered": [
+    "damage",
+    "luck",
+    "shotspeed",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "nativeLuck",
+    "nativeFlags",
+    "returning"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 6,
+   "name": "Number One",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "range",
+    "tearcolor"
+   ],
+   "statCaches": [
+    "firedelay",
+    "range"
+   ],
+   "covered": [
+    "firedelay",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 7,
+   "name": "Blood of the Martyr",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "tearVariant"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 8,
+   "name": "Brother Bobby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "bobby"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 10,
+   "name": "Halo of Flies",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 12,
+   "name": "Magic Mushroom",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "range",
+    "speed",
+    "size"
+   ],
+   "statCaches": [
+    "damage",
+    "range",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "range",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "maxHp",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp",
+    "playerScale"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 14,
+   "name": "Roid Rage",
+   "method": "passive",
+   "caches": [
+    "range",
+    "speed"
+   ],
+   "statCaches": [
+    "range",
+    "speed"
+   ],
+   "covered": [
+    "range",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 15,
+   "name": "<3",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 16,
+   "name": "Raw Liver",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 17,
+   "name": "Skeleton Key",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 19,
+   "name": "Boom!",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 22,
+   "name": "Lunch",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 23,
+   "name": "Dinner",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 24,
+   "name": "Dessert",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 25,
+   "name": "Breakfast",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 26,
+   "name": "Rotten Meat",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 27,
+   "name": "Wooden Spoon",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 28,
+   "name": "The Belt",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 29,
+   "name": "Mom’s Underwear",
+   "method": "passive",
+   "caches": [
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 30,
+   "name": "Mom's Heels",
+   "method": "passive",
+   "caches": [
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 31,
+   "name": "Mom’s Lipstick",
+   "method": "passive",
+   "caches": [
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 32,
+   "name": "Wire Coat Hanger",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 33,
+   "name": "The Bible",
+   "method": "active",
+   "caches": [
+    "flying"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [],
+   "missing": [
+    "flying"
+   ],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "activation": "pickup",
+   "id": 34,
+   "name": "The Book of Belial",
+   "method": "active",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [],
+   "missing": [
+    "damage"
+   ],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "activation": "pickup",
+   "id": 36,
+   "name": "The Poop",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 37,
+   "name": "Mr. Boom",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 38,
+   "name": "Tammy's Head",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 39,
+   "name": "Mom's Bra",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 40,
+   "name": "Kamikaze!",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 41,
+   "name": "Mom's Pad",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 42,
+   "name": "Bob's Rotten Head",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 44,
+   "name": "Teleport!",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 45,
+   "name": "Yum Heart",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 46,
+   "name": "Lucky Foot",
+   "method": "passive",
+   "caches": [
+    "luck"
+   ],
+   "statCaches": [
+    "luck"
+   ],
+   "covered": [
+    "luck"
+   ],
+   "missing": [],
+   "diff": [
+    "nativeLuck",
+    "luck"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 47,
+   "name": "Doctor's Remote",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 48,
+   "name": "Cupid’s Arrow",
+   "method": "passive",
+   "caches": [
+    "tearflag"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "nativeFlags",
+    "pierce",
+    "tearVariant"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 51,
+   "name": "Pentagram",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 55,
+   "name": "Mom’s Eye",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 57,
+   "name": "Distant Admiration",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 58,
+   "name": "Book of Shadows",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 62,
+   "name": "Charm of the Vampire",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 64,
+   "name": "Steam Sale",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "discount"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 66,
+   "name": "The Hourglass",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 67,
+   "name": "Sister Maggy",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 70,
+   "name": "Growth Hormones",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "speed"
+   ],
+   "statCaches": [
+    "damage",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 71,
+   "name": "Mini Mush",
+   "method": "passive",
+   "caches": [
+    "speed",
+    "range",
+    "size"
+   ],
+   "statCaches": [
+    "speed",
+    "range"
+   ],
+   "covered": [
+    "speed",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "playerScale",
+    "playerRadius"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 73,
+   "name": "Cube of Meat",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 74,
+   "name": "A Quarter",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 77,
+   "name": "My Little Unicorn",
+   "method": "active",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [],
+   "missing": [
+    "speed"
+   ],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "activation": "pickup",
+   "id": 78,
+   "name": "Book of Revelations",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 79,
+   "name": "The Mark",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "speed"
+   ],
+   "statCaches": [
+    "damage",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 80,
+   "name": "The Pact",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "firedelay"
+   ],
+   "statCaches": [
+    "damage",
+    "firedelay"
+   ],
+   "covered": [
+    "damage",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "rate",
+    "tearVariant"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 82,
+   "name": "Lord of the Pit",
+   "method": "passive",
+   "caches": [
+    "flying",
+    "speed"
+   ],
+   "statCaches": [
+    "flying",
+    "speed"
+   ],
+   "covered": [
+    "flying",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "flight"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 83,
+   "name": "The Nail",
+   "method": "active",
+   "caches": [
+    "speed",
+    "damage"
+   ],
+   "statCaches": [
+    "speed",
+    "damage"
+   ],
+   "covered": [],
+   "missing": [
+    "speed",
+    "damage"
+   ],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "activation": "pickup",
+   "id": 84,
+   "name": "We Need To Go Deeper!",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 87,
+   "name": "Loki’s Horns",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 88,
+   "name": "Little Chubby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 89,
+   "name": "Spider Bite",
+   "method": "passive",
+   "caches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 92,
+   "name": "Super Bandage",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 95,
+   "name": "Robo-Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 97,
+   "name": "The Book of Sin",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 99,
+   "name": "Little Gish",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 100,
+   "name": "Little Steven",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 101,
+   "name": "The Halo",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "firedelay",
+    "range",
+    "speed"
+   ],
+   "statCaches": [
+    "damage",
+    "firedelay",
+    "range",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "firedelay",
+    "range",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "rate",
+    "maxHp",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 103,
+   "name": "The Common Cold",
+   "method": "passive",
+   "caches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 106,
+   "name": "Mr. Mega",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 108,
+   "name": "The Wafer",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 110,
+   "name": "Mom's Contacts",
+   "method": "passive",
+   "caches": [
+    "tearcolor",
+    "tearflag",
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 111,
+   "name": "The Bean",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 112,
+   "name": "Guardian Angel",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 113,
+   "name": "Demon Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 115,
+   "name": "Ouija Board",
+   "method": "passive",
+   "caches": [
+    "tearflag",
+    "tearcolor",
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "nativeFlags",
+    "spectral"
+   ],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 118,
+   "name": "Brimstone",
+   "method": "passive",
+   "caches": [
+    "all"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "beam"
+   ],
+   "behaviourCaches": [
+    "all"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 119,
+   "name": "Blood Bag",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 120,
+   "name": "Odd Mushroom (Thin)",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "firedelay",
+    "speed",
+    "size"
+   ],
+   "statCaches": [
+    "damage",
+    "firedelay",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "firedelay",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "rate"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 121,
+   "name": "Odd Mushroom (Large)",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "speed",
+    "range",
+    "size"
+   ],
+   "statCaches": [
+    "damage",
+    "speed",
+    "range"
+   ],
+   "covered": [
+    "damage",
+    "speed",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "maxHp",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "low-red-heart",
+   "id": 122,
+   "name": "Whore of Babylon",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "speed"
+   ],
+   "statCaches": [
+    "damage",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "tearVariant"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 128,
+   "name": "Forever alone",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 129,
+   "name": "Bucket of Lard",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 130,
+   "name": "A Pony",
+   "method": "active",
+   "caches": [
+    "flying"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [
+    "flying"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "flight"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 138,
+   "name": "Stigmata",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "maxHp",
+    "tearVariant",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 143,
+   "name": "Speed Ball",
+   "method": "passive",
+   "caches": [
+    "speed",
+    "shotspeed"
+   ],
+   "statCaches": [
+    "speed",
+    "shotspeed"
+   ],
+   "covered": [
+    "speed",
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 153,
+   "name": "Mutant Spider",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "damage"
+   ],
+   "statCaches": [
+    "firedelay",
+    "damage"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [
+    "damage"
+   ],
+   "diff": [
+    "rate",
+    "count"
+   ],
+   "behaviourCaches": [],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 157,
+   "name": "Bloody Lust",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "color"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [],
+   "missing": [
+    "damage"
+   ],
+   "diff": [],
+   "behaviourCaches": [
+    "color"
+   ],
+   "bucket": "conditional"
+  },
+  {
+   "activation": "pickup",
+   "id": 159,
+   "name": "Spirit of the Night",
+   "method": "passive",
+   "caches": [
+    "flying",
+    "tearflag",
+    "tearcolor"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [
+    "flying"
+   ],
+   "missing": [],
+   "diff": [
+    "nativeFlags",
+    "spectral",
+    "flight"
+   ],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 163,
+   "name": "Ghost Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 164,
+   "name": "The Candle",
+   "method": "active",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 165,
+   "name": "Cat-o-nine-tails",
+   "method": "passive",
+   "caches": [
+    "shotspeed",
+    "damage"
+   ],
+   "statCaches": [
+    "shotspeed",
+    "damage"
+   ],
+   "covered": [
+    "shotspeed",
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 167,
+   "name": "Harlequin Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 174,
+   "name": "Rainbow Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 176,
+   "name": "Stem Cells",
+   "method": "passive",
+   "caches": [
+    "shotspeed"
+   ],
+   "statCaches": [
+    "shotspeed"
+   ],
+   "covered": [
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 181,
+   "name": "The White Pony",
+   "method": "active",
+   "caches": [
+    "flying"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [
+    "flying"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "flight"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 182,
+   "name": "Sacred Heart",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "firedelay",
+    "range",
+    "shotspeed",
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [
+    "damage",
+    "firedelay",
+    "range",
+    "shotspeed"
+   ],
+   "covered": [
+    "damage",
+    "firedelay",
+    "range",
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "rate",
+    "maxHp",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "nativeFlags",
+    "homing",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 183,
+   "name": "Tooth Picks",
+   "method": "passive",
+   "caches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "statCaches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "covered": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "tearVariant"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 184,
+   "name": "Holy Grail",
+   "method": "passive",
+   "caches": [
+    "flying"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [
+    "flying"
+   ],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "flight",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 185,
+   "name": "Dead Dove",
+   "method": "passive",
+   "caches": [
+    "flying",
+    "tearflag",
+    "tearcolor"
+   ],
+   "statCaches": [
+    "flying"
+   ],
+   "covered": [
+    "flying"
+   ],
+   "missing": [],
+   "diff": [
+    "nativeFlags",
+    "spectral",
+    "flight"
+   ],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 188,
+   "name": "Abel",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 189,
+   "name": "SMB Super Fan",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "damage",
+    "speed",
+    "range"
+   ],
+   "statCaches": [
+    "firedelay",
+    "damage",
+    "speed",
+    "range"
+   ],
+   "covered": [
+    "firedelay",
+    "damage",
+    "speed",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "rate",
+    "maxHp",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 190,
+   "name": "Pyro",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 192,
+   "name": "Telepathy For Dummies",
+   "method": "active",
+   "caches": [
+    "tearflag",
+    "tearcolor",
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [],
+   "missing": [
+    "range"
+   ],
+   "diff": [],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "cacheOnUse"
+  },
+  {
+   "activation": "pickup",
+   "id": 193,
+   "name": "MEAT!",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 194,
+   "name": "Magic 8 Ball",
+   "method": "passive",
+   "caches": [
+    "shotspeed"
+   ],
+   "statCaches": [
+    "shotspeed"
+   ],
+   "covered": [
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 196,
+   "name": "Squeezy",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 197,
+   "name": "Jesus Juice",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "range"
+   ],
+   "statCaches": [
+    "damage",
+    "range"
+   ],
+   "covered": [
+    "damage",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 201,
+   "name": "Iron Bar",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 203,
+   "name": "Humbling Bundle",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "coinBonus"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 207,
+   "name": "Ball of Bandages",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 208,
+   "name": "Champion Belt",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 209,
+   "name": "Butt Bombs",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 216,
+   "name": "Ceremonial Robes",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 220,
+   "name": "Sad Bombs",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 223,
+   "name": "Pyromaniac",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 226,
+   "name": "Black Lotus",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 228,
+   "name": "Mom's Perfume",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "tearcolor"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 230,
+   "name": "Abaddon",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "speed"
+   ],
+   "statCaches": [
+    "damage",
+    "speed"
+   ],
+   "covered": [
+    "damage",
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "maxHp",
+    "tearVariant",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 232,
+   "name": "Stop Watch",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "enemyTimeScale"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 237,
+   "name": "Death’s Touch",
+   "method": "passive",
+   "caches": [
+    "tearflag",
+    "firedelay",
+    "damage"
+   ],
+   "statCaches": [
+    "firedelay",
+    "damage"
+   ],
+   "covered": [
+    "firedelay",
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "rate",
+    "nativeFlags",
+    "pierce",
+    "tearVariant",
+    "scythe"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 245,
+   "name": "20/20",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "firedelay"
+   ],
+   "statCaches": [
+    "damage",
+    "firedelay"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [
+    "firedelay"
+   ],
+   "diff": [
+    "damage",
+    "count"
+   ],
+   "behaviourCaches": [],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 253,
+   "name": "Magic Scab",
+   "method": "passive",
+   "caches": [
+    "luck"
+   ],
+   "statCaches": [
+    "luck"
+   ],
+   "covered": [
+    "luck"
+   ],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "nativeLuck",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 255,
+   "name": "Screw",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "statCaches": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "covered": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 259,
+   "name": "Dark Matter",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 267,
+   "name": "Robo-Baby 2.0",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 268,
+   "name": "Rotten Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 269,
+   "name": "Headless Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 275,
+   "name": "Lil Brimstone",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 279,
+   "name": "Big Fan",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 301,
+   "name": "Cancer",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 303,
+   "name": "Virgo",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 305,
+   "name": "Scorpio",
+   "method": "passive",
+   "caches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "nativeFlags"
+   ],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 306,
+   "name": "Sagittarius",
+   "method": "passive",
+   "caches": [
+    "tearflag",
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "nativeFlags",
+    "pierce",
+    "tearVariant"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 307,
+   "name": "Capricorn",
+   "method": "passive",
+   "caches": [
+    "speed",
+    "firedelay",
+    "damage",
+    "range"
+   ],
+   "statCaches": [
+    "speed",
+    "firedelay",
+    "damage",
+    "range"
+   ],
+   "covered": [
+    "speed",
+    "firedelay",
+    "damage",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "speed",
+    "rate",
+    "maxHp",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 309,
+   "name": "Pisces",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "tearflag"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 310,
+   "name": "Eve's Mascara",
+   "method": "passive",
+   "caches": [
+    "shotspeed",
+    "damage",
+    "tearcolor",
+    "firedelay"
+   ],
+   "statCaches": [
+    "shotspeed",
+    "damage",
+    "firedelay"
+   ],
+   "covered": [
+    "shotspeed",
+    "damage",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 322,
+   "name": "Mongo Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 334,
+   "name": "The Body",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 336,
+   "name": "Dead Onion",
+   "method": "passive",
+   "caches": [
+    "tearcolor",
+    "tearflag",
+    "range",
+    "shotspeed"
+   ],
+   "statCaches": [
+    "range",
+    "shotspeed"
+   ],
+   "covered": [
+    "range",
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "nativeFlags",
+    "pierce",
+    "spectral"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 339,
+   "name": "Safety Pin",
+   "method": "passive",
+   "caches": [
+    "range",
+    "shotspeed",
+    "damage"
+   ],
+   "statCaches": [
+    "range",
+    "shotspeed",
+    "damage"
+   ],
+   "covered": [
+    "range",
+    "shotspeed"
+   ],
+   "missing": [
+    "damage"
+   ],
+   "diff": [
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "xmlCacheCoarse"
+  },
+  {
+   "activation": "pickup",
+   "id": 340,
+   "name": "Caffeine Pill",
+   "method": "passive",
+   "caches": [
+    "speed",
+    "size"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed",
+    "playerScale",
+    "playerRadius"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 341,
+   "name": "Torn Photo",
+   "method": "passive",
+   "caches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "statCaches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "covered": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 342,
+   "name": "Blue Cap",
+   "method": "passive",
+   "caches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "statCaches": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "covered": [
+    "shotspeed",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "maxHp",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 343,
+   "name": "Latch Key",
+   "method": "passive",
+   "caches": [
+    "luck"
+   ],
+   "statCaches": [
+    "luck"
+   ],
+   "covered": [
+    "luck"
+   ],
+   "missing": [],
+   "diff": [
+    "nativeLuck"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 345,
+   "name": "Synthoil",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "range"
+   ],
+   "statCaches": [
+    "damage",
+    "range"
+   ],
+   "covered": [
+    "damage",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "damage",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 346,
+   "name": "A Snack",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 355,
+   "name": "Mom’s Pearls",
+   "method": "passive",
+   "caches": [
+    "luck",
+    "range"
+   ],
+   "statCaches": [
+    "luck",
+    "range"
+   ],
+   "covered": [
+    "luck",
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife",
+    "nativeLuck"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 357,
+   "name": "Box of Friends",
+   "method": "active",
+   "caches": [
+    "familiars"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [
+    "familiars"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 358,
+   "name": "The Wiz",
+   "method": "passive",
+   "caches": [
+    "tearflag"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "nativeFlags",
+    "spectral",
+    "count"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 360,
+   "name": "Incubus",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 361,
+   "name": "Fate's Reward",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 364,
+   "name": "Friend Zone",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 370,
+   "name": "Mr. Dolly",
+   "method": "passive",
+   "caches": [
+    "range",
+    "firedelay"
+   ],
+   "statCaches": [
+    "range",
+    "firedelay"
+   ],
+   "covered": [
+    "range",
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 379,
+   "name": "Pupula Duplex",
+   "method": "passive",
+   "caches": [
+    "tearflag"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "nativeFlags",
+    "spectral",
+    "tearVariant"
+   ],
+   "behaviourCaches": [
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 390,
+   "name": "Seraphim",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 393,
+   "name": "Serpent's Kiss",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 428,
+   "name": "PJs",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 431,
+   "name": "Multidimensional Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 435,
+   "name": "Lil Loki",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 438,
+   "name": "Binky",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "size"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "playerScale",
+    "playerRadius"
+   ],
+   "behaviourCaches": [
+    "size"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 439,
+   "name": "Mom's Box",
+   "method": "active",
+   "caches": [
+    "all"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "nativeLuck"
+   ],
+   "behaviourCaches": [
+    "all"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 443,
+   "name": "Apple!",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "tearVariant"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 456,
+   "name": "Midnight Snack",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 463,
+   "name": "Sulfuric Acid",
+   "method": "passive",
+   "caches": [
+    "damage",
+    "tearcolor",
+    "tearflag"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [
+    "tearcolor",
+    "tearflag"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 465,
+   "name": "Analog Stick",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 471,
+   "name": "Lil Monstro",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 472,
+   "name": "King Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 513,
+   "name": "Bozo",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 517,
+   "name": "Fast Bombs",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 537,
+   "name": "Lil Spewer",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 554,
+   "name": "2Spooky",
+   "method": "passive",
+   "caches": [
+    "color"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [
+    "color"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 564,
+   "name": "A Bar of Soap",
+   "method": "passive",
+   "caches": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "statCaches": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "covered": [
+    "firedelay",
+    "shotspeed"
+   ],
+   "missing": [],
+   "diff": [
+    "rate",
+    "shotSpeed",
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 571,
+   "name": "Orphan Socks",
+   "method": "passive",
+   "caches": [
+    "speed"
+   ],
+   "statCaches": [
+    "speed"
+   ],
+   "covered": [
+    "speed"
+   ],
+   "missing": [],
+   "diff": [
+    "speed"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 596,
+   "name": "Uranus",
+   "method": "passive",
+   "caches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "tearVariant"
+   ],
+   "behaviourCaches": [
+    "tearflag",
+    "tearcolor"
+   ],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 601,
+   "name": "Act of Contrition",
+   "method": "passive",
+   "caches": [
+    "firedelay"
+   ],
+   "statCaches": [
+    "firedelay"
+   ],
+   "covered": [
+    "firedelay"
+   ],
+   "missing": [],
+   "diff": [
+    "rate"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 608,
+   "name": "Freezer Baby",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 632,
+   "name": "Evil Charm",
+   "method": "passive",
+   "caches": [
+    "luck"
+   ],
+   "statCaches": [
+    "luck"
+   ],
+   "covered": [
+    "luck"
+   ],
+   "missing": [],
+   "diff": [
+    "nativeLuck"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 659,
+   "name": "Tropicamide",
+   "method": "passive",
+   "caches": [
+    "range"
+   ],
+   "statCaches": [
+    "range"
+   ],
+   "covered": [
+    "range"
+   ],
+   "missing": [],
+   "diff": [
+    "tearLife",
+    "returnAfter",
+    "returnLife"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 679,
+   "name": "Lil Abaddon",
+   "method": "familiar",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 707,
+   "name": "Supper",
+   "method": "passive",
+   "caches": [],
+   "statCaches": [],
+   "covered": [],
+   "missing": [],
+   "diff": [
+    "maxHp",
+    "rawMaxHp"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  },
+  {
+   "activation": "pickup",
+   "id": 708,
+   "name": "Stapler",
+   "method": "passive",
+   "caches": [
+    "damage"
+   ],
+   "statCaches": [
+    "damage"
+   ],
+   "covered": [
+    "damage"
+   ],
+   "missing": [],
+   "diff": [
+    "damage"
+   ],
+   "behaviourCaches": [],
+   "bucket": "covered"
+  }
+ ],
+ "reading": "declared caches come from items.xml; coverage is measured by adding the item and diffing the derived stats; 122 is sampled after low-red activation; this is not full lifecycle fidelity. xmlCacheCoarse means the item has native numbers and the XML cache is simply coarser than them"
+}

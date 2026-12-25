@@ -1,0 +1,22 @@
+{
+ "schema": "enemy-backlog-attempt@1",
+ "tried": "derive the remaining family-ready enemy backlog by diffing qa/enemy-candidates rows against the roster",
+ "failedBecause": "the roster is keyed by behaviour kind while candidates carry anm2 ids that repeat per variant, so the diff produced 135 rows with duplicates and no usable ids",
+ "action": "deleted the bogus report and script instead of keeping a wrong number",
+ "inventory": {
+  "anm2Candidates": 239,
+  "familyReady": 32,
+  "rosterAtReportTime": 160,
+  "byFamily": {
+   "walker": 103,
+   "idleOnly": 65,
+   "unknown": 39,
+   "charger": 16,
+   "hopper": 7,
+   "floater": 5,
+   "shooter": 3,
+   "stationaryShooter": 1
+  }
+ },
+ "next": "either reuse the anm2 → kind mapping inside scripts/add-enemy-batch-24x.mjs to compute the backlog, or pick a family and extend it the way batch 249 did"
+}

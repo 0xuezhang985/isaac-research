@@ -1,0 +1,16 @@
+004071f0: push ebp
+004071f1: mov ebp, esp
+004071f3: mov eax, dword ptr [ebp + 8]
+004071f6: cmp ecx, eax
+004071f8: je 0x407218
+004071fa: movups xmm0, xmmword ptr [eax]
+004071fd: movups xmmword ptr [ecx], xmm0
+00407200: movups xmm0, xmmword ptr [eax + 0x10]
+00407204: movups xmmword ptr [ecx + 0x10], xmm0
+00407208: movq xmm0, qword ptr [eax + 0x20]
+0040720d: movq qword ptr [ecx + 0x20], xmm0
+00407212: mov eax, dword ptr [eax + 0x28]
+00407215: mov dword ptr [ecx + 0x28], eax
+00407218: mov eax, ecx
+0040721a: pop ebp
+0040721b: ret 4

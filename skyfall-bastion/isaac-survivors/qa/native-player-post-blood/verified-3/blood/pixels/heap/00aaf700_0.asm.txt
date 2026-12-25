@@ -1,0 +1,75 @@
+00aaf700: push esi
+00aaf701: mov esi, ecx
+00aaf703: push edi
+00aaf704: test esi, esi
+00aaf706: je 0xaaf7cb
+00aaf70c: mov edi, dword ptr [esi + 0x1c]
+00aaf70f: test edi, edi
+00aaf711: je 0xaaf7cb
+00aaf717: mov ecx, dword ptr [esi + 0x24]
+00aaf71a: test ecx, ecx
+00aaf71c: je 0xaaf7cb
+00aaf722: mov edi, dword ptr [edi + 0x14]
+00aaf725: test edi, edi
+00aaf727: je 0xaaf7b1
+00aaf72d: mov eax, dword ptr [edi]
+00aaf72f: cmp eax, 4
+00aaf732: je 0xaaf739
+00aaf734: cmp eax, 5
+00aaf737: jne 0xaaf746
+00aaf739: push dword ptr [edi + 0xc]
+00aaf73c: push dword ptr [esi + 0x28]
+00aaf73f: call ecx
+00aaf741: mov eax, dword ptr [edi]
+00aaf743: add esp, 8
+00aaf746: cmp eax, 6
+00aaf749: jne 0xaaf759
+00aaf74b: push dword ptr [edi + 4]
+00aaf74e: mov eax, dword ptr [esi + 0x24]
+00aaf751: push dword ptr [esi + 0x28]
+00aaf754: call eax
+00aaf756: add esp, 8
+00aaf759: mov eax, dword ptr [edi + 0x28]
+00aaf75c: mov ecx, dword ptr [edi + 0x38]
+00aaf75f: mov dword ptr [edi], 0
+00aaf765: mov dword ptr [edi + 0x1c], 0
+00aaf76c: mov dword ptr [edi + 0x20], 0
+00aaf773: mov dword ptr [edi + 0x34], eax
+00aaf776: mov dword ptr [edi + 0x30], eax
+00aaf779: test ecx, ecx
+00aaf77b: je 0xaaf791
+00aaf77d: push 0
+00aaf77f: push 0
+00aaf781: push 0
+00aaf783: call ecx
+00aaf785: mov dword ptr [edi + 0x3c], eax
+00aaf788: add esp, 0xc
+00aaf78b: mov dword ptr [esi + 0x30], eax
+00aaf78e: mov eax, dword ptr [edi + 0x28]
+00aaf791: push eax
+00aaf792: push dword ptr [esi + 0x28]
+00aaf795: mov eax, dword ptr [esi + 0x24]
+00aaf798: call eax
+00aaf79a: push dword ptr [edi + 0x24]
+00aaf79d: mov eax, dword ptr [esi + 0x24]
+00aaf7a0: push dword ptr [esi + 0x28]
+00aaf7a3: call eax
+00aaf7a5: mov eax, dword ptr [esi + 0x24]
+00aaf7a8: push edi
+00aaf7a9: push dword ptr [esi + 0x28]
+00aaf7ac: call eax
+00aaf7ae: add esp, 0x18
+00aaf7b1: push dword ptr [esi + 0x1c]
+00aaf7b4: mov eax, dword ptr [esi + 0x24]
+00aaf7b7: push dword ptr [esi + 0x28]
+00aaf7ba: call eax
+00aaf7bc: add esp, 8
+00aaf7bf: mov dword ptr [esi + 0x1c], 0
+00aaf7c6: xor eax, eax
+00aaf7c8: pop edi
+00aaf7c9: pop esi
+00aaf7ca: ret 
+00aaf7cb: pop edi
+00aaf7cc: mov eax, 0xfffffffe
+00aaf7d1: pop esi
+00aaf7d2: ret 

@@ -1,0 +1,90 @@
+00a63390: push ebp
+00a63391: mov ebp, esp
+00a63393: push ecx
+00a63394: push ebx
+00a63395: mov ebx, ecx
+00a63397: push esi
+00a63398: mov esi, edx
+00a6339a: test ebx, ebx
+00a6339c: je 0xa63478
+00a633a2: test esi, esi
+00a633a4: je 0xa63478
+00a633aa: mov ecx, dword ptr [esi + 0x30]
+00a633ad: push edi
+00a633ae: mov edi, dword ptr [esi + 0x34]
+00a633b1: lea eax, [ecx + 1]
+00a633b4: cmp eax, edi
+00a633b6: jle 0xa63425
+00a633b8: mov eax, dword ptr [esi + 0x38]
+00a633bb: mov dword ptr [ebp - 4], eax
+00a633be: test eax, eax
+00a633c0: je 0xa63402
+00a633c2: lea eax, [ecx + 9]
+00a633c5: mov dword ptr [esi + 0x34], eax
+00a633c8: shl eax, 4
+00a633cb: test eax, eax
+00a633cd: je 0xa633e3
+00a633cf: push eax
+00a633d0: call dword ptr [0xb187e0]
+00a633d6: add esp, 4
+00a633d9: test eax, eax
+00a633db: je 0xa6347e
+00a633e1: jmp 0xa633e5
+00a633e3: xor eax, eax
+00a633e5: shl edi, 4
+00a633e8: push edi
+00a633e9: mov edi, dword ptr [ebp - 4]
+00a633ec: push edi
+00a633ed: push eax
+00a633ee: mov dword ptr [esi + 0x38], eax
+00a633f1: call 0xaf05df
+00a633f6: push edi
+00a633f7: call dword ptr [0xb187dc]
+00a633fd: add esp, 0x10
+00a63400: jmp 0xa63425
+00a63402: push 0x90
+00a63407: mov dword ptr [esi + 0x34], 9
+00a6340e: mov dword ptr [esi + 0x30], 0
+00a63415: call dword ptr [0xb187e0]
+00a6341b: add esp, 4
+00a6341e: test eax, eax
+00a63420: je 0xa6347e
+00a63422: mov dword ptr [esi + 0x38], eax
+00a63425: mov edi, dword ptr [ebp + 8]
+00a63428: mov edx, dword ptr [esi + 0x30]
+00a6342b: shl edx, 4
+00a6342e: add edx, dword ptr [esi + 0x38]
+00a63431: mov ecx, dword ptr [edi + 8]
+00a63434: test ecx, ecx
+00a63436: jne 0xa63444
+00a63438: mov dword ptr [edi + 8], 0xb1a4ec
+00a6343f: mov ecx, 0xb1a4ec
+00a63444: cmp byte ptr [ecx], 0
+00a63447: jne 0xa63455
+00a63449: mov dword ptr [edx + 0xc], 0
+00a63450: or eax, 0xffffffff
+00a63453: jmp 0xa63466
+00a63455: lea ebx, [ecx + 1]
+00a63458: mov al, byte ptr [ecx]
+00a6345a: inc ecx
+00a6345b: test al, al
+00a6345d: jne 0xa63458
+00a6345f: sub ecx, ebx
+00a63461: mov dword ptr [edx + 0xc], ecx
+00a63464: mov eax, dword ptr [edi]
+00a63466: mov dword ptr [edx], eax
+00a63468: mov eax, dword ptr [edi + 8]
+00a6346b: mov dword ptr [edx + 8], eax
+00a6346e: mov eax, dword ptr [edi + 4]
+00a63471: mov dword ptr [edx + 4], eax
+00a63474: inc dword ptr [esi + 0x30]
+00a63477: pop edi
+00a63478: pop esi
+00a63479: pop ebx
+00a6347a: mov esp, ebp
+00a6347c: pop ebp
+00a6347d: ret 
+00a6347e: mov edx, 0xba64ec
+00a63483: mov ecx, ebx
+00a63485: call 0xa64610
+00a6348a: int3 

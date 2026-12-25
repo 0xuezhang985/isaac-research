@@ -1,0 +1,40 @@
+{
+  "status": "verified-bounded-source-only",
+  "runtimeIntegrated": false,
+  "acceptedMilestonesAdded": 0,
+  "cases": 326,
+  "groups": {
+    "gate": 144,
+    "blast": 18,
+    "cleanup": 30,
+    "landing": 54,
+    "transfer": 80
+  },
+  "boundaries": {
+    "alive-continues": 72,
+    "ordinary-death-continues": 18,
+    "effect-factory-boundary": 18,
+    "suppressed-remove-boundary": 36,
+    "explosion-damage-boundary": 18,
+    "other-death-flags-continue": 18,
+    "source-905-extra-boundary": 6,
+    "source-951-20-extra-boundary": 6,
+    "landing-continues": 54,
+    "set-color-boundary": 80
+  },
+  "fieldAssertions": 2934,
+  "mismatches": 0,
+  "rawRepeatIdentical": true,
+  "nativeInstructionsIncludingSeeds": 2207929,
+  "nativeSha256": "d9f28d73ffff7ffa6d7eff46d49c0928a8a53c65a9aee6f398b3326935288ed5",
+  "probeSha256": "360429cbf96d6e77e15174c54a619e03bea2a337a2581999e3e7d86ef1ea666e",
+  "verifierSha256": "2ded5eeae8d95815ed00fa083f46a8062b19b7a92b827b2959bc9e9f1bb584f5",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "limits": [
+    "Separate prepared windows, not full Update or same-stack factory/blast return.",
+    "Factory, SetColor and explosion damage stop at real original entries.",
+    "Global 0xc79100 mask supplied explicitly; bootstrap value unknown.",
+    "Special source 905 and 951:20 branches stop before extra effects.",
+    "No runtime integration, full collision world, startup loader or original process observation."
+  ]
+}

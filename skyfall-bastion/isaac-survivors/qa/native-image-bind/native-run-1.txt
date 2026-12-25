@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 162, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 158, in main
+    add(fixture(),'warm non-null image and secondary cache insertion')
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 155, in add
+    try:cases.append(dict(label=label,**h.run_images(q)))
+                                        ^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 128, in run_images
+    prior=B.Harness.run_bind(self,q['binding'])['native'];assert prior['steps'][-1]['phase']=='returned';start=0x40c000;finish=P.END
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 175, in run_bind
+    self.setup_bind(q,actor);self.initActive=self.poolActive=self.audioActive=self.deathActive=False;steps=[]
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 82, in setup_bind
+    for i,a in enumerate(q['animations']):
+                         ~^^^^^^^^^^^^^^
+KeyError: 'animations'

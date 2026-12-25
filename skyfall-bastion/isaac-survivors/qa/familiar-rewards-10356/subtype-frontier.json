@@ -1,0 +1,71 @@
+{
+  "subjectSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "captureSha256": "ab25d926ee41155a8708998339d53db32ab8c08d224248b06f30791c2fc4b231",
+  "function": "0x6ddcd0",
+  "callers": [
+    "0x6e02f0"
+  ],
+  "ranges": [
+    [
+      "0x6decac",
+      "0x6dede9",
+      "4ad398d64999807f085c530ae5308a84d7a517335d4de5057a05dbb0424c4bcc"
+    ],
+    [
+      "0x6defe9",
+      "0x6df091",
+      "21ebb382b159493e146503a8777fbce1ccb5b6831482eeed08128cb2e8d56268"
+    ],
+    [
+      "0x7e9020",
+      "0x7e9080",
+      "123d74afaec5c050192e2066eb2cbc3629f28384b5839681f6d87d51ff4152c5"
+    ]
+  ],
+  "cases": 6144,
+  "seenFromZero": {
+    "20": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "40": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "notIntegrated": [
+    94,
+    131
+  ],
+  "limits": "Only the original two selector windows + RNG::RandomInt. Stops at common tail.\nNot the incoming factory seed derivation, later mutations, collision, unlock model or game integration.",
+  "next": "Recover factory seed inputs and tail mutations, actual collection, opened/locked/armed subtype behavior; do not admit until end-to-end.",
+  "originalPrefixRun": {
+    "sha256": "0258c32d77ea4e55be7a56885fc386e54ddeb9cd38b157d855406ebdde225eaa",
+    "cases": 6144,
+    "init": "0x6ddcfd..0x6ddd31 -> 0x6de6bf",
+    "shiftWords": [
+      5,
+      9,
+      7
+    ],
+    "limits": "Incoming ECX is a prepared nonzero seed. Executes real selector prefix; does not execute intervening selectors/tail, full factory, unlock engine or collision."
+  },
+  "rea": {
+    "id": "ev_424b1da0e31940015a064987bb56ae6c88387da04ef3e5104a0b5884eb133a39",
+    "recordSha256": "b33630f8f99ba07bbd37dae6dd9772ad8b96cadbb7dca8845987b83d6277bade",
+    "subjectSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "counts": {
+      "total": 2,
+      "succeeded": 2,
+      "failed": 0
+    },
+    "record": "F:\\xuhuohua\\isaac-re-familiar-rewards-live-10356\\pickup-select-rea.json"
+  }
+}

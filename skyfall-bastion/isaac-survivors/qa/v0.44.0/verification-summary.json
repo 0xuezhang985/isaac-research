@@ -1,0 +1,198 @@
+{
+ "version": "0.44.0",
+ "verifiedAt": "2026-10-18T15:39:48.570Z",
+ "scope": "Tenth enemy batch: Tainted Hopper (entities2 29:3, baseHP 80 with its own radius 18), Wall Creep (240:0, baseHP 10) and Wrath (48:0, baseHP 60, WalkHori with Attack/Death). 46 wired entities, 44 ordinary enemies.",
+ "ruleFiles": 100,
+ "ruleTests": 42550,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-044.test.mjs": 3
+ },
+ "updatedExpectations": [
+  "migration-dashboard: partial wired enemies/bossentities 44 -> 46",
+  "animation-timeline: track count 1406 -> 1474",
+  "browser.mjs death witness now walks five characters and falls back to seed 7 before failing"
+ ],
+ "evidence": "qa/v0.44.0/enemies10/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml (29:3 baseHP 80 / radius 18; 240:0 baseHP 10; 48:0 baseHP 60)",
+  "assets": [
+   "gfx/029.003_ultra hopper.anm2",
+   "gfx/240.000_wall creep.anm2",
+   "gfx/048.000_wrath.anm2"
+  ],
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 100,
+  "demoEntities": 47,
+  "ordinaryEnemies": 44,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 495,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "pool-weight/report.json": 10,
+  "enemies4/report.json": 15,
+  "enemies5/report.json": 16,
+  "enemies6/report.json": 16,
+  "enemies7/report.json": 16,
+  "enemies8/report.json": 17,
+  "enemies9/report.json": 14,
+  "enemies10/report.json": 15,
+  "status-actives/report.json": 31,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 3166,
+ "browserScripts": 46,
+ "browserSuiteSummary": "qa/v0.44.0/browser-suite-summary.json (all 46 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 12,
+ "naturalDeaths": 17,
+ "naturalTimedOut": 1,
+ "varianceStudy": {
+  "version": "0.42.0 (100 items); enemies only since",
+  "runs": 75,
+  "wins": 30,
+  "winRate": 40,
+  "evidence": "qa/v0.42.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "cain",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 152.62,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "won",
+     "time": 158.63
+    },
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.62
+    },
+    {
+     "character": "cain",
+     "screen": "dead",
+     "time": 152.62
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.65,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.65,
+     "seed": 5
+    }
+   ]
+  },
+  "note": "the first two death candidates won, so the loop walked to the third"
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6559895,
+  "sha256": "b549d42f3869b6bd4366fcd878c7b49852c50bc9a8e2ea54467ba1f18b1eb446",
+  "offlineRequests": 0,
+  "healthVersion": "0.44.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.44.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 100,
+  "ordinaryEnemies": 44,
+  "bosses": 3,
+  "actors": 89,
+  "previousActors": 86,
+  "layerTracks": 1474,
+  "previousLayerTracks": 1406,
+  "backup": "qa/v0.43.0/backup-pre-0.44"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.44.0/enemies10/01-three-enemies.png",
+  "qa/v0.44.0/enemies10/02-deaths.png",
+  "qa/v0.44.0/enemies10/03-offline.png"
+ ],
+ "visualFindings": [
+  "The Tainted Hopper is visibly larger (radius 14.4) and hops; Wall Creep and Wrath walk in.",
+  "Spawned health matches the native baseHP scaled by the live difficulty.",
+  "The offline single file spawns the same three with the same native HP."
+ ],
+ "limits": [
+  "Wall Creep walks like a gaper instead of crawling the wall",
+  "Tainted Hopper has no bestiary/ultra behaviour, Wrath never charges",
+  "The 30-run natural sample (12/30, 1 timeout) is existence evidence only"
+ ]
+}

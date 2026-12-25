@@ -1,0 +1,139 @@
+{
+  "version": "1.03.45",
+  "offline": true,
+  "checks": [
+    "default-English",
+    "WASD-touch-pickup",
+    "keyboard-Q-real-active",
+    "verified-runtime-gap-hp-40",
+    "verified-runtime-gap-hp-80",
+    "verified-global-clock-gap",
+    "pause-control",
+    "preview-discloses-approximation",
+    "responsive"
+  ],
+  "gaps": [
+    {
+      "id": "contact-hp-40",
+      "actual": {
+        "calls": [
+          {
+            "target": 1,
+            "amount": 8,
+            "source": "contact",
+            "hpBefore": 40,
+            "hpAfter": 32
+          }
+        ],
+        "hpAfter": 8.000666667989385,
+        "remaining": 6
+      },
+      "original": {
+        "request": 40,
+        "flags": 64,
+        "cooldownUpdates": 15,
+        "nonzeroPlayerSource": true,
+        "deferredHP": true
+      },
+      "runtimeFixed": false
+    },
+    {
+      "id": "contact-hp-80",
+      "actual": {
+        "calls": [
+          {
+            "target": 1,
+            "amount": 8,
+            "source": "contact",
+            "hpBefore": 80,
+            "hpAfter": 72
+          }
+        ],
+        "hpAfter": 9.00075000148806,
+        "remaining": 6
+      },
+      "original": {
+        "request": 20,
+        "flags": 64,
+        "cooldownUpdates": 15,
+        "nonzeroPlayerSource": true,
+        "deferredHP": true
+      },
+      "runtimeFixed": false
+    },
+    {
+      "id": "shared-contact-clock-delays-new-target",
+      "actual": {
+        "calls": [
+          {
+            "frame": 0,
+            "target": "a",
+            "amount": 8,
+            "source": "contact"
+          },
+          {
+            "frame": 13,
+            "target": "a",
+            "amount": 8,
+            "source": "contact"
+          },
+          {
+            "frame": 13,
+            "target": "b",
+            "amount": 8,
+            "source": "contact"
+          },
+          {
+            "frame": 26,
+            "target": "a",
+            "amount": 8,
+            "source": "contact"
+          },
+          {
+            "frame": 26,
+            "target": "b",
+            "amount": 8,
+            "source": "contact"
+          }
+        ],
+        "targetBEnteredFrame": 4,
+        "sourceFrameSeconds": 0.016666666666666666,
+        "frameErrors": 0
+      },
+      "original": "Prepared target counter starts at zero and admits first contact independently; original outer scheduler not recovered",
+      "runtimeFixed": false
+    }
+  ],
+  "samples": [
+    {
+      "calls": [
+        {
+          "target": 1,
+          "amount": 8,
+          "source": "contact",
+          "hpBefore": 40,
+          "hpAfter": 32
+        }
+      ],
+      "hpAfter": 8.000666667989385,
+      "remaining": 6
+    },
+    {
+      "calls": [
+        {
+          "target": 1,
+          "amount": 8,
+          "source": "contact",
+          "hpBefore": 80,
+          "hpAfter": 72
+        }
+      ],
+      "hpAfter": 9.00075000148806,
+      "remaining": 6
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "runtimeFixed": false,
+  "scope": "Controlled actual Game/UI gap reproduction with real keyboard and prepared enemy HP/positions; not natural play or original-engine timing."
+}

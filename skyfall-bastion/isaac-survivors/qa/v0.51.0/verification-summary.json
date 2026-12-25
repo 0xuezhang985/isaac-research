@@ -1,0 +1,133 @@
+{
+ "version": "0.51.0",
+ "verifiedAt": "2026-10-18T19:12:22.996Z",
+ "scope": "Batch B: a second acceptance rule accepts a passive as \"stats only\" when every foreign consumer is in a documented unported set (here only 0x794e50, the player update tick). Three items landed: Mini Mush (71, range +100 & speed +0.3), SMB Super Fan (189, damage +0.58, tears, range +100, speed +0.2, plus its xml HP grant) and 2Spooky (554, tears +1.7, shot speed +0.2).",
+ "ruleFiles": 100,
+ "ruleTests": 42599,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/tear-items.test.mjs": "splits rule-accepted ids into tear-rule (110/201/228/230/463/659) and stat-only-rule (71/189/554); the latter must record \"not ported\""
+ },
+ "updatedExpectations": [
+  "data.items 110 -> 113; treasure 59 -> 61, devil 16 -> 17",
+  "trial menu 113 -> 116 options"
+ ],
+ "gate": {
+  "combos": "3000 native-vs-model combinations, 0 mismatches",
+  "perItem": "each of the three changes the demo stat its native sample predicts"
+ },
+ "evidence": "qa/v0.51.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py (STAT_ONLY_CONSUMERS rule)",
+  "evidenceSha256": "5a72565733bc4e89ff44dd4f726e9db535ccac98dbb5933194fc23210881ddf1",
+  "modelSha256": "2dbaf259928438175cacf09a0d3f1f3285a03d0b96d7a01311f9256e9e53d966",
+  "demoItems": 113,
+  "demoEntities": 50,
+  "ordinaryEnemies": 47,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3408
+ },
+ "totalBrowserChecks": 3408,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.51.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 12,
+ "naturalDeaths": 17,
+ "naturalTimedOut": 1,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 136.77,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "won",
+     "time": 158.6
+    },
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 136.77
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.6,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.6,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6648300,
+  "sha256": "89cb742e5a174cd6f5d4c1dd41f0802b136ea5928c08dc22d4361d51b26a8e86",
+  "offlineRequests": 0,
+  "healthVersion": "0.51.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.51.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 113,
+  "ordinaryEnemies": 47,
+  "bosses": 3,
+  "actors": 92,
+  "layerTracks": 1485,
+  "backup": "qa/v0.50.0/backup-pre-batchB"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "These three are stats-only: the 0x794e50 behaviour is not ported and the classification says so",
+  "Only 0x794e50 is in the unported registry; the other 78-3 candidates still need their own consumer evidence",
+  "4+ copies remain extrapolated from the 1-3 copy samples"
+ ]
+}

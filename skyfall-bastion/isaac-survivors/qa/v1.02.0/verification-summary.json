@@ -1,0 +1,78 @@
+{
+ "version": "1.02.0",
+ "verifiedAt": "2026-10-19T15:04:10.037Z",
+ "scope": "Freeze (tear-flag bit 5, mask 0x20) is wired end to end. Item 110 was already rolled in native-tears.js; item 596 (Uranus) was missing and now sets variant 0x29 and the same bit with roll(10,0). Tears carry freeze and a hit applies the existing stun status. The roll is native; the stun duration is a demo value.",
+ "ruleFiles": 173,
+ "ruleTests": 42952,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/freeze-100.test.mjs": 5
+ },
+ "nativeFormulas": {
+  "momsContacts110": "roll(5 - truncI(luck*0.15), 2)",
+  "uranus596": "roll(10,0) with variant 0x29",
+  "freezeMask": "0x20 = bit 5"
+ },
+ "demoValues": {
+  "freezeSeconds": 1.2
+ },
+ "revertedPrototype": "the earlier hit-time 25% roll was rolled back before this version because it contradicted the fire-time semantics",
+ "evidence": "F:/xuhuohua/isaac-re-analysis/ghidra-dump/first-pass.txt",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "F:/xuhuohua/isaac-re-analysis/ghidra-dump/first-pass.txt",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 150,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9226095,
+  "sha256": "d75a345b3b3703bcc972a295c28ea1ddd814e1e724a9d80526cc135798c7906d",
+  "offlineRequests": 0,
+  "healthVersion": "1.02.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "1.02.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 151,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Only one freeze source (110) is in the demo pool; 596 is ported but not owned by any item in content",
+  "The stun duration is a demo constant",
+  "Milestones remain 0/5"
+ ],
+ "ledgerAtRelease": 249,
+ "recordUpdatedAt": "2026-10-19T20:02:41.794Z",
+ "recordNote": "behaviour-only admission: item 89 enters with a native slow flag and stays out of the loot rotation; the artifact was rebuilt",
+ "docs": 245,
+ "finalVerification": {
+  "ranAt": "2026-10-19T16:23:15.682Z",
+  "build": "ok",
+  "dashboard": "ok",
+  "rules": "42952 passed, 0 failed",
+  "smoke": "5/5, health 1.02.0",
+  "recordCheck": "no drift",
+  "artifact": {
+   "bytes": 9221495,
+   "sha256": "103e36b9886c5e205f4828d676eb10313ed32b725705ac6710767141d8446551"
+  }
+ },
+ "behaviourOnly": [
+  {
+   "id": 89,
+   "effect": "tears can slow what they hit"
+  }
+ ]
+}

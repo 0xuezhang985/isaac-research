@@ -1,0 +1,26 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';
+const [stage,raw,out]=process.argv.slice(2).map(x=>path.resolve(x)),mod=n=>import(pathToFileURL(path.join(stage,n+'.js')).href);
+const {revealFloor,roomOnMap,needsReveal,cardBookFrame}=await mod('floor-reveal'),{collectPocketCard,usePocketCard,CARD_ACTIONS,autoPocketCard,drawPocketCard}=await mod('pocket-cards'),{Game}=await mod('game');
+const idx=JSON.parse(fs.readFileSync(path.join(raw,'index-a.json'))),native=JSON.parse(fs.readFileSync(path.join(raw,'map-a.json')));assert.equal(native.binary,'3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b');assert.equal(Object.keys(idx).length,97);assert.deepEqual(Object.keys(idx).filter(k=>Object.values(idx[k].calls).includes('world')),['20','22','36']);assert.ok(Object.values(idx[37].calls).includes('overlay'));
+let steps=0,rooms=0;const mutations=new Set();
+for(const c of native.rows){
+ const g={rooms:c.types.map((t,i)=>({nativeRoomType:t,displayFlags:c.before[i]})),floorFeatures:{mapFlags:c.stage}};
+ for(const s of c.steps){const old=g.rooms.map(r=>r.displayFlags);revealFloor(g,s.card);assert.deepEqual(g.rooms.map(r=>r.displayFlags),s.after);assert.equal(g.floorFeatures.mapFlags,s.stage);
+ assert.deepEqual(s.draw,s.card===36?[155364,155716,155364,155716]:[155364,155716]);assert.deepEqual(s.refresh,c.mode===2?[2,91]:[1,2]);assert.deepEqual(s.overlay,s.card===36?[[24,4,0]]:[]);
+ for(const [i,t] of c.types.entries()){const a=s.after[i],b=old[i];if((b|5)>>>0!==a)mutations.add('reveal all');if((t===7?b:((b|5)>>>0))!==a)mutations.add('skip secret');if(a===4&&t===8)mutations.add('same rune as world');if(a>7)mutations.add('overwrite flags');if(t===29&&a!==((b|4)>>>0))mutations.add('reveal ultra');}
+ steps++;rooms+=s.after.length;
+ }}
+assert.equal(mutations.size,5);
+assert.equal(roomOnMap({kind:'secret'},false,true),false);assert.equal(roomOnMap({kind:'superSecret',displayFlags:4},false,false),true);assert.equal(roomOnMap({kind:'ultraSecret',visited:true},false,false),true);
+const data=JSON.parse(fs.readFileSync(path.join(stage,'assets/data.json'))),g=new Game(data,19);const outputPool=new Set();for(let i=0;i<5000;i++)outputPool.add(drawPocketCard(g));assert.ok(outputPool.has(22)&&!outputPool.has(36));assert.equal(outputPool.size,Object.keys(CARD_ACTIONS).length-1);
+for(const id of [22,36,20,37]){g.pocketCard={id};assert.equal(usePocketCard(g),true);const a=cardBookFrame(g);if(id===22)assert.equal(a,null);else {assert.equal(a.id,id);assert.equal(a.frame,0);g.time+=2;assert.equal(cardBookFrame(g),null);}}
+const secret=g.rooms.find(r=>r.kind==='secret');assert.equal(secret.sealed,'secret');assert.equal(secret.visited,false);assert.equal(secret.displayFlags,5);assert.equal(needsReveal(g,22),false);
+g.floor++;g.newFloor();assert.ok(g.rooms.every(r=>!r.displayFlags));assert.ok(!g.floorFeatures.mapFlags&&needsReveal(g,22));assert.ok(!collectPocketCard(g,{id:11,kind:'card'}));
+const ai=new Game(data,23);ai.pocketCard={id:22};autoPocketCard(ai,null);assert.equal(ai.pocketCard,null);ai.pocketCard={id:22};autoPocketCard(ai,null);assert.equal(ai.pocketCard.id,22);ai.rooms.push({kind:'superSecret',displayFlags:0});ai.pocketCard={id:36};autoPocketCard(ai,null);assert.equal(ai.pocketCard,null);assert.equal(ai.rooms.at(-1).displayFlags,4);ai.rooms.pop();ai.time+=2;ai.step(1/30,{x:0,y:0});assert.equal(ai.cardBook,null);
+const {HudCanvas}=await mod('hud-canvas');const sample={rooms:['start','secret','superSecret','ultraSecret'].map((kind,id)=>({kind,id,gx:id,gy:0})),room:{links:{right:1}},roomId:0,floor:1,time:0,level:1,xp:0,difficulty:1,floorFeatures:{}};
+function icons(){const calls=[];HudCanvas.prototype.map.call({width:600,data:{actors:{minimap:{sheets:{0:'sheet'}}}},images:{},slice(){},rects:{},ctx:{fillRect(){}},text(){return 3;},sprite(k,a){if(k==='minimapIcons')calls.push(a);}},sample);return calls;}
+assert.deepEqual(icons(),[]);revealFloor(sample,22);assert.deepEqual(icons(),['IconSecretRoom']);revealFloor(sample,36);assert.deepEqual(icons(),['IconSecretRoom','IconSuperSecretRoom']);
+const original=JSON.parse(fs.readFileSync(new URL('../sack-contact-rc9/frontier.json',import.meta.url))),{openRewardSack,createRewardSack}=await mod('sack-runtime');const eligible=[],blocked=[];
+for(const {id,source:w} of original.testedCards){const t=new Game(data,19),s=createRewardSack(t,{subtype:w.sub,seed:w.seed},t.player,null,{room:t.room,x:t.player.x+80,y:t.player.y},true);assert.ok(openRewardSack(t,t.room,s));const c=t.room.pickups.find(c=>c.sackSource?.parentSeed===w.seed&&c.sackSource.index===w.index);assert.equal(c?.id,id);(collectPocketCard(t,c)?eligible:blocked).push(id);}
+assert.equal(eligible.length,21);assert.equal(blocked.length,9);assert.ok(eligible.includes(22)&&!eligible.includes(36));
+const result={cases:native.rows.length,steps,roomComparisons:rooms,cards:Object.keys(CARD_ACTIONS).length,ordinarySackOutcomes:{eligible:eligible.length+blocked.length,nowCollectible:eligible.length,blocked:blocked.sort((a,b)=>a-b)},unresolvedIndirect:Object.keys(idx).filter(k=>idx[k].unresolved.length),rejectedModels:[...mutations],ordinaryDrawWithoutRune:outputPool.size};fs.writeFileSync(out,JSON.stringify(result,null,2));console.log(result);

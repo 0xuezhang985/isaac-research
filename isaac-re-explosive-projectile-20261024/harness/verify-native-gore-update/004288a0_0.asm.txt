@@ -1,0 +1,29 @@
+004288a0: push ebp
+004288a1: mov ebp, esp
+004288a3: mov ecx, dword ptr [ecx]
+004288a5: mov edx, dword ptr [ebp + 8]
+004288a8: mov eax, dword ptr [ecx + 4]
+004288ab: mov dword ptr [edx], eax
+004288ad: mov dword ptr [edx + 4], 0
+004288b4: mov dword ptr [edx + 8], ecx
+004288b7: cmp byte ptr [eax + 0xd], 0
+004288bb: jne 0x4288e5
+004288bd: mov ecx, dword ptr [ebp + 0xc]
+004288c0: push esi
+004288c1: mov esi, dword ptr [ecx]
+004288c3: mov dword ptr [edx], eax
+004288c5: cmp dword ptr [eax + 0x10], esi
+004288c8: jge 0x4288d1
+004288ca: mov eax, dword ptr [eax + 8]
+004288cd: xor ecx, ecx
+004288cf: jmp 0x4288db
+004288d1: mov dword ptr [edx + 8], eax
+004288d4: mov ecx, 1
+004288d9: mov eax, dword ptr [eax]
+004288db: mov dword ptr [edx + 4], ecx
+004288de: cmp byte ptr [eax + 0xd], 0
+004288e2: je 0x4288c3
+004288e4: pop esi
+004288e5: mov eax, edx
+004288e7: pop ebp
+004288e8: ret 8

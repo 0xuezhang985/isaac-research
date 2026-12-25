@@ -1,0 +1,102 @@
+{
+ "version": "0.33.0",
+ "passed": 10,
+ "checks": [
+  "version 0.33.0",
+  {
+   "name": "an equal-weight active draws at about half the passive rate",
+   "detail": {
+    "act": 1314,
+    "pass": 2686,
+    "ratio": 0.4892032762472077
+   }
+  },
+  {
+   "name": "the active still appears in quantity",
+   "detail": 1314
+  },
+  {
+   "name": "the treasure pool still contains actives",
+   "detail": [
+    36,
+    37,
+    38,
+    40,
+    42,
+    44,
+    47
+   ]
+  },
+  {
+   "name": "repeated draws still surface actives",
+   "detail": [
+    47,
+    40,
+    44,
+    37,
+    42,
+    38,
+    36
+   ]
+  },
+  {
+   "name": "Mr. Boom still fires after the weight change",
+   "detail": {
+    "slot": 37,
+    "bombs": 1
+   }
+  },
+  "offline file is 0.33.0",
+  {
+   "name": "offline keeps the half-weight rule",
+   "detail": 0.5105740181268882
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "ratio": {
+   "act": 1314,
+   "pass": 2686,
+   "ratio": 0.4892032762472077
+  },
+  "pool": {
+   "present": [
+    36,
+    37,
+    38,
+    40,
+    42,
+    44,
+    47
+   ],
+   "seen": [
+    47,
+    40,
+    44,
+    37,
+    42,
+    38,
+    36
+   ]
+  },
+  "mrboom": {
+   "slot": 37,
+   "bombs": 1
+  },
+  "offline": 0.5105740181268882
+ },
+ "screenshots": [
+  "01-active-slots.png",
+  "02-offline.png"
+ ]
+}

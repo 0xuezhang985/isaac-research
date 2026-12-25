@@ -1,0 +1,75 @@
+006832e0: push ebp
+006832e1: mov ebp, esp
+006832e3: sub esp, 0x10
+006832e6: movss xmm4, dword ptr [ebp + 0x14]
+006832eb: mov ecx, dword ptr [ebp + 0x10]
+006832ee: movaps xmm2, xmm4
+006832f1: mov eax, dword ptr [ebp + 0xc]
+006832f4: movss xmm3, dword ptr [0xbaa454]
+006832fc: subss xmm3, xmm4
+00683300: shufps xmm2, xmm2, 0
+00683304: movups xmm0, xmmword ptr [ecx]
+00683307: mulps xmm2, xmm0
+0068330a: movups xmm0, xmmword ptr [eax]
+0068330d: movaps xmm1, xmm3
+00683310: movss dword ptr [ebp + 0x14], xmm3
+00683315: shufps xmm1, xmm1, 0
+00683319: movaps xmm7, xmm3
+0068331c: mulss xmm7, dword ptr [eax + 0x10]
+00683321: movaps xmm6, xmm3
+00683324: mulps xmm1, xmm0
+00683327: movaps xmm5, xmm3
+0068332a: mulss xmm6, dword ptr [eax + 0x14]
+0068332f: movaps xmm0, xmm4
+00683332: mulss xmm0, dword ptr [ecx + 0x10]
+00683337: mulss xmm5, dword ptr [eax + 0x18]
+0068333c: addps xmm2, xmm1
+0068333f: addss xmm7, xmm0
+00683343: mulss xmm3, dword ptr [eax + 0x1c]
+00683348: movss xmm1, dword ptr [ebp + 0x14]
+0068334d: movaps xmm0, xmm4
+00683350: mulss xmm0, dword ptr [ecx + 0x14]
+00683355: movups xmmword ptr [ebp - 0x10], xmm2
+00683359: addss xmm6, xmm0
+0068335d: movaps xmm2, xmm1
+00683360: mulss xmm1, dword ptr [eax + 0x24]
+00683365: movaps xmm0, xmm4
+00683368: mulss xmm0, dword ptr [ecx + 0x18]
+0068336d: mulss xmm2, dword ptr [eax + 0x20]
+00683372: addss xmm5, xmm0
+00683376: movaps xmm0, xmm4
+00683379: mulss xmm0, dword ptr [ecx + 0x1c]
+0068337e: addss xmm3, xmm0
+00683382: movaps xmm0, xmm4
+00683385: mulss xmm0, dword ptr [ecx + 0x20]
+0068338a: addss xmm2, xmm0
+0068338e: movaps xmm0, xmm4
+00683391: mulss xmm0, dword ptr [ecx + 0x24]
+00683396: mulss xmm4, dword ptr [ecx + 0x28]
+0068339b: addss xmm1, xmm0
+0068339f: movss xmm0, dword ptr [ebp + 0x14]
+006833a4: mulss xmm0, dword ptr [eax + 0x28]
+006833a9: mov eax, dword ptr [ebp + 8]
+006833ac: addss xmm0, xmm4
+006833b0: movups xmm4, xmmword ptr [ebp - 0x10]
+006833b4: movss dword ptr [eax], xmm4
+006833b8: movss dword ptr [ebp + 0x14], xmm0
+006833bd: movaps xmm0, xmm4
+006833c0: shufps xmm0, xmm4, 0x55
+006833c4: movss dword ptr [eax + 4], xmm0
+006833c9: movaps xmm0, xmm4
+006833cc: shufps xmm0, xmm4, 0xaa
+006833d0: movss dword ptr [eax + 8], xmm0
+006833d5: shufps xmm4, xmm4, 0xff
+006833d9: movss dword ptr [eax + 0xc], xmm4
+006833de: movss dword ptr [eax + 0x24], xmm1
+006833e3: movss xmm1, dword ptr [ebp + 0x14]
+006833e8: movss dword ptr [eax + 0x20], xmm2
+006833ed: movss dword ptr [eax + 0x28], xmm1
+006833f2: movss dword ptr [eax + 0x10], xmm7
+006833f7: movss dword ptr [eax + 0x14], xmm6
+006833fc: movss dword ptr [eax + 0x18], xmm5
+00683401: movss dword ptr [eax + 0x1c], xmm3
+00683406: mov esp, ebp
+00683408: pop ebp
+00683409: ret 

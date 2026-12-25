@@ -1,0 +1,81 @@
+{
+  "version": "1.03.46",
+  "at": "2026-11-18T10:14:14.583337+00:00",
+  "ledgerAtRelease": 538,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "runtimeIntegrated": true,
+  "repairedExistingItems": [
+    30,
+    77,
+    83,
+    393
+  ],
+  "assets": {
+    "items": 168,
+    "actors": 501
+  },
+  "portable": {
+    "bytes": 24732281,
+    "sha256": "80fddf38d2335269df9420d1cc25d830013b63cba0469d86641ca2ec994aa619"
+  },
+  "targetedTests": 732,
+  "nativeComparisonChains": 16,
+  "fullTests": {
+    "pass": 81207,
+    "fail": 0,
+    "log": "qa/contact-runtime-10346/full-final.log"
+  },
+  "browser": {
+    "offline": true,
+    "checks": [
+      "touch-Q-contact-40",
+      "touch-Q-contact-80",
+      "stacked-two-targets-30Hz",
+      "stacked-two-targets-60Hz",
+      "stacked-two-targets-120Hz",
+      "touch-item-30",
+      "touch-item-393",
+      "touch-item-83",
+      "Chinese-preview",
+      "pause"
+    ],
+    "errors": [],
+    "externalRequests": [],
+    "report": "qa/contact-runtime-10346/browser.json"
+  },
+  "naturalCompletion": false,
+  "originalClockVerified": false,
+  "allReleaseChecksPassed": false,
+  "itemAudit": {
+    "runtime": "qa/contact-runtime-10346/audit/runtime.json",
+    "browser": "qa/contact-runtime-10346/browser/report.json"
+  },
+  "normalClock": {
+    "wallSeconds": 90.119,
+    "gameSeconds": 90.25,
+    "seed": 11,
+    "floor": 2,
+    "kills": 17,
+    "reason": "wall-limit-90s",
+    "report": "qa/contact-runtime-10346/natural-reviewed-run.json"
+  },
+  "dashboard": {
+    "checks": 27,
+    "scope": "real UI, local files fulfilled in browser, no 8162 service verification",
+    "report": "qa/contact-runtime-10346/dashboard-final/browser-report.json"
+  },
+  "standardClientIterations": 2,
+  "verifiedScope": "Ordinary single-player contact only; not original global clock, poison attribution, player/co-op stats or all special NPCs.",
+  "sourceSHA256": {
+    "player-contact-runtime.js": "e14a7e102e36a235a78658491afced136553bf936d897a1a832e63b8b34afb1c",
+    "game.js": "dfd03f6e6d38cc15f81cb0806407a91b89e6a7b27d604c58a7229a47f315c6e0",
+    "item-effects.js": "8f71aace1aefb64f75a8211646202436d3f09ae46caffeee816ec8b7a488ec1b",
+    "content.js": "5e354f1cc3129220898e032dd116e6c8d2a60947b36cde955f278b551fdb06f5",
+    "index.html": "ebe2142a2790ae5f2243e79e6caeab91182c42fd70845dcc5f6daa152be6c37b",
+    "assets/data.json": "86b28ccae8b87ff7ea2d396dc43865aad595613f934dacc1323f715c89c3397b",
+    "assets/SOURCE-MANIFEST.json": "ab39f6a1fc6f85b7d1b8fcd18b805477a34ae471210fc19780bd5b7f5a6bf183",
+    "test/player-contact-runtime.test.mjs": "83f3b76463be6feceb56eaa8d0dc9a25a71e21aab2db5bedf3aac65a601da0c2"
+  },
+  "nextWork": "Verify Serpent contact poison, periodic damage and black-heart attribution before connecting more status items."
+}

@@ -1,0 +1,13 @@
+0040c690: push esi
+0040c691: mov esi, ecx
+0040c693: push edi
+0040c694: push -1
+0040c696: mov eax, dword ptr [esi + 8]
+0040c699: lea ecx, [esi + 8]
+0040c69c: call dword ptr [eax + 0xc]
+0040c69f: inc word ptr [esi + 4]
+0040c6a3: lea ecx, [esi + 8]
+0040c6a6: mov eax, dword ptr [esi + 8]
+0040c6a9: pop edi
+0040c6aa: pop esi
+0040c6ab: jmp dword ptr [eax + 0x10]

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-103",
+  "subjectKey": "passives:collectible:336@332",
+  "taskStatus": "partial",
+  "scopeStatement": "collectible:336 死亡洋葱在 0x00763570 内的四个缓存域生产者：(a) TearFlags(player+0x1488) 同时 OR bit0 TEAR_SPECTRAL 与 bit1 TEAR_PIERCING；(b) TearColor(player+0x1498) 第二遍 SET 基础 RGBA=(0.5,0.25,0.1,0.9) 与 offset=(0,0,0)；(c) ShotSpeed(player+0x1464) 每份 -0.4；(d) TearRange(player+0x1480) 每份 -60.0，含 40.0 下限与 ShotSpeed^2->TearFallingAcceleration 耦合。另含 336 与 48/115 的公共路径判定，与 TearRange->tear+0x820 的消费点定位。不含：TearRange 的最终物理单位闭合、普通泪弹碰撞消费全链路、武器类型分流、UI 面板换算。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386, SizeOfImage 0x92c000 (9362440 bytes)",
+    "sourceVersion": "J460 baseline (hash re-verified this run); resource XML is repentance/resources-dlc3"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "OpenCode (no REA MCP tool directory in this session)",
+    "reaVersion": "not invoked; used existing exports + read-only PE helper only",
+    "provider": "ghidra 12.1.4 exports consumed read-only; open_binary NOT used",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA MCP tools absent from this host session (tool search returned no rea_* tools)",
+      "open_binary not used on purpose: a Ghidra project/database would be created outside the mandated results directory",
+      "no new decompilation, no game launch, no prepared-execution experiment"
+    ],
+    "evidenceOrigin": "existing-ghidra-export + native-bytes + resource-record + existing-native-doc"
+  },
+  "sources": [
+    { "id": "S1", "kind": "native-bytes", "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe", "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b", "range": "VA 0x00c34b00 len 0x200 (BitSet128 table, .data); 0x00c34bb0=0x00000001; 0x00c34b50=0x00000002; 0x00baa280=0.4f; 0x00baa950=60.0f; 0x00baa2d0=0.5f; 0x00baa904=40.0f; 0x00baa198=0.2f; 0x00baa1c8/0x00baa1d4/0x00baa1f8/0x00baa164; 0x00c79100 (BSS)" },
+    { "id": "S2", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz", "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a", "range": "function 00763570 full read; function 006670f0 tear physics; whole-stream scan for 'PUSH 0x150'" },
+    { "id": "S3", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c", "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9", "range": "navigation only (169906 bytes); arithmetic claims use S2" },
+    { "id": "S4", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00790af0.c", "sha256": "67a149fa12ad620c2d2b60f46a69536be480d1da7cea5c76712d57fe938f0d83", "range": "Entity_Player FireTear: line 148 piVar4[0x106]=*(in_ECX+0x147c); line 150 piVar4[0x208]=*(in_ECX+0x1480)" },
+    { "id": "S5", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682f20.c", "sha256": "28aec2c6ff04ecb8e0aa67751d8742ea13f85f1d4502ee00733138de0fa320f3", "range": "SET base RGBA (in_ECX[0..3] = params)" },
+    { "id": "S6", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fb0.c", "sha256": "a0ae547c7cb938f44b39c883a61a5e100927c534f815d95d2159dd1061447144", "range": "SET colorize RGBA (in_ECX+0x10..0x1c)" },
+    { "id": "S7", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00682fe0.c", "sha256": "859e374e28020e40c496ef62a227c36cce452b60ba476ff6445cd29c8975ad34", "range": "SET offset RGB raw (in_ECX+0x20..0x28)" },
+    { "id": "S8", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00683010.c", "sha256": "7563963289f3bbf90b3ba58cb735644a0b342595075f2c8d58f6f4717c19db1d", "range": "SET offset RGB = int*0.003921569 (i/255)" },
+    { "id": "S9", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00435bf0.c", "sha256": "b99257fba7fe261b955268a4f8e52d408cb890ac9b5549ce02aae11a0d4b465b", "range": "BitSet128::operator|= (16-byte per-dword OR)" },
+    { "id": "S10", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0041cb70.c", "sha256": "69ac0a7dba90981780faa99dc2d3133f7631bfe3ef947754493adb79c05e358f", "range": "float max accessor" },
+    { "id": "S11", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0041cb60.c", "sha256": "4f0822fdf092281be2e03fc038e0fcdc12cfc1ce5c839e8fdcd7ae1989337daf", "range": "2-slot struct accessor (semantic unnamed)" },
+    { "id": "S12", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00770ca0.c", "sha256": "851ab61f8e7f278becea5b20e4b8bfdce2c172b0627c9607ecb1552bfaacbfdf", "range": "GetCollectibleNum(id) -> effective copy count" },
+    { "id": "S13", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0084cc40.c", "sha256": "6f2091e4917e34e4fe8d478636a10a2c0fcd658822f73a0dfc944691c7f5709b", "range": "per-player stat smoothing: TearRange/40.0 (line 49-53); 30/(0x1460+1) (line 43/94)" },
+    { "id": "S14", "kind": "existing-ghidra-export", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007c7960.c", "sha256": "c100bcf82d6ee08c9eaebd9b87b693b0d33d01dc35d40e564bb6c7ed3dab4f21", "range": "returns active/held item id (semantic partially unnamed)" },
+    { "id": "S15", "kind": "resource-record", "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml", "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7", "range": "line 341: id=336 cache=\"tearcolor tearflag range shotspeed\" name=\"#DEAD_ONION_NAME\"" },
+    { "id": "S16", "kind": "resource-record", "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua", "sha256": "9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0", "range": "TearFlags (SPECTRAL=0, PIERCING=1, HOMING=2, ORBIT=16, WAIT=17); CacheFlag (0x1/0x2/0x4/0x8/0x10/0x20/0x40)" },
+    { "id": "S17", "kind": "existing-native-doc", "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json", "sha256": "a9b869296049105d74dad84995622e28a784b261b16073ae248d2073df6b33d6", "range": "cross-check only: key \"00763570\" instruction text agrees with S2" },
+    { "id": "S18", "kind": "existing-native-doc", "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00753da0.c", "sha256": "not-hashed-this-run", "range": "player ctor ColorMod layout confirmation (from RE-102)" }
+  ],
+  "questions": [
+    { "qid": "Q1", "question": "追ID336后的所有缓存生产者，确认标志/颜色/射程/弹速、乘加顺序、边界和重复份数。", "status": "answered", "findingIds": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"] },
+    { "qid": "Q2", "question": "原射程表示距离还是高度/落速/寿命派生？定位普通泪弹消费字段和原单位，不直接猜Demo.tearLife比例。", "status": "partial", "findingIds": ["F10", "F11"] },
+    { "qid": "Q3", "question": "与48/115重复提供flag、与追踪/回旋共存哪些是公共路径，哪些是真例外？给接口和向量，未闭合的外部调用列unknown。", "status": "answered", "findingIds": ["F5", "F6", "F12", "F13"] }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "336 的 items.xml 缓存列表恰为四个域 tearcolor/tearflag/range/shotspeed；在 0x00763570 内它们是四段互相独立、各自由 player+0x1574 一位门控的生产线：0x4=SHOTSPEED(code 0x00767333)、0x8=RANGE(0x00767a2e)、0x20=TEARFLAG(0x007692bd)、0x40=TEARCOLOR(0x00769c83)。门控字节来自同一 [EDI+0x1574] 低字节拷贝。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S15", "S16"],
+      "instructionAddresses": ["0x007692b7", "0x00767333", "0x00767a2e", "0x007692bd", "0x00769c83"],
+      "preconditions": "ECX(this) 为 Entity_Player；四个缓存位各自独立置位时对应段运行",
+      "limitations": "缓存位清除点未在本卡定位（见 U5）；items.xml 是资源记录，不是运行期快照",
+      "inferences": "四域对 336 都是真生产者，缺任一条都是功能缺口"
+    },
+    {
+      "id": "F2",
+      "claim": "336 在 tearflag 段同时授予两个标志：TEAR_SPECTRAL(bit0) 与 TEAR_PIERCING(bit1)。SPECTRAL 路径 0x0076951d PUSH 0x150 -> 0x00769524 CALL 0x007706e0(HasCollectible 336) -> 0x0076952b JNZ 0x007695eb -> 0x007695f1 PUSH 0xc34bb0 -> 0x007695f6 CALL 0x00435bf0(operator|=)。PIERCING 路径 0x0076965b PUSH 0x150 -> 0x00769662 CALL HasCollectible -> 0x00769669 JZ 0x0076967b(不是336就跳过)，成立则落入 0x0076966b 块 -> 0x00769671 PUSH 0xc34b50 -> 0x00769676 CALL 0x00435bf0。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S9", "S16"],
+      "instructionAddresses": ["0x0076951d", "0x00769524", "0x0076952b", "0x007695eb", "0x007695f1", "0x007695f6", "0x0076965b", "0x00769662", "0x00769669", "0x0076966b", "0x00769671", "0x00769676"],
+      "preconditions": "CACHE_TEARFLAG(0x20) 置位",
+      "limitations": "两个块都与同组其它条件共用（F4/F12/F13），单看地址不能区分来源",
+      "inferences": "两条都是布尔 OR，与份数无关；重复持有 336 不会把同一位叠加两次"
+    },
+    {
+      "id": "F3",
+      "claim": "336 的弹速生产者：门控 0x00767333 TEST CL,0x4。0x007675b5 PUSH 0x150 -> 0x007675d5 CALL 0x00770ca0(count 336) -> 0x007675eb MOVD XMM0,EAX -> 0x007675f2 MULSS XMM0,[0x00baa280]=0.4 -> 0x007675fa SUBSS XMM1,XMM0 -> 0x007675fe MOVSS [EBP-0x460],XMM1。累加器 [EBP-0x460] 最终进入 0x007676c0 MOVSS [EDI+0x1464],XMM0。即每份 336 令 ShotSpeed 减少 0.4（按 GetCollectibleNum 线性）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S12"],
+      "instructionAddresses": ["0x00767333", "0x007675b5", "0x007675d5", "0x007675eb", "0x007675f2", "0x007675fa", "0x007675fe", "0x007676c0"],
+      "preconditions": "CACHE_SHOTSPEED(0x4) 置位",
+      "limitations": "本段之后 player+0x1464 仍被武器类型/形态/曲线外的加减改写（0x007676c8+），336 只是其中一个减法项",
+      "inferences": "count 是 GetCollectibleNum 的有效份数，含复制来源，不是简单背包计数"
+    },
+    {
+      "id": "F4",
+      "claim": "336 的射程生产者：门控 0x00767a2e TEST CL,0x8。段首重置 player+0x1480=260.0(0x00767a3d)、+0x1474=-23.75(0x00767a43)、+0x1478=0(0x00767a4d)、+0x147c=0(0x00767a57)。336 项：0x00767e87 PUSH 0x150 -> 0x00767eab CALL 0x00770ca0(count 336) -> 0x00767ec1 MOVD XMM0,EAX -> 0x00767ec8 MULSS XMM0,[0x00baa950]=60.0 -> 0x00767ed0 SUBSS XMM1,XMM0 -> 0x00767ed4 MOVSS [EBP-0x468],XMM1。累加器在 0x00767f26..0x00767f36 折入 player+0x1480。即每份 336 令 TearRange 减少 60.0（线性）。数值下限：0x00768628 MOVSS XMM0,[0x00baa904]=40.0；0x00768630 COMISS XMM0,[EDI+0x1480]；0x00768637 JBE 跳过；0x00768639 MOV [EDI+0x1480],0x42200000(40.0f)。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S10", "S12"],
+      "instructionAddresses": ["0x00767a2e", "0x00767a3d", "0x00767a43", "0x00767a4d", "0x00767a57", "0x00767e87", "0x00767eab", "0x00767ec1", "0x00767ec8", "0x00767ed0", "0x00767ed4", "0x00767f36", "0x00768628", "0x00768630", "0x00768639"],
+      "preconditions": "CACHE_RANGE(0x8) 置位",
+      "limitations": "40.0 是最终字段下限，不是 336 项的下限；绝对 TearRange 还含 player+0x152c 与其它道具项（见 U7）",
+      "inferences": "重置值 260 与 -60/份 同单位；段内还有形态/道具的加减，336 只是其中一个减法项"
+    },
+    {
+      "id": "F5",
+      "claim": "336 的颜色生产者（第二遍，SET 而非乘算）：门控 0x00769c83 TEST CL,0x40。0x0076a727 PUSH 0x150 -> 0x0076a72e CALL 0x007706e0(HasCollectible 336) -> 0x0076a735 JZ 0x0076a77a(不是336则跳过)；命中时 0x0076a737..0x0076a752 压入 (0x3f000000,0x3e800000,0x3dcccccd,0x3f666666)=(0.5,0.25,0.1,0.9) -> 0x0076a759 LEA ECX,[EDI+0x1498] -> 0x0076a75f CALL 0x00682f20(SET 基础 RGBA) -> 0x0076a770 CALL 0x00683010(0,0,0)(SET offset RGB = 0/255,0/255,0/255) -> 0x0076a775 JMP 0x0076aac4。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S5", "S8"],
+      "instructionAddresses": ["0x00769c83", "0x0076a727", "0x0076a72e", "0x0076a735", "0x0076a73a", "0x0076a742", "0x0076a74a", "0x0076a752", "0x0076a759", "0x0076a75f", "0x0076a770", "0x0076a775"],
+      "preconditions": "CACHE_TEARCOLOR(0x40) 置位",
+      "limitations": "0x0076a759 代码块与 310(0x0076a6c2) 共用，但 336 自己压的四个立即数是 (0.5,0.25,0.1,0.9)",
+      "inferences": "336 是第二遍分支；第二遍每命中即跳往 0x0076aac4 收敛，故属先命中先定（first-match-wins）；offset 写 0 是等价空操作"
+    },
+    {
+      "id": "F6",
+      "claim": "顺序与颜色合成：336 的第二遍分支在设置基础色后 JMP 0x0076aac4，而 115 的颜色乘算判定点恰在 0x0076aac4（0x0076aaca CALL HasCollectible(0x73)）。因此当 336 与 115 同时存在时，先由 336 SET 基础色 (0.5,0.25,0.1,0.9)，再由 115 乘 (1.5,2.0,2.0,0.5)，结果是 (0.75,0.5,0.2,0.45)；336 不修改 0x14c4 的 colorize。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2"],
+      "instructionAddresses": ["0x0076a775", "0x0076aac4", "0x0076aaca", "0x0076aad1", "0x0076ab99"],
+      "preconditions": "CACHE_TEARCOLOR(0x40) 置位且两者均持有",
+      "limitations": "115 的后续 alpha=0.1 覆盖谓词 FUN_007db700 语义未定名（RE-102 未闭合）",
+      "inferences": "336 对颜色是覆盖式赋值（在第二遍内），但对整条颜色链是早期写入，后续 115 可继续乘算"
+    },
+    {
+      "id": "F7",
+      "claim": "重复份数语义：凡走 GetCollectibleNum(count,0x00770ca0) 的数值域（ShotSpeed 的 0x007675d5、TearRange 的 0x00767eab）按份数线性叠加；凡走 HasCollectible(0x007706e0) 的布尔域（TEARFLAG 0x00769524/0x00769662、TEARCOLOR 0x0076a72e）不随份数变化。故两份 336 的 ShotSpeed -0.8、TearRange -120，而标志与颜色与一份完全相同。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S12"],
+      "instructionAddresses": ["0x007675d5", "0x00767eab", "0x00769524", "0x00769662", "0x0076a72e"],
+      "preconditions": "对应缓存位置位",
+      "limitations": "count 含复制/借用等来源，不是简单背包计数",
+      "inferences": "float32 在 2^24 内对整数份数精确，-0.4/份 与 -60/份 无非线性误差"
+    },
+    {
+      "id": "F8",
+      "claim": "336 没有 fire-delay(0x2) 贡献。对整份指令库做 'PUSH 0x150' 全流扫描，0x00763570 内只有 5 处且全部落在 shotspeed/range/tearflag/tearcolor 四段（0x007675b5, 0x00767e87, 0x0076951d, 0x0076965b, 0x0076a727）；firedelay 段（0x00764103..0x00765733）内 0 处。这与 items.xml 的 cache 列表不含 firedelay 一致。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S15"],
+      "instructionAddresses": ["0x007675b5", "0x00767e87", "0x0076951d", "0x0076965b", "0x0076a727"],
+      "preconditions": "搜索范围 = 指令库导出的 'PUSH 0x150' 全命中",
+      "limitations": "同流扫描另命中 4 处 0x00763570 之外的函数（见 U1），但都非 0x00763570 的 firedelay 段",
+      "inferences": "336 不影响 tears 统计量 T / MaxFireDelay，故不进入 RE-102 的射速曲线"
+    },
+    {
+      "id": "F9",
+      "claim": "落速耦合：range 段尾部 0x00768643..0x00768663 在 player+0x147c(TearFallingAcceleration) > 0 时令 player+0x147c = player+0x1464(ShotSpeed)^2 * player+0x147c。因此 336 的 ShotSpeed 下降会经此耦合间接改变 TearFallingAcceleration，这是 336 触及下降字段的唯一路径。同段 0x00768623 发 Lua 缓存通知 0x8。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2"],
+      "instructionAddresses": ["0x00768623", "0x00768643", "0x0076864e", "0x00768653", "0x0076865b", "0x0076865f", "0x00768663"],
+      "preconditions": "CACHE_RANGE(0x8) 置位；player+0x147c > 0",
+      "limitations": "player+0x147c 的初值与来源（道具设置下降加速度）不在本卡范围",
+      "inferences": "336 不直接写 +0x1474/+0x1478/+0x147c，只写 +0x1464 与 +0x1480"
+    },
+    {
+      "id": "F10",
+      "claim": "普通泪弹消费字段：Entity_Player::FireTear(0x00790af0) 在发射时把 player+0x1480 逐字节原样拷到泪弹实体 tear+0x820（源码行 piVar4[0x208]=*(int*)(in_ECX+0x1480)，0x208 dword = 0x820 字节），同时把 player+0x147c 拷到 tear+0x418（dword 0x106）。即 TearRange 是随泪弹携带的独立射程字段，而不是由 Demo.tearLife 比例派生的。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4"],
+      "instructionAddresses": ["0x00790af0 (fn)", "piVar4[0x208]/0x820", "piVar4[0x106]/0x418"],
+      "preconditions": "FireTear 被调用（发射一颗普通泪弹）",
+      "limitations": "拷贝是逐字段位拷贝；本卡未闭合 tear+0x820 的最终消费语义（U2）",
+      "inferences": "336 的 -60/份 会随泪弹进入 tear+0x820，故其效果是缩短每颗泪弹的射程字段，而非改变玩家寿命或 Demo.tearLife"
+    },
+    {
+      "id": "F11",
+      "claim": "tear+0x820 的消费者（Q2 部分闭合）：0x00667353 MOVSS XMM1,[EDI+0x820] -> 0x00667363 MULSS XMM1,[0x00baa304]=0.6 -> 0x00667367 COMISS [EDI+0x3a4](尺寸字段) 与 range*0.6，作阈值判定；0x0066d7ee MOVSS XMM0,[EDI+0x820] -> 0x0066d7fc SUBSS 60.0 -> MULSS -> 0x0066d82a CALL 0x0041cb70(max,20.0)，即 (range-60)*k 且下限 20；0x00672eec 亦读 [EDI+0x820] 并与 [EDI+0x3a4] 比较。三处都把 range 当距离/尺寸量纲使用（与 0.6、-60、尺寸字段相互作用），不支持它将寿命派生的读法。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2"],
+      "instructionAddresses": ["0x00667353", "0x00667363", "0x00667367", "0x0066d7ee", "0x0066d7fc", "0x0066d82a", "0x00672eec"],
+      "preconditions": "泪弹实体存在且进入对应判定分支",
+      "limitations": "例子函数 0x006670f0 的整体语义、[EDI+0x3a4] 字段名与 TearRange 的物理单位未闭合；未确认哪个是主消费点（U2）",
+      "inferences": "TearRange 的原单位是原生字段单位（与 0.6 系数、60 常量同尺度）；不做像素/秒换算，也不采用 Demo.tearLife 比例"
+    },
+    {
+      "id": "F12",
+      "claim": "与 48 的公共路径：48 与 336 都进入同一个 PIERCING 置位块 0x0076966b（48 于 0x007695fd PUSH 0x30 -> 0x00769608 JNZ 0x0076966b；336 于 0x00769669 落穿），该块只 OR 同一个 0xc34b50(bit1)。因此两者同时存在时穿刺位仍只置一次，不是叠加，也不是真例外。336 相对 48 的增量是它额外授予 bit0 TEAR_SPECTRAL。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S16"],
+      "instructionAddresses": ["0x007695fd", "0x00769608", "0x00769669", "0x0076966b", "0x00769671", "0x00769676"],
+      "preconditions": "CACHE_TEARFLAG(0x20) 置位",
+      "limitations": "48 的颜色/其它域不在本卡范围",
+      "inferences": "标志 OR 幂等 -> 公共路径上的多重授予不可区分"
+    },
+    {
+      "id": "F13",
+      "claim": "336 的灵体位同为公共路径：SPECTRAL 置位块 0x007695eb 由 17 个入口共用（含 115/159/容器/形态8/336/379/358 等，RE-102 已列），336 只是其中之一且在 0x00769524 走布尔路径。故 336 与 115 同时存在时，bit0 也仍只置一次；336 相对 115 的增量是 bit1 TEAR_PIERCING 与颜色/射速/射程差异。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2"],
+      "instructionAddresses": ["0x00769524", "0x0076952b", "0x007695eb", "0x007695f1", "0x007695f6"],
+      "preconditions": "CACHE_TEARFLAG(0x20) 置位",
+      "limitations": "该块全部入口的完整清单见 RE-102 F4，本卡只确认 336 是其中一个",
+      "inferences": "与 115 共存不会产生位层面的差异，差异只在 336 独有的 bit1 与其它三域"
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "player.HasCollectible(336) : bool  (0x007706e0, used at 0x00769524 / 0x00769662 / 0x0076a72e)",
+      "player.GetCollectibleNum(336) : int (0x00770ca0, used at 0x007675d5 / 0x00767eab)",
+      "player._cacheFlags (player+0x1574) : uint32, bits 0x4 / 0x8 / 0x20 / 0x40",
+      "player+0x152c and other base range terms (not closed; see U7)"
+    ],
+    "persistentState": [
+      "player+0x1488 : TearFlags BitSet128, 16 bytes",
+      "player+0x1498 : ColorMod, 44 bytes (base RGBA [0..3], colorize [4..7], offset RGB [8..10])",
+      "player+0x1464 : ShotSpeed (float)",
+      "player+0x1474 : TearHeight (float); +0x1478 TearFallingSpeed; +0x147c TearFallingAcceleration",
+      "player+0x1480 : TearRange (float)",
+      "player+0x1574 : uint32 _cacheFlags"
+    ],
+    "outputs": [
+      "player+0x1488 dword0 |= 0x00000001 (TEAR_SPECTRAL) and |= 0x00000002 (TEAR_PIERCING)",
+      "player+0x1464 -= 0.4 * count(336)",
+      "player+0x1480 -= 60.0 * count(336), then field floored at 40.0",
+      "player+0x1498 base RGBA SET to (0.5,0.25,0.1,0.9); offset RGB SET to (0,0,0)",
+      "player+0x147c = player+0x1464^2 * player+0x147c when player+0x147c > 0 (range-section tail coupling)",
+      "tear+0x820 = player+0x1480 copied at FireTear",
+      "Lua cache notifications FUN_00863e90(lua, player, 0x4 / 0x8 / 0x20 / 0x40)"
+    ],
+    "units": [
+      "TearFlags bit index within 128-bit BitSet128 (dword = idx/32, bit = idx%32)",
+      "ShotSpeed / TearRange / TearHeight / TearFallingSpeed / TearFallingAcceleration are float32 in the native field's own units; the deltas -0.4 and -60.0 are per-copy amounts in those same units",
+      "TearRange reset value is 260.0 and the field floor is 40.0; no pixel/second/frame conversion is claimed and TearRange's physical unit is not closed"
+    ],
+    "updateOrder": [
+      "1. shotspeed section gated by (player+0x1574 & 0x4) at 0x00767333; 336 adds -0.4*count into [EBP-0x460] at 0x007675fa; final field write player+0x1464 at 0x007676c0 (later weapon/type terms follow)",
+      "2. range section gated by 0x8 at 0x00767a2e; head resets 0x1480=260/0x1474=-23.75/0x1478=0/0x147c=0; 336 adds -60*count into [EBP-0x468] at 0x00767ed0; folded into 0x1480 at 0x00767f36; floor 40.0 at 0x00768639; accel coupling 0x00768663",
+      "3. tearflag section gated by 0x20 at 0x007692bd; 128-bit clear then per-item OR; 336 -> 0xc34bb0 (0x007695f6) and 0xc34b50 (0x00769676)",
+      "4. tearcolor section gated by 0x40 at 0x00769c83; pass1 (colorize) then reset 0x1498; pass2 (base) first-match-wins; 336 SETs (0.5,0.25,0.1,0.9) at 0x0076a75f then JMP 0x0076aac4 where 115 (if any) multiplies",
+      "sections are mutually independent; disabling any one cache bit still leaves the others active"
+    ],
+    "rngEffects": [
+      "no RNG in any of the four 336 paths (shotspeed/range/tearflag/tearcolor)",
+      "player FireTear uses FUN_006eef60 (RNG) for TearFallingSpeed jitter at 0x00790af0 line 124-126, but that is unrelated to 336's range value"
+    ]
+  },
+  "vectors": [
+    { "id": "V1", "inputs": { "has336": false, "count336": 0 }, "expected": { "delta_shotSpeed": 0.0, "delta_range": 0.0, "tearflag_bit0_spectral": 0, "tearflag_bit1_piercing": 0 }, "basis": "static-prediction", "sourceIds": ["S1", "S2"], "calculation": "no 336 site fires; range head still resets 0x1480=260.0" },
+    { "id": "V2", "inputs": { "has336": true, "count336": 1 }, "expected": { "delta_shotSpeed": -0.4, "delta_range": -60.0, "tearflag_bit0_spectral": 1, "tearflag_bit1_piercing": 1, "color1498_base_rgba": [0.5, 0.25, 0.1, 0.9], "range_floor": 40.0 }, "basis": "static-prediction", "sourceIds": ["S1", "S2", "S5", "S8"], "calculation": "0x007675fa -0.4*1; 0x00767ed0 -60*1; 0x007695f6 OR 0xc34bb0; 0x00769676 OR 0xc34b50; 0x0076a75f SET base" },
+    { "id": "V3", "inputs": { "has336": true, "count336": 2 }, "expected": { "delta_shotSpeed": -0.8, "delta_range": -120.0, "tearflag_bit0_spectral": 1, "tearflag_bit1_piercing": 1, "color_identical_to_V2": true, "flags_identical_to_V2": true }, "basis": "static-prediction", "sourceIds": ["S1", "S2", "S12"], "calculation": "count terms double; flag/colour boolean unchanged" },
+    { "id": "V4", "inputs": { "has336": true, "count336": 1, "has115": true, "count115": 1 }, "expected": { "color1498_base_rgba": [0.75, 0.5, 0.2, 0.45], "tearflag_bit0_spectral": 1, "tearflag_bit1_piercing": 1 }, "basis": "static-prediction", "sourceIds": ["S1", "S2"], "calculation": "(0.5,0.25,0.1,0.9) then 115 *(1.5,2,2,0.5) = (0.75,0.5,0.2,0.45); flags union" },
+    { "id": "V5", "inputs": { "has336": true, "count336": 1, "has48": true }, "expected": { "tearflag_bit1_piercing": 1, "tearflag_bit1_note": "single OR from shared 0xc34b50 block", "tearflag_bit0_spectral": 1 }, "basis": "static-prediction", "sourceIds": ["S1", "S2", "S16"], "calculation": "48 and 336 both reach 0x0076966b; OR of same BitSet128 idempotent" },
+    { "id": "V6", "inputs": { "had336": true, "has336": false }, "expected": { "delta_shotSpeed": 0.0, "delta_range": 0.0, "tearflag_bit0_spectral": 0, "tearflag_bit1_piercing": 0, "color1498_base_rgba": [1.0, 1.0, 1.0, 1.0] }, "basis": "static-prediction", "sourceIds": ["S1", "S2"], "calculation": "rebuild from reset when the four cache bits are dirty" },
+    { "id": "V7", "inputs": { "has336": true, "count336": 7 }, "expected": { "delta_range": -420.0, "range_floor_applied": true, "note": "0x00768639 floors the final TearRange to 40.0" }, "basis": "static-prediction", "sourceIds": ["S1", "S2", "S10"], "calculation": "336 term -60*7; floor compare 0x00768630/0x00768639" },
+    { "id": "V8", "inputs": { "has336": true, "count336": 1 }, "expected": { "delta_shotSpeed": -0.4, "tearFallingAcceleration_coupling": "player+0x147c = player+0x1464^2 * player+0x147c when > 0" }, "basis": "static-prediction", "sourceIds": ["S1", "S2"], "calculation": "0x00768653-0x00768663" }
+  ],
+  "checks": [
+    { "name": "target sha256 matches card", "status": "passed", "evidenceFile": "report.md header" },
+    { "name": "BitSet128 constants 0x00c34bb0/0x00c34b50 byte-verified", "status": "passed", "evidenceFile": "evidence/constants-RE103.txt" },
+    { "name": "336 grants TEAR_SPECTRAL and TEAR_PIERCING instruction-verified", "status": "passed", "evidenceFile": "evidence/section-tearflag-007692a9.txt" },
+    { "name": "336 shot-speed / range / colour terms instruction-verified", "status": "passed", "evidenceFile": "evidence/section-shotspeed-00767333.txt, evidence/section-range-00767a2e.txt, evidence/section-tearcolor-00769c80.txt" },
+    { "name": "336 has no fire-delay contribution (whole-stream PUSH 0x150 scan)", "status": "passed", "evidenceFile": "report.md §4" },
+    { "name": "range floor 40.0 and ShotSpeed^2->TearFallingAcceleration coupling verified", "status": "passed", "evidenceFile": "evidence/section-range-00767a2e.txt" },
+    { "name": "FireTear copies player+0x1480 to tear+0x820", "status": "passed", "evidenceFile": "report.md §2 (00790af0.c line 150)" },
+    { "name": "336 id-0x150 references outside 0x00763570 resolved", "status": "failed", "evidenceFile": "report.md §4 U1", "limitation": "4 sites in unrelated functions not analysed" },
+    { "name": "primary physics consumer of tear+0x820 isolated and its unit closed", "status": "failed", "evidenceFile": "report.md §2 / §4 U2", "limitation": "three consumer reads located; owning routine semantics and unit unnamed" },
+    { "name": "FUN_0041cb60 semantic name", "status": "failed", "evidenceFile": "report.md §4 U3", "limitation": "2-slot struct accessor; purpose unnamed" },
+    { "name": "FUN_007c7960 / FUN_00930680 / FUN_009305f0 / FUN_00930a70 semantics", "status": "failed", "evidenceFile": "report.md §4 U4", "limitation": "boolean predicates/container/trinket queries; returns not fully proven per branch" },
+    { "name": "cache-bit clear sites for 0x4/0x8/0x20/0x40", "status": "not-run", "evidenceFile": "report.md §4 U5", "limitation": "needs 0x00763570 caller analysis" },
+    { "name": "natural runtime / game launch", "status": "not-run", "evidenceFile": null, "limitation": "not authorized by the task package" },
+    { "name": "prepared-execution experiment", "status": "not-run", "evidenceFile": null, "limitation": "not required for a static answer" }
+  ],
+  "unknowns": [
+    {
+      "question": "0x00763570 之外使用 id 0x150 的 4 处函数（0x007bf6c0/0x0091ee90/0x00929b40/0x00a25e20）是否对 336 有别的影响",
+      "searched": "全指令库 'PUSH 0x150' 扫描；0x00763570 内 5 处已归四域，另 4 处在无关函数",
+      "dependsOn": "这 4 个函数的用途（可能为成就/UI/其它系统）",
+      "nextQuery": "分别查 0x007bf6c0 / 0x0091ee90 / 0x00929b40 / 0x00a25e20 中该立即数的用途"
+    },
+    {
+      "question": "tear+0x820 的主消费点与 TearRange 的物理单位",
+      "searched": "定位三处读 [EDI+0x820]：0x00667353(×0.6 vs [EDI+0x3a4])、0x0066d7ee(-60,max 20)、0x00672eec(vs [EDI+0x3a4])；FireTear 逐字段拷贝",
+      "dependsOn": "0x006670f0 整体语义、[EDI+0x3a4] 字段名",
+      "nextQuery": "追 0x006670f0 的调用者与 [EDI+0x3a4] 的写入者，判断是否为碰撞半径/生存期派生"
+    },
+    {
+      "question": "FUN_0041cb60 的语义（弹速段 0x007675a4 返回值经 [EAX] 被读）",
+      "searched": "伪代码为 2 槽结构访问器；返回指针后被 MOVD XMM0,[EAX] 读取",
+      "dependsOn": "该结构（player+0x16d4 附近）字段含义",
+      "nextQuery": "查 0x0041cb60 的 caller 与返回结构定义"
+    },
+    {
+      "question": "FUN_007c7960 / FUN_00930680 / FUN_009305f0 / FUN_00930a70 的返回值语义",
+      "searched": "在 336 邻接链中分别作为 held-item、饰品、容器、trinket 查询被调用",
+      "dependsOn": "ItemPool/Trinket 的容器结构",
+      "nextQuery": "逐个闭合返回值域，确认布尔 vs id vs count"
+    },
+    {
+      "question": "缓存位 0x4/0x8/0x20/0x40 的清除点",
+      "searched": "本卡未做 caller 分析；与 RE-101/RE-102 同源未闭合",
+      "dependsOn": "0x00763570 的调用方",
+      "nextQuery": "查 0x00763570 的 callers，检查进入前的 cache 位处理"
+    },
+    {
+      "question": "TearFlags 重置向量 DAT_00c79100 的初值",
+      "searched": "PE 字节：0x00c79100 落在 .data 但非文件承载（BSS），静态取不到",
+      "dependsOn": "结段运行期内存快照",
+      "nextQuery": "需要运行期观测或写者分析；本卡不做"
+    },
+    {
+      "question": "TearRange 的绝对基值（player+0x152c 等基础项）",
+      "searched": "range 段 0x00767b19 读 [EDI+0x152c] 作为基值；本卡只闭合 336 的 -60/份 与 260 重置/40 下限",
+      "dependsOn": "player+0x152c 的写入者",
+      "nextQuery": "查 +0x152c 的生产者，才能给绝对 TearRange"
+    }
+  ],
+  "integrationNotes": [
+    "336 必须实现为四条独立效果（flag/color/range/shotspeed），只叠 flag 会丢颜色、弹速与射程。",
+    "标志用 tearFlags |= (bit0|bit1)；布尔，不随份数叠加，与 48/115 的公共路径写入同一个位集合。",
+    "颜色是覆盖式 SET 基础 RGBA=(0.5,0.25,0.1,0.9)、offset=(0,0,0)，发生在第二遍（先命中先定）；若要同时支持 115，须让 115 的乘算发生在 336 之后（原生即是此顺序）。",
+    "弹速 -0.4/份、射程 -60/份 都是段内累加项，必须加进各段自己的累加器再走该段末端写回，不能在最终字段上直接减。",
+    "射程最终字段有 40.0 下限；弹速段本卡未见显式下限。",
+    "range 段尾部的 TearFallingAcceleration = ShotSpeed^2 * accel 耦合必须一并实现，否则 336 的弹速变化不会影响下降。",
+    "336 不进入 firedelay/曲线，射速相关一律不涉及。",
+    "本卡不给秒/帧/像素换算，也不给 TearRange 的物理单位；面板显示 = TearRange/40.0 已定位但换算闭合另开卡。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

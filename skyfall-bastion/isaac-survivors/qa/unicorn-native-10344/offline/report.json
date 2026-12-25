@@ -1,0 +1,140 @@
+{
+  "version": "1.03.44",
+  "offline": true,
+  "checks": [
+    "keyboard-q-use-and-mode-time-charge",
+    "reuse-counterexample",
+    "shoot-block-control",
+    "room-clear-counterexample",
+    "contact-counterexample-40",
+    "contact-counterexample-80",
+    "pause-freezes-legacy-timer",
+    "nominal-expiry-restores-speed-shooting",
+    "chinese-toggle",
+    "responsive",
+    "restart-clean"
+  ],
+  "gaps": [
+    {
+      "id": "independent-seconds-timer",
+      "actual": 6,
+      "native": "Effect vector kind3/id77/timeout180; native outer clock unresolved"
+    },
+    {
+      "id": "reuse-resets-not-adds",
+      "actual": 6,
+      "native": "Prepared remaining90 +180 =>270 ticks, not180"
+    },
+    {
+      "id": "room-clear-keeps-legacy-effect",
+      "actual": {
+        "unicorn": 6,
+        "invuln": 6
+      },
+      "native": "Ordinary nonpersistent effect77 removed by original clear"
+    },
+    {
+      "id": "contact-request-hp-40",
+      "actual": {
+        "hpBefore": 40,
+        "hpAfter": 8.000666667989385,
+        "calls": [
+          {
+            "id": 1,
+            "amount": 8,
+            "source": "contact"
+          }
+        ]
+      },
+      "native": {
+        "amount": 40,
+        "flagsLo": 64,
+        "cooldown": 15,
+        "nonzeroSourceEntity": true
+      },
+      "receiverExecuted": false
+    },
+    {
+      "id": "contact-request-hp-80",
+      "actual": {
+        "hpBefore": 80,
+        "hpAfter": 9.00075000148806,
+        "calls": [
+          {
+            "id": 1,
+            "amount": 8,
+            "source": "contact"
+          }
+        ]
+      },
+      "native": {
+        "amount": 20,
+        "flagsLo": 64,
+        "cooldown": 15,
+        "nonzeroSourceEntity": true
+      },
+      "receiverExecuted": false
+    }
+  ],
+  "samples": [
+    {
+      "version": "1.03.44",
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0,
+        "cancerHit": false,
+        "nail": false,
+        "contactClock": 0,
+        "strengthCredit": 0,
+        "otherContainerCredit": 0,
+        "capacityAdjustment": 0,
+        "unicorn": 6
+      },
+      "temporaryEffects": [],
+      "slot": {
+        "id": 77,
+        "remaining": 30,
+        "cooldown": 30
+      },
+      "invuln": 6,
+      "speed": 166.4,
+      "shots": 0,
+      "hp": 6,
+      "room": 0,
+      "time": 0,
+      "frameErrors": 0
+    },
+    {
+      "hpBefore": 40,
+      "hpAfter": 8.000666667989385,
+      "calls": [
+        {
+          "id": 1,
+          "amount": 8,
+          "source": "contact"
+        }
+      ]
+    },
+    {
+      "hpBefore": 80,
+      "hpAfter": 9.00075000148806,
+      "calls": [
+        {
+          "id": 1,
+          "amount": 8,
+          "source": "contact"
+        }
+      ]
+    },
+    {
+      "layout": {
+        "innerWidth": 980,
+        "scrollWidth": 980
+      }
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "runtimeFixed": false,
+  "scope": "Controlled real Game/browser counterexamples; test state prepares cooldown/remaining ticks and NPC health. Not natural play or full native damage acceptance."
+}

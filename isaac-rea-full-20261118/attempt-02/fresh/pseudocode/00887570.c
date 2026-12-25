@@ -1,0 +1,36 @@
+/* Static decompiler output; not original source. Address 0x00887570 */
+
+undefined4 * FUN_00887570(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  undefined4 *in_ECX;
+  
+  uVar1 = *in_ECX;
+  uVar2 = lua_absindex(uVar1,0xfffffffe);
+  lua_pushstring(uVar1,"__propget");
+  lua_rawget(uVar1,uVar2);
+  uVar1 = *in_ECX;
+  uVar2 = lua_absindex(uVar1,0xfffffffc);
+  lua_pushstring(uVar1,"__propget");
+  lua_rawget(uVar1,uVar2);
+  puVar3 = (undefined4 *)lua_newuserdata(*in_ECX,4);
+  *puVar3 = param_2;
+  lua_pushcclosure(*in_ECX,FUN_0089b1e0,1);
+  lua_pushvalue(*in_ECX,0xffffffff);
+  uVar1 = *in_ECX;
+  uVar2 = lua_absindex(uVar1,0xfffffffc);
+  lua_pushstring(uVar1,param_1);
+  lua_rotate(uVar1,0xfffffffe,1);
+  lua_rawset(uVar1,uVar2);
+  uVar1 = *in_ECX;
+  uVar2 = lua_absindex(uVar1,0xfffffffe);
+  lua_pushstring(uVar1,param_1);
+  lua_rotate(uVar1,0xfffffffe,1);
+  lua_rawset(uVar1,uVar2);
+  lua_settop(*in_ECX,0xfffffffd);
+  return in_ECX;
+}
+

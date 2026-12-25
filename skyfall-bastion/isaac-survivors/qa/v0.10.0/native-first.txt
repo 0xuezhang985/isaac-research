@@ -1,0 +1,20 @@
+{"targetSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b", "scope": "Ordinary current character health fields. Explicit absent-item/effect and excluded presentation/cache/container-sync callbacks, NOT complete health pipeline. Only initialized finite integer state; no broken/bone/rotten/golden/special modes.", "externalAdapters": {"healthCacheEffectsExcluded": 906, "redHealEffect": 231, "containerItemSyncExcluded": 504, "achievementSideEffect": 651, "absentEffect": 654, "absentCollectible": 9}, "executedInstructions": 1151275}
+cases 2097
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-state.py", line 64, in run
+    try:uc.emu_start(start,env['STOP'],count=20000)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid memory read (UC_ERR_READ_UNMAPPED)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-state.py", line 93, in <module>
+    end=run(code['pool'][0]);pools.append({'input':{**h,'amount':amount,'preferRed':redFlag or hasCrow},'native':{**health(),'bursts':bursts},'selectionInput':{'redFlag':redFlag,'crowHeart':hasCrow},'stop':hex(end)})
+        ^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-state.py", line 65, in run
+    except Exception as e:raise RuntimeError(f'eip={uc.reg_read(X.UC_X86_REG_EIP):#x}: {e}') from e
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: eip=0x77712a: Invalid memory read (UC_ERR_READ_UNMAPPED)

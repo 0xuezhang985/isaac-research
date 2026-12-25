@@ -1,0 +1,44 @@
+{
+ "schema": "active-ship-blocker@4",
+ "id": 439,
+ "name": "#MOMS_BOX_NAME",
+ "maxcharges": 4,
+ "cache": "all",
+ "gfx": "Collectibles_439_MomsBox.png",
+ "passiveReady": {
+  "stat": "luck",
+  "amount": 1,
+  "where": "native-cache-stats.js, applied by nativeStats"
+ },
+ "activeEffect": "while held for the room, trinket effects are doubled",
+ "status": "ready",
+ "evidence": {
+  "native": "0x7cb6e0 at 0x007cb9fa: PUSH 0x1b7 / CALL 0x7706e0 (has collectible), 0x007cba0c: INC ESI when the multiplier is positive",
+  "port": "native-trinkets.js line with `total>0&&collectible(p.index,439)` adds one to a positive multiplier",
+  "xml": "<active id=\"439\" name=\"#MOMS_BOX_NAME\" maxcharges=\"4\" cache=\"all\" passivecache=\"true\" />",
+  "dispatcher": "0x78ff90 compares its argument with 0x1b7 (JZ 0x790225); that case only reads trinket 121 (Wooden Cross) and calls 0x7db160, so it is cache evaluation, not a use handler"
+ },
+ "retraction": "round 517 reported this as missing; that was a grep miss (the line exists), and the native dump confirms the port is right",
+ "next": "the item can ship: four charges, +1 luck while held, and the doubling already lives in the multiplier",
+ "useEffectTrace": {
+  "scanned": 18,
+  "checked": {
+   "0x7cb6e0": "trinket multiplier: if multiplier > 0 and holds 439, multiplier += 1 (already ported)",
+   "0x74dbd0": "cache/flag helper: reads holds(139), holds(458) and holds(439) to decide trinket slot flags; no charge-consume path"
+  },
+  "conclusion": "both hits are \"while held\" reads; no charge-spending branch for 439 has been located in the corpus scan",
+  "nextProbe": "find the native use handler (the item-use switch) and check whether 439 has a case at all; if it does not, the charge is display-only and the item can ship as a held-cache active"
+ },
+ "blocker": null,
+ "passiveCache": true,
+ "useEffect": "none: the item XML marks it passivecache=\"true\", and the 18 corpus hits for 0x1b7 contain no charge-spending branch",
+ "shipPlan": {
+  "charges": 4,
+  "passive": {
+   "luck": 1
+  },
+  "use": "noop (charges are display-only)",
+  "icon": "assets/26aacd1eea1d-collectibles_439_momsbox.png",
+  "trinketDoubling": "already in the multiplier (0x7cb6e0) and in native-trinkets.js"
+ }
+}

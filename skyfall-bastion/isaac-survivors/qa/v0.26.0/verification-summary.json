@@ -1,0 +1,164 @@
+{
+ "version": "0.26.0",
+ "verifiedAt": "2026-10-18T11:55:51.993Z",
+ "scope": "Content batch: 3 actives that need only two small primitives the demo already has - 38 Tammy's Head (ten normal shots in a ring), 42 Bob's Rotten Head (bomb entity 140 px ahead, 0.7 s fuse) and 47 Doctor's Remote (bomb entity 200 px ahead, 0.9 s fuse). 92 wired items. The bomb entities reuse explodeBomb/COMBAT.bombDamage; cooldowns stay demo survivor-mode seconds.",
+ "ruleFiles": 100,
+ "ruleTests": 42449,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/actives.test.mjs": 7
+ },
+ "updatedExpectations": [
+  "game.test: wired items 89 -> 92; the per-item loop covers the three new actives (ten shots, placed bombs)",
+  "migration-dashboard: partial wired collectibles 89 -> 92",
+  "trial menu 92 -> 95 options; the trial loop treats nine actives as activeSlot pickups",
+  "natural witnesses flipped again: seed 1 Isaac dies at 135.8 s and seed 1 Judas wins at 158.7 s"
+ ],
+ "evidence": "qa/v0.26.0/actives2/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "itemsXml": "repentance/resources-dlc3/items.xml (38/42/47 names, quotes, maxcharges, treasure pool)",
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 92,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1472,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 475,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2787,
+ "browserScripts": 32,
+ "browserSuiteSummary": "qa/v0.26.0/browser-suite-summary.json (all 32 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 12,
+ "naturalDeaths": 18,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "isaac": {
+   "screen": "dead",
+   "seconds": 135.8,
+   "floor": 2
+  },
+  "judas": {
+   "screen": "won",
+   "seconds": 158.7,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 135.8,
+   "floor": 2
+  },
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 158.65,
+   "floor": 2
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5678223,
+  "sha256": "184e551f01d264687d1291015c116836369f254bd151d5f22c5e843173b4a500",
+  "offlineRequests": 0,
+  "healthVersion": "0.26.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.26.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 92,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 182,
+  "previousItems": 89,
+  "previousSourceRecords": 179,
+  "backup": "qa/v0.25.0"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.26.0/actives2/01-tammy-ring.png",
+  "qa/v0.26.0/actives2/02-bobs-head.png",
+  "qa/v0.26.0/actives2/03-doctors-remote.png",
+  "qa/v0.26.0/actives2/04-menu-zh.png",
+  "qa/v0.26.0/actives2/05-offline.png"
+ ],
+ "visualFindings": [
+  "Tammy's Head fires ten tears evenly around the player in one Q press.",
+  "Bob's Rotten Head and Doctor's Remote leave the bomb entity 140 px and 200 px ahead with no bomb spent.",
+  "The Chinese menu lists 塔米猫的头 / 鲍勃的烂头 / 胎儿博士的遥控器."
+ ],
+ "limits": [
+  "Tammy's Head fires one normal shot per direction, so multishot items add tears; the original fixes ten tears",
+  "The placed heads appear at the target distance without a thrown projectile arc",
+  "Cooldowns remain demo survivor-mode seconds, not original maxcharges",
+  "The 30-run natural sample (12/30) is existence evidence only"
+ ]
+}

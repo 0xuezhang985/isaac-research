@@ -1,0 +1,101 @@
+007560c1: mov byte ptr [edi + 0x1824], 1
+007560c8: mov eax, dword ptr [0xc7169c]
+007560cd: lea esi, [edi + 0x16c8]
+007560d3: mov ecx, dword ptr [eax + 0x2a408]
+007560d9: sub ecx, dword ptr [eax + 0x2a404]
+007560df: sar ecx, 2
+007560e2: push ecx
+007560e3: mov ecx, esi
+007560e5: call 0x7310e0
+007560ea: mov eax, dword ptr [esi + 4]
+007560ed: xor ecx, ecx
+007560ef: sub eax, dword ptr [esi]
+007560f1: sar eax, 2
+007560f4: test eax, eax
+007560f6: je 0x756116
+007560f8: nop dword ptr [eax + eax]
+00756100: mov eax, dword ptr [esi]
+00756102: mov dword ptr [eax + ecx*4], 0
+00756109: inc ecx
+0075610a: mov eax, dword ptr [esi + 4]
+0075610d: sub eax, dword ptr [esi]
+0075610f: sar eax, 2
+00756112: cmp ecx, eax
+00756114: jb 0x756100
+00756116: mov eax, dword ptr [0xc7169c]
+0075611b: lea esi, [edi + 0x1748]
+00756121: xorps xmm0, xmm0
+00756124: movups xmmword ptr [edi + 0x17dc], xmm0
+0075612b: movups xmmword ptr [edi + 0x17ec], xmm0
+00756132: movups xmmword ptr [edi + 0x17fc], xmm0
+00756139: movups xmmword ptr [edi + 0x180c], xmm0
+00756140: mov dword ptr [edi + 0x181c], 0
+0075614a: mov dword ptr [edi + 0x16c0], 0
+00756154: mov dword ptr [edi + 0x16c4], 0
+0075615e: mov edx, dword ptr [eax + 0x2a414]
+00756164: sub edx, dword ptr [eax + 0x2a410]
+0075616a: mov ecx, dword ptr [esi + 4]
+0075616d: mov eax, ecx
+0075616f: sub eax, dword ptr [esi]
+00756171: sar eax, 2
+00756174: sar edx, 2
+00756177: mov dword ptr [ebp - 0xbc], eax
+0075617d: cmp edx, eax
+0075617f: jae 0x756188
+00756181: mov eax, dword ptr [esi]
+00756183: lea ecx, [eax + edx*4]
+00756186: jmp 0x7561bc
+00756188: jbe 0x7561bf
+0075618a: mov eax, dword ptr [esi + 8]
+0075618d: sub eax, dword ptr [esi]
+0075618f: sar eax, 2
+00756192: cmp edx, eax
+00756194: jbe 0x7561a4
+00756196: push ecx
+00756197: push edx
+00756198: mov ecx, esi
+0075619a: call 0x7de9f0
+0075619f: mov ecx, dword ptr [esi + 4]
+007561a2: jmp 0x7561bf
+007561a4: sub edx, dword ptr [ebp - 0xbc]
+007561aa: je 0x7561bc
+007561ac: nop dword ptr [eax]
+007561b0: xor eax, eax
+007561b2: mov dword ptr [ecx], eax
+007561b4: add ecx, 4
+007561b7: sub edx, 1
+007561ba: jne 0x7561b0
+007561bc: mov dword ptr [esi + 4], ecx
+007561bf: sub ecx, dword ptr [esi]
+007561c1: xor edx, edx
+007561c3: sar ecx, 2
+007561c6: test ecx, ecx
+007561c8: je 0x7561e4
+007561ca: nop word ptr [eax + eax]
+007561d0: mov eax, dword ptr [esi]
+007561d2: xor ecx, ecx
+007561d4: mov dword ptr [eax + edx*4], ecx
+007561d7: inc edx
+007561d8: mov eax, dword ptr [esi + 4]
+007561db: sub eax, dword ptr [esi]
+007561dd: sar eax, 2
+007561e0: cmp edx, eax
+007561e2: jb 0x7561d0
+007561e4: mov ecx, dword ptr [0xc7169c]
+007561ea: lea esi, [edi + 0x16d4]
+007561f0: mov eax, dword ptr [ecx + 0x2a438]
+007561f6: sub eax, dword ptr [ecx + 0x2a434]
+007561fc: mov ecx, esi
+007561fe: sar eax, 2
+00756201: push eax
+00756202: call 0x7310e0
+00756207: mov eax, dword ptr [esi + 4]
+0075620a: xor ecx, ecx
+0075620c: sub eax, dword ptr [esi]
+0075620e: sar eax, 2
+00756211: test eax, eax
+00756213: je 0x75622b
+00756215: mov eax, dword ptr [esi]
+00756217: mov dword ptr [eax + ecx*4], 0
+0075621e: inc ecx
+0075621f: mov eax, dword ptr [esi + 4]

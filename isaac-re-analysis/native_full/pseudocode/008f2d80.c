@@ -1,0 +1,90 @@
+/* Static decompiler output; not original source. Address 0x008f2d80 */
+
+void FUN_008f2d80(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  undefined4 *in_ECX;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined1 local_8;
+  undefined3 uStack_7;
+  
+  puStack_c = &LAB_00b07680;
+  local_10 = ExceptionList;
+  uVar1 = DAT_00bf93b4 ^ (uint)&stack0xfffffffc;
+  ExceptionList = &local_10;
+  *in_ECX = 0;
+  in_ECX[5] = 0xf;
+  in_ECX[4] = 0;
+  *(undefined1 *)in_ECX = 0;
+  in_ECX[6] = 0;
+  in_ECX[10] = 0;
+  in_ECX[0xb] = 0xf;
+  *(undefined1 *)(in_ECX + 6) = 0;
+  in_ECX[0xc] = 0;
+  in_ECX[0x11] = 0xf;
+  in_ECX[0x10] = 0;
+  *(undefined1 *)(in_ECX + 0xc) = 0;
+  in_ECX[0x12] = 0;
+  in_ECX[0x17] = 0xf;
+  in_ECX[0x16] = 0;
+  *(undefined1 *)(in_ECX + 0x12) = 0;
+  in_ECX[0x18] = 0;
+  in_ECX[0x1c] = 0;
+  in_ECX[0x1d] = 0xf;
+  *(undefined1 *)(in_ECX + 0x18) = 0;
+  in_ECX[0x1e] = 0;
+  in_ECX[0x23] = 0xf;
+  in_ECX[0x22] = 0;
+  *(undefined1 *)(in_ECX + 0x1e) = 0;
+  in_ECX[0x24] = 0;
+  in_ECX[0x29] = 0xf;
+  in_ECX[0x28] = 0;
+  *(undefined1 *)(in_ECX + 0x24) = 0;
+  in_ECX[0x2a] = 0;
+  in_ECX[0x2f] = 0xf;
+  in_ECX[0x2e] = 0;
+  *(undefined1 *)(in_ECX + 0x2a) = 0;
+  in_ECX[0x30] = 0;
+  in_ECX[0x35] = 0xf;
+  in_ECX[0x34] = 0;
+  *(undefined1 *)(in_ECX + 0x30) = 0;
+  in_ECX[0x36] = 0;
+  in_ECX[0x37] = 0;
+  in_ECX[0x38] = 0;
+  local_8 = 9;
+  uStack_7 = 0;
+  in_ECX[0x39] = 0;
+  in_ECX[0x3a] = 0;
+  iVar2 = FUN_00a0f4c0(0xc,uVar1);
+  *(int *)iVar2 = iVar2;
+  *(int *)(iVar2 + 4) = iVar2;
+  in_ECX[0x39] = iVar2;
+  local_8 = 10;
+  in_ECX[0x3b] = 0;
+  in_ECX[0x3c] = 0;
+  iVar2 = FUN_00a0f4c0(0x18);
+  *(int *)iVar2 = iVar2;
+  *(int *)(iVar2 + 4) = iVar2;
+  *(int *)(iVar2 + 8) = iVar2;
+  *(undefined2 *)(iVar2 + 0xc) = 0x101;
+  in_ECX[0x3b] = iVar2;
+  local_8 = 0xb;
+  in_ECX[0x3d] = 0;
+  in_ECX[0x3e] = 0;
+  iVar2 = FUN_00a0f4c0(0x18);
+  *(int *)iVar2 = iVar2;
+  *(int *)(iVar2 + 4) = iVar2;
+  *(int *)(iVar2 + 8) = iVar2;
+  *(undefined2 *)(iVar2 + 0xc) = 0x101;
+  in_ECX[0x3d] = iVar2;
+  _local_8 = CONCAT31(uStack_7,0xc);
+  *(undefined2 *)(in_ECX + 0x3f) = 0x101;
+  *(undefined1 *)((int)in_ECX + 0xfe) = 0;
+  _eh_vector_constructor_iterator_(in_ECX + 0x40,0x114,0xd,FUN_004074c0,FUN_00408170);
+  ExceptionList = local_10;
+  return;
+}
+

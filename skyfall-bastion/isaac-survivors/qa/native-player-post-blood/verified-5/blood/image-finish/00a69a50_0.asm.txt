@@ -1,0 +1,23 @@
+00a69a50: push ebp
+00a69a51: mov ebp, esp
+00a69a53: push dword ptr [ecx + 0x58]
+00a69a56: push 0xde1
+00a69a5b: call dword ptr [0xc10f30]
+00a69a61: xor eax, eax
+00a69a63: cmp dword ptr [ebp + 8], eax
+00a69a66: setne al
+00a69a69: add eax, 0x2600
+00a69a6e: push eax
+00a69a6f: push 0x2801
+00a69a74: push 0xde1
+00a69a79: call dword ptr [0xc102c8]
+00a69a7f: xor eax, eax
+00a69a81: cmp dword ptr [ebp + 0xc], eax
+00a69a84: setne al
+00a69a87: add eax, 0x2600
+00a69a8c: push eax
+00a69a8d: push 0x2800
+00a69a92: push 0xde1
+00a69a97: call dword ptr [0xc102c8]
+00a69a9d: pop ebp
+00a69a9e: ret 8

@@ -1,0 +1,20 @@
+{
+ "schema": "item-ship-attempt@1",
+ "id": 439,
+ "attempt": "added the item to content.js, assets/data.json and the effect table, and bumped the two count pins",
+ "result": "reverted; the workspace is green again",
+ "firstFailure": "game rejects an unknown active effect kind, so a display-only active needs a registered kind rather than an empty row",
+ "blastRadius": [
+  "all source metadata hashes (data.json bytes)",
+  "copied asset bytes match source provenance hashes",
+  "every active collectible has a row, and every row names a real id",
+  "every selected item is reachable; behaviour-only ones stay out of the pools",
+  "every shipped active has a native charge count",
+  "every shipped active with native charges is refused when they run out",
+  "every shipped item has a coverage bucket and the counts add up",
+  "every shipped item icon file exists on disk",
+  "content counts present (162)"
+ ],
+ "lesson": "the shipped-set reports (coverage buckets, reachability, charge census, asset audit, content counts) all have to be regenerated in the same change",
+ "next": "one round that adds the item plus a registered display-only kind, then regenerates every shipped-set report and the count pins"
+}

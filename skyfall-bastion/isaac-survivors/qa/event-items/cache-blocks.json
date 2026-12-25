@@ -1,0 +1,414 @@
+[
+ {
+  "item": 156,
+  "line": 1205,
+  "calls": 5,
+  "distinctCalls": [
+   "00417850",
+   "00429550",
+   "007706e0",
+   "007915a0",
+   "00a15b10"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x9c,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    local_106 = cVar2 == '\\0';\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 == '\\0') {\nLAB_00775125:\n      if (local_106 == '\\0') goto LAB_0077513f;\n    }\n    else {\n      bVar3 = *(char *)((int)in_ECX + 0x2ecb) + local_104._0_1_;\n      *(byte *)((int)in_ECX + 0x2ecb) = bVar3;\n      if (bVar3 < 0x14) goto LAB_00775125;\n      *(byte *)((int)in_ECX + 0x2ecb) = bVar3 - 0x14;\n    }\n    FUN_007915a0(1,0xffffffff,0,0,0);\n  }\nLAB_0077513f:\n  cVar2 = FUN_007706e0(0xb4,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      uVar26 = FUN_00a15b10();\n      local_18 = (float)(((int)((ulonglong)uVar26 >> 0x20) - in_ECX[0xbb1]) -\n                        (uint)((uint)uVar26 < (uint)in_ECX[0xbb0]));\n      if ((local_18 == 0.0) && ((uint)uVar26 - in_ECX[0xbb0] < 0x1389)) goto LAB_007751a5;\n    }"
+ },
+ {
+  "item": 301,
+  "line": 1430,
+  "calls": 8,
+  "distinctCalls": [
+   "00417850",
+   "0041cb80",
+   "00429550",
+   "005b17c0",
+   "007706e0",
+   "007c7960",
+   "007e9020",
+   "009302e0"
+  ],
+  "multiplies": [
+   "0.3"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0x12d,0);\n  if ((cVar2 != '\\0') || (iVar7 = FUN_007c7960(), iVar7 == 0x12d)) {\n    FUN_009302e0(0x6c,1,1);\n  }\n  local_100[0] = (int *)FUN_005b17c0(0x12f);\n  cVar2 = FUN_007706e0(0x12f,0);\n  if ((cVar2 != '\\0') || (iVar7 = FUN_007c7960(), iVar7 == 0x12f)) {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    piVar8 = (int *)in_ECX[0x55b];\n    if (cVar2 == '\\0') {\n      piVar8 = (int *)((float)piVar8 * 0.3);\n      local_100[0] = (int *)0x1;\n      local_134 = (int *)(4 - (int)(float)piVar8);\n      puVar9 = (undefined4 *)FUN_0041cb80();\n      iVar7 = FUN_007e9020(*puVar9);\n      bVar20 = iVar7 == 0;\n    }\n    else {\n      uVar5 = 10;\n      if ((float)piVar8 < 10.0) {\n        if ((float)piVar8 < 7.0) {\n          if (4.0 <= (float)piVar8) {\n            uVar5 = 0x14;\n          }\n          uVar13 = FUN_007e9020(100);\n          bVar20 = uVar13 < uVar5;\n        }\n        else {\n          uVar5 = FUN_007e9020(100);"
+ },
+ {
+  "item": 695,
+  "line": 1473,
+  "calls": 8,
+  "distinctCalls": [
+   "0042ca00",
+   "00435f80",
+   "0072fd10",
+   "007706e0",
+   "00771550",
+   "007cb6e0",
+   "00930220",
+   "009302e0"
+  ],
+  "multiplies": [],
+  "text": "  if (((cVar2 != '\\0') || (cVar2 = FUN_007706e0(0x2b7,0), cVar2 != '\\0')) ||\n     (cVar2 = FUN_007706e0(0xba,0), cVar2 != '\\0')) {\n    local_100[0] = (int *)CONCAT31(local_100[0]._1_3_,in_ECX[0x4f0] != 6);\n    cVar2 = FUN_007706e0(0x9d,0);\n    if (cVar2 != '\\0') {\n      FUN_009302e0(0x9d,local_100[0],1);\n    }\n    cVar2 = FUN_007706e0(0x2b7,0);\n    if (cVar2 != '\\0') {\n      FUN_009302e0(0x2b7,1,1);\n    }\n    *(short *)(in_ECX + 0x4df) = (short)in_ECX[0x4df] + 1;\n  }\n  cVar2 = FUN_007706e0(0x173,0);\n  if (((cVar2 != '\\0') && (*local_12c != 4)) && (*local_12c != 6)) {\n    FUN_0042ca00();\n    uVar31 = 1;\n    uVar29 = 1;\n    uVar6 = FUN_0072fd10(0x41);\n    uVar6 = FUN_00435f80(uVar6);\n    FUN_00930220(uVar6,uVar29,uVar31);\n  }\n  cVar2 = FUN_00771550(0x43,0);\n  if (cVar2 != '\\0') {\n    uVar5 = 0x32;\n    iVar7 = FUN_007cb6e0(0x43);\n    if (iVar7 == 2) {\n      uVar5 = 0x4b;\n    }\n    else if (iVar7 == 3) {"
+ },
+ {
+  "item": 211,
+  "line": 1382,
+  "calls": 9,
+  "distinctCalls": [
+   "00407480",
+   "00417850",
+   "00429550",
+   "005b17c0",
+   "007706e0",
+   "007bf640",
+   "007e9020",
+   "00813520",
+   "00a15b10"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0xd3,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      uVar26 = FUN_00a15b10();\n      local_18 = (float)(((int)((ulonglong)uVar26 >> 0x20) - in_ECX[0xbab]) -\n                        (uint)((uint)uVar26 < (uint)in_ECX[0xbaa]));\n      if ((local_18 == 0.0) && ((uint)uVar26 - in_ECX[0xbaa] < 0x5dd)) goto LAB_007757f6;\n    }\n    FUN_005b17c0(0xd3);\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 == '\\0') {\n      iVar7 = FUN_007e9020(4);\n      iVar7 = iVar7 + 2;\n    }\n    else {\n      iVar7 = FUN_007e9020(2);\n      iVar7 = iVar7 + 1;\n    }\n    FUN_00407480();\n    FUN_00813520(local_1c,in_ECX + 0xcf,0,1,0,0);\n    if (0 < iVar7) {\n      do {\n        FUN_007bf640(local_1c,&DAT_00c7b640);\n        iVar7 = iVar7 + -1;\n      } while (iVar7 != 0);\n    }\n    uVar26 = FUN_00a15b10();"
+ },
+ {
+  "item": 371,
+  "line": 1486,
+  "calls": 9,
+  "distinctCalls": [
+   "0042ca00",
+   "00435f80",
+   "0065cf80",
+   "0072fd10",
+   "007706e0",
+   "00771550",
+   "007cb6e0",
+   "007e9020",
+   "00930220"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x173,0);\n  if (((cVar2 != '\\0') && (*local_12c != 4)) && (*local_12c != 6)) {\n    FUN_0042ca00();\n    uVar31 = 1;\n    uVar29 = 1;\n    uVar6 = FUN_0072fd10(0x41);\n    uVar6 = FUN_00435f80(uVar6);\n    FUN_00930220(uVar6,uVar29,uVar31);\n  }\n  cVar2 = FUN_00771550(0x43,0);\n  if (cVar2 != '\\0') {\n    uVar5 = 0x32;\n    iVar7 = FUN_007cb6e0(0x43);\n    if (iVar7 == 2) {\n      uVar5 = 0x4b;\n    }\n    else if (iVar7 == 3) {\n      uVar5 = 100;\n    }\n    FUN_0065cf80(0x43);\n    uVar13 = FUN_007e9020(100);\n    if (uVar13 < uVar5) {\n      FUN_0065cf80(0x43);\n      uVar6 = FUN_007e9020(5);\n      switch(uVar6) {\n      case 0:\n        uVar6 = 0x69;\n        break;\n      case 1:\n        uVar6 = 0xa6;"
+ },
+ {
+  "item": 162,
+  "line": 1139,
+  "calls": 10,
+  "distinctCalls": [
+   "00417850",
+   "0041cb80",
+   "00429550",
+   "0042ca00",
+   "00435f80",
+   "0067f010",
+   "0072fd10",
+   "007706e0",
+   "00930220",
+   "00a15b10"
+  ],
+  "multiplies": [
+   "0.15"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0xa2,0);\n  if (cVar2 != '\\0') {\n    piVar23 = (int *)((float)in_ECX[0x55b] * 0.15);\n    local_100[0] = (int *)0x1;\n    local_11c = (int *)(5 - (int)(float)piVar23);\n    FUN_0041cb80();\n    iVar7 = FUN_0067f010();\n    if (iVar7 == 0) {\n      FUN_0042ca00();\n      uVar6 = FUN_0072fd10(0x3a);\n      FUN_00435f80(uVar6);\n      FUN_0042ca00();\n      iVar7 = FUN_0072fd10(0xa2);\n      local_4c = *(undefined4 *)(iVar7 + 0x78);\n      FUN_00930220(local_54,1,1);\n    }\n  }\n  cVar2 = FUN_007706e0(0x75,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      uVar26 = FUN_00a15b10();\n      local_18 = (float)(((int)((ulonglong)uVar26 >> 0x20) - in_ECX[0xbaf]) -\n                        (uint)((uint)uVar26 < (uint)in_ECX[0xbae]));\n      if ((local_18 == 0.0) && ((uint)uVar26 - in_ECX[0xbae] < 0x7531)) goto LAB_00775002;\n    }\n    FUN_0042ca00();\n    uVar6 = FUN_0072fd10(0x75);\n    FUN_00435f80(uVar6);"
+ },
+ {
+  "item": 180,
+  "line": 1225,
+  "calls": 11,
+  "distinctCalls": [
+   "00417850",
+   "00429550",
+   "0042ca00",
+   "00435f80",
+   "0072fd10",
+   "007706e0",
+   "00771550",
+   "007cb6e0",
+   "00930220",
+   "009302e0",
+   "00a15b10"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0xb4,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      uVar26 = FUN_00a15b10();\n      local_18 = (float)(((int)((ulonglong)uVar26 >> 0x20) - in_ECX[0xbb1]) -\n                        (uint)((uint)uVar26 < (uint)in_ECX[0xbb0]));\n      if ((local_18 == 0.0) && ((uint)uVar26 - in_ECX[0xbb0] < 0x1389)) goto LAB_007751a5;\n    }\n    FUN_009302e0(0xb4,1,1);\n    uVar26 = FUN_00a15b10();\n    *(undefined8 *)(in_ECX + 0xbb0) = uVar26;\n  }\nLAB_007751a5:\n  cVar2 = FUN_007706e0(0xd6,0);\n  if (cVar2 != '\\0') {\n    FUN_0042ca00();\n    uVar6 = FUN_0072fd10(0xd6);\n    FUN_00435f80(uVar6);\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      local_4c = 300;\n    }\n    FUN_00930220(local_54,1,1);\n  }\n  cVar2 = FUN_00771550(1,0);\n  if (cVar2 != '\\0') {\n    piVar8 = (int *)FUN_007cb6e0(1);"
+ },
+ {
+  "item": 204,
+  "line": 1280,
+  "calls": 11,
+  "distinctCalls": [
+   "00407480",
+   "00417850",
+   "00428b20",
+   "00429550",
+   "005b17c0",
+   "0065cf80",
+   "0067f010",
+   "006eef60",
+   "007706e0",
+   "00771550",
+   "00813520"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0xcc,0);\n  if ((cVar2 != '\\0') && (iVar7 = FUN_0067f010(), iVar7 != 0)) {\n    local_10c = (int *)0x0;\n    uVar5 = FUN_0067f010();\n    if (uVar5 == 0) {\n      cVar2 = FUN_00771550(0x16,0);\n      if ((cVar2 == '\\0') || (iVar7 = FUN_0067f010(), iVar7 == 0)) goto LAB_00775342;\n      iVar7 = FUN_0067f010();\n      uVar5 = iVar7 + 1;\n    }\n    if (uVar5 < 4) {\nLAB_00775342:\n                    /* WARNING: Could not recover jumptable at 0x00775342. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n      uVar6 = (*(code *)(&PTR_LAB_007791b0)[uVar5])();\n      return uVar6;\n    }\n    uVar6 = FUN_006eef60();\n    FUN_00407480();\n    uVar29 = FUN_00813520(local_1c,in_ECX + 0xcf,0x42200000,0,0,0);\n    FUN_00428b20(5,local_10c,uVar29,&DAT_00c7b640,in_ECX,0,uVar6);\n  }\n  FUN_005b17c0(0xdb);\n  local_11c = (int *)FUN_0065cf80(0x16);\n  FUN_00417850();\n  cVar2 = FUN_00429550();\n  fVar22 = 0.2;\n  if (cVar2 != '\\0') {\n    fVar22 = 0.1;\n  }"
+ },
+ {
+  "item": 219,
+  "line": 1312,
+  "calls": 11,
+  "distinctCalls": [
+   "00407480",
+   "00417850",
+   "00428b20",
+   "00429550",
+   "005b17c0",
+   "006eef60",
+   "007706e0",
+   "00771550",
+   "007e9020",
+   "007e9080",
+   "00813520"
+  ],
+  "multiplies": [
+   "0.02"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0xdb,0);\n  if (cVar2 != '\\0') {\n    fVar21 = (float10)FUN_007e9080();\n    local_134 = (int *)(float)fVar21;\n    piVar8 = local_100[0];\n    if (((float)local_134 <= (float)local_100[0]) &&\n       ((cVar2 = FUN_00771550(0x16,0), cVar2 == '\\0' || (iVar7 = FUN_007e9020(5), iVar7 == 0)))) {\n      uVar6 = FUN_006eef60();\n      FUN_00417850();\n      cVar2 = FUN_00429550();\n      local_100[0] = (int *)((cVar2 != '\\0') + 1);\n      FUN_00407480();\n      uVar29 = FUN_00813520(local_1c,in_ECX + 0xcf,0x42200000,0,0,0);\n      FUN_00428b20(5,10,uVar29,&DAT_00c7b640,in_ECX,local_100[0],uVar6);\n    }\n  }\n  FUN_005b17c0(0xe1);\n  cVar2 = FUN_007706e0(0xe1,0);\n  if (cVar2 != '\\0') {\n    fVar21 = (float10)FUN_007e9080();\n    local_100[0] = (int *)(float)fVar21;\n    piVar8 = (int *)((float)in_ECX[0x55b] * 0.02 + 0.08);\n    if (((float)local_100[0] <= (float)piVar8) &&\n       ((cVar2 = FUN_00771550(0x16,0), cVar2 == '\\0' || (iVar7 = FUN_007e9020(5), iVar7 == 0)))) {\n      uVar6 = FUN_006eef60();\n      FUN_00407480();\n      uVar29 = FUN_00813520(local_1c,in_ECX + 0xcf,0x42200000,0,0,0);\n      FUN_00428b20(5,10,uVar29,&DAT_00c7b640,in_ECX,3,uVar6);\n    }\n  }"
+ },
+ {
+  "item": 227,
+  "line": 1343,
+  "calls": 11,
+  "distinctCalls": [
+   "00417850",
+   "00428b20",
+   "00429550",
+   "0065cf80",
+   "0067f070",
+   "007706e0",
+   "00771550",
+   "007cafe0",
+   "007e9020",
+   "007e90f0",
+   "00a104e0"
+  ],
+  "multiplies": [
+   "0.5"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0xe3,0);\n  if (cVar2 != '\\0') {\n    iVar7 = FUN_007cafe0();\n    if (iVar7 == 3) {\nLAB_00775601:\n      local_134 = (int *)FUN_007e9020(2);\n    }\n    else {\n      FUN_00417850();\n      cVar2 = FUN_00429550();\n      if (cVar2 != '\\0') goto LAB_00775601;\n      iVar7 = FUN_007e9020(2);\n      local_134 = (int *)(iVar7 + 1);\n    }\n    if (0 < (int)local_134) {\n      do {\n        uVar6 = FUN_007e90f0();\n        FUN_0067f070(local_1c);\n        local_100[0] = (int *)0x40000000;\n        uVar29 = FUN_00a104e0(local_34,local_100);\n        FUN_00428b20(5,0x14,in_ECX + 0xcf,uVar29,in_ECX,1,uVar6);\n        local_134 = (int *)((int)local_134 + -1);\n      } while (local_134 != (int *)0x0);\n    }\n  }\n  FUN_0065cf80(8);\n  cVar2 = FUN_00771550(8,0);\n  if (cVar2 != '\\0') {\n    piVar8 = (int *)((float)in_ECX[0x55b] * 0.5);\n    local_100[0] = (int *)0x1;"
+ },
+ {
+  "item": 449,
+  "line": 557,
+  "calls": 11,
+  "distinctCalls": [
+   "0040d0e0",
+   "004177c0",
+   "00435a80",
+   "00435c20",
+   "005cbd00",
+   "00676150",
+   "007706e0",
+   "00790af0",
+   "007e9020",
+   "00a10100",
+   "00a10660"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x1c1,0);\n  if (cVar2 != '\\0') {\n    FUN_005cbd00(0x1c1);\n    iVar7 = FUN_007e9020(4);\n    if ((iVar7 == 0) && ((*piVar8 == 9 || (*piVar8 == 2)))) {\n      FUN_00a10100(&local_148,0x41200000);\n      puVar9 = (undefined4 *)FUN_00a10660(local_1c);\n      piVar8 = (int *)FUN_00790af0(in_ECX + 0xcf,*puVar9,puVar9[1],7,0,0x3f800000);\n      puVar32 = &DAT_00c34bf0;\n      puVar9 = &DAT_00c34ba0;\n      FUN_004177c0(local_54);\n      FUN_00435c20(puVar9,puVar32);\n      puVar9 = (undefined4 *)FUN_00435c20();\n      FUN_00676150(*puVar9,puVar9[1],puVar9[2],puVar9[3]);\n      pcVar1 = *(code **)(*piVar8 + 0x3c);\n      uVar6 = FUN_0040d0e0(0x3f800000,0,0,0);\n      (*pcVar1)(uVar6,0xffffffff,0xff,0,1);\n      (**(code **)(*piVar8 + 0xc))();\n      ExceptionList = local_10;\n      return 0;\n    }\n  }\n  cVar2 = FUN_007706e0(0x1c9,0);\n  if ((cVar2 != '\\0') && ((local_124 & 0x2200000) == 0)) {\n    FUN_005cbd00(0x1c9);\n    iVar7 = FUN_007e9020(5);\n    if (iVar7 == 0) {\n      pcVar1 = *(code **)(*in_ECX + 0x3c);\n      uVar6 = FUN_00435a80();\n      (*pcVar1)(uVar6,10,1,1,1);"
+ },
+ {
+  "item": 457,
+  "line": 579,
+  "calls": 11,
+  "distinctCalls": [
+   "00417850",
+   "0041cb60",
+   "00429550",
+   "00435a80",
+   "005b1580",
+   "005cbd00",
+   "00665c60",
+   "007706e0",
+   "007c3320",
+   "007d1c10",
+   "007e9020"
+  ],
+  "multiplies": [
+   "0x3c"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0x1c9,0);\n  if ((cVar2 != '\\0') && ((local_124 & 0x2200000) == 0)) {\n    FUN_005cbd00(0x1c9);\n    iVar7 = FUN_007e9020(5);\n    if (iVar7 == 0) {\n      pcVar1 = *(code **)(*in_ECX + 0x3c);\n      uVar6 = FUN_00435a80();\n      (*pcVar1)(uVar6,10,1,1,1);\n      ExceptionList = local_10;\n      return 0;\n    }\n  }\n  if ((local_124 & 0x100d0400) == 0) {\n    FUN_007d1c10();\n  }\n  cVar2 = FUN_00665c60(0x49);\n  if ((cVar2 != '\\0') || ((in_ECX[0xb] == 1 && (cVar2 = FUN_00665c60(0x37), cVar2 != '\\0')))) {\nLAB_00778ff1:\n    local_18 = 2.8026e-45;\n    local_144 = (float)(int)((float)param_1 + 0.5);\n    piVar8 = (int *)FUN_0041cb60();\n    in_ECX[0x4ef] = *piVar8 * 0x3c;\n    ExceptionList = local_10;\n    return 0;\n  }\n  FUN_00417850();\n  cVar2 = FUN_00429550();\n  if ((cVar2 != '\\0') && (cVar2 = FUN_005b1580(), cVar2 != '\\0')) goto LAB_00778ff1;\n  if ((((float)param_1 <= 0.0) && ((local_124 & 0x8000) != 0)) &&\n     ((cVar2 = FUN_007c3320(), cVar2 == '\\0' || ((*piVar8 == 1000 && (piVar8[1] == 0x7b)))))) {"
+ },
+ {
+  "item": 675,
+  "line": 1695,
+  "calls": 11,
+  "distinctCalls": [
+   "00407480",
+   "00417270",
+   "00417280",
+   "00417610",
+   "004176f0",
+   "00428a50",
+   "00435de0",
+   "004361f0",
+   "005c93b0",
+   "007706e0",
+   "007d7c30"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x2a3,0);\n  if (cVar2 != '\\0') {\n    FUN_007d7c30(&DAT_00c7b640);\n  }\n  cVar2 = FUN_007706e0(0x2be,0);\n  if (cVar2 != '\\0') {\n    local_134 = (int *)0x0;\n    FUN_00407480();\n    local_10c = (int *)FUN_00428a50();\n    piVar23 = (int *)0x0;\n    local_100[0] = (int *)0x0;\n    iVar7 = FUN_004176f0();\n    if (iVar7 != 0) {\n      do {\n        FUN_00417610(piVar23);\n        iVar7 = FUN_00435de0();\n        if ((((iVar7 != 0) && (iVar7 = FUN_00417270(), iVar7 == 0xce)) &&\n            (piVar23 = (int *)FUN_004361f0(), piVar23 == in_ECX)) &&\n           (iVar7 = FUN_00417280(), iVar7 == 0x2be)) {\n          local_134 = (int *)((int)local_134 + 1);\n        }\n        piVar23 = (int *)((int)local_100[0] + 1);\n        local_100[0] = piVar23;\n        piVar14 = (int *)FUN_004176f0();\n      } while (piVar23 < piVar14);\n      if (5 < (int)local_134) goto LAB_00776282;\n    }\n    FUN_005c93b0(0x2be,in_ECX + 0xcf,0,0);\n  }\nLAB_00776282:"
+ },
+ {
+  "item": 724,
+  "line": 1822,
+  "calls": 11,
+  "distinctCalls": [
+   "004171d0",
+   "00428b20",
+   "0060d1f0",
+   "0067f070",
+   "006eef60",
+   "007706e0",
+   "00771550",
+   "007e9020",
+   "00a10100",
+   "00a10420",
+   "00a104e0"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x2d4,0);\n  if (((cVar2 != '\\0') && ((local_124 & 0x10040000) == 0)) &&\n     ((cVar2 = FUN_00771550(0x16,0), cVar2 == '\\0' || (iVar7 = FUN_007e9020(5), iVar7 == 0)))) {\n    local_13c = 10.0;\n    FUN_00a104e0(local_34,&local_13c);\n    uVar6 = FUN_0067f070(local_74);\n    local_100[0] = (int *)0x40000000;\n    uVar6 = FUN_004171d0(uVar6);\n    FUN_00a10420(local_138,uVar6);\n    FUN_00a10100(local_1c,0x41900000);\n    iVar7 = 2;\n    if (1.0 < (float)param_1) {\n      iVar7 = 1;\n    }\n    piVar8 = param_1;\n    cVar2 = FUN_00771550(0x16,0);\n    if (cVar2 != '\\0') {\n      iVar7 = 6;\n    }\n    uVar6 = FUN_006eef60();\n    local_13c = 0.4;\n    uVar29 = FUN_004171d0(local_1c);\n    uVar29 = FUN_00a10420(local_74,uVar29);\n    piVar23 = (int *)FUN_00428b20(5,10,uVar29,local_1c,local_130,iVar7,uVar6);\n    FUN_0060d1f0(0x2d);\n    (**(code **)(*piVar23 + 0xc))();\n    uVar6 = FUN_006eef60();\n    local_13c = 0.4;\n    uVar29 = FUN_00a104e0(local_34,&local_13c);\n    local_100[0] = (int *)FUN_00428b20(1000,2,local_118,uVar29,local_130,2,uVar6);"
+ },
+ {
+  "item": 538,
+  "line": 916,
+  "calls": 12,
+  "distinctCalls": [
+   "00421770",
+   "005b39d0",
+   "005cbd00",
+   "0060cc80",
+   "0067f010",
+   "006b6470",
+   "0075e1d0",
+   "007706e0",
+   "007c9ad0",
+   "007e9020",
+   "009305f0",
+   "009568e0"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x21a,0);\n  if ((cVar2 != '\\0') &&\n     ((in_ECX[0x5b0] != 0 || ((in_ECX[0x5f1] != 0 && (cVar2 = FUN_0060cc80(), cVar2 != '\\0')))))) {\n    FUN_005cbd00(0x21a);\n    iVar7 = FUN_007e9020(10);\n    if ((iVar7 == 0) || (iVar7 = FUN_00421770(), iVar7 == 0x29)) {\n      FUN_0075e1d0();\n      FUN_005b39d0((int)&local_10c + 2,0x1df,1,0xffffffff,0);\n      FUN_006b6470(0x9d,2,0,0x3f800000);\n    }\n  }\n  cVar2 = FUN_009305f0(0x53);\n  if (cVar2 == '\\0') {\n    piVar23 = local_134;\n    FUN_007c9ad0();\n    iVar7 = 0x37;\n  }\n  else {\n    FUN_007c9ad0();\n    local_100[0] = piVar23;\n    iVar7 = FUN_0067f010();\n    iVar7 = (-(uint)(iVar7 != 0) & 0xfffffffe) + 0x6a;\n    piVar23 = local_100[0];\n  }\n  FUN_006b6470(iVar7,2,0,piVar23);\n  if (*piVar8 == 0x2d) {\n    iVar7 = FUN_0067f010();\n    uVar6 = 0x54;\nLAB_00774872:\n    FUN_009568e0(uVar6,iVar7 + 0x32,0,0x3f800000);"
+ },
+ {
+  "item": 658,
+  "line": 1052,
+  "calls": 12,
+  "distinctCalls": [
+   "00407480",
+   "00417360",
+   "00417620",
+   "004176f0",
+   "00417850",
+   "0041af60",
+   "00428a60",
+   "00429550",
+   "00435d20",
+   "004361f0",
+   "007706e0",
+   "007d1860"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x292,0);\n  if (cVar2 != '\\0') {\n    local_134 = (int *)0x0;\n    FUN_00407480();\n    FUN_00428a60();\n    FUN_0041af60(local_54,3,0xe4,0xffffffff,0,0);\n    local_8 = 10;\n    iVar7 = FUN_004176f0();\n    if (iVar7 != 0) {\n      uVar5 = 0;\n      do {\n        pfVar10 = (float *)FUN_00417620(uVar5);\n        local_100[0] = (int *)*pfVar10;\n        piVar8 = (int *)FUN_004361f0();\n        if (piVar8 == in_ECX) {\n          fVar21 = (float10)FUN_00417360();\n          FUN_00435d20((float)fVar21);\n          local_134 = (int *)((int)local_134 + 1);\n        }\n        uVar5 = uVar5 + 1;\n        uVar13 = FUN_004176f0();\n      } while (uVar5 < uVar13);\n    }\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 == '\\0') {\nLAB_00774c43:\n      if (local_134 < (int *)0x10) {\n        FUN_007d1860(in_ECX + 0xcf,1);\n      }"
+ },
+ {
+  "item": 702,
+  "line": 1699,
+  "calls": 12,
+  "distinctCalls": [
+   "00407480",
+   "00417270",
+   "00417280",
+   "00417610",
+   "004176f0",
+   "00428a50",
+   "00435de0",
+   "004361f0",
+   "005c93b0",
+   "007706e0",
+   "00771550",
+   "007cb6e0"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x2be,0);\n  if (cVar2 != '\\0') {\n    local_134 = (int *)0x0;\n    FUN_00407480();\n    local_10c = (int *)FUN_00428a50();\n    piVar23 = (int *)0x0;\n    local_100[0] = (int *)0x0;\n    iVar7 = FUN_004176f0();\n    if (iVar7 != 0) {\n      do {\n        FUN_00417610(piVar23);\n        iVar7 = FUN_00435de0();\n        if ((((iVar7 != 0) && (iVar7 = FUN_00417270(), iVar7 == 0xce)) &&\n            (piVar23 = (int *)FUN_004361f0(), piVar23 == in_ECX)) &&\n           (iVar7 = FUN_00417280(), iVar7 == 0x2be)) {\n          local_134 = (int *)((int)local_134 + 1);\n        }\n        piVar23 = (int *)((int)local_100[0] + 1);\n        local_100[0] = piVar23;\n        piVar14 = (int *)FUN_004176f0();\n      } while (piVar23 < piVar14);\n      if (5 < (int)local_134) goto LAB_00776282;\n    }\n    FUN_005c93b0(0x2be,in_ECX + 0xcf,0,0);\n  }\nLAB_00776282:\n  cVar2 = FUN_00771550(0x9e,0);\n  if (cVar2 != '\\0') {\n    iVar7 = FUN_007cb6e0(0x9e);\n    local_100[0] = (int *)(iVar7 + 1);"
+ },
+ {
+  "item": 560,
+  "line": 1667,
+  "calls": 13,
+  "distinctCalls": [
+   "004177c0",
+   "00417850",
+   "00428b20",
+   "00429550",
+   "00435c20",
+   "00676120",
+   "00676150",
+   "006eef60",
+   "00763570",
+   "007706e0",
+   "00930390",
+   "00a10350",
+   "00a10540"
+  ],
+  "multiplies": [
+   "360.0"
+  ],
+  "text": "  cVar2 = FUN_007706e0(0x230,0);\n  if (cVar2 != '\\0') {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      if (2 < *(byte *)(in_ECX + 0xbb4)) goto LAB_00776196;\n      *(byte *)(in_ECX + 0xbb4) = *(byte *)(in_ECX + 0xbb4) + 1;\n    }\n    local_100[0] = (int *)0x0;\n    do {\n      FUN_00a10350(local_1c,((float)(int)local_100[0] * 360.0) / 10.0);\n      local_13c = 10.0;\n      FUN_00a10540(&local_13c);\n      uVar6 = FUN_006eef60();\n      piVar8 = (int *)FUN_00428b20(2,1,in_ECX + 0xcf,local_1c,in_ECX,0,uVar6);\n      FUN_00676120(0x3faa3d71);\n      (**(code **)(*piVar8 + 0x40))(0x41200000);\n      puVar9 = &DAT_00c346a0;\n      FUN_004177c0(local_54);\n      pfVar10 = (float *)FUN_00435c20(puVar9);\n      piVar8 = (int *)*pfVar10;\n      FUN_00676150(piVar8,pfVar10[1],pfVar10[2],pfVar10[3]);\n      local_100[0] = (int *)((int)local_100[0] + 1);\n    } while ((int)local_100[0] < 10);\n    FUN_00930390(0x39,1,1);\n    FUN_00763570();\n  }\nLAB_00776196:\n  cVar2 = FUN_007706e0(0x2a3,0);\n  if (cVar2 != '\\0') {"
+ },
+ {
+  "item": 549,
+  "line": 2249,
+  "calls": 14,
+  "distinctCalls": [
+   "00428b20",
+   "00435c20",
+   "00675fc0",
+   "00676120",
+   "00676150",
+   "0067efe0",
+   "0067f010",
+   "006a92a0",
+   "006eef60",
+   "00763570",
+   "007706e0",
+   "007bf6c0",
+   "00a10350",
+   "00a104e0"
+  ],
+  "multiplies": [
+   "360.0",
+   "360.0",
+   "1.355",
+   "2.0"
+  ],
+  "text": "              cVar2 = FUN_007706e0(0x225,0);\n              if (cVar2 != '\\0') {\n                FUN_0067efe0();\n                local_14c = auVar24._0_4_ * 360.0;\n                local_11c = (int *)0x0;\n                do {\n                  uVar6 = FUN_006eef60();\n                  FUN_00a10350(local_74,((float)(int)local_11c / 10.0 + local_14c) * 360.0);\n                  local_13c = 10.0;\n                  uVar29 = FUN_00a104e0(local_138,&local_13c);\n                  piVar8 = (int *)FUN_00428b20(2,0x1d,piVar23 + 0xcf,uVar29,piVar23,0,uVar6);\n                  iVar7 = FUN_0067f010(0);\n                  FUN_007bf6c0(local_ec,1,0x3f800000,iVar7 * 2 + -1);\n                  puVar9 = (undefined4 *)FUN_00435c20(&DAT_00c348f0);\n                  FUN_00676150(*puVar9,puVar9[1],puVar9[2],puVar9[3]);\n                  FUN_00676120(local_a4[1] * 1.355);\n                  (**(code **)(*piVar8 + 0x40))(local_a4[0] * 2.0 + 22.0);\n                  FUN_00675fc0(uStack_9c);\n                  FUN_006a92a0(piVar23);\n                  (**(code **)(*piVar8 + 0xc))();\n                  local_11c = (int *)((int)local_11c + 1);\n                } while ((int)local_11c < 10);\n                *(short *)(piVar23 + 0x624) = (short)piVar23[0x624] + 1;\n                piVar23[0x55d] = piVar23[0x55d] | 2;\n                FUN_00763570();\n              }\n            }\n          }\n        }\n        else {"
+ },
+ {
+  "item": 448,
+  "line": 1619,
+  "calls": 15,
+  "distinctCalls": [
+   "00407480",
+   "004173e0",
+   "00417850",
+   "00428b20",
+   "00429550",
+   "00431310",
+   "00499960",
+   "005cbd00",
+   "006eef60",
+   "007706e0",
+   "007e9020",
+   "00813520",
+   "009302e0",
+   "009305f0",
+   "00a15b10"
+  ],
+  "multiplies": [],
+  "text": "  cVar2 = FUN_007706e0(0x1c0,0);\n  if (cVar2 != '\\0') {\n    FUN_004173e0(0,4);\n    FUN_00431310(in_ECX);\n    FUN_00499960(local_ac);\n    if (in_ECX[0x4e3] < 1) {\n      in_ECX[0x4e3] = 600;\n    }\n    FUN_005cbd00(0x1c0);\n    iVar7 = FUN_007e9020(4);\n    if (iVar7 == 0) {\n      uVar6 = FUN_006eef60();\n      FUN_00407480();\n      uVar29 = FUN_00813520(local_1c,in_ECX + 0xcf,0x42200000,0,0,0);\n      FUN_00428b20(5,10,uVar29,&DAT_00c7b640,in_ECX,1,uVar6);\n    }\n  }\n  cVar2 = FUN_007706e0(0x1c4,0);\n  if ((cVar2 != '\\0') && (cVar2 = FUN_009305f0(0x1c4), cVar2 == '\\0')) {\n    FUN_00417850();\n    cVar2 = FUN_00429550();\n    if (cVar2 != '\\0') {\n      uVar26 = FUN_00a15b10();\n      local_18 = (float)(((int)((ulonglong)uVar26 >> 0x20) - in_ECX[0xbad]) -\n                        (uint)((uint)uVar26 < (uint)in_ECX[0xbac]));\n      if ((local_18 == 0.0) && ((uint)uVar26 - in_ECX[0xbac] < 0xfa1)) goto LAB_0077606b;\n    }\n    FUN_009302e0(0x1c4,1,1);\n    FUN_00417850();\n    cVar2 = FUN_00429550();"
+ }
+]

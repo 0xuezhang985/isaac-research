@@ -1,0 +1,36 @@
+00a12280: push ebp
+00a12281: mov ebp, esp
+00a12283: push esi
+00a12284: mov esi, dword ptr [ecx]
+00a12286: mov ecx, esi
+00a12288: push edi
+00a12289: mov edi, dword ptr [ebp + 0xc]
+00a1228c: mov eax, dword ptr [esi + 4]
+00a1228f: cmp byte ptr [eax + 0xd], 0
+00a12293: jne 0xa122ab
+00a12295: mov edx, dword ptr [edi]
+00a12297: cmp dword ptr [eax + 0x10], edx
+00a1229a: jae 0xa122a1
+00a1229c: mov eax, dword ptr [eax + 8]
+00a1229f: jmp 0xa122a5
+00a122a1: mov ecx, eax
+00a122a3: mov eax, dword ptr [eax]
+00a122a5: cmp byte ptr [eax + 0xd], 0
+00a122a9: je 0xa12297
+00a122ab: cmp byte ptr [ecx + 0xd], 0
+00a122af: jne 0xa122c3
+00a122b1: mov eax, dword ptr [edi]
+00a122b3: cmp eax, dword ptr [ecx + 0x10]
+00a122b6: jb 0xa122c3
+00a122b8: mov eax, dword ptr [ebp + 8]
+00a122bb: pop edi
+00a122bc: pop esi
+00a122bd: mov dword ptr [eax], ecx
+00a122bf: pop ebp
+00a122c0: ret 8
+00a122c3: mov eax, dword ptr [ebp + 8]
+00a122c6: pop edi
+00a122c7: mov dword ptr [eax], esi
+00a122c9: pop esi
+00a122ca: pop ebp
+00a122cb: ret 8

@@ -1,0 +1,178 @@
+{
+ "version": "0.50.0",
+ "passed": 16,
+ "checks": [
+  "version 0.50.0",
+  "a real run is under way",
+  {
+   "name": "Flaming Hopper: native baseHP 20, radius 13x0.8",
+   "detail": {
+    "kind": "flamingHopper",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Grilled Clotty: native baseHP 20, radius 13x0.8",
+   "detail": {
+    "kind": "grilledClotty",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Spider: native baseHP 6.5, radius 13x0.8",
+   "detail": {
+    "kind": "spider",
+    "hp": 6.51,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "flamingHopper",
+     "hp": 20.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "grilledClotty",
+     "hp": 20.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "spider",
+     "hp": 6.51,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "Flaming Hopper carries Hop/Idle",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear"
+   ]
+  },
+  {
+   "name": "Grilled Clotty carries Attack/Hop",
+   "detail": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ]
+  },
+  {
+   "name": "Spider carries Walk/Death",
+   "detail": [
+    "Idle",
+    "Walk",
+    "Appear",
+    "Death"
+   ]
+  },
+  "Flaming Hopper hops",
+  {
+   "name": "Grilled Clotty sprays four shots (spawned 8)",
+   "detail": {
+    "jumped": true,
+    "spawned": 8
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.50.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "flamingHopper": 20,
+    "grilledClotty": 20,
+    "spider": 6.5
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "flamingHopper",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "grilledClotty",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "spider",
+    "hp": 6.51,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "flamingHopper": [
+    "Hop",
+    "Idle",
+    "Appear"
+   ],
+   "grilledClotty": [
+    "Hop",
+    "Idle",
+    "Appear",
+    "Attack"
+   ],
+   "spider": [
+    "Idle",
+    "Walk",
+    "Appear",
+    "Death"
+   ]
+  },
+  "behaviour": {
+   "jumped": true,
+   "spawned": 8
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "flamingHopper": 20,
+   "grilledClotty": 20,
+   "spider": 6.5
+  }
+ },
+ "screenshots": [
+  "01-three-more.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

@@ -1,0 +1,25 @@
+005d4380: push ebx
+005d4381: mov ebx, esp
+005d4383: sub esp, 8
+005d4386: and esp, 0xfffffff8
+005d4389: add esp, 4
+005d438c: push ebp
+005d438d: mov ebp, dword ptr [ebx + 4]
+005d4390: mov dword ptr [esp + 4], ebp
+005d4394: mov ebp, esp
+005d4396: push -1
+005d4398: push 0xaf65b4
+005d439d: mov eax, dword ptr fs:[0]
+005d43a3: push eax
+005d43a4: push ebx
+005d43a5: mov eax, 0x7500
+005d43aa: call 0xaeff60
+005d43af: mov eax, dword ptr [0xbf93b4]
+005d43b4: xor eax, ebp
+005d43b6: mov dword ptr [ebp - 0x14], eax
+005d43b9: push esi
+005d43ba: push edi
+005d43bb: push eax
+005d43bc: lea eax, [ebp - 0xc]
+005d43bf: mov dword ptr fs:[0], eax
+005d43c5: mov dword ptr [ebp - 0xf4c], ecx

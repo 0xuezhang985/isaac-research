@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "DeepSeek Flash + installed REA skill; research only",
+  "scope": "Behavior research, not game integration or milestone acceptance",
+  "taskCount": 21,
+  "firstBatch": [
+    "RE-101",
+    "RE-102",
+    "RE-103",
+    "RE-104",
+    "RE-105",
+    "RE-106"
+  ],
+  "tasks": [
+    {
+      "id": "RE-000",
+      "priority": "P0",
+      "title": "目标与 REA 环境核对",
+      "unit": "一次宿主会话，不进行机制实现",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+        "F:/xuhuohua/isaac-re-analysis/native_full/summary.json",
+        "F:/xuhuohua/isaac-re-analysis/query_analysis.py",
+        "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md"
+      ],
+      "known": [
+        "本次仅核对Codex会话open=false，open_binary可用，函数工具报target_required；没有验证DeepSeek宿主的provider。"
+      ],
+      "questions": [
+        "确认实际承载DeepSeek的客户端、工具清单和schema，模型名不是--client值。",
+        "核目标hash、image base、原导出版本；同目标可复用，无目标才按真实schema绑定分析副本，不切换或关闭他人活动会话。",
+        "若连接/provider不足，保留原始错误，用已有导出继续静态研究；不安装、不修改全局配置，不重复同一失败。"
+      ],
+      "kind": "environment",
+      "status": "not-started",
+      "dependsOn": [],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-000.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/<unique-run-id>"
+    },
+    {
+      "id": "RE-101",
+      "priority": "P0",
+      "title": "48 丘比特之箭：贯穿标志",
+      "unit": "collectible:48普通被动缓存链",
+      "records": [
+        "passives:collectible:48@46"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-weapon-flags.js"
+      ],
+      "known": [
+        "XML cache=tearflag；枚举TEAR_PIERCING=TEARFLAG(1)。原生生产分支仍需查，Demo237的pierce不能作为48的原生证据。",
+        "native-weapon-flags是武器模式，不是同一组tear flags。"
+      ],
+      "questions": [
+        "从0x763570相关分支追ID48查询→拥有/份数判断→标志写入，核真实调用目标、位域和位宽。",
+        "重算如何清旧状态？无48/一份/两份/移除48，哪个字段发生什么变化？与237共存是OR还是覆盖或额外增效？",
+        "定位至少一个下游消费者入口交给RE-106；给有依据的基线/重复/移除/共存向量，不为找消费者恢复整个引擎。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-101.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-101/<unique-run-id>"
+    },
+    {
+      "id": "RE-102",
+      "priority": "P0",
+      "title": "115 通灵板：灵体、颜色与射速",
+      "unit": "collectible:115，不混版本",
+      "records": [
+        "passives:collectible:115@112"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-RATE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-FIRE-DELAY-FINALIZE.md"
+      ],
+      "known": [
+        "XML cache=tearflag tearcolor firedelay；只加穿障会漏效果。",
+        "外部多语言+0.5/+0.4冲突未裁定；已有射速曲线不等于115的属性生产者已查明。"
+      ],
+      "questions": [
+        "查115实际标志与颜色字段、覆盖优先级、条件和重复份数，不按名称猜颜色。",
+        "射速变化进入tears T、baseRate还是最终MaxFireDelay？给原常量位模式、单位、上下限和运算顺序，不直接给Demo.rate加猜测值。",
+        "接到既有曲线/最终延迟证据，列无道具/一份/重复/与追踪颜色共存向量；版本与特殊武器例外分别标明。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-102.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-102/<unique-run-id>"
+    },
+    {
+      "id": "RE-103",
+      "priority": "P0",
+      "title": "336 死亡洋葱：贯穿/灵体/射程/弹速",
+      "unit": "collectible:336完整普通分支",
+      "records": [
+        "passives:collectible:336@332"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json"
+      ],
+      "known": [
+        "XML cache=tearcolor tearflag range shotspeed；全部域都必须核查，不是只叠两个flag。",
+        "数值、计算顺序和特殊武器覆盖尚未在现有交接中核定。"
+      ],
+      "questions": [
+        "追ID336后的所有缓存生产者，确认标志/颜色/射程/弹速、乘加顺序、边界和重复份数。",
+        "原射程表示距离还是高度/落速/寿命派生？定位普通泪弹消费字段和原单位，不直接猜Demo.tearLife比例。",
+        "与48/115重复提供flag、与追踪/回旋共存哪些是公共路径，哪些是真例外？给接口和向量，未闭合的外部调用列unknown。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-103.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-103/<unique-run-id>"
+    },
+    {
+      "id": "RE-104",
+      "priority": "P0",
+      "title": "普通爆炸苍蝇：移动与碰墙",
+      "unit": "entity 25:0:0，仅普通变体",
+      "records": [
+        "enemies:25:0:0@317"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0050f280.c",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/gfx/025.000_Boom Fly.anm2",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHARGER-HOST-RUNTIME-SOURCE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-INPUT-COLLISION.md"
+      ],
+      "known": [
+        "配置baseHP8/stageHP3/collisionDamage1/radius13/gridCollision=walls，仅证明配置记录。",
+        "现有分派线索0x6c2d14，call0x6c2d16→0x50f280；同函数包含其他变体。Fly循环2帧、Appear28帧，无Death/Die。"
+      ],
+      "questions": [
+        "复核分派与普通变体可达路径；初始化、随机方向/速度、状态转移、摩擦/加速、RNG次数和动画更新顺序。",
+        "墙壁反弹、越岩石、角落与出生阻塞在哪个消费者实现？不能仅凭walls标签推断全部行为。",
+        "输出普通变体状态机和原字段/单位、空场/岩石/水平竖直墙/角落向量；排除其他变体，不猜外层步长。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-104.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/<unique-run-id>"
+    },
+    {
+      "id": "RE-105",
+      "priority": "P0",
+      "title": "普通爆炸苍蝇：死亡爆炸与防重入",
+      "unit": "一次25:0:0死亡事件及爆炸调用",
+      "records": [
+        "enemies:25:0:0@317"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0050f280.c",
+        "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00700060.c",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-NPC-DEATH.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-QUEUE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-STATE.md"
+      ],
+      "known": [
+        "普通死亡分支附近向0x700060传0x42200000=40；前部80是另一分支，不能混用。",
+        "半径、玩家伤害、抑制标志和恰好一次生命周期未完整核定。源gibs amount/blood等为0，别把Demo血雾当原生已证。"
+      ],
+      "questions": [
+        "核死亡判定/抑制flag、调用时机和防重复；40对应什么参数必须按调用约定证明。",
+        "解析爆炸伤害/半径/缩放/来源owner/flags，跟踪NPC、玩家、地形分流与即刻或排队结算。",
+        "连锁爆炸、纵火狂、闭盖Host、分段Boss和爆炸源自身移除有哪些证据？返回死亡→爆炸→消费链与反例，未知保留。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-105.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-105/<unique-run-id>"
+    },
+    {
+      "id": "RE-106",
+      "priority": "P0",
+      "title": "共享贯穿/灵体泪弹碰撞消费者",
+      "unit": "普通泪弹两项能力，不覆盖所有武器",
+      "records": [
+        "passives:collectible:48@46",
+        "passives:collectible:115@112",
+        "passives:collectible:336@332"
+      ],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/isaac-re-analysis/native_full/functions.jsonl",
+        "F:/xuhuohua/isaac-re-analysis/native_full/callgraph.jsonl",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-PLAYER-COLLISION.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/GITHUB-REFERENCES.md"
+      ],
+      "known": [
+        "tear flags与武器模式不同，Player+0x1488不能直接当Tear对象偏移。",
+        "LuaDecomps的部分spectral分支为空Stub。Demo自动瞄准的视线规则是接入改造，交给Claude。"
+      ],
+      "questions": [
+        "由泪弹Update/碰撞入口查对应flag消费者，核对象/偏移/位宽，不照搬玩家字段。",
+        "敌人、岩石/障碍、外墙/门分别如何处理？灵体豁免哪些网格；贯穿保留/销毁弹丸和同目标命中抑制如何工作？",
+        "回旋/重新进入敌人、伤害被拒绝、消亡/队列时序有哪些实际分支？给决策表与缓存生命周期，不将结论自动推广到束流/刀/炸弹。"
+      ],
+      "kind": "atomic",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-106.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-106/<unique-run-id>"
+    },
+    {
+      "id": "RE-201",
+      "priority": "P1",
+      "title": "被动道具其余机制",
+      "unit": "一个ID或最多5个已证明共享同分支的ID",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-item-queries.js"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "ID→查询→缓存/回调→消费者，数值/概率/luck/RNG和重复份数。",
+        "获得/移除/重掷/房间或楼层重置；先复用已验证算术，只补缺口。",
+        "给共享属性与真实特殊例外，不建N×N道具组合表，不靠XML cache判断完整效果。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-201.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-201/<unique-run-id>",
+      "categories": [
+        "passives"
+      ]
+    },
+    {
+      "id": "RE-202",
+      "priority": "P1",
+      "title": "主动道具效果与生命周期",
+      "unit": "一个主动ID，时间充能由Claude改造",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/active-items.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-INVULNERABILITY.md"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "原生可用判定、一次使用效果、成功/失败与消耗、持续和结束。",
+        "重复使用、进入新房/层、死亡/取消与临时或永久属性边界。",
+        "原充能机制可作来源说明，不能强行换算为本模式的时间冷却。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-202.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-202/<unique-run-id>",
+      "categories": [
+        "actives"
+      ]
+    },
+    {
+      "id": "RE-203",
+      "priority": "P1",
+      "title": "跟班与轨道物",
+      "unit": "一个跟班ID及对应实体变体",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_full/functions.jsonl"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "出生实体/数量/owner、移除和重建时机。",
+        "跟随/轨道/目标选择/攻击状态机，伤害弹速节奏，继承哪些玩家属性。",
+        "重复份数/增强道具/跨房/主人死亡的有证分支与未知，给接口和向量。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-203.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-203/<unique-run-id>",
+      "categories": [
+        "familiars"
+      ]
+    },
+    {
+      "id": "RE-204",
+      "priority": "P1",
+      "title": "饰品、卡牌与药丸",
+      "unit": "一个精确源记录",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-trinkets.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-inventory.js"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "类型、持有/使用/触发入口、效果和消耗。",
+        "叠加、金饰品/吞饰品/复制倍率或卡牌变体；证据不足不归并。",
+        "改造模式不适用的原作规则分列，不擅自替Claude决定省略。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-204.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-204/<unique-run-id>",
+      "categories": [
+        "trinkets",
+        "pockets"
+      ]
+    },
+    {
+      "id": "RE-205",
+      "priority": "P1",
+      "title": "普通怪、精英及变体",
+      "unit": "一个type:variant:subtype或可证共享的小家族",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_full/functions.jsonl",
+        "F:/xuhuohua/isaac-re-analysis/native_full/callgraph.jsonl",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHARGER-HOST-RUNTIME-SOURCE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/HORF-RUNTIME-SOURCE.md"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "真实分类/分派，entities不都是敌人，portrait/name不能替代boss判定。",
+        "初始/移动/攻击/召唤/受击/死亡状态机，条件、计时器单位、动画事件和RNG。",
+        "HP/速度/伤害/免疫/网格与变体差异，不把同代码地址等同同一内容。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-205.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-205/<unique-run-id>",
+      "categories": [
+        "enemies",
+        "entities",
+        "variants"
+      ]
+    },
+    {
+      "id": "RE-206",
+      "priority": "P1",
+      "title": "Boss与阶段/分段实体",
+      "unit": "一个战斗主体和必要子实体",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+        "F:/xuhuohua/isaac-re-analysis/native_full/callgraph.jsonl",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHUB-RUNTIME-SOURCE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHUB-HEALTH-INTEGRATION.md"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "头像/主体/阶段/辅助实体映射去重；103个portrait不是103个独立Boss。",
+        "状态、血量阈值、弹幕/召唤、无敌窗、父子引用与共享HP。",
+        "进入/结束/死亡/掉落一次性和动画事件；缺阶段明确partial，不能只做首招报完整。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-206.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-206/<unique-run-id>",
+      "categories": [
+        "bossentities",
+        "bosses"
+      ]
+    },
+    {
+      "id": "RE-207",
+      "priority": "P1",
+      "title": "角色独有机制与形态",
+      "unit": "一个player ID或明确绑定的形态组",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/players.xml",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-PLAYER-HEALTH.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/SAMSON-BLOODY-LUST.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-PLAYER-CONFIG-LOAD.md"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "角色/隐藏形态/变体映射，41条配置不等于41个可选角色。",
+        "出生资源、特有生命池、武器/副角色、变形/复活与持久状态。",
+        "角色专属回调和Birthright真实触发；加载skin不算角色完整实现。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-207.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-207/<unique-run-id>",
+      "categories": [
+        "characters"
+      ]
+    },
+    {
+      "id": "RE-208",
+      "priority": "P1",
+      "title": "道具池选择与随机调用",
+      "unit": "一个池操作或替换/消耗流程",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/itempools.xml",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-item-queries.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-global-rng.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-inventory.js"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "抽取、减重/移除、重掷/补货、fallback条件与RNG消耗顺序。",
+        "池成员和权重是现成XML数据，不能重复登记当算法成果。",
+        "解锁/隐藏/可获得范围与配置记录区分，未知不删除或缩分母。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-208.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-208/<unique-run-id>",
+      "categories": [
+        "pools"
+      ]
+    },
+    {
+      "id": "RE-209",
+      "priority": "P1",
+      "title": "房间机关与网格对象",
+      "unit": "一种机关，不是每个房间布局",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/migration/rooms.json",
+        "F:/xuhuohua/isaac-re-analysis/map_resource_work",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-grid-collision.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-grid-shape.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-room-bounds.js"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "石头/坑/尖刺/火/开关/门等每次只查一种的状态与交互。",
+        "地面/飞行/灵体碰撞、伤害/掉落、破坏恢复与跨房保存。",
+        "STB布局直接复用；大房间连续世界不是原版同构功能，不把布局数当逆向任务数。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-209.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-209/<unique-run-id>",
+      "categories": [
+        "stages"
+      ]
+    },
+    {
+      "id": "RE-210",
+      "priority": "P1",
+      "title": "状态、变身与真正特殊联动",
+      "unit": "一个公共状态/变身或一个有代码证据的例外",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+        "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-ADD-POISON.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-POISON-TICK.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-DAMAGE-QUEUE.md"
+      ],
+      "known": [
+        "可重复的全量范围模板；先从候选清单选择精确subjectKey。已有partial接线不等于完整原生机制。"
+      ],
+      "questions": [
+        "附加/刷新/叠加/免疫/传播/到期/死亡，先复用已有普通毒伤等证据。",
+        "触发概率、luck和RNG归属，不能把Demo必定中毒当原生概率。",
+        "recipes只是部分配方而非所有联动；共享能力优先，真特殊分支单列。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-210.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-210/<unique-run-id>",
+      "categories": [
+        "synergies",
+        "internal"
+      ]
+    },
+    {
+      "id": "RE-301",
+      "priority": "P2",
+      "title": "其余武器与公共攻击生命周期",
+      "unit": "一个武器模式或一次模式转换",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-weapon-flags.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-brimstone-control.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-laser-timing.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/GITHUB-REFERENCES.md"
+      ],
+      "known": [
+        "低优先级，按新增玩法依赖或用户指定选取，不重回初始化优先。"
+      ],
+      "questions": [
+        "发射/蓄力/持续/命中/结束、多发/颜色/追踪/贯穿的公共消费。",
+        "按新增内容需要分别查刀/激光/炸弹/控制模式，不只盯硫磺火。",
+        "原时间常量与用户持续喷吐改造分开，不能把Demo常量当原生。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-301.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-301/<unique-run-id>"
+    },
+    {
+      "id": "RE-302",
+      "priority": "P2",
+      "title": "输入、时钟、移动和碰撞接链",
+      "unit": "一个已证片段之间的缺失调用边",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-TIME-SCALE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-INPUT-COLLISION.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-PLAYER-COLLISION.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-MECHANICS-NEXT.md"
+      ],
+      "known": [
+        "低优先级，按新增玩法依赖或用户指定选取，不重回初始化优先。"
+      ],
+      "questions": [
+        "先列已验证片段与本次缺口，不重复同一1200组算术来刷进度。",
+        "设备输入、正常/插值帧、位移/网格/伤害时钟的顺序、单位和跨帧状态。",
+        "完整链不足即partial；局部float32一致不等于1:1手感，其他版本偏移不可照搬。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-302.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-302/<unique-run-id>"
+    },
+    {
+      "id": "RE-303",
+      "priority": "P2",
+      "title": "资源挂载、动画事件和初始化尾部",
+      "unit": "一个资源/初始化缺口",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-PLAYER-CONFIG-LOAD.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-player-skin-replace/result.json",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-RESOURCE-SEQUENCE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-RESOURCE-CACHE.md",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/GITHUB-REFERENCES.md"
+      ],
+      "known": [
+        "低优先级，按新增玩法依赖或用户指定选取，不重回初始化优先。"
+      ],
+      "questions": [
+        "包优先级、根层/颜色偏移/Null/事件/图形调用择一，不重做图层转换。",
+        "历史0x40b430皮肤WIP未封存，非可移植checkpoint；不控制旧PID，不覆盖旧证据。",
+        "完整Init/自然启动未知，低优先级，不能阻塞道具怪物的独立规则交付。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-303.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-303/<unique-run-id>"
+    },
+    {
+      "id": "RE-304",
+      "priority": "P2",
+      "title": "持久化、世界流程和RNG序列",
+      "unit": "一个字段组或一次转换",
+      "records": [],
+      "sources": [
+        "F:/xuhuohua/isaac-re-analysis/damage_save_work",
+        "F:/xuhuohua/isaac-re-analysis/rng_items_work",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-inventory.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-global-rng.js",
+        "F:/xuhuohua/skyfall-bastion/isaac-survivors/native-level-rooms.js"
+      ],
+      "known": [
+        "低优先级，按新增玩法依赖或用户指定选取，不重回初始化优先。"
+      ],
+      "questions": [
+        "复用现有存档研究，只用合成副本/已导出数据，不读写用户真实存档。",
+        "需要的字段、种子/计数、生命周期和重载不变量；解析一函数不代表整局保存。",
+        "原生成/解锁/挑战与连续世界改造分开；自定义流程交给Claude实现。"
+      ],
+      "kind": "repeatable-template",
+      "status": "not-started",
+      "dependsOn": [
+        "RE-000"
+      ],
+      "card": "F:/xuhuohua/isaac-rea-deepseek/tasks/RE-304.md",
+      "outputPattern": "F:/xuhuohua/isaac-rea-deepseek-results/RE-304/<unique-run-id>"
+    }
+  ]
+}
+

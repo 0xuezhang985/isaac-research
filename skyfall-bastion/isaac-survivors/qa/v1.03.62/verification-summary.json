@@ -1,0 +1,145 @@
+{
+  "version": "1.03.62",
+  "workUnit": "mystery-sack-live-10362",
+  "status": "bounded gameplay, not milestone delivery",
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": [
+    271
+  ],
+  "nativeComplete": false,
+  "ledgerAtRelease": 561,
+  "assets": {
+    "items": 187,
+    "actors": 532,
+    "sounds": 45
+  },
+  "portable": {
+    "bytes": 28248863,
+    "sha256": "700f44e8474cf4ca37f5be57693c74da6d9a1b3ba08d3073bf863dae637b3ad1"
+  },
+  "itemAudit": {
+    "runtime": "qa/mystery-sack-10362/item-audit/runtime.json",
+    "browser": "qa/mystery-sack-10362/release-item-browser/report.json",
+    "scope": {
+      "collectibles": 187,
+      "passives": 122,
+      "actives": 26,
+      "familiars": 39,
+      "trinkets": 8,
+      "characters": 5,
+      "enemyRegistered": 374
+    },
+    "browserPickupRows": 195,
+    "boundary": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+  },
+  "familyBaseline": "qa/bomb-bag-10361/isolated-family/verification.json",
+  "shippedAuditDir": "qa/mystery-sack-10362/shipped/",
+  "fullRegression": {
+    "report": "qa/mystery-sack-10362/rules-delivery.log",
+    "tests": 87507,
+    "pass": 87507,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scopeDashboard": {
+    "report": "qa/mystery-sack-10362/dashboard/browser-report.json",
+    "passed": 23,
+    "bilingualDetailChecks": 8
+  },
+  "family": {
+    "report": "qa/mystery-sack-10362/family-delivery/verification.json",
+    "candidates": 8,
+    "active": [
+      94,
+      96,
+      98,
+      131,
+      271
+    ],
+    "blocked": [
+      362,
+      389,
+      500
+    ],
+    "new": [
+      271
+    ],
+    "allMysterySackFixedRequests": 15,
+    "allFixedRequestsReport": "qa/mystery-sack-10362/family-delivery/fixed-271/browser-all-drops.json",
+    "prepared": "Actual treasure pedestal, key inputs and auto-fire; original body seed/count, positions, one enemy HP, health and clock prepared. No direct spawn of reward or item/collection call."
+  },
+  "offlineIsolation": {
+    "report": "qa/mystery-sack-10362/family-delivery/offline.json",
+    "singleFile": true,
+    "foreignFileRequests": 0,
+    "networkRequests": 0,
+    "consoleOrPageErrors": 0,
+    "sha256": "700f44e8474cf4ca37f5be57693c74da6d9a1b3ba08d3073bf863dae637b3ad1"
+  },
+  "localhost": {
+    "report": "qa/mystery-sack-10362/local/localhost.json",
+    "profiles": 5,
+    "errors": 0
+  },
+  "sourceCheck": {
+    "assetRecords": 822,
+    "assetsMatchLocalSources": true,
+    "sourceManifestSHA256": "53563edd002877f10f4e92f4c91218638431c294954552908f7da4961ccfc64f",
+    "originalSkyfallChecked": 109,
+    "matchesHistoricalBaseline": 53,
+    "historicalMismatchCount": 56,
+    "sameMismatchPathsAs": "qa/room-bombs-10359/originals.json",
+    "limits": "Same list of historically different paths, not a proof of unchanged bytes since the previous run."
+  },
+  "nativeEvidence": {
+    "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "reaEvidenceId": "ev_ea693bee836a6cd1dfa0cf8811ff07ae2364499fb7ad4afeb2610d9b154780f5",
+    "ghidraResolved": 5,
+    "producerSeeds": 30,
+    "producerContexts": 240,
+    "selectorCases": 2592,
+    "additionalJoinedContexts": 276,
+    "warmConsumerContacts": 42,
+    "eternalOverlayCases": 150,
+    "keyHud": 2,
+    "keySpends": 10,
+    "keyFloorResets": 8,
+    "cacheCharacters": 5,
+    "cacheInstructions": 45827,
+    "rawManifestSHA256": "859ef3fd7cb55b1a1fbbf6b08bd17340c98ccd2251cc24b1df32069fc61eb855",
+    "derivedSHA256": {
+      "sources.json.gz": "aaa779324ab7abae0c0f30f31109491279d4e761ea26799805f1d134ef777d68",
+      "selector.json.gz": "bfa8bbe9d8803852c69105f96a87e569f4330d8d95b132d686049e8cd1f2e6be",
+      "contacts.json.gz": "844806fee1e0118c9dea7ed23d9371458a2d91464437383e8cb4fcc1c3be7d97",
+      "overlay.json": "7451882ab8fe90a093662f169acd1a131945efc02b8172700a5aaa4fabdf421f",
+      "key-boundaries.json": "afa64bbe9045a7137cced5049ec6df887b8032bc3f93f630fa4786048523d091",
+      "held.json": "d9e6e7b1984a64b7919bfa6e479360a7a05c68b7835e7e7a443453d6991d6507"
+    },
+    "limits": "Prepared original calls/early room/ordinary health/economy, not original update scheduler, full run, or other roles."
+  },
+  "normalClock": {
+    "report": "qa/mystery-sack-10362/normal-final.json",
+    "seed": 55,
+    "reason": "wall-limit-18min",
+    "won": false,
+    "floor": 7,
+    "kills": 346,
+    "gameSeconds": 1080.53,
+    "wallSeconds": 1081.687,
+    "samples": 530,
+    "runtimeErrors": 0,
+    "requests": 0
+  },
+  "screenshotReview": {
+    "contactAndDashboard": "qa/mystery-sack-10362/review-montage.jpg",
+    "normalClock": "qa/mystery-sack-10362/normal-final.png"
+  },
+  "nextFamilyPreflight": {
+    "report": "qa/mystery-sack-10362/zero-frontier.json",
+    "playableAdded": 0,
+    "sha256": "13384330a72b02a88a48cf647fbae144d5b0f1144b77706da9b942c5132cf7b1"
+  }
+}

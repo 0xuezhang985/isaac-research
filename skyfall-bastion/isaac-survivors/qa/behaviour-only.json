@@ -1,0 +1,56 @@
+{
+ "schema": "behaviour-only@1",
+ "note": "Items with a native item-level effect that stays out of the loot rotation so the seeded loot stream does not move.",
+ "items": [
+  {
+   "id": 89,
+   "name": "Spider Bite",
+   "effect": "tears can slow what they hit",
+   "evidence": {
+    "function": "GetTearHitParams 0x7bf6c0",
+    "branch": "q.has(0x59) -> roll(4 - luck*0.25, 1) -> bit 3",
+    "bit": 3,
+    "runtime": "qa/tear-flags/runtime-sweep.json"
+   },
+   "reason": "the item-level flag is proven, but the item was previously reviewed out; admitting it as behaviour-only keeps the loot stream identical"
+  },
+  {
+   "id": 596,
+   "name": "Uranus",
+   "effect": "tears can freeze what they hit",
+   "evidence": {
+    "function": "GetTearHitParams 0x7bf6c0",
+    "branch": "q.has(0x254) || q.effect(0x254) -> tear variant 0x29, rnd()%10==0 -> bit 5",
+    "bit": 5,
+    "runtime": "qa/tear-flags/runtime-sweep.json"
+   },
+   "reason": "the freeze bit has independent support (110 Mom’s Contacts shares it); admitting as behaviour-only keeps the loot stream identical"
+  },
+  {
+   "id": 393,
+   "name": "Serpent's Kiss",
+   "effect": "tears can poison what they hit",
+   "evidence": {
+    "function": "GetTearHitParams 0x7bf6c0",
+    "branch": "q.has(0x189) -> rnd()%100 < 15 -> bit 4",
+    "bit": 4,
+    "runtime": "qa/tear-flags/runtime-sweep.json"
+   },
+   "reason": "the poison bit and its ported roll are already in native-tears.js; the item only needed the admission record"
+  },
+  {
+   "id": 259,
+   "name": "Dark Matter",
+   "effect": "damage up; tears turn dark and can fear what they hit",
+   "evidence": {
+    "function": "GetTearHitParams 0x7bf6c0",
+    "branch": "q.has(0x103) -> roll(3 - trunc(luck*0.1), 1) -> fear bit 20",
+    "bit": 20,
+    "colour": "chain colour that outranks every other chain item",
+    "model": "qa/native-item-stats/evidence.json (109 items, 0 mismatches over 3000 + 1000 combos)",
+    "flagMask": "the EvaluateItems word is native bit 124; masked to 0x10613F so the 32-bit engine word stays clean"
+   },
+   "reason": "native stats and the tear branch are modelled, but the item stays out of the loot pools so the seeded stream does not move"
+  }
+ ]
+}

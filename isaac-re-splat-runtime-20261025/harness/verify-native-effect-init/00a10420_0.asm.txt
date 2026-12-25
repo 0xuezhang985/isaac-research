@@ -1,0 +1,12 @@
+00a10420: push ebp
+00a10421: mov ebp, esp
+00a10423: mov edx, dword ptr [ebp + 0xc]
+00a10426: mov eax, dword ptr [ebp + 8]
+00a10429: movss xmm0, dword ptr [edx]
+00a1042d: addss xmm0, dword ptr [ecx]
+00a10431: movss dword ptr [eax], xmm0
+00a10435: movss xmm0, dword ptr [edx + 4]
+00a1043a: addss xmm0, dword ptr [ecx + 4]
+00a1043f: movss dword ptr [eax + 4], xmm0
+00a10444: pop ebp
+00a10445: ret 8

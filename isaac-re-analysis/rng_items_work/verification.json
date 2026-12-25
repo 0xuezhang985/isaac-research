@@ -1,0 +1,25 @@
+{
+  "encoding": "UTF-8",
+  "model_tests": 14,
+  "native_runtime_tests": 0,
+  "evidence_records": 51,
+  "function_map_entries": 26,
+  "target_sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "limitations": [
+    "Pure Python model tests plus isolated original-instruction differential; no actual game execution",
+    "Complete game not reconstructed",
+    "No real player saves read",
+    "No target modifications"
+  ],
+  "emulation": {
+    "status": "passed",
+    "calls": 6832,
+    "instructions": 816720,
+    "rng_groups": 672,
+    "checksum_cases": 88,
+    "checksum_partition_tests": 9,
+    "source_unchanged": true,
+    "not_game_process": true,
+    "instruction_count_semantics": "Pre-instruction hook visits; includes synthetic return stop and blocked logger entries, not an exact hardware instruction retirement count."
+  }
+}

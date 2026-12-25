@@ -1,0 +1,99 @@
+10052440: mov edi, edi
+10052442: push ebp
+10052443: mov ebp, esp
+10052445: and esp, 0xfffffff8
+10052448: sub esp, 0x10
+1005244b: movss xmm0, dword ptr [ebp + 8]
+10052450: movss dword ptr [esp + 8], xmm0
+10052456: mov ecx, dword ptr [esp + 8]
+1005245a: mov eax, ecx
+1005245c: push esi
+1005245d: push edi
+1005245e: shr eax, 0x17
+10052461: xor edi, edi
+10052463: movzx eax, al
+10052466: inc edi
+10052467: movss dword ptr [esp + 0xc], xmm0
+1005246d: cmp eax, 0xff
+10052472: je 0x1005250b
+10052478: test eax, eax
+1005247a: je 0x100524f9
+1005247c: or ecx, 0xffffffff
+1005247f: movsd xmm1, qword ptr [ebp + 0xc]
+10052484: mov esi, 0x7ff
+10052489: movsd qword ptr [esp + 0x10], xmm1
+1005248f: mov edx, dword ptr [esp + 0x14]
+10052493: mov eax, edx
+10052495: shr eax, 0x14
+10052498: and eax, esi
+1005249a: cmp eax, esi
+1005249c: je 0x1005253e
+100524a2: cvtps2pd xmm2, xmm0
+100524a5: ucomisd xmm2, xmm1
+100524a9: lahf 
+100524aa: test ah, 0x44
+100524ad: jnp 0x10052550
+100524b3: cmp cx, di
+100524b6: je 0x1005251a
+100524b8: mov edx, 0x7f800000
+100524bd: test cx, cx
+100524c0: je 0x1005255d
+100524c6: comisd xmm1, xmm2
+100524ca: xorps xmm3, xmm3
+100524cd: ja 0x1005256e
+100524d3: comisd xmm2, xmm1
+100524d7: jbe 0x100524de
+100524d9: comiss xmm3, xmm0
+100524dc: ja 0x10052527
+100524de: mov esi, dword ptr [esp + 0xc]
+100524e2: dec esi
+100524e3: test edx, esi
+100524e5: je 0x10052578
+100524eb: mov dword ptr [esp + 0x10], esi
+100524ef: fld dword ptr [esp + 0x10]
+100524f3: pop edi
+100524f4: pop esi
+100524f5: mov esp, ebp
+100524f7: pop ebp
+100524f8: ret 
+100524f9: and ecx, 0x7fffffff
+100524ff: neg ecx
+10052501: sbb ecx, ecx
+10052503: and ecx, 0xfffffffe
+10052506: jmp 0x1005247f
+1005250b: test ecx, 0x7fffff
+10052511: jne 0x10052522
+10052513: mov ecx, edi
+10052515: jmp 0x1005247f
+1005251a: mov eax, dword ptr [esp + 0xc]
+1005251e: dec eax
+1005251f: mov dword ptr [ebp + 8], eax
+10052522: fld dword ptr [ebp + 8]
+10052525: jmp 0x100524f3
+10052527: mov esi, dword ptr [esp + 0xc]
+1005252b: inc esi
+1005252c: mov eax, esi
+1005252e: and eax, edx
+10052530: cmp eax, edx
+10052532: jne 0x100524e3
+10052534: push 8
+10052536: pop ecx
+10052537: call 0x100507b9
+1005253c: jmp 0x100524eb
+1005253e: mov eax, dword ptr [esp + 0x10]
+10052542: and edx, 0xfffff
+10052548: or eax, edx
+1005254a: je 0x100524a2
+10052550: fld qword ptr [ebp + 0xc]
+10052553: fstp dword ptr [esp + 0x10]
+10052557: fld dword ptr [esp + 0x10]
+1005255b: jmp 0x100524f3
+1005255d: comisd xmm1, xmm2
+10052561: mov esi, 0x80000001
+10052566: cmova esi, edi
+10052569: jmp 0x100524e3
+1005256e: comiss xmm0, xmm3
+10052571: ja 0x10052527
+10052573: jmp 0x100524d3
+10052578: push 0x10
+1005257a: jmp 0x10052536

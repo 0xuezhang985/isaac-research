@@ -1,0 +1,64 @@
+{
+  "note": "Two death continuations actually returned to 0x7033db. Dynamic cast, SetColor and first virtual Update have NOT continued from this caller; no zero-side-effect shortcuts. Virtual Update target has no standalone pseudocode file; raw prefix and covering metadata are recorded without inventing a source.",
+  "goreContinuation": {
+    "start": "0x7033db",
+    "endExclusive": "0x70345e",
+    "sha256": "37a192d51a7171be904d7c8225daac8d030c80d1f6c87e1d31f52caf680d67fc"
+  },
+  "dynamicCastImport": {
+    "thunk": "0xaf08b1",
+    "iat": "0xb18740",
+    "dll": "VCRUNTIME140.dll",
+    "name": "__RTDynamicCast",
+    "executedFromThisCaller": false
+  },
+  "firstUpdate": {
+    "address": "0x5d4380",
+    "prefixEndExclusive": "0x5d43d0",
+    "prefixSha256": "b0998df2f5b227bcde26e1c45099d6976a9d5dd720c12985d7e6b84dd941f99e",
+    "coveringMetadata": [
+      {
+        "address": "005d4380",
+        "name": "FUN_005d4380",
+        "signature": "undefined FUN_005d4380(void)",
+        "body": [
+          {
+            "start": "005d4380",
+            "end": "005d47d7"
+          },
+          {
+            "start": "00606e88",
+            "end": "00606f89"
+          }
+        ],
+        "body_bytes": 1370,
+        "thunk": false,
+        "no_return": false,
+        "decompile_complete": false,
+        "diagnostic": "Exception while decompiling 005d4380: process: timeout\n"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00703330.c",
+      "sha256": "1c75f240462143f26a76198be838036449610014e16b7f3e88f278e6541fcb59",
+      "continuedFrom7033dbThisUnit": false
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006b2fa0.c",
+      "sha256": "27cc59cd26fa0258e03392bd6943601db65d4772010148fd9a486ccf57d8674e",
+      "continuedFrom7033dbThisUnit": false
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007079c0.c",
+      "sha256": "d8d6dd8acd6ed5e32723275b0be94a046807393370353764a586a28b896289fc",
+      "continuedFrom7033dbThisUnit": false
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\009e24a0.c",
+      "sha256": "4759499814ead135828e0ad895b6ed67a8d20d31c56e36ba500c7aa87f8a9a2e",
+      "continuedFrom7033dbThisUnit": false
+    }
+  ]
+}

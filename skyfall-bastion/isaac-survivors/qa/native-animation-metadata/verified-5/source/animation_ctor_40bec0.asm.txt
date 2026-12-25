@@ -1,0 +1,20 @@
+0040bec0: mov edx, ecx
+0040bec2: or eax, 0xffffffff
+0040bec5: push edi
+0040bec6: mov ecx, 0x40
+0040becb: lea edi, [edx + 0x38]
+0040bece: mov dword ptr [edx], 0
+0040bed4: mov dword ptr [edx + 0x10], 0
+0040bedb: mov dword ptr [edx + 0x14], 0xf
+0040bee2: mov dword ptr [edx + 0x18], 0
+0040bee9: mov dword ptr [edx + 0x1c], 0
+0040bef0: mov dword ptr [edx + 0x20], 0
+0040bef7: mov dword ptr [edx + 0x24], 0
+0040befe: mov dword ptr [edx + 0x28], 0
+0040bf05: mov dword ptr [edx + 0x2c], 0
+0040bf0c: mov dword ptr [edx + 0x30], 0xffffffff
+0040bf13: mov byte ptr [edx + 0x34], 0
+0040bf17: rep stosd dword ptr es:[edi], eax
+0040bf19: mov eax, edx
+0040bf1b: pop edi
+0040bf1c: ret 

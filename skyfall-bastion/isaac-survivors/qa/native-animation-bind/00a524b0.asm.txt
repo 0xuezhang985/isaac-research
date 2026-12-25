@@ -1,0 +1,51 @@
+00a524b0 push ebp
+00a524b1 mov ebp, esp
+00a524b3 push -1
+00a524b5 push 0xb02b00
+00a524ba mov eax, dword ptr fs:[0]
+00a524c0 push eax
+00a524c1 push ebx
+00a524c2 push esi
+00a524c3 mov eax, dword ptr [0xbf93b4]
+00a524c8 xor eax, ebp
+00a524ca push eax
+00a524cb lea eax, [ebp - 0xc]
+00a524ce mov dword ptr fs:[0], eax
+00a524d4 push 0
+00a524d6 push 0
+00a524d8 xor edx, edx
+00a524da call 0xa5a7a0
+00a524df mov esi, eax
+00a524e1 add esp, 8
+00a524e4 test esi, esi
+00a524e6 jne 0xa524fb
+00a524e8 xor al, al
+00a524ea mov ecx, dword ptr [ebp - 0xc]
+00a524ed mov dword ptr fs:[0], ecx
+00a524f4 pop ecx
+00a524f5 pop esi
+00a524f6 pop ebx
+00a524f7 mov esp, ebp
+00a524f9 pop ebp
+00a524fa ret 
+00a524fb push 0
+00a524fd push esi
+00a524fe call dword ptr [0xb187c4]
+00a52504 cmp eax, -1
+00a52507 setne bl
+00a5250a push 0
+00a5250c push 0
+00a5250e mov edx, esi
+00a52510 mov dword ptr [ebp - 4], 0
+00a52517 mov cl, 1
+00a52519 call 0xa648b0
+00a5251e add esp, 0x10
+00a52521 mov al, bl
+00a52523 mov ecx, dword ptr [ebp - 0xc]
+00a52526 mov dword ptr fs:[0], ecx
+00a5252d pop ecx
+00a5252e pop esi
+00a5252f pop ebx
+00a52530 mov esp, ebp
+00a52532 pop ebp
+00a52533 ret 

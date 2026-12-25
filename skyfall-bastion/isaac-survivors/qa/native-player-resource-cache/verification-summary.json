@@ -1,0 +1,112 @@
+{
+  "verifiedAt": "2026-10-16T13:03:37.379765+00:00",
+  "scope": "Conditional same-stack warm ANM and shared-image cache execution; not full Init or engine",
+  "version": "0.15.4",
+  "ruleFiles": 86,
+  "ruleTests": 42105,
+  "newRuleTests": 25,
+  "hostGuardChecks": 10,
+  "browserChecks": {
+    "browser-results.json": 28,
+    "runtime-offline-results.json": 11,
+    "dashboard/browser-report.json": 23
+  },
+  "totalBrowserChecks": 62,
+  "standardClientIterations": 2,
+  "continuedNativeCalls": 6,
+  "warmAnmHits": 1,
+  "coldAnmSharedImageCalls": 5,
+  "loopSlots": 7,
+  "animationsObserved": 24,
+  "tracksObserved": 72,
+  "frameRecordsObserved": 1560,
+  "newFileOpens": 5,
+  "newPngOpens": 0,
+  "newGpuUploads": 0,
+  "retainedTextures": 4,
+  "nativeResourceInstructions": 9312613,
+  "nativeSpansVerified": 139,
+  "previousNativeFilesUnchanged": 379,
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "runtimeFilesUnchanged": [
+    "animation-timeline.js",
+    "native-animation-metadata.js",
+    "render.js",
+    "game.js",
+    "hud.js",
+    "content.js",
+    "main.js",
+    "index.html",
+    "server.mjs",
+    "package.json",
+    "SKYFALL-DESCENT.html"
+  ],
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 3886764,
+    "sha256": "1cda47b212cb9b04e1d1286f292e53f6171e3c60f345e750975751862b9b4dd2"
+  },
+  "health": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.15.4"
+  },
+  "nextCall": {
+    "boundary": "0x756a86",
+    "target": "0x7a6450",
+    "callBytes": "e8c5f90400",
+    "ecx": "0x1901c000",
+    "arguments": [
+      0,
+      0
+    ],
+    "executed": false,
+    "completePlayerInit": false,
+    "naturalStartup": false
+  },
+  "liveNativeSession": 29328,
+  "liveNativePid": 28264,
+  "recordingDirectory": "qa/native-player-resource-cache/next-init",
+  "visualReview": [
+    "gallery-1.png",
+    "gallery-2.png",
+    "gallery-3.png",
+    "gallery-4.png",
+    "gallery-5.png",
+    "gallery-6.png",
+    "gameplay.png",
+    "realtime.png",
+    "offline.png",
+    "standard-client/shot-1.png",
+    "dashboard/chinese-detail.png"
+  ],
+  "freshNativeBootThisUnit": false,
+  "naturalCompletionRunsThisUnit": 0,
+  "externalClaudeReview": false,
+  "acceptedMilestonesAdded": 0,
+  "failuresPreserved": [
+    "rules-while-running.txt: audit started before sixth continuation completed; same process finished, full assertions retained and rerun"
+  ],
+  "limits": [
+    "Prepared initial globals/tree and explicit afterbirthp source mapping remain conditional",
+    "Warm only covers same ANM with empty target Sprite; no reload/unload/mod override claim",
+    "Shared-image path covers chargebar.png, not all source formats",
+    "Seven slots are not seven new gameplay features",
+    "Character main animation loadGraphics=false and the next 0x7a6450 call remain unexecuted",
+    "Native input, clock, collision and complete weapon/Init runtime remain incomplete",
+    "No playable content or version change"
+  ]
+}

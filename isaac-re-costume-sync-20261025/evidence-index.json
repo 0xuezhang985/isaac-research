@@ -1,0 +1,126 @@
+{
+  "at": "2026-10-24T22:57:36.056088+00:00",
+  "rea": {
+    "path": "F:\\xuhuohua\\isaac-re-costume-sync-20261025\\play-rea.json",
+    "sha256": "5e9f6fc226e1b3ff325ab45c3e7fa1f311f094113803f67dbc9478308eef3b18",
+    "evidenceId": "ev_2e23b1c282f4cff3f23337e1e26762cd65735df2eadd0f55d782a6599525292c",
+    "relationshipCoverage": {
+      "status": "partial",
+      "limitations": [
+        "Ghidra's caller inventory omits sources of 1 call reference(s) into this function's body."
+      ],
+      "limited_directions": [
+        "callers"
+      ],
+      "diagnostics": [
+        "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+      ]
+    },
+    "valueFlow": {
+      "available": true,
+      "truncated": false,
+      "omitted_operations_lower_bound": 0,
+      "known_omitted_inputs": 0,
+      "known_omitted_edges": 0
+    },
+    "limitations": [
+      "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+      "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+      "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+      "Ghidra Listing reports a terminal call at 0x40a372 to 0x40a380 FUN_0040a380 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.",
+      "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+      "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+      "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+      "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion.",
+      "Unresolved computed or indirect flows without target addresses are not represented as reference edges.",
+      "Thunk and external classifications are Ghidra FunctionManager observations; they do not resolve targetless calls.",
+      "Pseudocode and assembly are Ghidra-specific representations, not original source or Hopper-equivalent text.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "Ghidra Listing reports a terminal call at 0x40a372 to 0x40a380 FUN_0040a380 (external=false, thunk=false, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation."
+    ]
+  },
+  "native": {
+    "firstSha256": "0fa2a830594e9c9bcad1b044b2aa683af3ad764f436c3b4c3abfa42fd19c86fc",
+    "repeatSha256": "0fa2a830594e9c9bcad1b044b2aa683af3ad764f436c3b4c3abfa42fd19c86fc",
+    "byteIdentical": true,
+    "cases": 268,
+    "instructions": 603101,
+    "crtInstructions": 13651,
+    "declaredServices": {
+      "memcpy": 749,
+      "memmove": 158,
+      "memset": 712,
+      "operatorNew": 303,
+      "sizedDelete": 303,
+      "malloc": 712,
+      "free": 632,
+      "warning": 7
+    },
+    "firstFile": "native-sync-complete.json",
+    "repeatFile": "native-sync-complete-repeat.json"
+  },
+  "sourceFiles": {
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\costumes2.xml": "e6f647953e412a47063ac647f09d78aba8f41dc1d560fae681111e0c4aded010",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\003_Spoon Bender.anm2": "08e35433a154447ef2d1f92fa2bb992cddc86e7d3555aef9725304f077d97419",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\192_Telepathy for Dummies.anm2": "08e35433a154447ef2d1f92fa2bb992cddc86e7d3555aef9725304f077d97419",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\122_Whore of Babylon.anm2": "b92f0780ff668d3304ec592f1fb47e8ff7cff7cb52c721e276945fac9b36fe0a",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\Character_002_MagdaleneHead.anm2": "3ef4432d30b946950159031ea08fbc8f31717e032954b086d64cd1ee700d5977",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\Character_003_cainsEyepatch.anm2": "843f22fc9683e1cb605674da6d73fc6e5d206cad967ff1a5fc7af10380d9e484",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\Character_004_JudasFez.anm2": "a289d3106ca97f3d2c9bc4fedeaadd6b65b6b8fb45fe68667bca7eaf926028b9",
+    "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\gfx\\characters\\Character_007_SamsonHead.anm2": "0be8ceb97efdc07eaed0716184de49a80ff0d0ea6d7cd15556b73c970d93b060"
+  },
+  "staticConsumers": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078b640.c",
+      "sha256": "ea688e244f78b7f360ebbd0c20bb0ab33622c776e368e96eee8dcf26e57e7b64",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078b350.c",
+      "sha256": "3ba44d32863ffce204e87291a0a522ce4347b45fe543c2d3060779c3e9663f02",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078dc60.c",
+      "sha256": "0f7ffcd8185cad0ca37bd3d252d3676f0ad562c32070c7582120265f68826e48",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078dde0.c",
+      "sha256": "371ec301acda0151192a42e4ed237c519af6a542e791f05770f59277af239eb8",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078dff0.c",
+      "sha256": "f2b95f1932f8c5d17c28f783a14248676f7a0f0c221615d9b2fe1605e5bc6ea0",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078e130.c",
+      "sha256": "8007cb73f06e8f80ad746a5428a2d91ce88864268f32392da0bde053d4ddf6fd",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0078e190.c",
+      "sha256": "47eb6edcd8296ac6817a12ee65bea79ffe39c7f200d290f7e05cf1008a483158",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0040a140.c",
+      "sha256": "f41c2a8afa386f172e91c4b7c704365a7238214a2e44f29981c7150cffaeb01f",
+      "note": "Static draw-call context, not dynamically rendered"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0040a080.c",
+      "sha256": "8f4fc92aa95890abbb8d734c4d32e18ad4026dfecf1eb6719a00c9cba2ba1b54",
+      "note": "Static draw-call context, not dynamically rendered"
+    }
+  ],
+  "runtimeIntegrated": false
+}

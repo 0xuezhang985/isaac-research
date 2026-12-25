@@ -1,0 +1,85 @@
+{
+ "version": "0.71.0",
+ "verifiedAt": "2026-10-18T23:46:08.946Z",
+ "scope": "A second familiar attack shape: beam familiars. Lil Brimstone (275) now charges and fires the shared beam record instead of a tear, so beam damage, collision and rendering all come from the existing Brimstone path. The registry decides with mode:\"beam\".",
+ "ruleFiles": 105,
+ "ruleTests": 42730,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/familiar-071.test.mjs": 3
+ },
+ "system": {
+  "modes": [
+   "tear (default)",
+   "orbit",
+   "beam"
+  ],
+  "beam": "pushes the same {angle,length,t,max,damage,tick} record the player beam uses",
+  "familiarsOnBeam": [
+   275
+  ]
+ },
+ "note": "Rules and page probe only; browser suite and win-rate sample skipped by cadence.",
+ "evidence": "qa/v0.71.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 131,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 8996485,
+  "sha256": "8983030bfde49913aa860a2f0ed307a106d21fa74260c3dc0e3e38816020824e",
+  "offlineRequests": 0,
+  "healthVersion": "0.71.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.71.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 131,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 147,
+  "layerTracks": 1979
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Only Lil Brimstone uses the beam shape; the other 17 familiars still share the tear loop",
+  "Beam length and duration reuse the player beam constants, not a familiar-specific native timeline",
+  "Milestones remain 0/5"
+ ]
+}

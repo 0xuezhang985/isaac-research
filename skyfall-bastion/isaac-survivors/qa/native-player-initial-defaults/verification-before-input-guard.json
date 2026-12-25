@@ -1,0 +1,78 @@
+{
+  "unit": "native-player-initial-defaults",
+  "recordedAt": "2026-10-16T05:38:48.434646+00:00",
+  "targetedTests": 25,
+  "ruleFiles": 74,
+  "ruleTests": 41943,
+  "nativeCases": 7,
+  "explicitInputBoundaryStops": 1,
+  "defaultsInstructions": 17948,
+  "executedInstructions": 512262,
+  "originalPrefixSpanBytes": 718,
+  "browserComparisons": 7,
+  "browserChecks": 10,
+  "browserErrors": 0,
+  "normalRafSeconds": 8,
+  "normalRafKills": 3,
+  "normalRafManualTimeCalls": 0,
+  "sourceHashesMatched": 205,
+  "servedUnchangedFiles": 17,
+  "serviceHealth": {
+    "ok": true,
+    "game": "isaac-skyfall-descent",
+    "version": "0.4.0"
+  },
+  "serviceHealthVersionStale": true,
+  "originals": {
+    "checked": 109,
+    "unchanged": 101,
+    "changed": [
+      "src\\catalog.js",
+      "src\\expedition.js",
+      "src\\floors.js",
+      "src\\survival.js",
+      "src\\pixel\\pixel-game-view.js",
+      "src\\pixel\\pixel-view.js",
+      "index.html",
+      "package.json"
+    ]
+  },
+  "artifact": {
+    "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\SKYFALL-DESCENT.html",
+    "bytes": 3854740,
+    "sha256": "5cafe50060e61d99640b20703cea4ec6ffef9f56b21965037719fe0edbba0c24",
+    "rebuiltThisUnit": false
+  },
+  "naturalRunsThisUnit": 0,
+  "offlineAcceptanceThisUnit": false,
+  "externalClaudeReview": false,
+  "newMilestonesAccepted": 0,
+  "failedNativeRuns": [
+    1,
+    2,
+    3
+  ],
+  "finalNativeRun": 4,
+  "failedTargetedRuns": [],
+  "finalTargetedRun": 1,
+  "probeFailures": [
+    1
+  ],
+  "screenshotReview": [
+    "browser/01-combat.png",
+    "browser/02-corridor.png",
+    "browser/03-chinese.png",
+    "browser/04-realtime.png",
+    "standard-client/shot-1.png"
+  ],
+  "screenshotScope": "Existing playable regression, not native Player rendering",
+  "dashboardAuditPending": true,
+  "limits": [
+    "TearFlags is explicit input; zero fill does not prove post-startup value",
+    "One prepared same-stack prefix restored for seven conditional cases; not natural startup",
+    "Cold ANM2 parser not executed and Sprite remains unready",
+    "Missing-input rejection belongs to verifier/model, not a native game error branch",
+    "Prior warm base resources, explicit world/CRT/allocation environment retained",
+    "No complete Player.Init, normal native frame, Game integration or 1:1 engine claim"
+  ]
+}

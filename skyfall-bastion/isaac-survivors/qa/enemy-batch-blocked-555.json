@@ -1,0 +1,21 @@
+{
+ "schema": "enemy-batch-blocked@1",
+ "plan": "qa/enemy-plan-555.json",
+ "staged": 8,
+ "actorsBefore": 376,
+ "actorsAfter": 376,
+ "missingAfterImport": [
+  "286.000_fleshdeathshead.anm2",
+  "288.000_dukie.anm2",
+  "grid_tnt_pushable.anm2",
+  "grid_tnt_minecrafter.anm2",
+  "295.000_cornmine.anm2",
+  "306.000_portal.anm2",
+  "307.000_tar boy.anm2",
+  "308.000_fistuloid.anm2"
+ ],
+ "observation": "scripts/import-assets.py did contain the mapping for fistuloid/tarBoy at the familiar-actor table, exit code was 0, and the actor count did not change, so the importer is skipping these definitions instead of failing",
+ "alsoLearned": "the four small families are genuinely exhausted, and idleOnly includes grid props (grid_tnt_*) that are not entities2 bodies at all, so a batch must be filtered against entities2 before staging",
+ "driverChange": "scripts/add-enemy-batch.mjs now skips a plan row with no entity row and reports it, instead of aborting the whole batch",
+ "nextProbe": "check actor() in import-assets.py for a silent skip on missing spritesheet or a nested definitions table that is not merged, and filter idleOnly against entities2 ids first"
+}

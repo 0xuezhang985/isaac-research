@@ -1,0 +1,7 @@
+10090de0: cmp dword ptr [0x101042e8], 2
+10090de7: jb 0x10090da0
+10090de9: movq xmm0, qword ptr [esp + 4]
+10090def: roundsd xmm0, xmm0, 9
+10090df5: movq qword ptr [esp + 4], xmm0
+10090dfb: fld qword ptr [esp + 4]
+10090dff: ret 

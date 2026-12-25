@@ -1,0 +1,80 @@
+{
+  "version": "1.03.51",
+  "at": "2026-11-18T13:39:02.387977+00:00",
+  "ledgerAtRelease": 544,
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "runtimeIntegrated": true,
+  "newPlayableItems": [
+    220
+  ],
+  "assets": {
+    "items": 177,
+    "actors": 501
+  },
+  "portable": {
+    "bytes": 24795915,
+    "sha256": "732f8aa18c93ee3582fa2253c6987b88962538ae233e0ab34fe331b1c726f6b2"
+  },
+  "itemAudit": {
+    "runtime": "qa/bomb-children-10351/audit-release/runtime.json",
+    "browser": "qa/bomb-children-10351/browser/report.json"
+  },
+  "nativeComplete": false,
+  "naturalCompletion": false,
+  "originalClockVerified": false,
+  "allReleaseChecksPassed": false,
+  "nextWork": "转向第2批：核对原版被动库存扣一层、最后一层移除、失效后的属性/武器缓存重算；按一组已有道具比较，不反扣一次性拾取奖励。",
+  "fullRegression": {
+    "tests": 85154,
+    "pass": 85154,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "browserPickupCoverage": {
+    "rows": 185,
+    "collectibles": 177,
+    "trinkets": 8,
+    "scope": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+  },
+  "dashboard": {
+    "checks": 27,
+    "errors": []
+  },
+  "offlineGameplay": {
+    "cases": [
+      "ordinary",
+      "bent-triple",
+      "brim"
+    ],
+    "bombsAfterPickup": 6,
+    "manualClock": true,
+    "preparedTargetAndRng": true,
+    "externalRequests": 0,
+    "pageErrors": 0
+  },
+  "normalClock": {
+    "evidence": "qa/bomb-children-10351/natural-final.json",
+    "gameClockSeconds": 482.15,
+    "wallSeconds": 482.086,
+    "floor": 7,
+    "kills": 114,
+    "reason": "wall-limit-8min",
+    "offline": true,
+    "debugHooks": false,
+    "manualClock": false,
+    "seed": 11,
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "collectibleSources": {
+    "checked": 177,
+    "exact": 174,
+    "exceptions": [
+      130,
+      181,
+      439
+    ]
+  }
+}

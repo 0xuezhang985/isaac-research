@@ -1,0 +1,167 @@
+{
+ "version": "0.22.0",
+ "verifiedAt": "2026-10-18T10:43:38.334Z",
+ "scope": "Content batch: flight system plus the 3 collectibles whose only exclusion was items.xml cache=\"flying\" (82 Lord of the Pit, 159 Spirit of the Night, 185 Dead Dove); 80 wired items. The body moves with world.fly (rocks ignored, rooms/corridors/locked gates still block); 159/185 keep the native spectral flag and tint. Also fixes identical-overlay tint squaring (3000 native combos, 0 mismatches).",
+ "ruleFiles": 100,
+ "ruleTests": 42400,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/flight.test.mjs": 6
+ },
+ "updatedExpectations": [
+  "game.test: wired items 77 -> 80",
+  "bulk-items: flight candidates 82/159/185 moved from the excluded list to the generator classification; the remaining 10 flight items stay excluded for other reasons",
+  "migration-dashboard: partial wired collectibles 77 -> 80",
+  "trial menu 80 -> 83 options in check-v0220-trial-browser, native-stats-browser and tear-system-browser",
+  "native-stat-model: an overlay tint equal to one already applied is applied once (159/185/115 share the spectral tint)"
+ ],
+ "evidence": "qa/native-item-stats/evidence.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py",
+  "evidenceSha256": "e84cd99d1388f7f09ae04b3edaa365d7b0a3163061d1f5dac1c5fb4ab4a5288d",
+  "model": "native-item-stats.js",
+  "modelSha256": "71698618532f697624828500722668768af799675d46ed0004d7cb6653436743",
+  "demoItems": 80,
+  "newItems": 44,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1304,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 415,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2478,
+ "browserScripts": 27,
+ "browserSuiteSummary": "qa/v0.22.0/browser-suite-summary.json (all 27 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 19,
+ "naturalDeaths": 11,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "judas": {
+   "screen": "dead",
+   "seconds": 51.4,
+   "floor": 1
+  },
+  "isaac": {
+   "screen": "won",
+   "seconds": 159.3,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 51.43,
+   "floor": 1,
+   "kills": 13,
+   "items": 3
+  },
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 159.33,
+   "floor": 2,
+   "kills": 47,
+   "items": 10
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5627413,
+  "sha256": "17570b07bf82da1ae3b3b7d2214269f229a1fb983d6fc097887a91d88d85d1ab",
+  "offlineRequests": 0,
+  "healthVersion": "0.22.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.22.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 80,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 170,
+  "previousItems": 77,
+  "previousSourceRecords": 167,
+  "backup": "qa/v0.21.0/backup-pre-0.22"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the 0.20.0/0.21.0 checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.22.0/flight-items/01-flight-over-rock.png",
+  "qa/v0.22.0/flight-items/02-spectral-tear.png",
+  "qa/v0.22.0/flight-items/03-preview-zh.png",
+  "qa/v0.22.0/flight-items/04-offline.png",
+  "qa/v0.22.0/trial/01-menu.png"
+ ],
+ "visualFindings": [
+  "Lord of the Pit shows the original banner \"Demon wings\", HUD speed 1.30 (+0.30) and the bilingual flight note; the screenshot is taken after the body crossed the rock.",
+  "Spirit of the Night keeps its native spectral tint on the tear; the preview explains that the flag comes from the native sample, not from flying.",
+  "The trial menu holds 83 options (80 items + 3 combos) without layout change."
+ ],
+ "limits": [
+  "The other 10 flight items stay excluded for reasons other than flight (queried elsewhere, active, out of demo pools)",
+  "Flight only changes player movement; enemy pathing and the expedition AI still plan as walking bodies and never take shortcuts over rocks",
+  "Demo has no pits/void, so the native flying over gaps is not represented",
+  "The colour chain covers the five wired tinted items (3/115/159/182/185/336); address order comes from samples, not from a disassembled shader",
+  "Freeze/slow/charm/confusion/fear tear flags remain computed-but-inert (next batch)"
+ ]
+}

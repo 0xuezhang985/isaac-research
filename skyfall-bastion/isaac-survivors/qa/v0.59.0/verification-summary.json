@@ -1,0 +1,147 @@
+{
+ "version": "0.59.0",
+ "verifiedAt": "2026-10-18T21:28:19.892Z",
+ "scope": "Reuse over rewrite: the fatty/vessel family shares the four-way volley branch the clotties already use, via a SPITTERS set. Six enemies landed: Fatty 208:0, Pale Fatty 208:1, Conjoined Fatty 257:0, Blue Conjoined Fatty 257:1 hp60, Bubbles 806:0, Vessel 858:0 hp60.",
+ "ruleFiles": 100,
+ "ruleTests": 42657,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-059.test.mjs": 4
+ },
+ "updatedRuleFiles": {
+  "test/animation-timeline.test.mjs": "tracks 1662 -> 1710",
+  "test/migration-dashboard.test.mjs": "partial entities 79 -> 83"
+ },
+ "updatedExpectations": [
+  "ordinary enemies 78 -> 84",
+  "actors 123 -> 129, layer tracks 1662 -> 1710"
+ ],
+ "system": {
+  "name": "SPITTERS",
+  "reused": "the clotty branch in updateEnemies (speed*0.45, charge 2.6s, four shots at 90 degrees each)",
+  "animation": "render picks AttackHori/AttackVert/WalkHori/WalkVert from e.dirY instead of a per-variant table"
+ },
+ "gate": {
+  "volley": "test counts enemyShot calls: four at a time, at least one volley in 10 seconds",
+  "speed": "a fatty covers less ground than a gaper in the same 40 frames"
+ },
+ "evidence": "qa/v0.59.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 84,
+  "ordinaryEnemies": 84,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "pageProbe": "errors [] after 2.5 s (the 0.58.0 incident is now a fixed step before the suite)",
+ "browserSuiteSummary": "qa/v0.59.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 8,
+ "naturalDeaths": 22,
+ "naturalTimedOut": 0,
+ "attribution": {
+  "runs": 30,
+  "hurtContacts": 134,
+  "fattyFamily": 0,
+  "reading": "they attack at range and never make contact, which is the intended shape of a spitter"
+ },
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 155.5,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 155.5
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 160.15,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 160.15,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 7780824,
+  "sha256": "168cd057bd4c70afa73e725dcae36fc5cdaad2a2e055a3828c46093872dbe5ba",
+  "offlineRequests": 0,
+  "healthVersion": "0.59.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.59.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 84,
+  "bosses": 3,
+  "actors": 129,
+  "previousActors": 123,
+  "layerTracks": 1710,
+  "previousLayerTracks": 1662,
+  "backup": "qa/v0.58.0/backup-pre-spitters"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "The six spitters reuse the clotty rhythm: they do not charge differently, split or leave creep",
+  "Blue Conjoined Fatty and Vessel use hp 60 but no unique behaviour",
+  "Milestones remain 0/5"
+ ]
+}

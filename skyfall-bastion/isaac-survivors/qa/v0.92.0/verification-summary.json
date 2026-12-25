@@ -1,0 +1,83 @@
+{
+ "version": "0.92.0",
+ "verifiedAt": "2026-10-19T02:26:50.405Z",
+ "scope": "Two items enter through the pipeline with a hard acceptance rule: each was sampled solo, refitted, and kept only because the 3000-combo differential stayed at 0. Items 30 (range) and 51 (damage) are the first content growth since 0.72.0.",
+ "ruleFiles": 121,
+ "ruleTests": 42819,
+ "ruleFailures": 0,
+ "items": {
+  "before": 136,
+  "after": 138,
+  "added": [
+   30,
+   51
+  ]
+ },
+ "pipeline": {
+  "newEnv": "RULE_D_IDS narrows rule D to explicit ids",
+  "persisted": "SOLO_VERIFIED_IDS={30,51} keeps them in the model on a plain run",
+  "verification": "3000 combos / 0 mismatches"
+ },
+ "evidence": "qa/v0.92.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "solo samples in qa/native-item-stats/solo-series.json",
+  "evidenceSha256": "9bac077f64563a0d3f2ba313dcebdd9c2b7cdab425b0039a916f96787b64930b",
+  "demoItems": 138,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": null,
+ "autoplaySkipped": "content-first cadence",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9185172,
+  "sha256": "cf4ca044176eb1acd681fb99f0a246a67cf812408277e59e5214ba2ba82cc152",
+  "offlineRequests": 0,
+  "healthVersion": "0.92.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.92.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 138,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Two items only: 45 of the 47 candidates still break the differential",
+  "Both are stat-only, no triggered effect",
+  "Milestones remain 0/5"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "taskId": "RE-101",
+  "runId": "20261017T063851Z",
+  "checks": [
+    {
+      "name": "target sha256 matches card",
+      "status": "passed",
+      "evidenceFile": "report.md §0"
+    },
+    {
+      "name": "REA doctor ghidra/java healthy",
+      "status": "passed",
+      "evidenceFile": "../RE-000/20261017T063851Z/evidence/rea-doctor.txt"
+    },
+    {
+      "name": "REA MCP tool directory present in this host",
+      "status": "failed",
+      "evidenceFile": "report.md §0",
+      "limitation": "tool search returned no rea_* tools; used existing exports instead"
+    },
+    {
+      "name": "constant 0x00c34b50 byte-verified against PE",
+      "status": "passed",
+      "evidenceFile": "pe_rva_read.py output (report.md §1)"
+    },
+    {
+      "name": "ID48 -> TEAR_PIERCING chain instruction-verified",
+      "status": "passed",
+      "evidenceFile": "evidence/tearflag-chain-00763570.txt"
+    },
+    {
+      "name": "no count getter for 48 inside tearflag section",
+      "status": "passed",
+      "evidenceFile": "report.md §2"
+    },
+    {
+      "name": "collision-time piercing consumer located",
+      "status": "failed",
+      "evidenceFile": "report.md §4 bounded negative",
+      "limitation": "no direct bit1 test on +0x410 in the full instruction export"
+    },
+    {
+      "name": "CACHE_TEARFLAG clear site located",
+      "status": "not-run",
+      "evidenceFile": "report.md §6 U1",
+      "limitation": "0x1574 AND/NOT scan returned 0 hits; needs caller analysis"
+    },
+    {
+      "name": "natural runtime / game launch",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "not authorized by the task package"
+    },
+    {
+      "name": "prepared-execution experiment",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "not required for a static answer; no isolated harness built"
+    }
+  ]
+}

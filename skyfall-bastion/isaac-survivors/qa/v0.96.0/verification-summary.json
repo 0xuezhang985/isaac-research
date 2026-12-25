@@ -1,0 +1,85 @@
+{
+ "version": "0.96.0",
+ "verifiedAt": "2026-10-19T08:28:46.570Z",
+ "scope": "Reading 0x7729d0 showed it is the per-frame stat-cache pass (63 HasCollectible checks, cache setters), i.e. EvaluateCache rather than a damage-settlement function. That reframes the 20 exclusive items as state-dependent stat modifiers, so the ported stage is a conditional modifier table after the unconditional native model. The table ships empty with tests; no behaviour changed.",
+ "ruleFiles": 124,
+ "ruleTests": 42862,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/conditional-stats-096.test.mjs": 6
+ },
+ "system": {
+  "file": "conditional-stats.js",
+  "stage": "applied at the end of stats(), after flight/multishot/maxHp",
+  "rows": 0,
+  "why": "EvaluateCache rows depend on live state (health, flight, timers, room) which the unconditional model cannot express"
+ },
+ "finding": {
+  "function": "007729d0",
+  "kind": "EvaluateCache",
+  "hasCollectibleCalls": 63,
+  "literalIds": 57,
+  "exclusiveItems": 20
+ },
+ "evidence": "qa/v0.96.0/verification-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "evidence": "qa/event-items/damage-path-ids.json",
+  "evidenceSha256": "6801f845b059b24cc62eb33e6e0195a0417e888c425ac401fa5d5270d8249d69",
+  "demoItems": 147,
+  "demoEntities": 85,
+  "ordinaryEnemies": 85
+ },
+ "pageProbe": "errors [] before the suite",
+ "naturalRuns": "paused per user request",
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 9213640,
+  "sha256": "7d21a16017e972bacb8a4d246f127558ed6379fb0fc39a078eedc832f63289bc",
+  "offlineRequests": 0,
+  "healthVersion": "0.96.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.96.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 147,
+  "ordinaryEnemies": 85,
+  "bosses": 3,
+  "actors": 152,
+  "layerTracks": 2049
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "No item rows yet: the stage exists so EvaluateCache rows can land one at a time",
+  "Reading 390 branches is the next unit of work, not a finished one",
+  "Milestones remain 0/5"
+ ]
+}

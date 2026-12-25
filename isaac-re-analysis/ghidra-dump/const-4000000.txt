@@ -1,0 +1,573 @@
+
+// ==== constant 0x4000000
+// fn FUN_00431be0 @ 0043479e
+    0043479e  AND EAX,0x4000000
+    004347a3  OR EAX,0x0
+    004347a6  JNZ 0x00434818
+    004347a8  MOVSS XMM0,dword ptr [EDI + 0x37c]
+    004347b0  ADDSS XMM0,dword ptr [0x00baa924]
+    004347b8  MOVSS XMM1,dword ptr [0x00baabb8]
+// fn FUN_00431be0 @ 00434d85
+    00434d85  PUSH 0x4000000
+    00434d8a  MOV ECX,EDI
+    00434d8c  CALL 0x00417430
+    00434d91  TEST AL,AL
+    00434d93  JNZ 0x004345f3
+    00434d99  PUSH EDI
+// fn ? @ 004371e4
+    004371e4  OR dword ptr [ESI + 0x168],0x4000000
+    004371ee  MOV dword ptr [ESI + 0x16c],EAX
+    004371f4  MOV EAX,dword ptr [ESI]
+    004371f6  CALL dword ptr [EAX + 0xc]
+    004371f9  JMP 0x004372a0
+    004371fe  MOV ECX,dword ptr [EDI + 0x410]
+// fn FUN_0043eb10 @ 0043eb43
+    0043eb43  PUSH 0x4000000
+    0043eb48  LEA ECX,[ECX + 0x2a404]
+    0043eb4e  CALL 0x00730b80
+    0043eb53  PUSH EAX
+    0043eb54  LEA ECX,[EBP + -0x30]
+    0043eb57  CALL 0x0043eca0
+// fn FUN_004d8d10 @ 004d8d9b
+    004d8d9b  OR EDI,0x4000000
+    004d8da1  MOVSS dword ptr [EAX + 0xbb4],XMM0
+    004d8da9  MOVSS XMM1,dword ptr [ESI]
+    004d8dad  MOVSS dword ptr [EAX + 0x334],XMM1
+    004d8db5  MOVSS XMM0,dword ptr [ESI + 0x4]
+    004d8dba  MOV ESI,EAX
+// fn FUN_00571280 @ 005712f4
+    005712f4  AND ECX,0x4000000
+    005712fa  OR EAX,ECX
+    005712fc  JZ 0x00572921
+    00571302  MOV ECX,dword ptr [ESI + 0xb7c]
+    00571308  PUSH 0x0
+    0057130a  CALL 0x006b5b90
+// fn FUN_00571280 @ 005717a1
+    005717a1  PUSH 0x4000000
+    005717a6  PUSH 0x0
+    005717a8  MOV ECX,ESI
+    005717aa  CALL 0x00417430
+    005717af  TEST AL,AL
+    005717b1  JNZ 0x00571956
+// fn FUN_00571280 @ 0057218c
+    0057218c  AND EDX,0x4000000
+    00572192  OR EAX,EDX
+    00572194  JZ 0x005721a2
+    00572196  MOV EAX,dword ptr [ESI]
+    00572198  MOV ECX,ESI
+    0057219a  CALL dword ptr [EAX + 0x28]
+// fn FUN_00571280 @ 0057230f
+    0057230f  PUSH 0x4000000
+    00572314  PUSH 0x0
+    00572316  CALL 0x00417430
+    0057231b  TEST AL,AL
+    0057231d  JZ 0x00572329
+    0057231f  MOVSS XMM1,dword ptr [0x00baa630]
+// fn FUN_00571280 @ 00572648
+    00572648  AND ECX,0x4000000
+    0057264e  OR EAX,ECX
+    00572650  JZ 0x0057265c
+    00572652  MOVSS XMM0,dword ptr [0x00baa630]
+    0057265a  JMP 0x00572664
+    0057265c  MOVSS XMM0,dword ptr [0x00baa854]
+// fn FUN_00571280 @ 00572734
+    00572734  AND ECX,0x4000000
+    0057273a  OR EAX,ECX
+    0057273c  JZ 0x00572921
+    00572742  CMP EDX,0x2
+    00572745  JNZ 0x00572774
+    00572747  MOVSS XMM0,dword ptr [ESI + 0xbb4]
+// fn ? @ 00606769
+    00606769  PUSH 0x4000000
+    0060676e  MOV ECX,dword ptr [EBP + 0xffffefec]
+    00606774  CALL 0x00417430
+    00606779  MOVZX EAX,AL
+    0060677c  TEST EAX,EAX
+    0060677e  JZ 0x00606785
+// fn FUN_0060d6a0 @ 0060d71c
+    0060d71c  PUSH 0x4000000
+    0060d721  PUSH 0x0
+    0060d723  CALL 0x00417430
+    0060d728  TEST AL,AL
+    0060d72a  JZ 0x0060d748
+    0060d72c  POP EDI
+// fn FUN_0061da10 @ 0061fa2e
+    0061fa2e  PUSH 0x4000000
+    0061fa33  PUSH 0x0
+    0061fa35  MOV ECX,EDI
+    0061fa37  CALL 0x00417400
+    0061fa3c  MOV EAX,dword ptr [EDI + 0xd88]
+    0061fa42  AND EAX,0x80000003
+// fn FUN_0061da10 @ 0061fca0
+    0061fca0  PUSH 0x4000000
+    0061fca5  PUSH 0x0
+    0061fca7  MOV ECX,EDI
+    0061fca9  MOV dword ptr [EDI + 0x334],0x0
+    0061fcb3  MOV dword ptr [EDI + 0x338],0x0
+    0061fcbd  CALL 0x00417400
+// fn FUN_0061da10 @ 0061fe0f
+    0061fe0f  PUSH 0x4000000
+    0061fe14  PUSH 0x0
+    0061fe16  MOV ECX,EDI
+    0061fe18  CALL 0x00417430
+    0061fe1d  TEST AL,AL
+    0061fe1f  JNZ 0x006241fa
+// fn FUN_0061da10 @ 006204c0
+    006204c0  PUSH 0x4000000
+    006204c5  MOV ECX,ESI
+    006204c7  CALL 0x00417430
+    006204cc  TEST AL,AL
+    006204ce  JNZ 0x0062060f
+    006204d4  PUSH 0x0
+// fn FUN_0061da10 @ 0062255c
+    0062255c  PUSH 0x4000000
+    00622561  MOV ECX,ESI
+    00622563  CALL 0x004173e0
+    00622568  MOV ECX,EDI
+    0062256a  CALL 0x00440eb0
+    0062256f  PUSH EAX
+// fn ? @ 00628cbd
+    00628cbd  PUSH 0x4000000
+    00628cc2  MOV ECX,ESI
+    00628cc4  CALL 0x00417430
+    00628cc9  TEST AL,AL
+    00628ccb  JNZ 0x00628d40
+    00628ccd  LEA EAX,[EBP + 0xffffff30]
+// fn ? @ 00659909
+    00659909  AND EAX,0x4000000
+    0065990e  OR EAX,0x0
+    00659911  JZ 0x0065999a
+    00659917  MOV ECX,dword ptr [EDI + 0x3bc]
+    0065991d  TEST ECX,ECX
+    0065991f  JZ 0x0065999a
+// fn FUN_0065d200 @ 0065d696
+    0065d696  OR dword ptr [EBX + 0x168],0x4000000
+    0065d6a0  MOV dword ptr [EBX + 0x16c],EAX
+    0065d6a6  JMP 0x0065d8c2
+    0065d6ab  CMP EDI,0xc
+    0065d6ae  JNZ 0x0065d6ff
+    0065d6b0  MOV EAX,[0x00c71678]
+// fn FUN_006655e0 @ 00665613
+    00665613  OR dword ptr [ESI + 0x168],0x4000000
+    0066561d  MOV dword ptr [ESI + 0x16c],EAX
+    00665623  POP ESI
+    00665624  MOV ESP,EBP
+    00665626  POP EBP
+    00665627  RET
+// fn FUN_00678080 @ 00678608
+    00678608  OR dword ptr [ESI + 0x168],0x4000000
+    00678612  OR dword ptr [ESI + 0x16c],0x400
+    0067861c  JMP 0x00678b6f
+    00678621  PUSH 0x0
+    00678623  PUSH 0x18b
+    00678628  MOV ECX,ESI
+// fn FUN_0067af60 @ 0067c5ed
+    0067c5ed  PUSH 0x4000000
+    0067c5f2  PUSH ECX
+    0067c5f3  MOV ECX,EDI
+    0067c5f5  MOV dword ptr [ESP],0x0
+    0067c5fc  CALL ESI
+    0067c5fe  PUSH 0xc349a0
+// fn FUN_0067af60 @ 0067c723
+    0067c723  AND EAX,0x4000000
+    0067c728  OR EAX,0x0
+    0067c72b  JNZ 0x0067c928
+    0067c731  TEST ESI,ESI
+    0067c733  JZ 0x0067c928
+    0067c739  MOV EAX,dword ptr [ESI + 0x28]
+// fn FUN_006a2050 @ 006a248c
+    006a248c  OR dword ptr [EDI + 0x168],0x4000000
+    006a2496  MOV dword ptr [EDI + 0x16c],EAX
+    006a249c  MOV dword ptr [EDI + 0x350],0xc1600000
+    006a24a6  PUSH EDI
+    006a24a7  CALL 0x00861ea0
+    006a24ac  MOV ECX,dword ptr [ESP + 0x74]
+// fn FUN_006a24d0 @ 006a4847
+    006a4847  OR dword ptr [ESI + 0x168],0x4000000
+    006a4851  ADD EAX,0xa
+    006a4854  OR dword ptr [ESI + 0x16c],0x400
+    006a485e  SUB dword ptr [EBP + -0x74],0x1
+    006a4862  MOV dword ptr [ESI + 0x410],EAX
+    006a4868  MOV dword ptr [ESI + 0x414],EAX
+// fn FUN_006a24d0 @ 006a4bfe
+    006a4bfe  OR dword ptr [ESI + 0x168],0x4000000
+    006a4c08  OR dword ptr [ESI + 0x16c],0x400
+    006a4c12  PUSH 0xc34850
+    006a4c17  LEA EDX,[EDI + 0x438]
+    006a4c1d  LEA ECX,[EBP + 0xffffff10]
+    006a4c23  CALL 0x00417170
+// fn FUN_006a24d0 @ 006a4dae
+    006a4dae  OR dword ptr [ESI + 0x168],0x4000000
+    006a4db8  OR dword ptr [ESI + 0x16c],0x400
+    006a4dc2  MOVUPS xmmword ptr [ESI + 0x438],XMM0
+    006a4dc9  MOV byte ptr [ESI + 0x463],0x1
+    006a4dd0  MOVSS XMM0,dword ptr [ESI + 0x418]
+    006a4dd8  MULSS XMM0,dword ptr [0x00baa280]
+// fn FUN_006a24d0 @ 006a505c
+    006a505c  OR dword ptr [ESI + 0x168],0x4000000
+    006a5066  OR dword ptr [ESI + 0x16c],0x400
+    006a5070  MOVSS XMM2,dword ptr [EBP + 0xffffff7c]
+    006a5078  MOV dword ptr [ESI + 0x410],0x7
+    006a5082  MOV dword ptr [ESI + 0x414],0x7
+    006a508c  SUB dword ptr [EBP + -0x70],0x1
+// fn FUN_006a93a0 @ 006a9841
+    006a9841  AND EAX,0x4000000
+    006a9846  JMP 0x006a985f
+    006a9848  CMP EAX,0x10f
+    006a984d  JNZ 0x006a986e
+    006a984f  MOV EAX,[0x00c71678]
+    006a9854  MOV EAX,dword ptr [EAX + 0x26548]
+// fn FUN_006bbdc0 @ 006bbfb7
+    006bbfb7  AND EAX,0x4000000
+    006bbfbc  OR EAX,0x0
+    006bbfbf  JZ 0x006bc00a
+    006bbfc1  CALL 0x006eef60
+    006bbfc6  MOV ECX,dword ptr [EDI + 0x33c]
+    006bbfcc  MOV EDX,dword ptr [EDI + 0x340]
+// fn FUN_006d9440 @ 006d94b9
+    006d94b9  OR ECX,0x4000000
+    006d94bf  MOV EAX,dword ptr [EBP + 0x8]
+    006d94c2  MOV dword ptr [EDX + 0x16c],ECX
+    006d94c8  CMP dword ptr [EAX],0x1
+    006d94cb  JNZ 0x006d94d7
+    006d94cd  MOV dword ptr [EDX + 0x188],0x3
+// fn FUN_006e02f0 @ 006e0957
+    006e0957  OR dword ptr [EDI + 0x168],0x4000000
+    006e0961  MOV EAX,dword ptr [EDI + 0x16c]
+    006e0967  MOV dword ptr [EDI + 0x16c],EAX
+    006e096d  CMP ESI,0x172
+    006e0973  JZ 0x006e098b
+    006e0975  CMP ESI,0x154
+// fn FUN_006e3800 @ 006e382a
+    006e382a  AND ECX,0x4000000
+    006e3830  OR EAX,ECX
+    006e3832  JNZ 0x006e38b9
+    006e3838  MOV ECX,dword ptr [EBP + 0x8]
+    006e383b  AND ESI,0xfdffffff
+    006e3841  MOVSS XMM0,dword ptr [EDX + 0x360]
+// fn FUN_006e3800 @ 006e3849
+    006e3849  OR ESI,0x4000000
+    006e384f  MOV EAX,dword ptr [ECX]
+    006e3851  MOV dword ptr [EDX + 0x34],EAX
+    006e3854  MOV EAX,dword ptr [ECX + 0x4]
+    006e3857  MOV dword ptr [EDX + 0x38],EAX
+    006e385a  MOV EAX,dword ptr [EBP + 0xc]
+// fn FUN_006e3940 @ 006e4d46
+    006e4d46  AND ECX,0x4000000
+    006e4d4c  OR EAX,ECX
+    006e4d4e  JNZ 0x006e4df3
+    006e4d54  MOVSS XMM0,dword ptr [EDI + 0x360]
+    006e4d5c  MULSS XMM0,XMM2
+    006e4d60  MOVSS dword ptr [EDI + 0x360],XMM0
+// fn FUN_006e3940 @ 006e4e2a
+    006e4e2a  AND ECX,0x4000000
+    006e4e30  OR EAX,ECX
+    006e4e32  JNZ 0x006e4e4c
+    006e4e34  MOVSS XMM0,dword ptr [EDI + 0x36c]
+    006e4e3c  MULSS XMM0,dword ptr [0x00baa434]
+    006e4e44  MOVSS dword ptr [EDI + 0x36c],XMM0
+// fn FUN_006e3940 @ 006e5436
+    006e5436  AND ECX,0x4000000
+    006e543c  OR EAX,ECX
+    006e543e  JNZ 0x006e5498
+    006e5440  CMP dword ptr [EDI + 0x3c0],EAX
+    006e5446  JNZ 0x006e5498
+    006e5448  PUSH EAX
+// fn FUN_006e8ae0 @ 006e8c2c
+    006e8c2c  PUSH 0x4000000
+    006e8c31  PUSH 0x0
+    006e8c33  MOV ECX,ESI
+    006e8c35  CALL 0x00417430
+    006e8c3a  TEST AL,AL
+    006e8c3c  JZ 0x006e8c86
+// fn FUN_006ff2a0 @ 006ff593
+    006ff593  AND ECX,0x4000000
+    006ff599  OR ECX,0x0
+    006ff59c  JNZ 0x006ff6f6
+    006ff5a2  CMP dword ptr [EDI + 0x28],0x1
+    006ff5a6  JNZ 0x006ff5e7
+    006ff5a8  TEST EAX,EAX
+// fn FUN_00704360 @ 0070462a
+    0070462a  AND EAX,0x4000000
+    0070462f  OR EAX,0x0
+    00704632  JNZ 0x00704aab
+    00704638  MOVSS XMM0,dword ptr [EBP + -0x64]
+    0070463d  ADDSS XMM0,dword ptr [EDI + 0x370]
+    00704645  MOV EAX,dword ptr [EBP + -0x60]
+// fn FUN_00704360 @ 00704989
+    00704989  PUSH 0x4000000
+    0070498e  MOV ECX,EDI
+    00704990  CALL 0x00417430
+    00704995  TEST AL,AL
+    00704997  JNZ 0x00704aab
+    0070499d  PUSH 0x0
+// fn FUN_0072a1b0 @ 0072ab4e
+    0072ab4e  OR dword ptr [ESI + 0xb8],0x4000000
+    0072ab58  MOV dword ptr [ESI + 0xbc],EAX
+    0072ab5e  PUSH 0x198
+    0072ab63  CALL 0x00a0f4c0
+    0072ab68  ADD ESP,0x4
+    0072ab6b  MOV dword ptr [EBP + 0xfffefedc],EAX
+// fn FUN_00779b40 @ 0077a020
+    0077a020  PUSH 0x4000000
+    0077a025  PUSH 0x0
+    0077a027  MOV ECX,EDI
+    0077a029  CALL 0x00417430
+    0077a02e  TEST AL,AL
+    0077a030  JZ 0x0077a049
+// fn FUN_00779b40 @ 0077a1b1
+    0077a1b1  AND ECX,0x4000000
+    0077a1b7  MOVSS XMM0,dword ptr [EAX]
+    0077a1bb  XOR EAX,EAX
+    0077a1bd  OR EAX,ECX
+    0077a1bf  DIVSS XMM0,dword ptr [EDI + 0x1568]
+    0077a1c7  ADDSS XMM0,dword ptr [0x00baa6fc]
+// fn FUN_0077b020 @ 0077fb5d
+    0077fb5d  PUSH 0x4000000
+    0077fb62  PUSH 0x0
+    0077fb64  MOV ECX,ESI
+    0077fb66  CALL 0x004173e0
+    0077fb6b  MOVSS XMM2,dword ptr [0x00baadac]
+    0077fb73  LEA ECX,[EBP + 0xfffffd04]
+// fn FUN_00780f40 @ 00781a86
+    00781a86  OR dword ptr [ESI + 0x168],0x4000000
+    00781a90  MOV dword ptr [ESI + 0x16c],EAX
+    00781a96  CMP dword ptr [ESP + 0x30],0x0
+    00781a9b  JNZ 0x00781b62
+    00781aa1  CMP byte ptr [ESP + 0x17],0x0
+    00781aa6  LEA ECX,[ESP + 0x10]
+// fn FUN_00782af0 @ 00783648
+    00783648  PUSH 0x4000000
+    0078364d  PUSH 0x0
+    0078364f  MOV ECX,EDI
+    00783651  CALL 0x00417430
+    00783656  TEST AL,AL
+    00783658  JNZ 0x00783673
+// fn FUN_00782af0 @ 007836c0
+    007836c0  PUSH 0x4000000
+    007836c5  PUSH 0x0
+    007836c7  MOV ECX,EDI
+    007836c9  MOVSS dword ptr [EDI + 0x350],XMM2
+    007836d1  CALL 0x00417430
+    007836d6  MOVSS XMM0,dword ptr [EDI + 0x1e70]
+// fn FUN_00782af0 @ 00783757
+    00783757  PUSH 0x4000000
+    0078375c  PUSH 0x0
+    0078375e  MOV ECX,EDI
+    00783760  MOV dword ptr [EDI + 0x350],0x0
+    0078376a  MOV dword ptr [EDI + 0x1e70],0x0
+    00783774  CALL 0x00417430
+// fn FUN_00782af0 @ 00783781
+    00783781  PUSH 0x4000000
+    00783786  PUSH 0x0
+    00783788  MOV ECX,EDI
+    0078378a  CALL 0x00417400
+    0078378f  MOV ECX,dword ptr [0x00c71678]
+    00783795  CALL 0x00420ae0
+// fn FUN_0078e1f0 @ 0078f243
+    0078f243  PUSH 0x4000000
+    0078f248  PUSH 0x0
+    0078f24a  MOV ECX,EDI
+    0078f24c  CALL 0x00417430
+    0078f251  MOVSS XMM2,dword ptr [ESP + 0xc]
+    0078f257  TEST AL,AL
+// fn FUN_0078e1f0 @ 0078f6ec
+    0078f6ec  PUSH 0x4000000
+    0078f6f1  PUSH 0x0
+    0078f6f3  MOV ECX,EDI
+    0078f6f5  CALL 0x00417430
+    0078f6fa  TEST AL,AL
+    0078f6fc  JZ 0x0078f740
+// fn FUN_00794e50 @ 0079a872
+    0079a872  PUSH 0x4000000
+    0079a877  MOV ECX,EDI
+    0079a879  CALL 0x00417400
+    0079a87e  MOV EAX,dword ptr [EDI + 0x1888]
+    0079a884  TEST EAX,EAX
+    0079a886  JLE 0x0079a88f
+// fn FUN_00794e50 @ 0079ba32
+    0079ba32  PUSH 0x4000000
+    0079ba37  MOV ECX,EDI
+    0079ba39  CALL 0x004173e0
+    0079ba3e  LEA ESI,[EDI + 0x1508]
+    0079ba44  JMP 0x0079a87e
+    0079ba49  CMP ECX,0xb4
+// fn FUN_007a0970 @ 007a0c16
+    007a0c16  OR dword ptr [EDI + 0x168],0x4000000
+    007a0c20  MOV ECX,dword ptr [EDI + 0x16c]
+    007a0c26  MOV dword ptr [EDI + 0x184],0x6
+    007a0c30  MOV dword ptr [EDI + 0x16c],ECX
+    007a0c36  MOV EAX,dword ptr [ESI + 0x2ef8]
+    007a0c3c  TEST EAX,EAX
+// fn FUN_007a6c50 @ 007a7210
+    007a7210  AND ECX,0x4000000
+    007a7216  MOV dword ptr [EBP + -0x7c],EAX
+    007a7219  XOR EAX,EAX
+    007a721b  OR EAX,ECX
+    007a721d  MOV dword ptr [EBX + 0x18a0],0x0
+    007a7227  MOV dword ptr [EBX + 0x1e70],0x0
+// fn FUN_007c8240 @ 007c846d
+    007c846d  AND EAX,0x4000000
+    007c8472  OR EAX,0x0
+    007c8475  JNZ 0x007c8809
+    007c847b  MOVSS XMM0,dword ptr [EDI + 0x370]
+    007c8483  ADDSS XMM0,dword ptr [0x00baa9a0]
+    007c848b  MOVSS XMM1,dword ptr [EDI + 0x33c]
+// fn FUN_007c8240 @ 007c86f5
+    007c86f5  PUSH 0x4000000
+    007c86fa  MOV ECX,EDI
+    007c86fc  CALL 0x00417430
+    007c8701  TEST AL,AL
+    007c8703  JNZ 0x007c8809
+    007c8709  PUSH 0x0
+// fn FUN_007d2170 @ 007d22ec
+    007d22ec  PUSH 0x4000000
+    007d22f1  PUSH 0x0
+    007d22f3  MOV ECX,EDI
+    007d22f5  CALL 0x00417430
+    007d22fa  TEST AL,AL
+    007d22fc  JNZ 0x007d23a4
+// fn FUN_007d2470 @ 007d25b8
+    007d25b8  OR dword ptr [ESI + 0x16c],0x4000000
+    007d25c2  MOV byte ptr [ESI + 0x410],CL
+    007d25c8  MOV dword ptr [ESI + 0x168],EAX
+    007d25ce  MOV dword ptr [ESI + 0x184],0x3
+    007d25d8  MOV ESI,dword ptr [EBX]
+    007d25da  CMP dword ptr [ESI + 0x28],0xf5
+// fn FUN_00838560 @ 00838732
+    00838732  AND ECX,0x4000000
+    00838738  OR ECX,0x0
+    0083873b  JZ 0x00838741
+    0083873d  MOV CL,0x1
+    0083873f  JMP 0x00838743
+    00838741  XOR CL,CL
+// fn FUN_00838560 @ 0083895a
+    0083895a  OR dword ptr [EDI + 0x26548],0x4000000
+    00838964  MOV dword ptr [EDI + 0x2654c],EAX
+    0083896a  MOV EAX,dword ptr [ESI]
+    0083896c  MOV ECX,ESI
+    0083896e  MOV EDI,dword ptr [EDI + 0x18300]
+    00838974  MOV EAX,dword ptr [EAX + 0x48]
+// fn FUN_008610d0 @ 0086110b
+    0086110b  TEST dword ptr [EAX],0x4000000
+    00861111  JZ 0x008612f8
+    00861117  MOV dword ptr [EBP + -0x4],0x0
+    0086111e  MOV EDI,dword ptr [ECX]
+    00861120  PUSH EDI
+    00861121  CALL 0x006a80f0
+// fn FUN_00861f80 @ 00861fc9
+    00861fc9  TEST dword ptr [EAX + 0x4],0x4000000
+    00861fd0  JZ 0x00861ffb
+    00861fd2  PUSH ESI
+    00861fd3  PUSH ECX
+    00861fd4  LEA EAX,[EBP + -0x18]
+    00861fd7  MOV dword ptr [EBP + -0x4],0x0
+// fn FUN_00932810 @ 00933d2d
+    00933d2d  OR EDI,0x4000000
+    00933d33  LEA ESI,[EBP + -0x44]
+    00933d36  MOV byte ptr [EBP + -0x4],0x17
+    00933d3a  OR EDI,0x1000
+    00933d40  JMP 0x00933d6f
+    00933d42  PUSH 0x0
+// fn FUN_00960c10 @ 0096109d
+    0096109d  OR dword ptr [EDI + 0x168],0x4000000
+    009610a7  MOV byte ptr [EDI + 0x467],AL
+    009610ad  MOV dword ptr [EDI + 0x518],EAX
+    009610b3  MOV EAX,dword ptr [EDI + 0x16c]
+    009610b9  MOVSS dword ptr [EDI + 0x510],XMM0
+    009610c1  MOV dword ptr [EDI + 0x16c],EAX
+// fn FUN_009688d0 @ 00969aa2
+    00969aa2  AND EAX,0x4000000
+    00969aa7  MOV byte ptr [EBP + -0x7d],CL
+    00969aaa  OR EAX,0x0
+    00969aad  JNZ 0x00969bfe
+    00969ab3  MOVSS XMM0,dword ptr [EDI + 0x37c]
+    00969abb  MOVSS XMM1,dword ptr [EBP + 0xffffff4c]
+// fn FUN_009688d0 @ 0096a4b5
+    0096a4b5  AND EAX,0x4000000
+    0096a4ba  OR EAX,0x0
+    0096a4bd  JNZ 0x0096a6af
+    0096a4c3  MOV EAX,dword ptr [EBP + 0xffffff3c]
+    0096a4c9  TEST EAX,EAX
+    0096a4cb  JZ 0x0096a4d7
+// fn FUN_00971810 @ 00972800
+    00972800  AND EAX,0x4000000
+    00972805  OR EAX,0x0
+    00972808  JZ 0x00972828
+    0097280a  CMP dword ptr [EDX + 0x28],0x4
+    0097280e  JNZ 0x009729ca
+    00972814  MOV EAX,dword ptr [ECX + 0x3c8]
+// fn FUN_00971810 @ 00973217
+    00973217  AND EAX,0x4000000
+    0097321c  OR EAX,0x0
+    0097321f  JZ 0x0097368e
+    00973225  CMP dword ptr [ESI + 0x28],0x4
+    00973229  JNZ 0x00973244
+    0097322b  MOV ECX,dword ptr [EDI + 0x3c8]
+// fn FUN_009f5d60 @ 009f5ee4
+    009f5ee4  OR dword ptr [ESI + 0x168],0x4000000
+    009f5eee  MOV dword ptr [ESI + 0x16c],ECX
+    009f5ef4  MOV ECX,dword ptr [EDI]
+    009f5ef6  MOV EBX,dword ptr [EBX + 0x4]
+    009f5ef9  TEST ECX,ECX
+    009f5efb  JZ 0x009f5f11
+// fn FUN_00a01020 @ 00a01d98
+    00a01d98  AND ESI,0x4000000
+    00a01d9e  OR ESI,0x0
+    00a01da1  JNZ 0x00a01e64
+    00a01da7  MOVSS XMM0,dword ptr [EDI + 0x37c]
+    00a01daf  MOVAPS XMM4,XMM2
+    00a01db2  ADDSS XMM0,dword ptr [0x00baa924]
+// fn FUN_00a01020 @ 00a022fa
+    00a022fa  AND EAX,0x4000000
+    00a022ff  OR EAX,0x0
+    00a02302  JNZ 0x00a018a3
+    00a02308  MOVSS XMM1,dword ptr [EDI + 0x33c]
+    00a02310  SUBSS XMM1,dword ptr [EBP + 0xfffffef4]
+    00a02318  MOVSS XMM2,dword ptr [EDI + 0x340]
+// fn FUN_00acdf70 @ 00acdff3
+    00acdff3  AND ESI,0x4000000
+    00acdff9  OR ESI,0x2000000
+    00acdfff  MOV EAX,EBX
+    00ace001  AND EAX,0x180000
+    00ace006  SHR ESI,0x9
+    00ace009  OR ESI,EAX
+// fn FUN_00ae44b0 @ 00ae44da
+    00ae44da  AND ECX,0x4000000
+    00ae44e0  CMOVZ EDX,EAX
+    00ae44e3  MOV EAX,ESI
+    00ae44e5  MOV ECX,EDX
+    00ae44e7  OR ECX,0x40
+    00ae44ea  AND AL,0x1
+// fn FUN_00cfe390 @ 00cffc09
+    00cffc09  AND EAX,0x4000000
+    00cffc0e  JZ 0x00cffc1c
+    00cffc10  MOV ECX,dword ptr [EBP + -0x5c]
+    00cffc13  OR ECX,0x200
+    00cffc19  MOV dword ptr [EBP + -0x5c],ECX
+    00cffc1c  MOV EDX,dword ptr [EBP + -0x1c]
+// hits: 78
+
+// ==== constant 0x363
+// fn FUN_006d6d80 @ 006d6da5
+    006d6da5  CMP EAX,0x363
+    006d6daa  JNZ 0x006d6fc9
+    006d6db0  MOV ECX,dword ptr [0x00c71678]
+    006d6db6  MOV EAX,dword ptr [ECX + 0x264f8]
+    006d6dbc  SUB EAX,dword ptr [EDI + 0x328]
+    006d6dc2  CMP EAX,0x1
+// fn FUN_007475b0 @ 00747d4f
+    00747d4f  PUSH 0x363
+    00747d54  CALL 0x006fe410
+    00747d59  MOV ECX,EAX
+    00747d5b  MOV EDX,dword ptr [EAX]
+    00747d5d  CALL dword ptr [EDX + 0xc]
+    00747d60  MOV EAX,[0x00c71678]
+// fn FUN_00780f40 @ 00781859
+    00781859  MOV dword ptr [ESP + 0x10],0x363
+    00781861  CALL 0x00956780
+    00781866  SUB ESP,0x8
+    00781869  MOV dword ptr [ESP + 0x4],0x0
+    00781871  MOV dword ptr [ESP],0x3f800000
+    00781878  PUSH 0x0
+// hits: 3

@@ -1,0 +1,27 @@
+0x44bfb0 push ebp
+0x44bfb1 mov ebp, esp
+0x44bfb3 sub esp, 8
+0x44bfb6 mov eax, dword ptr [0xc7169c]
+0x44bfbb push ebx
+0x44bfbc mov ebx, dword ptr [ebp + 8]
+0x44bfbf push esi
+0x44bfc0 mov edx, dword ptr [eax + 0x2a410]
+0x44bfc6 mov eax, dword ptr [eax + 0x2a414]
+0x44bfcc push edi
+0x44bfcd mov edi, ecx
+0x44bfcf sub eax, edx
+0x44bfd1 mov ecx, ebx
+0x44bfd3 sar eax, 2
+0x44bfd6 and ecx, 0x7fff
+0x44bfdc mov dword ptr [ebp - 4], edi
+0x44bfdf cmp ecx, eax
+0x44bfe1 jge 0x44c000
+0x44bfe3 mov eax, dword ptr [edx + ecx*4]
+0x44bfe6 test eax, eax
+0x44bfe8 je 0x44c000
+0x44bfea mov eax, dword ptr [eax + 0xb8]
+0x44bff0 and eax, 0x80000000
+0x44bff5 or eax, 0
+0x44bff8 je 0x44c000
+0x44bffa mov byte ptr [ebp + 0xb], 1
+0x44bffe jmp 0x44c005

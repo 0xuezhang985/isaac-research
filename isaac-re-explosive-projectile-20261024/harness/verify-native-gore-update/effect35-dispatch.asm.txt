@@ -1,0 +1,330 @@
+005ed91f: mov edx, dword ptr [ebp - 0xf4c]
+005ed925: cmp dword ptr [edx + 0x450], 0
+005ed92c: jne 0x5ed96a
+005ed92e: mov eax, dword ptr [ebp - 0xf4c]
+005ed934: cmp dword ptr [eax + 0x30], 1
+005ed938: jne 0x5ed95a
+005ed93a: mov ecx, 0x28
+005ed93f: call 0x67f010
+005ed944: test eax, eax
+005ed946: je 0x5ed95a
+005ed948: mov ecx, dword ptr [ebp - 0xf4c]
+005ed94e: mov dword ptr [ecx + 0x450], 2
+005ed958: jmp 0x5ed96a
+005ed95a: mov edx, dword ptr [ebp - 0xf4c]
+005ed960: mov dword ptr [edx + 0x450], 1
+005ed96a: mov eax, dword ptr [ebp - 0xf4c]
+005ed970: cmp dword ptr [eax + 0x2c], 0x23
+005ed974: je 0x5ed9a6
+005ed976: mov ecx, dword ptr [ebp - 0xf4c]
+005ed97c: cmp dword ptr [ecx + 0x2c], 0x55
+005ed980: je 0x5ed9a6
+005ed982: mov edx, dword ptr [ebp - 0xf4c]
+005ed988: cmp dword ptr [edx + 0x2c], 0x56
+005ed98c: je 0x5ed9a6
+005ed98e: mov eax, dword ptr [ebp - 0xf4c]
+005ed994: cmp dword ptr [eax + 0x2c], 0x5f
+005ed998: je 0x5ed9a6
+005ed99a: mov ecx, dword ptr [ebp - 0xf4c]
+005ed9a0: cmp dword ptr [ecx + 0x2c], 0x62
+005ed9a4: jne 0x5ed9f1
+005ed9a6: mov edx, dword ptr [ebp - 0xf4c]
+005ed9ac: add edx, 0x48
+005ed9af: mov dword ptr [ebp - 0x2e04], edx
+005ed9b5: push 0xb1a4ec
+005ed9ba: mov ecx, dword ptr [ebp - 0x2e04]
+005ed9c0: call 0x40a550
+005ed9c5: movzx eax, al
+005ed9c8: test eax, eax
+005ed9ca: je 0x5ed9f1
+005ed9cc: mov ecx, dword ptr [ebp - 0xf4c]
+005ed9d2: add ecx, 0x48
+005ed9d5: call 0x40a780
+005ed9da: test eax, eax
+005ed9dc: jle 0x5ed9f1
+005ed9de: mov ecx, dword ptr [ebp - 0xf4c]
+005ed9e4: mov edx, dword ptr [ecx]
+005ed9e6: mov ecx, dword ptr [ebp - 0xf4c]
+005ed9ec: mov eax, dword ptr [edx + 0x28]
+005ed9ef: call eax
+005ed9f1: movzx ecx, byte ptr [ebp - 0xf62]
+005ed9f8: test ecx, ecx
+005ed9fa: je 0x5edaf5
+005eda00: mov edx, dword ptr [ebp - 0xf4c]
+005eda06: movss xmm0, dword ptr [0xbaae5c]
+005eda0e: movss dword ptr [edx + 0x410], xmm0
+005eda16: mov eax, dword ptr [ebp - 0xf4c]
+005eda1c: movss xmm0, dword ptr [0xbaa454]
+005eda24: movss dword ptr [eax + 0x36c], xmm0
+005eda2c: mov ecx, dword ptr [ebp - 0xf4c]
+005eda32: mov dword ptr [ecx + 0x184], 0
+005eda3c: mov edx, dword ptr [ebp - 0xf4c]
+005eda42: mov dword ptr [edx + 0x188], 0
+005eda4c: push 0xc7b640
+005eda51: mov ecx, dword ptr [ebp - 0xf4c]
+005eda57: add ecx, 0x34c
+005eda5d: call 0x7dd3b0
+005eda62: mov eax, dword ptr [ebp - 0xf4c]
+005eda68: movss xmm0, dword ptr [0xbaa354]
+005eda70: mulss xmm0, dword ptr [eax + 0x39c]
+005eda78: mov ecx, dword ptr [ebp - 0xf4c]
+005eda7e: addss xmm0, dword ptr [ecx + 0x364]
+005eda86: mov edx, dword ptr [ebp - 0xf4c]
+005eda8c: movss dword ptr [edx + 0x364], xmm0
+005eda94: mov eax, dword ptr [ebp - 0xf4c]
+005eda9a: movss xmm0, dword ptr [eax + 0x364]
+005edaa2: comiss xmm0, dword ptr [0xba9fe4]
+005edaa9: jbe 0x5edaf0
+005edaab: mov ecx, dword ptr [0xc71678]
+005edab1: call 0x407480
+005edab6: mov ecx, eax
+005edab8: call 0x42cc70
+005edabd: movss xmm0, dword ptr [eax + 4]
+005edac2: addss xmm0, dword ptr [0xbaa9a0]
+005edaca: mov ecx, dword ptr [ebp - 0xf4c]
+005edad0: movss xmm1, dword ptr [ecx + 0x340]
+005edad8: comiss xmm1, xmm0
+005edadb: jbe 0x5edaf0
+005edadd: mov edx, dword ptr [ebp - 0xf4c]
+005edae3: mov eax, dword ptr [edx]
+005edae5: mov ecx, dword ptr [ebp - 0xf4c]
+005edaeb: mov edx, dword ptr [eax + 0x28]
+005edaee: call edx
+005edaf0: jmp 0x5edc06
+005edaf5: mov eax, dword ptr [ebp - 0xf4c]
+005edafb: movss xmm1, dword ptr [eax + 0x39c]
+005edb03: movss xmm0, dword ptr [0xbaa3e0]
+005edb0b: call 0x684cb0
+005edb10: movss dword ptr [ebp - 0x2e0c], xmm0
+005edb18: mov ecx, dword ptr [ebp - 0xf4c]
+005edb1e: movss xmm0, dword ptr [ecx + 0x414]
+005edb26: movss dword ptr [ebp - 0x2e08], xmm0
+005edb2e: movss xmm0, dword ptr [ebp - 0x2e08]
+005edb36: mulss xmm0, dword ptr [ebp - 0x2e0c]
+005edb3e: mov edx, dword ptr [ebp - 0xf4c]
+005edb44: movss dword ptr [edx + 0x414], xmm0
+005edb4c: mov eax, dword ptr [ebp - 0xf4c]
+005edb52: movss xmm0, dword ptr [0xbaa120]
+005edb5a: mulss xmm0, dword ptr [eax + 0x39c]
+005edb62: mov ecx, dword ptr [ebp - 0xf4c]
+005edb68: addss xmm0, dword ptr [ecx + 0x414]
+005edb70: mov edx, dword ptr [ebp - 0xf4c]
+005edb76: movss dword ptr [edx + 0x414], xmm0
+005edb7e: mov eax, dword ptr [ebp - 0xf4c]
+005edb84: mov ecx, dword ptr [ebp - 0xf4c]
+005edb8a: movss xmm0, dword ptr [eax + 0x418]
+005edb92: mulss xmm0, dword ptr [ecx + 0x39c]
+005edb9a: mov edx, dword ptr [ebp - 0xf4c]
+005edba0: addss xmm0, dword ptr [edx + 0x414]
+005edba8: mov eax, dword ptr [ebp - 0xf4c]
+005edbae: movss dword ptr [eax + 0x414], xmm0
+005edbb6: mov ecx, dword ptr [ebp - 0xf4c]
+005edbbc: mov edx, dword ptr [ebp - 0xf4c]
+005edbc2: movss xmm0, dword ptr [ecx + 0x414]
+005edbca: mulss xmm0, dword ptr [edx + 0x39c]
+005edbd2: mov eax, dword ptr [ebp - 0xf4c]
+005edbd8: addss xmm0, dword ptr [eax + 0x410]
+005edbe0: mov ecx, dword ptr [ebp - 0xf4c]
+005edbe6: movss dword ptr [ecx + 0x410], xmm0
+005edbee: mov edx, dword ptr [ebp - 0xf4c]
+005edbf4: mov eax, dword ptr [ebp - 0xf4c]
+005edbfa: mov ecx, dword ptr [eax + 0x410]
+005edc00: mov dword ptr [edx + 0x350], ecx
+005edc06: mov edx, dword ptr [ebp - 0xf4c]
+005edc0c: cmp dword ptr [edx + 0x450], 3
+005edc13: jl 0x5edd91
+005edc19: mov eax, dword ptr [ebp - 0xf4c]
+005edc1f: cmp dword ptr [eax + 0x2c], 4
+005edc23: jne 0x5edd91
+005edc29: mov ecx, dword ptr [ebp - 0xf4c]
+005edc2f: call 0x6a9c10
+005edc34: cmp eax, 0xa
+005edc37: jle 0x5edd91
+005edc3d: movss xmm0, dword ptr [0xbaa0d0]
+005edc45: movss dword ptr [ebp - 0x1654], xmm0
+005edc4d: mov ecx, dword ptr [ebp - 0xf4c]
+005edc53: cmp dword ptr [ecx + 0x450], 0xa
+005edc5a: jne 0x5edcf2
+005edc60: mov edx, dword ptr [ebp - 0xf4c]
+005edc66: add edx, 0x48
+005edc69: mov dword ptr [ebp - 0x2e10], edx
+005edc6f: push 0
+005edc71: mov ecx, dword ptr [ebp - 0x2e10]
+005edc77: call 0x40b200
+005edc7c: add eax, 0x48
+005edc7f: mov dword ptr [ebp - 0x2e20], eax
+005edc85: mov eax, dword ptr [ebp - 0xf4c]
+005edc8b: add eax, 0x48
+005edc8e: mov dword ptr [ebp - 0x2e14], eax
+005edc94: push 0
+005edc96: mov ecx, dword ptr [ebp - 0x2e14]
+005edc9c: call 0x40b200
+005edca1: add eax, 0x48
+005edca4: mov ecx, eax
+005edca6: call 0x407270
+005edcab: fstp dword ptr [ebp - 0x2e18]
+005edcb1: movss xmm0, dword ptr [ebp - 0x2e18]
+005edcb9: mulss xmm0, dword ptr [0xbaa3a4]
+005edcc1: movss dword ptr [ebp - 0x2e1c], xmm0
+005edcc9: push ecx
+005edcca: movss xmm0, dword ptr [ebp - 0x2e1c]
+005edcd2: movss dword ptr [esp], xmm0
+005edcd7: mov ecx, dword ptr [ebp - 0x2e20]
+005edcdd: call 0x407280
+005edce2: movss xmm0, dword ptr [0xbaa154]
+005edcea: movss dword ptr [ebp - 0x1654], xmm0
+005edcf2: mov ecx, dword ptr [ebp - 0xf4c]
+005edcf8: add ecx, 0x48
+005edcfb: call 0x417200
+005edd00: mov dword ptr [ebp - 0x2e28], eax
+005edd06: movss xmm2, dword ptr [ebp - 0x1654]
+005edd0e: movss xmm1, dword ptr [ebp - 0x1654]
+005edd16: lea ecx, [ebp - 0x5480]
+005edd1c: call 0xa0fe90
+005edd21: mov dword ptr [ebp - 0x2e24], eax
+005edd27: mov ecx, dword ptr [ebp - 0x2e24]
+005edd2d: push ecx
+005edd2e: lea edx, [ebp - 0x4460]
+005edd34: push edx
+005edd35: mov ecx, dword ptr [ebp - 0x2e28]
+005edd3b: call 0xa10480
+005edd40: xorps xmm0, xmm0
+005edd43: comiss xmm0, dword ptr [ebp - 0x4460]
+005edd4a: jae 0x5edd58
+005edd4c: xorps xmm0, xmm0
+005edd4f: comiss xmm0, dword ptr [ebp - 0x445c]
+005edd56: jb 0x5edd70
+005edd58: mov eax, dword ptr [ebp - 0xf4c]
+005edd5e: mov edx, dword ptr [eax]
+005edd60: mov ecx, dword ptr [ebp - 0xf4c]
+005edd66: mov eax, dword ptr [edx + 0x28]
+005edd69: call eax
+005edd6b: jmp 0x606f6c
+005edd70: mov ecx, dword ptr [ebp - 0xf4c]
+005edd76: add ecx, 0x48
+005edd79: mov dword ptr [ebp - 0x2e2c], ecx
+005edd7f: lea edx, [ebp - 0x4460]
+005edd85: push edx
+005edd86: mov ecx, dword ptr [ebp - 0x2e2c]
+005edd8c: call 0x420170
+005edd91: movzx eax, byte ptr [ebp - 0xf62]
+005edd98: test eax, eax
+005edd9a: jne 0x5ee01b
+005edda0: mov ecx, dword ptr [ebp - 0xf4c]
+005edda6: movss xmm0, dword ptr [ecx + 0x410]
+005eddae: comiss xmm0, dword ptr [0xbaada0]
+005eddb5: jbe 0x5edff5
+005eddbb: mov edx, dword ptr [ebp - 0xf4c]
+005eddc1: cmp dword ptr [edx + 0x2c], 4
+005eddc5: jne 0x5ede38
+005eddc7: mov ecx, dword ptr [0xc71678]
+005eddcd: call 0x407480
+005eddd2: mov dword ptr [ebp - 0x2e30], eax
+005eddd8: mov eax, dword ptr [ebp - 0xf4c]
+005eddde: mov ecx, dword ptr [eax + 0x33c]
+005edde4: mov edx, dword ptr [eax + 0x340]
+005eddea: mov dword ptr [ebp - 0x4468], ecx
+005eddf0: mov dword ptr [ebp - 0x4464], edx
+005eddf6: mov eax, dword ptr [ebp - 0x4464]
+005eddfc: push eax
+005eddfd: mov ecx, dword ptr [ebp - 0x4468]
+005ede03: push ecx
+005ede04: mov ecx, dword ptr [ebp - 0x2e30]
+005ede0a: call 0x7f0780
+005ede0f: cmp eax, 1
+005ede12: je 0x5ede23
+005ede14: mov edx, dword ptr [ebp - 0xf4c]
+005ede1a: cmp dword ptr [edx + 0x450], 0xa
+005ede21: jne 0x5ede38
+005ede23: mov eax, dword ptr [ebp - 0xf4c]
+005ede29: mov dword ptr [eax + 0x450], 0xa
+005ede33: jmp 0x5edff3
+005ede38: mov ecx, dword ptr [ebp - 0xf4c]
+005ede3e: cmp dword ptr [ecx + 0x450], 2
+005ede45: jl 0x5edf96
+005ede4b: mov edx, dword ptr [ebp - 0xf4c]
+005ede51: cmp dword ptr [edx + 0x2c], 4
+005ede55: je 0x5ede62
+005ede57: mov ecx, dword ptr [ebp - 0xf4c]
+005ede5d: call 0x5d29b0
+005ede62: mov eax, dword ptr [ebp - 0xf4c]
+005ede68: movss xmm0, dword ptr [0xbaada0]
+005ede70: movss dword ptr [eax + 0x410], xmm0
+005ede78: mov ecx, dword ptr [ebp - 0xf4c]
+005ede7e: movss xmm0, dword ptr [0xbaada0]
+005ede86: movss dword ptr [ecx + 0x350], xmm0
+005ede8e: mov edx, dword ptr [ebp - 0xf4c]
+005ede94: movss xmm0, dword ptr [0xbaad24]
+005ede9c: mulss xmm0, dword ptr [edx + 0x414]
+005edea4: mov eax, dword ptr [ebp - 0xf4c]
+005edeaa: movss dword ptr [eax + 0x414], xmm0
+005edeb2: movss xmm0, dword ptr [0xbaa304]
+005edeba: movss dword ptr [ebp - 0x2e34], xmm0
+005edec2: lea ecx, [ebp - 0x2e34]
+005edec8: push ecx
+005edec9: mov ecx, dword ptr [ebp - 0xf4c]
+005edecf: add ecx, 0x360
+005eded5: call 0xa10540
+005ededa: mov edx, dword ptr [ebp - 0xf4c]
+005edee0: mov dword ptr [edx + 0x450], 3
+005edeea: mov eax, dword ptr [ebp - 0xf4c]
+005edef0: add eax, 0x48
+005edef3: mov dword ptr [ebp - 0x2e38], eax
+005edef9: push 0xb1a4ec
+005edefe: mov ecx, dword ptr [ebp - 0x2e38]
+005edf04: call 0x40a4d0
+005edf09: movzx ecx, al
+005edf0c: test ecx, ecx
+005edf0e: jne 0x5edf94
+005edf14: mov edx, dword ptr [ebp - 0xf4c]
+005edf1a: cmp dword ptr [edx + 0x2c], 4
+005edf1e: je 0x5edf94
+005edf20: mov eax, dword ptr [ebp - 0xf4c]
+005edf26: add eax, 0x48
+005edf29: mov dword ptr [ebp - 0x2e48], eax
+005edf2f: mov ecx, dword ptr [ebp - 0xf4c]
+005edf35: add ecx, 0x48
+005edf38: call 0x41e460
+005edf3d: mov dword ptr [ebp - 0x2e3c], eax
+005edf43: lea ecx, [ebp - 0x3f8]
+005edf49: push ecx
+005edf4a: mov ecx, dword ptr [ebp - 0x2e3c]
+005edf50: call 0x452bf0
+005edf55: mov dword ptr [ebp - 0x2e40], eax
+005edf5b: mov edx, dword ptr [ebp - 0x2e40]
+005edf61: mov dword ptr [ebp - 0x2e44], edx
+005edf67: mov dword ptr [ebp - 4], 0x20
+005edf6e: push 1
+005edf70: mov eax, dword ptr [ebp - 0x2e44]
+005edf76: push eax
+005edf77: mov ecx, dword ptr [ebp - 0x2e48]
+005edf7d: call 0x40a360
+005edf82: mov dword ptr [ebp - 4], 0xffffffff
+005edf89: lea ecx, [ebp - 0x3f8]
+005edf8f: call 0x40bf20
+005edf94: jmp 0x5edff3
+005edf96: push 0xc7b640
+005edf9b: mov ecx, dword ptr [ebp - 0xf4c]
+005edfa1: add ecx, 0x360
+005edfa7: call 0x7dd3b0
+005edfac: mov ecx, dword ptr [ebp - 0xf4c]
+005edfb2: mov dword ptr [ecx + 0x35c], 0
+005edfbc: mov edx, dword ptr [ebp - 0xf4c]
+005edfc2: mov dword ptr [edx + 0x354], 0x5a
+005edfcc: mov eax, dword ptr [ebp - 0xf4c]
+005edfd2: mov ecx, dword ptr [eax + 0x168]
+005edfd8: or ecx, 8
+005edfdb: mov edx, dword ptr [eax + 0x16c]
+005edfe1: mov eax, dword ptr [ebp - 0xf4c]
+005edfe7: mov dword ptr [eax + 0x168], ecx
+005edfed: mov dword ptr [eax + 0x16c], edx
+005edff3: jmp 0x5ee01b
+005edff5: mov ecx, dword ptr [ebp - 0xf4c]
+005edffb: cmp dword ptr [ecx + 0x2c], 4
+005edfff: jne 0x5ee010
+005ee001: mov edx, dword ptr [ebp - 0xf4c]
+005ee007: cmp dword ptr [edx + 0x450], 2
+005ee00e: jge 0x5ee01b
+005ee010: mov ecx, dword ptr [ebp - 0xf4c]
+005ee016: call 0x5d29b0
+005ee01b: jmp 0x606e88

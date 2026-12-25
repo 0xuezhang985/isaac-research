@@ -1,0 +1,32 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const offline=process.argv.includes('--offline'),out=new URL(offline?'./strength-offline/':'./strength-http/',import.meta.url);fs.mkdirSync(out,{recursive:true});
+const browser=await chromium.launch(),checks=[],samples=[],errors=[],network=[];
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.route(/^https?:/,r=>{if(offline||!r.request().url().startsWith('http://127.0.0.1:8162/')){network.push(r.request().url());return r.abort();}return r.continue();});
+ await page.goto(offline?'file:///F:/xuhuohua/skyfall-bastion/isaac-survivors/SKYFALL-DESCENT.html?test':'http://127.0.0.1:8162/?test&v=1.03.44');await page.waitForFunction(()=>window.__test);assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ const capture=async n=>page.screenshot({path:fileURLToPath(new URL(n+'.png',out)),fullPage:true});
+ const snap=()=>page.evaluate(()=>{const g=window.__test.game;return {version:JSON.parse(window.render_game_to_text()).version,h:g.health,credit:g.effects.strengthCredit,items:g.items,temp:g.temporaryEffects,damage:g.stats.damage,scale:g.stats.playerScale,r:g.player.r,card:g.pocketCard,frameErrors:window.__frameErrors};});
+ const reset=async(hero='isaac')=>page.evaluate(hero=>{window.__test.start(7,hero);const g=window.__test.game;g.setSpawning({rate:0,cap:0});g.autoAim=false;for(const r of g.rooms){r.pickups=[];r.chests=[];}},hero);
+ await page.click('#start');await reset();await page.evaluate(()=>{const g=window.__test.game;g.player.hp=1;g.room.pickups=[{kind:'card',id:12,x:g.player.x+48,y:g.player.y,age:1}];window.__test.draw();});
+ assert.match(await page.evaluate(()=>JSON.parse(window.render_game_to_text()).hud.item.description),/Temporary Magic Mushroom/);checks.push('english-preview');await capture('preview-en');
+ await page.keyboard.down('d');await page.evaluate(()=>window.advanceTime(400));await page.keyboard.up('d');let s=await snap();
+ if(!s.card){fs.writeFileSync(new URL('pickup-diagnostic.json',out),JSON.stringify(await page.evaluate(()=>{const g=window.__test.game;return {player:g.player,pickups:g.room.pickups,time:g.time,screen:JSON.parse(window.render_game_to_text()).screen};}),null,2));}
+ assert.equal(s.card?.id,12);assert.equal(s.h.red,1);checks.push('wasd-contact-pockets-without-use');await capture('held-card');
+ await page.keyboard.press('c');await page.evaluate(()=>window.advanceTime(60));s=await snap();assert.equal(s.card,null);assert.equal(s.h.maxRed,8);assert.equal(s.h.red,3);assert.equal(s.credit,1);assert.ok(s.damage>6);assert.ok(s.scale>1);assert.ok(!s.items[12]);checks.push('keyboard-c-heal-stats-size-no-ownership');samples.push(s);await capture('strength-active');
+ for(const hero of ['isaac','magdalene','cain','judas','samson']){
+  await reset(hero);const before=await snap();await page.evaluate(()=>{const g=window.__test.game;g.player.hp=1;g.pocketCard={id:12};});await page.keyboard.press('c');await page.evaluate(()=>window.advanceTime(60));s=await snap();assert.equal(s.h.maxRed,before.h.maxRed+2);assert.equal(s.h.red,3);assert.ok(s.damage>before.damage);assert.ok(s.scale>before.scale);samples.push({hero,...s});checks.push('hero-'+hero);await capture('hero-'+hero);
+ }
+ await reset();await page.evaluate(()=>{const g=window.__test.game;g.player.hp=1;for(let i=0;i<2;i++){g.pocketCard={id:12};g.useCard();}window.__test.draw();});s=await snap();assert.equal(s.h.maxRed,10);assert.equal(s.h.red,5);assert.equal(s.credit,2);assert.equal(s.temp.find(e=>e.id===12).count,2);checks.push('stacked-uses');await capture('stacked');
+ await page.evaluate(()=>{const g=window.__test.game,r=g.rooms.find(r=>r.kind==='combat');g.player.x=r.cx;g.player.y=r.cy;g.updateRoom();window.__test.draw();});s=await snap();assert.equal(s.h.maxRed,6);assert.equal(s.h.red,5);assert.equal(s.credit,0);assert.equal(s.scale,1);checks.push('room-exit-keeps-heal-clears-buffs');await capture('cleared');
+ await page.evaluate(()=>{const g=window.__test.game;g.changeHealth('max',18);g.player.hp=20;g.pocketCard={id:12};g.useCard();});s=await snap();assert.equal(s.h.maxRed,24);assert.equal(s.h.red,22);assert.equal(s.credit,0);checks.push('full-capacity-still-heals');
+ await reset();await page.evaluate(()=>{const g=window.__test.game;g.pocketCard={id:12};g.useCard();g.changeHealth('max',-2);g.newFloor();});s=await snap();assert.equal(s.h.maxRed,6);assert.equal(s.credit,0);checks.push('spent-credit-not-reclaimed-twice');
+ await reset();await page.evaluate(()=>{const g=window.__test.game;g.pocketCard={id:12};g.useCard();g.addItem(230);g.newFloor();});s=await snap();assert.equal(s.h.maxRed,0);assert.equal(s.credit,0);assert.ok(s.h.soul>0);checks.push('abaddon-shared-container-loss');
+ await reset();await page.evaluate(()=>{const g=window.__test.game;g.pocketCard={id:12};g.useCard();g.addItem(12);g.newFloor();});s=await snap();assert.equal(s.h.maxRed,8);assert.equal(s.items[12],1);assert.ok(s.scale>1);checks.push('physical-mushroom-survives-clear');
+ await page.click('#language');await page.evaluate(()=>{const g=window.__test.game;g.room.pickups=[{kind:'card',id:12,x:g.player.x+35,y:g.player.y,age:1}];window.__test.draw();});assert.match(await page.evaluate(()=>JSON.parse(window.render_game_to_text()).hud.item.description),/临时容器/);checks.push('chinese-preview');await capture('preview-zh');
+ await page.click('#pause');const time=await page.evaluate(()=>window.__test.game.time);await page.waitForTimeout(350);assert.equal(await page.evaluate(()=>window.__test.game.time),time);await page.click('#pause');checks.push('pause');
+ await page.setViewportSize({width:980,height:720});await page.waitForTimeout(120);await capture('responsive');checks.push('responsive');await reset();s=await snap();assert.equal(s.credit,0);assert.equal(s.scale,1);checks.push('restart-clean');
+ assert.equal(s.version,'1.03.44');assert.deepEqual(errors,[]);assert.deepEqual(network,[]);assert.ok(samples.every(s=>s.frameErrors===0));
+ fs.writeFileSync(new URL('report.json',out),JSON.stringify({version:'1.03.44',offline,checks,samples,errors,network,nativeComplete:false},null,2)+'\n');console.log(JSON.stringify({offline,checks:checks.length,errors}));
+}finally{await browser.close();}

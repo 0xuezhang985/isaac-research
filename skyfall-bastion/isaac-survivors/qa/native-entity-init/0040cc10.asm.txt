@@ -1,0 +1,43 @@
+0040cc10: push ebp
+0040cc11: mov ebp, esp
+0040cc13: push -1
+0040cc15: push 0xaf0d80
+0040cc1a: mov eax, dword ptr fs:[0]
+0040cc20: push eax
+0040cc21: push ecx
+0040cc22: push esi
+0040cc23: mov eax, dword ptr [0xbf93b4]
+0040cc28: xor eax, ebp
+0040cc2a: push eax
+0040cc2b: lea eax, [ebp - 0xc]
+0040cc2e: mov dword ptr fs:[0], eax
+0040cc34: mov esi, ecx
+0040cc36: mov dword ptr [ebp - 0x10], esi
+0040cc39: lea ecx, [esi + 8]
+0040cc3c: mov dword ptr [esi], 0xb1a6fc
+0040cc42: mov dword ptr [esi + 4], 0x10001
+0040cc49: mov byte ptr [ecx + 4], 0
+0040cc4d: mov dword ptr [ecx], 0xb81c0c
+0040cc53: mov dword ptr [ecx + 8], 0
+0040cc5a: mov dword ptr [ebp - 4], 0
+0040cc61: mov eax, dword ptr [0xb81c10]
+0040cc66: cmp eax, 0xa15770
+0040cc6b: jne 0x40cc84
+0040cc6d: call 0xa15770
+0040cc72: mov eax, esi
+0040cc74: mov ecx, dword ptr [ebp - 0xc]
+0040cc77: mov dword ptr fs:[0], ecx
+0040cc7e: pop ecx
+0040cc7f: pop esi
+0040cc80: mov esp, ebp
+0040cc82: pop ebp
+0040cc83: ret 
+0040cc84: call eax
+0040cc86: mov eax, esi
+0040cc88: mov ecx, dword ptr [ebp - 0xc]
+0040cc8b: mov dword ptr fs:[0], ecx
+0040cc92: pop ecx
+0040cc93: pop esi
+0040cc94: mov esp, ebp
+0040cc96: pop ebp
+0040cc97: ret 

@@ -1,0 +1,146 @@
+00418500: push ebp
+00418501: mov ebp, esp
+00418503: push ebx
+00418504: mov ebx, dword ptr [ebp + 8]
+00418507: push esi
+00418508: push edi
+00418509: mov esi, ecx
+0041850b: cmp byte ptr [ebx + 0x170], 0
+00418512: je 0x418522
+00418514: push ebx
+00418515: lea ecx, [esi + 0x40]
+00418518: call 0x417670
+0041851d: jmp 0x41866d
+00418522: mov eax, dword ptr [ebx + 0x28]
+00418525: cmp eax, 1
+00418528: je 0x418545
+0041852a: cmp eax, 3
+0041852d: je 0x418545
+0041852f: cmp eax, 8
+00418532: jne 0x41853a
+00418534: cmp dword ptr [ebx + 0x30], 0
+00418538: je 0x418545
+0041853a: push ebx
+0041853b: lea ecx, [esi + 0x20]
+0041853e: call 0x417630
+00418543: jmp 0x41856b
+00418545: mov ecx, dword ptr [esi + 0x3c]
+00418548: lea eax, [ecx + 1]
+0041854b: cmp eax, dword ptr [esi + 0x38]
+0041854e: jbe 0x418562
+00418550: push 0xb1b740
+00418555: push 0x10
+00418557: call 0xa112c0
+0041855c: mov ecx, dword ptr [esi + 0x3c]
+0041855f: add esp, 8
+00418562: mov eax, dword ptr [esi + 0x34]
+00418565: mov dword ptr [eax + ecx*4], ebx
+00418568: inc dword ptr [esi + 0x3c]
+0041856b: mov eax, dword ptr [ebx]
+0041856d: mov ecx, ebx
+0041856f: mov eax, dword ptr [eax + 0x48]
+00418572: call eax
+00418574: test al, al
+00418576: je 0x41859a
+00418578: cmp dword ptr [ebx + 0x28], 0x362
+0041857f: je 0x41859a
+00418581: inc dword ptr [esi + 0xa8]
+00418587: mov ecx, ebx
+00418589: mov eax, dword ptr [ebx]
+0041858b: mov eax, dword ptr [eax + 0x4c]
+0041858e: call eax
+00418590: test al, al
+00418592: je 0x41859a
+00418594: inc dword ptr [esi + 0xb0]
+0041859a: xor edi, edi
+0041859c: mov byte ptr [ebx + 0x170], 1
+004185a3: mov dword ptr [ebp + 8], edi
+004185a6: cmp dword ptr [esi + 0x5c], edi
+004185a9: jbe 0x4185d4
+004185ab: nop dword ptr [eax + eax]
+004185b0: mov eax, dword ptr [esi + 0x54]
+004185b3: mov ecx, dword ptr [eax + edi*4]
+004185b6: mov eax, dword ptr [ecx]
+004185b8: call dword ptr [eax + 0x34]
+004185bb: mov edx, dword ptr [ebx]
+004185bd: mov ecx, ebx
+004185bf: mov edi, eax
+004185c1: call dword ptr [edx + 0x34]
+004185c4: cmp eax, edi
+004185c6: mov edi, dword ptr [ebp + 8]
+004185c9: jbe 0x4185d4
+004185cb: inc edi
+004185cc: mov dword ptr [ebp + 8], edi
+004185cf: cmp edi, dword ptr [esi + 0x5c]
+004185d2: jb 0x4185b0
+004185d4: mov edx, dword ptr [esi + 0x5c]
+004185d7: lea eax, [edx + 1]
+004185da: cmp eax, dword ptr [esi + 0x58]
+004185dd: jbe 0x4185f1
+004185df: push 0xb1b784
+004185e4: push 0x10
+004185e6: call 0xa112c0
+004185eb: mov edx, dword ptr [esi + 0x5c]
+004185ee: add esp, 8
+004185f1: cmp edx, edi
+004185f3: jae 0x418609
+004185f5: push 0xb1b7a8
+004185fa: push 0x10
+004185fc: call 0xa112c0
+00418601: mov edx, dword ptr [esi + 0x5c]
+00418604: add esp, 8
+00418607: cmp edx, edi
+00418609: jbe 0x418620
+0041860b: nop dword ptr [eax + eax]
+00418610: mov eax, dword ptr [esi + 0x54]
+00418613: lea ecx, [eax + edx*4]
+00418616: dec edx
+00418617: mov eax, dword ptr [ecx - 4]
+0041861a: mov dword ptr [ecx], eax
+0041861c: cmp edx, edi
+0041861e: ja 0x418610
+00418620: mov eax, dword ptr [esi + 0x54]
+00418623: mov dword ptr [eax + edi*4], ebx
+00418626: inc dword ptr [esi + 0x5c]
+00418629: cmp dword ptr [ebx + 0x28], 3
+0041862d: jne 0x41866d
+0041862f: cmp dword ptr [ebx + 0x2c], 0xce
+00418636: jne 0x41866d
+00418638: mov ecx, dword ptr [esi + 0x9c]
+0041863e: lea eax, [ecx + 1]
+00418641: cmp eax, dword ptr [esi + 0x98]
+00418647: jbe 0x41865e
+00418649: push 0xb1b740
+0041864e: push 0x10
+00418650: call 0xa112c0
+00418655: mov ecx, dword ptr [esi + 0x9c]
+0041865b: add esp, 8
+0041865e: mov eax, dword ptr [esi + 0x94]
+00418664: mov dword ptr [eax + ecx*4], ebx
+00418667: inc dword ptr [esi + 0x9c]
+0041866d: mov eax, dword ptr [ebx + 0x168]
+00418673: and eax, 8
+00418676: or eax, 0
+00418679: jne 0x4186a1
+0041867b: mov ecx, dword ptr [esi + 0x4c]
+0041867e: lea eax, [ecx + 1]
+00418681: cmp eax, dword ptr [esi + 0x48]
+00418684: jbe 0x418698
+00418686: push 0xb1b740
+0041868b: push 0x10
+0041868d: call 0xa112c0
+00418692: mov ecx, dword ptr [esi + 0x4c]
+00418695: add esp, 8
+00418698: mov eax, dword ptr [esi + 0x44]
+0041869b: mov dword ptr [eax + ecx*4], ebx
+0041869e: inc dword ptr [esi + 0x4c]
+004186a1: push dword ptr [ebx + 0x30]
+004186a4: mov ecx, esi
+004186a6: push dword ptr [ebx + 0x2c]
+004186a9: push dword ptr [ebx + 0x28]
+004186ac: call 0x41b570
+004186b1: pop edi
+004186b2: pop esi
+004186b3: pop ebx
+004186b4: pop ebp
+004186b5: ret 4

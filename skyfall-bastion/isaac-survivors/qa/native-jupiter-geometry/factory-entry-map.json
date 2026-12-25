@@ -1,0 +1,121 @@
+{
+  "scope": "Static RTTI-labelled table bytes and direct call-site roles only. No live type assignment, initializer or update executed. Direct RNG text count does not prove total RNG consumption through callees.",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "vtable": "0xb63bdc",
+  "bytes": "f0d95c0020db5c00d0e76a0080435d0020255d002076600000206b0060126b0060ce6a0020c96a0020245d0070c3600000c2400000106b00d0106b00a02f6b00e0cb5c00b0ab600000c4600000cc5c00e08e6a0010cc5c00b0636b0020cc5c00e0c66a00b0986a002cd9ba00c0d85c00",
+  "sha256": "2d357f05f8d863bb81fbbe5f95e0e07cda5739361e27be0357254a3c3815d184",
+  "targets": [
+    {
+      "offset": "0x4",
+      "roleFromCallSite": "Init",
+      "target": "0x5cdb20",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005cdb20.c",
+      "pseudocodeAvailable": true,
+      "sourceSha256": "f0464b7f435f191e62d1a66b7f36e99796d34f55069f50ce08e7650ec2d4ca7f",
+      "prefixBytes": "558bec6aff68a261af0064a1000000005081ec5c030000a1b493bf0033c58945",
+      "prefixSha256": "47010f6791ed0da15dfcb57efdecfd0cbb945b88a2ba387b00863ca1d53a6c6c",
+      "sourceLines": 2096,
+      "directGlobalRngMentions": 25
+    },
+    {
+      "offset": "0xc",
+      "roleFromCallSite": "Update",
+      "target": "0x5d4380",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005d4380.c",
+      "pseudocodeAvailable": false,
+      "sourceSha256": null,
+      "prefixBytes": "538bdc83ec0883e4f883c404558b6b04896c24048bec6aff68b465af0064a100",
+      "prefixSha256": "cb44ac2895207b83782cd201f50339cb991cd839142b4bdf62a497f80d983c9f"
+    },
+    {
+      "offset": "0x28",
+      "roleFromCallSite": "pool overwrite callback A",
+      "target": "0x5d2420",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005d2420.c",
+      "pseudocodeAvailable": true,
+      "sourceSha256": "84dd7d99aed6c62bd05317c1349535220a787414bf3f411e386601e90cc5f679",
+      "prefixBytes": "558beca17816c70083ec0832d253568bf132db8b880083010033c0578bb96412",
+      "prefixSha256": "0b992c201ed56ac5aadad5375b553cf4145ac35407f1e8c11ae7d881e383f923",
+      "sourceLines": 52,
+      "directGlobalRngMentions": 0
+    },
+    {
+      "offset": "0x38",
+      "roleFromCallSite": "overwrite eligibility",
+      "target": "0x6b10d0",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006b10d0.c",
+      "pseudocodeAvailable": true,
+      "sourceSha256": "596292ddc3bbc6b447f27b03cd19535cdf3016133e4fdbf6ecdf3bf15ac7882e",
+      "prefixBytes": "8b8168010000250000200083c800740332c0c3b001c3cccccccccccccccccccc",
+      "prefixSha256": "1ef8d17cecc5ee84c19185f8756e9a63cac355693c977f978d2b32e7bed7d6ce",
+      "sourceLines": 15,
+      "directGlobalRngMentions": 0
+    },
+    {
+      "offset": "0x40",
+      "roleFromCallSite": "damage setter",
+      "target": "0x5ccbe0",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\005ccbe0.c",
+      "pseudocodeAvailable": true,
+      "sourceSha256": "dec97d42c402e9462f5d71481aed1f70b06aeaf9bcdbdc8bda2e658919909fa3",
+      "prefixBytes": "558becf30f104508f30f1181880300005dc20400cccccccccccccccccccccccc",
+      "prefixSha256": "cbeeddca65a8bc318ddf2af23075e54989dd2403e0e4865c5ce7ae4eb7b36647",
+      "sourceLines": 11,
+      "directGlobalRngMentions": 0
+    },
+    {
+      "offset": "0x44",
+      "roleFromCallSite": "pool overwrite callback B",
+      "target": "0x60abb0",
+      "pseudocode": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\0060abb0.c",
+      "pseudocodeAvailable": true,
+      "sourceSha256": "46c9076b64fc5a93fa92a2d497190e82b1f67926ba398af70fc66eb85a60aaa9",
+      "prefixBytes": "568bf18b462c3db3000000751a8b8ec403000085c9743c8379280175366a01e8",
+      "prefixSha256": "b625b6fdf5efb2b8c17bab1536ab25f3532c5db55fe6bd3bb9d928c95da7b7bc",
+      "sourceLines": 24,
+      "directGlobalRngMentions": 0
+    }
+  ],
+  "updateFunctionMetadata": [
+    {
+      "address": "005d4380",
+      "name": "FUN_005d4380",
+      "signature": "undefined FUN_005d4380(void)",
+      "body": [
+        {
+          "start": "005d4380",
+          "end": "005d47d7"
+        },
+        {
+          "start": "00606e88",
+          "end": "00606f89"
+        }
+      ],
+      "body_bytes": 1370,
+      "thunk": false,
+      "no_return": false,
+      "decompile_complete": false,
+      "diagnostic": "Exception while decompiling 005d4380: process: timeout\n"
+    }
+  ],
+  "vtableSymbols": [
+    {
+      "name": "IsaacRepentancePlus::Entity_Effect::vftable",
+      "address": "00b63bdc",
+      "kind": "Label",
+      "source": "IMPORTED"
+    }
+  ],
+  "analysisIndexes": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\functions.jsonl",
+      "sha256": "83f99f62a8721cc5caeecaa15a957d9022659f0e2cd367c1bd1e3180ea1ac6be"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\symbols.jsonl",
+      "sha256": "ab819d91824a087c87662bad7bfab46fa101c8e71cc484d77239e9d275af4eaf"
+    }
+  ],
+  "generatorSha256": "1319e574fc76815858ce36c29c265330e2d5913d9663abf19d201f86ecaa37b4",
+  "captureIssue": "Initial ad-hoc capture assumed all pseudocode files existed and failed for 005d4380.c. This capture preserves the unavailable/timeout state instead of treating it as an empty implementation."
+}

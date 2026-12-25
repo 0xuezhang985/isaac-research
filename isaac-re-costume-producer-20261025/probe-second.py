@@ -1,0 +1,136 @@
+"""Original costume config attribute loop + config installation + AddCostume tail.
+Prepared XML attribute nodes/loaded ANM layers, not a filesystem/XML/PNG loader.
+Memory allocation, memcpy/memmove and bounded ASCII atoi are declared CRT services.
+"""
+from pathlib import Path
+import sys,json,hashlib,struct,importlib.util,copy,re,xml.etree.ElementTree as ET
+O=Path(__file__).resolve().parent;A=Path(r'F:\xuhuohua\isaac-re-analysis')
+sys.path.insert(0,str(A/'python_deps'));sys.dont_write_bytecode=True
+spec=importlib.util.spec_from_file_location('selector',Path(r'F:\xuhuohua\isaac-re-item-costumes-20261025/probe-selection.py'));B=importlib.util.module_from_spec(spec);spec.loader.exec_module(B)
+from capstone import Cs,CS_ARCH_X86,CS_MODE_32
+U=B.U;X=B.X;P=B.P;H=B.H;S=B.S;APP=0x15000000;WORLD=0x16000000;SERVICE=0x40000000
+FUNCS=[0x40ccd0,0x40cf00,0x40cf50,0x40d040,0x421680,0x7de0e0,0x407690,0x4086e0,0x4081d0,0x408310,0x408590,0x40c3b0,0x40c550,0xa0f4e0,0xa648b0,0xaef12b]
+class Harness(B.Harness):
+ def __init__(self):
+  super().__init__();self.done=False;self.stop=None;self.phase='new';self.services={0xaf05df:'memcpy',0xaf08bd:'memmove',0xa0f4c0:'operatorNew',0xaef15c:'sizedDelete',SERVICE:'atoi',SERVICE+0x100:'malloc',SERVICE+0x200:'free'};self.serviceCounts={k:0 for k in self.services.values()};self.extraFunctions=[]
+  self.ranges={d['address']:d['body'] for d in map(json.loads,(A/'native_full/functions.jsonl').open(encoding='utf-8'))}
+  for fn in FUNCS:self.load_function(fn)
+  for name,lo,hi in [('attributeLoop',0x7275c4,0x728101),('configInstall',0x728483,0x728519),('recordFields',0x75d518,0x75d5c3),('splitCaller',0x75d66f,0x75d7d3),('selectPrefix',0x75bf00,0x75c23a)]:self.load(name,lo,hi)
+  sec=next(s for s in self.pe.sections if s.Name.rstrip(b'\0')==b'.rdata');self.put(self.pe.OPTIONAL_HEADER.ImageBase+sec.VirtualAddress,sec.get_data())
+  for a,n in [(0xc71640,1),(0xc798e4,4)]:self.put(a,self.pe.get_data(a-self.pe.OPTIONAL_HEADER.ImageBase,n))
+  for a,n in [(APP,0x2b000),(WORLD,0x27000),(0xc7d000,0x3000),(0xc81000,4096)]:
+   for page in range(a,a+n,4096):
+    if page not in self.pages:self.u.mem_map(page,4096);self.pages.add(page)
+  for a in [0x728101,0x728519,0x75d5c3,*self.services]:self.put(a,b'\xcc')
+  for a,value in [(0xb187a8,SERVICE),(0xb187dc,SERVICE+0x200),(0xb187e0,SERVICE+0x100),(0xc7169c,APP),(0xc71678,WORLD)]:self.put(a,struct.pack('<I',value))
+ def load(self,name,lo,hi):
+  raw=self.pe.get_data(lo-self.pe.OPTIONAL_HEADER.ImageBase,hi-lo);self.put(lo,raw)
+  self.extraFunctions.append(dict(name=name,start=hex(lo),endExclusive=hex(hi),sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
+  self.pc.update(i.address for i in Cs(CS_ARCH_X86,CS_MODE_32).disasm(raw,lo))
+ def load_function(self,a):
+  for span in self.ranges[f'{a:08x}']:self.load(f'{a:08x}',int(span['start'],16),int(span['end'],16)+1)
+ def guard(self,u,access,a,n,value,_):
+  if any(lo<=a and a+n<=hi for lo,hi in [(0,4),(P+0x1220,P+0x131c),(H,H+0x40000),(S,S+0x20000),(0xc7f618,0xc7f620),(0xc81148,0xc81149)]):return
+  raise RuntimeError(f'Unpermitted {self.phase} write {a:#x}+{n}')
+ def cstring(self,p):
+  b=bytearray()
+  for i in range(512):
+   n=self.u.mem_read(p+i,1)[0]
+   if not n:return b.decode('ascii')
+   b.append(n)
+  raise RuntimeError('Unbounded string')
+ def readstring(self,p):
+  n=self.ri(p+16);assert n<=511;target=p if self.ri(p+20)<16 else self.ri(p);s=self.cstring(target);assert len(s)==n;return s
+ def ret(self,value=0):
+  sp=self.u.reg_read(X.UC_X86_REG_ESP);self.u.reg_write(X.UC_X86_REG_EAX,value&0xffffffff);self.u.reg_write(X.UC_X86_REG_EIP,self.ri(sp));self.u.reg_write(X.UC_X86_REG_ESP,sp+4)
+ def hook(self,u,a,size,_):
+  if a==self.stop:self.done=True;u.emu_stop();return
+  self.count+=1;self.total+=1
+  if a in self.services:
+   k=self.services[a];self.serviceCounts[k]+=1;sp=u.reg_read(X.UC_X86_REG_ESP)
+   if k in ['memcpy','memmove']:
+    dst,src,n=[self.ri(sp+i) for i in [4,8,12]];assert n<=0x10000;self.guard(u,0,dst,n,0,None);u.mem_write(dst,bytes(u.mem_read(src,n)));self.ret(dst)
+   elif k in ['malloc','operatorNew']:
+    n=self.ri(sp+4);assert 0<n<=0x10000;p=self.alloc(n);self.owned[p]=n;self.ret(p)
+   elif k in ['free','sizedDelete']:
+    p=self.ri(sp+4)
+    if p:
+     size=self.owned.pop(p)
+     if k=='sizedDelete':assert self.ri(sp+8)==size
+    self.ret()
+   else:
+    s=self.cstring(self.ri(sp+4));m=re.match(r'^[\t\n\v\f\r ]*([+-]?\d+)',s);n=int(m[1]) if m else 0;assert -2147483648<=n<=2147483647;self.ret(n)
+   return
+  if a not in self.pc:raise RuntimeError(f'Unrecovered {self.phase} call {a:#x}')
+ def reset(self):
+  for a,n in [(0,4096),(P,0x4000),(H,0x40000),(S,0x20000),(APP,0x2b000),(WORLD,0x27000),(0xc7d000,0x3000),(0xc81000,4096)]:self.u.mem_write(a,bytes(n))
+  self.heap=H;self.owned={};self.count=0;self.pi(0,0xabcdef01);self.bp=S+0x1c000;self.sp=self.bp-0x11000
+  for name in ['EAX','EBX','ECX','EDX','ESI','EDI']:self.u.reg_write(getattr(X,'UC_X86_REG_'+name),0)
+  self.u.reg_write(X.UC_X86_REG_EBP,self.bp);self.u.reg_write(X.UC_X86_REG_ESP,self.sp);self.u.reg_write(X.UC_X86_REG_EFLAGS,2)
+ def execute(self,start,stop,phase):
+  self.done=False;self.stop=stop;self.phase=phase;self.u.emu_start(start,stop+1 if stop>start else 0xffffffff,count=3000000)
+  assert self.done and self.ri(0)==0xabcdef01,(phase,hex(self.u.reg_read(X.UC_X86_REG_EIP)))
+ def parse(self,q,retain=False):
+  self.reset();node=self.alloc(0x30);attrs=self.alloc(max(16,len(q['attributes'])*0x20));self.pi(node+0x20,attrs if q['attributes'] else 0)
+  for i,(name,value) in enumerate(q['attributes']):
+   p=attrs+i*0x20
+   for off,s in [(0,name),(4,value)]:
+    ptr=self.alloc(len(s)+1);self.u.mem_write(ptr,s.encode('ascii')+b'\0');self.pi(p+off,ptr)
+   self.pi(p+0x10,node);self.pi(p+0x18,p+0x20 if i+1<len(q['attributes']) else 0)
+  self.string(self.bp-0x5c,q['root']);self.u.reg_write(X.UC_X86_REG_ECX,node)
+  self.execute(0x7275c4,0x728101,'attribute-loop')
+  o=self.bp-0x100d0
+  parsed=dict(itemId=B.signed(self.ri(o-4)),type=self.readstring(self.bp-0x44),anm2Path=self.readstring(o),priority=B.signed(self.ri(o+24)),hasOverlay=bool(self.u.mem_read(o+28,1)[0]),isFlying=bool(self.u.mem_read(o+29,1)[0]),hasSkinAlt=bool(self.u.mem_read(o+30,1)[0]),skinColor=B.signed(self.ri(o+32)),overwriteColor=bool(self.u.mem_read(o+36,1)[0]),forceHeadColor=bool(self.u.mem_read(o+37,1)[0]),forceBodyColor=bool(self.u.mem_read(o+38,1)[0]))
+  # Native destination write branch, after typed ID lookup; lookup itself is not claimed.
+  config=self.alloc(0xe8);self.pi(config,{'none':0,'passive':1,'active':3,'familiar':4,'trinket':2}.get(parsed['type'],1));self.pi(config+4,parsed['itemId']);self.string(config+0x84,'')
+  self.u.reg_write(X.UC_X86_REG_ESI,config);self.u.reg_write(X.UC_X86_REG_ECX,parsed['itemId']);self.execute(0x728483,0x728519,'config-install')
+  assert self.readstring(config+0x84)==parsed['anm2Path'] and B.signed(self.ri(config+0x9c))==parsed['priority'];self.configPtr=config
+  self.parsed=parsed
+  return dict(input=q,native=parsed,instructions=self.count,installedConfigHex=bytes(self.u.mem_read(config+0x9c,15)).hex())
+ def add_tail(self,q):
+  parsed=self.parse(q['config'],True);cfg=self.configPtr
+  # Record storage already exists and ANM layers are prepared from the supplied ANM2.
+  array=self.alloc(0x130*4);self.pi(array+0x114,cfg);self.pi(P+0x1220,array);self.pi(P+0x1224,array+0x130);self.pi(P+0x1228,array+0x130*4)
+  self.pi(self.bp+12,q['addFlag']);self.pi(WORLD+0x2663c,q['challenge']);self.u.reg_write(X.UC_X86_REG_EBX,P);self.u.reg_write(X.UC_X86_REG_EDI,cfg)
+  self.execute(0x75d518,0x75d5c3,'record-fields')
+  fieldsBefore=bytes(self.u.mem_read(array+0x114,0x1c)).hex()
+  self.layers(array,q['layers']);self.layers(P+0x48,[dict(id=i,name=n) for i,n in enumerate(B.NAMES)])
+  for i in range(15):self.pb(P+0x1238+16*i,i in [1,2,3,11])
+  self.pi(self.bp-0x184,P);self.pi(self.bp-0x178,cfg);self.pi(self.bp-0x17c,array);self.u.reg_write(X.UC_X86_REG_EDI,array);self.u.reg_write(X.UC_X86_REG_EBX,P)
+  self.string(array,'');self.string(array+0x18,'')
+  # Original Sprite clone executes with real source layer records but null Image refs.
+  playerConfigs=self.alloc(0x148*40);self.pi(APP+0x2a678,playerConfigs);self.pi(APP+0x2a67c,playerConfigs+0x148*40);self.pi(P+0x13c0,q['playerType']);self.pi(playerConfigs+0x148*q['playerType']+0xe4,q['baseSkin']);self.pb(P+0x1570,q['flying'])
+  self.execute(0x75d66f,0x75c6b2,'split-and-select')
+  count=(self.ri(P+0x1224)-array)//0x130;records=[]
+  for i in range(count):
+   p=array+0x130*i;records.append(dict(configKind=self.ri(self.ri(p+0x114)),configId=self.ri(self.ri(p+0x114)+4),priority=B.signed(self.ri(p+0x118)),marked=bool(self.u.mem_read(p+0x11c,1)[0]),flying=bool(self.u.mem_read(p+0x11d,1)[0]),overlay=bool(self.u.mem_read(p+0x11e,1)[0]),skinAlt=bool(self.u.mem_read(p+0x11f,1)[0]),skin=B.signed(self.ri(p+0x120)),previousSkin=B.signed(self.ri(p+0x124)),overwriteColor=bool(self.u.mem_read(p+0x128,1)[0]),addFlag=self.u.mem_read(p+0x129,1)[0],layers=[dict(id=self.ri(self.ri(self.ri(p+0x7c)+j*0xa0)),name=self.readstring(self.ri(self.ri(p+0x7c)+j*0xa0)+8),ownerCorrect=self.ri(self.ri(p+0x7c)+j*0xa0+4)==p) for j in range(self.ri(p+0x80))]))
+  slots=[dict(index=B.signed(self.ri(P+0x122c+i*16)),layerId=B.signed(self.ri(P+0x1230+i*16)),priority=B.signed(self.ri(P+0x1234+i*16)),body=bool(self.u.mem_read(P+0x1238+i*16,1)[0])) for i in range(15)]
+  # Selector owns a nested frame; native EBP points to it at this stop.
+  bp=self.u.reg_read(X.UC_X86_REG_EBP);selection=dict(slots=slots,headSkin=B.signed(self.ri(bp-0xcc)),bodySkin=B.signed(self.ri(bp-0xc0)),headPriority=B.signed(self.ri(bp-0xc4)),bodyPriority=B.signed(self.ri(bp-0xa4)))
+  return dict(input=q,config=parsed['native'],records=records,selection=selection,fieldsBefore=fieldsBefore,instructions=self.count,splitCount=count,nativeSelectorReached=True,imageHandlesPreparedNull=True)
+
+def main():
+ h=Harness();cases=[];sources=[]
+ for rel in ['afterbirthp/resources/costumes2.xml','repentance/resources-dlc3/costumes2.xml']:
+  f=A/'resource_work/all_assets_by_pack'/rel;root=ET.parse(f).getroot();sources.append(dict(path=rel,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+  for ordinal,e in enumerate(root):
+   q=dict(root=root.get('anm2root',''),attributes=list(map(list,e.attrib.items())))
+   cases.append(dict(label=f'{rel}#{ordinal}',**h.parse(q)))
+ for key in ['hasOverlay','isFlying','hasSkinAlt','overwriteColor','forceHeadColor','forceBodyColor']:
+  for value in ['','true','True','TRUE','false','False','1','0','-2','  +3xyz','yes']:
+   cases.append(dict(label='boolean '+key+'='+value,**h.parse(dict(root='gfx/',attributes=[[key,value]]))))
+ cases.append(dict(label='duplicate-last-wins',**h.parse(dict(root='gfx/',attributes=[['priority','8'],['priority','-3'],['hasOverlay','true'],['hasOverlay','0'],['anm2path','one'],['anm2path','two']]))))
+ cases.append(dict(label='empty-defaults',**h.parse(dict(root='gfx/',attributes=[]))))
+ outputs=[]
+ for id in [3,192,122]:
+  rel='afterbirthp/resources/costumes2.xml';f=A/'resource_work/all_assets_by_pack'/rel;root=ET.parse(f).getroot();e=next(e for e in root if e.get('id')==str(id) and e.get('type') in ['passive','active']);anm=f.parent/'gfx/characters'/e.get('anm2path');layers=[dict(id=int(l.get('Id')),name=l.get('Name')) for l in ET.parse(anm).findall('./Content/Layers/Layer')]
+  for flying in [False,True]:
+   q=dict(config=dict(root=root.get('anm2root',''),attributes=list(map(list,e.attrib.items()))),layers=layers,challenge=0,addFlag=1,playerType=0,baseSkin=0,flying=flying)
+   outputs.append(h.add_tail(q))
+ out=dict(peSha256=B.SHA,generatorSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),dependencySha256=hashlib.sha256(Path(B.__file__).read_bytes()).hexdigest(),scope='Prepared XML-node loop plus install; prepared allocated/loaded Sprite enters real AddCostume tail and selector prefix. Not full AddCostume or skin rendering.',sources=sources,adapters=h.serviceCounts,cases=cases,producerCases=outputs,instructions=h.total,code=h.extraFunctions)
+ path=Path(sys.argv[1]) if len(sys.argv)>1 else O/'native-producer.json';path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(dict(configCases=len(cases),producerCases=len(outputs),instructions=h.total)))
+if __name__=='__main__':
+ try:main()
+ except Exception:
+  import traceback
+  (O/'failure.txt').write_text(traceback.format_exc(),encoding='utf-8');raise

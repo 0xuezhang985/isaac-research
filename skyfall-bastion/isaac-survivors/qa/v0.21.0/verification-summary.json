@@ -1,0 +1,167 @@
+{
+ "version": "0.21.0",
+ "verifiedAt": "2026-10-18T10:25:39.575Z",
+ "scope": "Content batch: 15 pickup-only collectibles (items.xml hearts/coins/bombs, no stat change) added on top of the 0.20.0 tear system; 77 wired items. The generator classifies them as \"pickup item\"; addItem applies the grant through nativeItemPickup with the heal clamped to the remaining ordinary-health capacity. Not a new combat system and not full native parity.",
+ "ruleFiles": 100,
+ "ruleTests": 42385,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/pickup-items.test.mjs": 6
+ },
+ "updatedExpectations": [
+  "game.test: wired items 62 -> 77",
+  "bulk-items: 26 stat items split from 15 pickup items (41 generator candidates); 354/464 added to the manual exclusions",
+  "hud.test: coin/bomb descriptions lengthened past the 10-character minimum instead of loosening the test",
+  "migration-dashboard: partial wired collectibles 62 -> 77",
+  "trial menu 65 -> 80 options in check-v0210-trial-browser, native-stats-browser and tear-system-browser",
+  "natural witnesses: seed 1 Judas dies at 51.4 s and seed 1 Isaac wins at 159.3 s (0.20.0 Isaac/Cain death witnesses now win with the larger pool)"
+ ],
+ "evidence": "qa/native-item-stats/evidence.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py",
+  "evidenceSha256": "a3ef4a3159ae325c89d24fae584b88db9526736a01a362dc6cf19e9f195b23d5",
+  "model": "native-item-stats.js",
+  "modelSha256": "cd349bbb285ceff07f91d5634146da33e3c4c7e5617785e83c52b93fdd7e585f",
+  "demoItems": 77,
+  "newItems": 41,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1262,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 400,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2406,
+ "browserScripts": 26,
+ "browserSuiteSummary": "qa/v0.21.0/browser-suite-summary.json (all 26 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 18,
+ "naturalDeaths": 12,
+ "naturalTimedOut": 0,
+ "naturalSeedOneBalanced": {
+  "judas": {
+   "screen": "dead",
+   "seconds": 51.4,
+   "floor": 1
+  },
+  "isaac": {
+   "screen": "won",
+   "seconds": 159.3,
+   "floor": 2
+  }
+ },
+ "browserNaturalRuns": [
+  {
+   "character": "judas",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "dead",
+   "seconds": 51.43,
+   "floor": 1,
+   "kills": 13,
+   "items": 3
+  },
+  {
+   "character": "isaac",
+   "seed": 1,
+   "route": "balanced",
+   "screen": "won",
+   "seconds": 159.33,
+   "floor": 2,
+   "kills": 47,
+   "items": 10
+  }
+ ],
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5611254,
+  "sha256": "2edcba104fd65db5f18e35806796d35c82a3e1d26c75f1aead6cdf7cdbd5eef9",
+  "offlineRequests": 0,
+  "healthVersion": "0.21.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.21.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 77,
+  "ordinaryEnemies": 17,
+  "bosses": 3,
+  "actors": 59,
+  "sourceRecords": 167,
+  "previousItems": 62,
+  "previousSourceRecords": 152,
+  "backup": "qa/v0.20.0/backup-pre-finish-20261018"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the 0.20.0 check. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.21.0/pickup-items/01-heart.png",
+  "qa/v0.21.0/pickup-items/02-coins.png",
+  "qa/v0.21.0/pickup-items/03-preview-zh.png",
+  "qa/v0.21.0/pickup-items/04-offline.png",
+  "qa/v0.21.0/trial/01-menu.png",
+  "qa/v0.21.0/desktop-game.png"
+ ],
+ "visualFindings": [
+  "Picking up <3 shows the original banner \"<3 / HP up\", four hearts in the HUD and \"Max hearts 3 -> 4\" in the preview.",
+  "The Chinese preview for The Body reads \"增加 3 颗红心容器，回复 3 颗红心\" with the red/green delta row.",
+  "The trial menu still fits 80 options; layout unchanged."
+ ],
+ "limits": [
+  "Pill (354), drop-quality (464), revive (161/332) and random-stat (240) pickup items stay excluded with their reasons",
+  "Cross-item interactions are only verified for container stacking and health caps; black/soul interplay reuses the existing native ordinary-health model without a fresh per-item differential",
+  "The earlier \"CJK ghosting\" was a downscaled-preview artifact, not a rendering defect: 1x/2x crops and the font layout show one glyph per character and one ink band (see docs/TEXT-RENDERING.md and qa/text-crispness/report.json)",
+  "Container ceiling stays the demo maxHp<=24 half-hearts; the native 12-container boundary was not separately audited"
+ ]
+}

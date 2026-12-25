@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-000",
+  "subjectKey": "environment:rea-host-and-target",
+  "taskStatus": "partial",
+  "scopeStatement": "一次宿主会话的环境/目标核对：确认承载模型的实际客户端、REA 工具面与 schema 可用性、目标 hash/image base/原导出版本；不进行任何机制实现。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386, 9362440 bytes, SizeOfImage 0x92c000",
+    "sourceVersion": "J460 baseline; existing exports native_full (Ghidra 12.1.4, no binary patches) + native_retry"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "WorkBuddy desktop agent (Windows)",
+    "reaVersion": "6.4.0",
+    "provider": "ghidra 12.1.4 healthy / java 21.0.12.1 healthy (process-scoped env only); no provider opened",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA MCP server not registered in this host session: no rea_* tools in the tool directory",
+      "rea providers -> open=false; capabilities[18] are target-free operations only",
+      "open_binary deliberately not called: Ghidra project/database location cannot be pinned to the mandated results directory"
+    ],
+    "reaCli": "C:/Users/PC/AppData/Roaming/npm/rea.cmd",
+    "reaMcpScript": "C:/Users/PC/AppData/Roaming/npm/node_modules/rea-agents/scripts/rea.mjs",
+    "nodeRuntime": "22.22.2 (managed) / D:\\Program Files\\nodejs\\node.exe",
+    "ghidraInstallDirUsed": "F:/xuhuohua/isaac-re-analysis/toolchain/ghidra_12.1.4_PUBLIC",
+    "javaHomeUsed": "F:/xuhuohua/isaac-re-analysis/toolchain/jdk-21.0.12.1+1",
+    "persistentConfigModified": false
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "PE headers + section table only (no bulk copy)"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/summary.json",
+      "sha256": "219ecc955d390817bf5c814ef72bf09ab6e53d9a85f4ed3177f1f27037b96fc8",
+      "range": "whole file"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/summary.json",
+      "sha256": "not-hashed-this-run",
+      "range": "whole file (8 retry entries, 00763570 complete=true)"
+    },
+    {
+      "id": "S4",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-doctor.txt",
+      "sha256": "generated-this-run",
+      "range": "full `rea doctor` output, 3056 lines"
+    },
+    {
+      "id": "S5",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-providers.txt",
+      "sha256": "generated-this-run",
+      "range": "full `rea providers` output (open:false, capabilities[18])"
+    },
+    {
+      "id": "S6",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-000/20261017T063851Z/evidence/rea-version.txt",
+      "sha256": "generated-this-run",
+      "range": "single line: 6.4.0"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "确认实际承载 DeepSeek 的客户端、工具清单和 schema，模型名不是 --client 值。",
+      "status": "answered",
+      "findingIds": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "qid": "Q2",
+      "question": "核目标 hash、image base、原导出版本；同目标可复用，无目标才绑定分析副本。",
+      "status": "answered",
+      "findingIds": [
+        "F3",
+        "F4"
+      ]
+    },
+    {
+      "qid": "Q3",
+      "question": "若连接/provider 不足，保留原始错误，用已有导出继续静态研究；不安装、不改全局配置、不重复同一失败。",
+      "status": "partial",
+      "findingIds": [
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "本宿主会话是 WorkBuddy 桌面 agent，REA MCP 未注册：工具检索找不到任何 open_binary / binary_session / rea_* 工具。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S4",
+        "S5"
+      ],
+      "instructionAddresses": [],
+      "preconditions": "无",
+      "limitations": "工具检索是会话级观测，不代表 REA 包损坏",
+      "inferences": "交接文档中“已连接 REA MCP、170 个工具”描述的是先前 Codex/Claude 会话，不是本会话"
+    },
+    {
+      "id": "F2",
+      "claim": "rea CLI 可用，版本 6.4.0，来源 npm 包 rea-agents（morluto/rea）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S6"
+      ],
+      "instructionAddresses": [],
+      "preconditions": "无",
+      "limitations": "只验证 CLI 存在与版本，未运行任何分析子命令打开目标",
+      "inferences": "无需更新该包"
+    },
+    {
+      "id": "F3",
+      "claim": "目标 SHA-256 实测等于 3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b，与任务包要求一致；image base 0x00400000，PE32 i386。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S1"
+      ],
+      "instructionAddresses": [
+        "0x00400000 (image base)"
+      ],
+      "preconditions": "无",
+      "limitations": "hash 是文件级身份，不证明运行期模块一致性",
+      "inferences": "地址可直接沿用 J460 分析对象的首选虚拟地址"
+    },
+    {
+      "id": "F4",
+      "claim": "既有导出可复用且与目标同 hash：native_full 20928 函数 / 20919 成功 / 9 失败，native_retry 补 8 个含 00763570 成功。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ],
+      "instructionAddresses": [
+        "0x00763570"
+      ],
+      "preconditions": "无",
+      "limitations": "9 个函数仍无伪代码（005b39d0 / 005d4380 / 006670f0 timeout 等），不等于功能不存在",
+      "inferences": "本批次不需要重做反编译"
+    },
+    {
+      "id": "F5",
+      "claim": "进程级指定第一套工具链后，rea doctor 判定 ghidra / ghidra-headless / ghidra-native_decompiler / ghidra-java 全部 healthy；整体 environment_healthy=false 仅因 Hopper 与 IDA 缺失。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S4"
+      ],
+      "instructionAddresses": [],
+      "preconditions": "GHIDRA_INSTALL_DIR=F:\\xuhuohua\\isaac-re-analysis\\toolchain\\ghidra_12.1.4_PUBLIC；JAVA_HOME=F:\\xuhuohua\\isaac-re-analysis\\toolchain\\jdk-21.0.12.1+1（仅本进程）",
+      "limitations": "doctor 把这些配置标为 config_drift（非持久配置）；未做实际二进制反编译验证",
+      "inferences": "用户交接说明“REA 自检找不到引擎”是持久配置未写导致，进程级指定即可"
+    },
+    {
+      "id": "F6",
+      "claim": "rea providers 返回 open=false、clients=[]、providers=[]，本会话未打开任何目标，也未写任何持久配置。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": [
+        "S5"
+      ],
+      "instructionAddresses": [],
+      "preconditions": "无",
+      "limitations": "不代表 REA 原生后端不可用；仅表示本会话未绑定目标",
+      "inferences": "后续机制研究走既有只读导出"
+    }
+  ],
+  "interface": {
+    "inputs": [],
+    "persistentState": [],
+    "outputs": [],
+    "units": [],
+    "updateOrder": [],
+    "rngEffects": []
+  },
+  "vectors": [],
+  "checks": [
+    {
+      "name": "target sha256",
+      "status": "passed",
+      "evidenceFile": "report.md Q2"
+    },
+    {
+      "name": "PE section table read",
+      "status": "passed",
+      "evidenceFile": "report.md Q2"
+    },
+    {
+      "name": "rea --version",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-version.txt"
+    },
+    {
+      "name": "rea doctor with Isaac toolchain",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-doctor.txt",
+      "limitation": "overall healthy=false due to hopper/ida only"
+    },
+    {
+      "name": "rea providers",
+      "status": "passed",
+      "evidenceFile": "evidence/rea-providers.txt",
+      "limitation": "open=false, no target bound"
+    },
+    {
+      "name": "REA MCP tool directory available",
+      "status": "failed",
+      "evidenceFile": "report.md Q1",
+      "limitation": "no rea_* tools in this host session"
+    },
+    {
+      "name": "open_binary on the analysis copy",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "would create a Ghidra database outside the mandated results directory"
+    },
+    {
+      "name": "persistent REA/global config modified",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden by the task package"
+    },
+    {
+      "name": "tool install/upgrade",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden; none needed"
+    },
+    {
+      "name": "original EXE launched",
+      "status": "not-run",
+      "evidenceFile": null,
+      "limitation": "forbidden"
+    },
+    {
+      "name": "no write outside the results directory",
+      "status": "failed",
+      "evidenceFile": "report.md 偏差章节",
+      "limitation": "rea doctor 的原生反编译器探测使 Ghidra 把编译缓存 x86-64.sla 写回安装目录（sha256 c836cab8c74f7794d1ca8c85b520287f4455800c5c28305962938ececb8b4bd9）；源 .slaspec 未改，未做任何恢复操作"
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "本宿主若注册 REA MCP，其 native provider 是否会真正调用 Ghidra 并成功反编译",
+      "searched": "rea doctor（仅静态健康检查）、rea providers（open=false）",
+      "dependsOn": "REA MCP 注册 + 一次 open_binary",
+      "nextQuery": "若用户授权：把 rea mcp 加入 ~/.workbuddy-ai/mcp.json 并 Trust，再对分析副本跑 open_binary + binary_session，落盘位置先确认可指向成果目录"
+    },
+    {
+      "question": "native_full 中 9 个无伪代码函数是否影响后续卡（含 005b39d0 / 005d4380 / 006670f0）",
+      "searched": "native_retry/summary.json：3 个仍 timeout",
+      "dependsOn": "是否需要这些函数的伪代码",
+      "nextQuery": "按卡需求决定；若需要，用更大 timeout 的补充反编译，输出仍只落成果目录"
+    },
+    {
+      "question": "Ghidra 安装目录内是否还有其它被 doctor 探测触发的缓存回写",
+      "searched": "find -newermt 2026-10-17 14:30 全量扫描 isaac-re-analysis / isaac-rea-deepseek / skyfall-bastion",
+      "dependsOn": "无",
+      "nextQuery": "仅在需要时复查；后续探测先把 user.home 指向成果目录再运行"
+    }
+  ],
+  "integrationNotes": [
+    "后续卡继续使用既有只读导出 + 直接读 PE 字节即可，不需要重装或重跑全量反编译。",
+    "若要启用 REA MCP：需用户另行授权，且必须先确认 Ghidra 工程/数据库能落在成果目录，否则保持现有只读路径。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

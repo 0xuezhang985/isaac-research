@@ -1,0 +1,111 @@
+0040bd50 push ebp
+0040bd51 mov ebp, esp
+0040bd53 push ecx
+0040bd54 push ebx
+0040bd55 push esi
+0040bd56 mov esi, ecx
+0040bd58 push edi
+0040bd59 cmp dword ptr [esi + 0x10], 0
+0040bd5d je 0x40bd65
+0040bd5f push esi
+0040bd60 call 0x40e2b0
+0040bd65 mov edi, dword ptr [ebp + 8]
+0040bd68 cmp esi, edi
+0040bd6a je 0x40bd81
+0040bd6c cmp dword ptr [edi + 0x14], 0x10
+0040bd70 mov eax, edi
+0040bd72 jb 0x40bd76
+0040bd74 mov eax, dword ptr [edi]
+0040bd76 push dword ptr [edi + 0x10]
+0040bd79 mov ecx, esi
+0040bd7b push eax
+0040bd7c call 0x40ccd0
+0040bd81 push esi
+0040bd82 push edi
+0040bd83 call 0x40db90
+0040bd88 push edi
+0040bd89 call 0x40e110
+0040bd8e cmp byte ptr [ebp + 0xc], 0
+0040bd92 je 0x40bd9c
+0040bd94 push ecx
+0040bd95 mov ecx, esi
+0040bd97 call 0x40c000
+0040bd9c push 0
+0040bd9e lea ecx, [esi + 0x30]
+0040bda1 call 0x408830
+0040bda6 push 0
+0040bda8 lea ecx, [esi + 0x50]
+0040bdab call 0x408830
+0040bdb0 xor ebx, ebx
+0040bdb2 mov byte ptr [esi + 0x109], 1
+0040bdb9 mov dword ptr [esi + 0x10c], 0xffffffff
+0040bdc3 cmp dword ptr [esi + 0x80], ebx
+0040bdc9 jbe 0x40be63
+0040bdcf xor ecx, ecx
+0040bdd1 mov dword ptr [ebp + 0xc], ecx
+0040bdd4 mov eax, dword ptr [esi + 0x7c]
+0040bdd7 add eax, ecx
+0040bdd9 mov dword ptr [ebp + 8], eax
+0040bddc mov edi, dword ptr [eax]
+0040bdde test edi, edi
+0040bde0 je 0x40bdef
+0040bde2 add edi, 8
+0040bde5 cmp dword ptr [edi + 0x14], 0x10
+0040bde9 jb 0x40bdf4
+0040bdeb mov edi, dword ptr [edi]
+0040bded jmp 0x40bdf4
+0040bdef mov edi, 0xb1a4ec
+0040bdf4 mov ecx, 0xb1a6c0
+0040bdf9 mov eax, edi
+0040bdfb nop dword ptr [eax + eax]
+0040be00 mov dl, byte ptr [eax]
+0040be02 cmp dl, byte ptr [ecx]
+0040be04 jne 0x40be20
+0040be06 test dl, dl
+0040be08 je 0x40be1c
+0040be0a mov dl, byte ptr [eax + 1]
+0040be0d cmp dl, byte ptr [ecx + 1]
+0040be10 jne 0x40be20
+0040be12 add eax, 2
+0040be15 add ecx, 2
+0040be18 test dl, dl
+0040be1a jne 0x40be00
+0040be1c xor eax, eax
+0040be1e jmp 0x40be25
+0040be20 sbb eax, eax
+0040be22 or eax, 1
+0040be25 test eax, eax
+0040be27 jne 0x40be31
+0040be29 mov dword ptr [esi + 0x10c], ebx
+0040be2f jmp 0x40be4a
+0040be31 cmp byte ptr [edi], 0x2a
+0040be34 jne 0x40be4a
+0040be36 mov eax, dword ptr [ebp + 8]
+0040be39 or dword ptr [eax + 0x8c], 5
+0040be40 or dword ptr [esi + 0x110], 0x400
+0040be4a mov ecx, dword ptr [ebp + 0xc]
+0040be4d inc ebx
+0040be4e add ecx, 0xa0
+0040be54 mov dword ptr [ebp + 0xc], ecx
+0040be57 cmp ebx, dword ptr [esi + 0x80]
+0040be5d jb 0x40bdd4
+0040be63 mov edx, dword ptr [esi + 0x88]
+0040be69 test edx, edx
+0040be6b je 0x40be94
+0040be6d mov eax, dword ptr [esi + 0x84]
+0040be73 cmp dword ptr [eax + 0x14], 0x10
+0040be77 mov ecx, eax
+0040be79 jb 0x40be7d
+0040be7b mov ecx, dword ptr [eax]
+0040be7d cmp byte ptr [ecx], 0x2a
+0040be80 jne 0x40be8c
+0040be82 or dword ptr [esi + 0x110], 0x800
+0040be8c add eax, 0x18
+0040be8f sub edx, 1
+0040be92 jne 0x40be73
+0040be94 pop edi
+0040be95 pop esi
+0040be96 pop ebx
+0040be97 pop ecx
+0040be98 pop ebp
+0040be99 ret 8

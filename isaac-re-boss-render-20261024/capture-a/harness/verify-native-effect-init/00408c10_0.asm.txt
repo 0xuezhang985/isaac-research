@@ -1,0 +1,47 @@
+00408c10: push ebp
+00408c11: mov ebp, esp
+00408c13: push ecx
+00408c14: push esi
+00408c15: mov esi, dword ptr [ebp + 8]
+00408c18: movaps xmm1, xmm2
+00408c1b: push edi
+00408c1c: mov edi, ecx
+00408c1e: movss dword ptr [ebp - 4], xmm1
+00408c23: mov edx, dword ptr [edi + 4]
+00408c26: test edx, edx
+00408c28: je 0x408c33
+00408c2a: test esi, esi
+00408c2c: js 0x408c33
+00408c2e: cmp esi, dword ptr [edx + 0x24]
+00408c31: jl 0x408c4a
+00408c33: push 0xb1a4f0
+00408c38: push 0x10
+00408c3a: call 0xa112c0
+00408c3f: mov edx, dword ptr [edi + 4]
+00408c42: add esp, 8
+00408c45: movss xmm1, dword ptr [ebp - 4]
+00408c4a: mov eax, dword ptr [edi + 0xc]
+00408c4d: mov ecx, dword ptr [eax + esi*4]
+00408c50: lea edi, [eax + esi*4]
+00408c53: shl esi, 4
+00408c56: add esi, dword ptr [edx + 0x20]
+00408c59: test ecx, ecx
+00408c5b: js 0x408c80
+00408c5d: imul edx, ecx, 0x54
+00408c60: inc ecx
+00408c61: cmp ecx, dword ptr [esi + 0xc]
+00408c64: jge 0x408c80
+00408c66: mov eax, dword ptr [esi + 8]
+00408c69: movd xmm0, dword ptr [eax + edx + 0x50]
+00408c6f: cvtdq2ps xmm0, xmm0
+00408c72: comiss xmm1, xmm0
+00408c75: jb 0x408c80
+00408c77: add edx, 0x54
+00408c7a: mov dword ptr [edi], ecx
+00408c7c: test ecx, ecx
+00408c7e: jns 0x408c60
+00408c80: pop edi
+00408c81: pop esi
+00408c82: mov esp, ebp
+00408c84: pop ebp
+00408c85: ret 4

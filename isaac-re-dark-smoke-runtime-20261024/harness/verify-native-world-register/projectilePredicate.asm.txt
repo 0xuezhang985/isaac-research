@@ -1,0 +1,10 @@
+00652f60: cmp dword ptr [ecx + 0x2c], 0xb
+00652f64: jne 0x652f79
+00652f66: mov eax, dword ptr [ecx + 0x438]
+00652f6c: and eax, 0x80000000
+00652f71: or eax, 0
+00652f74: jne 0x652f79
+00652f76: mov al, 1
+00652f78: ret 
+00652f79: xor al, al
+00652f7b: ret 

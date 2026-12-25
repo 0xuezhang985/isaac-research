@@ -1,0 +1,20 @@
+00417630: push ebp
+00417631: mov ebp, esp
+00417633: push esi
+00417634: mov esi, ecx
+00417636: mov edx, dword ptr [esi + 0xc]
+00417639: lea eax, [edx + 1]
+0041763c: cmp eax, dword ptr [esi + 8]
+0041763f: jbe 0x417653
+00417641: push 0xb1b740
+00417646: push 0x10
+00417648: call 0xa112c0
+0041764d: mov edx, dword ptr [esi + 0xc]
+00417650: add esp, 8
+00417653: mov ecx, dword ptr [esi + 4]
+00417656: mov eax, dword ptr [ebp + 8]
+00417659: mov dword ptr [ecx + edx*4], eax
+0041765c: inc dword ptr [esi + 0xc]
+0041765f: pop esi
+00417660: pop ebp
+00417661: ret 4

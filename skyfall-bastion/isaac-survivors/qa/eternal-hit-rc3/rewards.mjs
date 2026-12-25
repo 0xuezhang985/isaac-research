@@ -1,0 +1,17 @@
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {chromium} from 'file:///C:/Users/PC/.codex/skills/develop-web-game/node_modules/playwright/index.mjs';
+const [html,out]=process.argv.slice(2).map(p=>path.resolve(p));fs.mkdirSync(out,{recursive:true});const d=fs.mkdtempSync(path.join(os.tmpdir(),'prayer-only-')),f=path.join(d,'game.html');fs.copyFileSync(html,f);
+const b=await chromium.launch(),c=await b.newContext({offline:true,viewport:{width:1280,height:800}}),p=await c.newPage(),net=[],errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url());});const url=pathToFileURL(f).href;
+const advance=t=>p.evaluate(t=>window.advanceTime(t),t);const read=()=>p.evaluate(()=>{const s=JSON.parse(render_game_to_text());return {debug:!!window.__test,version:s.version,time:s.time,hp:s.player.hp,maxHp:s.player.maxHp,e:s.resources.eternalHearts,floor:s.floor,room:s.roomKind,slot:s.activeSlot,item:s.items[601]||0,mode:s.mode,fault:s.fault};});
+async function trial(id){await p.goto(url+'?test');await p.waitForFunction(()=>window.__test);await p.selectOption('#trial-item',String(id));await p.click('#trial-start');await p.evaluate(()=>{const g=window.__test.game;g.setSpawning({rate:0,cap:4});g.setAutonomy(false);});}
+async function walk(until){await p.keyboard.down('d');try{for(let i=0;i<40;i++){await advance(35);if(until(await read()))return;}}finally{await p.keyboard.up('d');}throw Error('physical contact not reached');}
+try{
+ await p.goto(url+'?seed=63');await p.click('#expedition');await p.click('#start');const initial=await read();assert.equal(initial.debug,false);assert.notEqual(initial.slot?.id,146);
+ await p.waitForFunction(()=>JSON.parse(render_game_to_text()).activeSlot?.id===146,{},{timeout:35000});const natural=await read();assert.equal(natural.floor,1);assert.equal(natural.room,'treasure');assert.equal(natural.fault,null);await p.screenshot({path:path.join(out,'natural-prayer.png')});
+ await trial(146);await walk(s=>s.slot?.id===146);const held=await read();assert.equal(held.slot.ready,true);assert.equal(held.e,0);
+ await p.keyboard.press('q');await advance(90);const use1=await read();assert.equal(use1.e,1);assert.ok(use1.slot.remaining>29&&use1.slot.remaining<=30);
+ await p.keyboard.press('q');await advance(90);assert.equal((await read()).e,1);await p.screenshot({path:path.join(out,'prayer-used.png')});
+ for(let i=0;i<70&&!(await read()).slot.ready;i++)await advance(530);const ready=await read();assert.equal(ready.slot.ready,true);await p.keyboard.press('q');await advance(90);const use2=await read();assert.equal(use2.e,0);assert.equal(use2.hp,use1.hp+2);assert.ok(use2.slot.remaining>29);
+ await trial(601);await walk(s=>s.item===1);const first=await read();assert.equal(first.e,1);
+ await p.evaluate(()=>{const g=window.__test.game;g.room.pickups.push({kind:'item',id:601,x:g.player.x+36,y:g.player.y,age:1});});await walk(s=>s.item===2);const second=await read();assert.equal(second.e,0);assert.equal(second.hp,first.hp+2);
+ assert.deepEqual(errors,[]);assert.deepEqual(net,[]);fs.writeFileSync(path.join(out,'rewards.json'),JSON.stringify({normalStart:initial,natural,held,use1,ready,use2,first,second,errors,net},null,2));console.log('Natural Prayer Card',natural.time,natural.room,'Q twice after cooldown, two physical passive copies OK');
+}finally{await b.close();fs.unlinkSync(f);fs.rmdirSync(d);}

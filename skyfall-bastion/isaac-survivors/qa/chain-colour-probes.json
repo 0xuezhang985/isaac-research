@@ -1,0 +1,19 @@
+{
+ "schema": "chain-colour-probes@1",
+ "note": "Pair probes of every chain-colour item through the native runner. 'winner' names the side whose own colour the pair adopts; 'both' means a merged colour.",
+ "items": {"3": "chain", "182": "chain", "259": "chain", "336": "chain", "159": "overlay", "185": "overlay", "115": "overlay"},
+ "pairs": [
+  {"a": 3, "b": 182, "native": [1.5, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0], "aColour": [0.4, 0.15, 0.38, 1.0, 0.0, 0.0, 0.0, 0.0], "bColour": [1.5, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0], "winner": "right"},
+  {"a": 3, "b": 259, "native": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "aColour": [0.4, 0.15, 0.38, 1.0, 0.0, 0.0, 0.0, 0.0], "bColour": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "winner": "right"},
+  {"a": 3, "b": 336, "native": [0.4, 0.15, 0.38, 1.0, 0.0, 0.0, 0.0, 0.0], "aColour": [0.4, 0.15, 0.38, 1.0, 0.0, 0.0, 0.0, 0.0], "bColour": [0.5, 0.25, 0.1, 0.9, 0.0, 0.0, 0.0, 0.0], "winner": "left"},
+  {"a": 182, "b": 259, "native": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "aColour": [1.5, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0], "bColour": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "winner": "right"},
+  {"a": 182, "b": 336, "native": [1.5, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0], "aColour": [1.5, 2.0, 2.0, 1.0, 0.0, 0.0, 0.0, 0.0], "bColour": [0.5, 0.25, 0.1, 0.9, 0.0, 0.0, 0.0, 0.0], "winner": "left"},
+  {"a": 259, "b": 336, "native": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "aColour": [1.0, 1.0, 1.0, 1.0, 0.3, 0.3, 0.3, 1.0], "bColour": [0.5, 0.25, 0.1, 0.9, 0.0, 0.0, 0.0, 0.0], "winner": "left"}
+ ],
+ "rules": [
+  "259 wins over every other chain item, so it is an explicit priority rather than an address-order winner",
+  "the remaining chain items keep the lowest native address order (182 < 3 < 336 matches the probes)",
+  "overlay colours multiply RGB only; the colorize words and offsets are added, which is what preserves 259's dark tint on top of another colour"
+ ],
+ "outcome": {"demoItems": 109, "combos": 3000, "mismatches": 0, "highCopyCombos": 1000, "highCopyMismatches": 0}
+}

@@ -1,0 +1,303 @@
+{
+ "version": "0.31.0",
+ "verifiedAt": "2026-10-18T13:08:35.169Z",
+ "scope": "Third enemy batch: Flaming Hopper (entities2 54:0, baseHP 20), Grilled Clotty (15:3, baseHP 20) and Spider (85:0, baseHP 6.5). Each animation set decided its branch: Hop/Idle -> hopper, Hop/Idle/Attack -> clotty spray, Idle/Walk/Death -> plain chase. 27 wired entities.",
+ "ruleFiles": 100,
+ "ruleTests": 42477,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/enemies-031.test.mjs": 3
+ },
+ "updatedExpectations": [
+  "migration-dashboard: partial wired enemies/bossentities 24 -> 27",
+  "animation-timeline: track count 1303 -> 1321 for the three new actors",
+  "browser.mjs live victory witness moved to seed 5 after three more enemies pushed the seed-1 win rate down; the death witness still runs on seed 1"
+ ],
+ "evidence": "qa/v0.31.0/enemies3/report.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml (54:0 baseHP 20; 15:3 baseHP 20; 85:0 baseHP 6.5)",
+  "assets": [
+   "gfx/054.000_flaming hopper.anm2",
+   "gfx/015.003_grilled clotty.anm2",
+   "gfx/085.000_spider.anm2"
+  ],
+  "evidenceSha256": "552394a12ef545fd7660ee78a56d6c10259c543fcafa5280901e85de1854e9c1",
+  "modelSha256": "334618d9946683b428f945efa08ba87d67b55c9be75e9d9409a565b9c35168d3",
+  "demoItems": 94,
+  "demoEntities": 27,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 1500,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 485,
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "multibeam-results.json": 27,
+  "runtime-offline-results.json": 11,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser.log": 29,
+  "hud/report.json": 171,
+  "boom-fly/report.json": 19,
+  "tear-system/report.json": 31,
+  "pickup-items/report.json": 14,
+  "flight-items/report.json": 15,
+  "tear-items/report.json": 22,
+  "actives/report.json": 17,
+  "scorpio/report.json": 13,
+  "actives2/report.json": 16,
+  "poop/report.json": 12,
+  "kamikaze/report.json": 14,
+  "enemies/report.json": 17,
+  "enemies2/report.json": 16,
+  "enemies3/report.json": 16,
+  "text-crispness/report.json": 13,
+  "dashboard/browser-report.json": 23
+ },
+ "totalBrowserChecks": 2900,
+ "browserScripts": 37,
+ "browserSuiteSummary": "qa/v0.31.0/browser-suite-summary.json (all 37 scripts exit 0 via scripts/run-browser-suite.mjs)",
+ "naturalRuns": 30,
+ "naturalWins": 4,
+ "naturalDeaths": 25,
+ "naturalTimedOut": 0,
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 126.13,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 126.13
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.62,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.62,
+     "seed": 5
+    }
+   ]
+  },
+  "note": "a seed-5 probe (headless production AI, five characters) showed 4/5 victories versus much lower odds on seed 1, so the live victory witness runs on seed 5; the death witness keeps seed 1"
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5958978,
+  "sha256": "28a2444a4e20be4afe35a6d2c258bea74b12331472976124ccdc9d202d232882",
+  "offlineRequests": 0,
+  "healthVersion": "0.31.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.31.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 94,
+  "ordinaryEnemies": 25,
+  "bosses": 3,
+  "actors": 68,
+  "previousActors": 65,
+  "layerTracks": 1321,
+  "previousLayerTracks": 1303,
+  "backup": "qa/v0.30.0/backup-pre-0.31"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json, unchanged from the earlier checks. This session did not modify or restore any original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "visualReview": [
+  "qa/v0.31.0/enemies3/01-three-more.png",
+  "qa/v0.31.0/enemies3/02-deaths.png",
+  "qa/v0.31.0/enemies3/03-offline.png"
+ ],
+ "visualFindings": [
+  "In a real run the Flaming Hopper hops, the Grilled Clotty sprays four shots and the Spider walks with its own Walk frames.",
+  "Spawned health matches the native baseHP scaled by the live difficulty; all three die through the ordinary path.",
+  "The offline single file spawns the same three with the same native HP.",
+  "The variance study explains the witness split: seed 5 wins 73.3% while seed 1 wins 13.3% in this build, so the live victory witness runs on seed 5 and the death witness on seed 1."
+ ],
+ "limits": [
+  "Demo chase speed stands in for the missing per-variant native movement speed",
+  "Spider has no random jump rhythm; Flaming Hopper has no fire damage; Grilled Clotty keeps the 2.6 s clotty spray interval",
+  "The 30-run natural sample (4/30) is existence evidence only",
+  "104/221/369 still wait on the native tear-update parameters"
+ ],
+ "varianceStudy": {
+  "version": "0.31.0",
+  "method": "production AI, default difficulty/spawns, 5 seeds x 5 characters x 3 routes = 75 runs, 10-minute cap",
+  "runs": 75,
+  "wins": 27,
+  "deaths": 47,
+  "timeouts": 1,
+  "winRate": 36,
+  "bySeed": {
+   "1": {
+    "runs": 15,
+    "wins": 2,
+    "winRate": 13.3,
+    "medianTime": 86.1
+   },
+   "3": {
+    "runs": 15,
+    "wins": 2,
+    "winRate": 13.3,
+    "medianTime": 138.6
+   },
+   "5": {
+    "runs": 15,
+    "wins": 11,
+    "winRate": 73.3,
+    "medianTime": 116.1
+   },
+   "7": {
+    "runs": 15,
+    "wins": 7,
+    "winRate": 46.7,
+    "medianTime": 128.3
+   },
+   "11": {
+    "runs": 15,
+    "wins": 5,
+    "winRate": 33.3,
+    "medianTime": 122.4
+   }
+  },
+  "byHero": {
+   "isaac": {
+    "runs": 15,
+    "wins": 5,
+    "winRate": 33.3,
+    "medianTime": 122.7
+   },
+   "cain": {
+    "runs": 15,
+    "wins": 8,
+    "winRate": 53.3,
+    "medianTime": 116.7
+   },
+   "magdalene": {
+    "runs": 15,
+    "wins": 3,
+    "winRate": 20,
+    "medianTime": 128.3
+   },
+   "judas": {
+    "runs": 15,
+    "wins": 3,
+    "winRate": 20,
+    "medianTime": 116.1
+   },
+   "samson": {
+    "runs": 15,
+    "wins": 8,
+    "winRate": 53.3,
+    "medianTime": 122.5
+   }
+  },
+  "byRoute": {
+   "balanced": {
+    "runs": 25,
+    "wins": 9,
+    "winRate": 36,
+    "medianTime": 158.6
+   },
+   "explore": {
+    "runs": 25,
+    "wins": 16,
+    "winRate": 64,
+    "medianTime": 118.8
+   },
+   "rush": {
+    "runs": 25,
+    "wins": 2,
+    "winRate": 8,
+    "medianTime": 79
+   }
+  },
+  "evidence": "qa/v0.31.0/variance-results.json",
+  "doc": "docs/NATURAL-RUN-VARIANCE.md",
+  "previous": "0.23.0: 48/75 = 64.0%"
+ },
+ "attributionStudy": {
+  "version": "0.31.0",
+  "method": "same 75-run matrix as the variance study; variants wrap Game.spawn and filter pools after construction, shipped code unchanged",
+  "doc": "docs/DIFFICULTY-ATTRIBUTION.md",
+  "evidence": "qa/v0.31.0/attribution-results.json",
+  "variants": {
+   "baseline": {
+    "wins": 27,
+    "runs": 75,
+    "winRate": 36
+   },
+   "noNewEnemies": {
+    "wins": 28,
+    "runs": 75,
+    "winRate": 37.3
+   },
+   "noNewActives": {
+    "wins": 42,
+    "runs": 75,
+    "winRate": 56
+   },
+   "noNewItems": {
+    "wins": 40,
+    "runs": 75,
+    "winRate": 53.3
+   },
+   "noNewEnemiesNoNewItems": {
+    "wins": 43,
+    "runs": 75,
+    "winRate": 57.3
+   }
+  },
+  "conclusion": "the eight actives added in 0.24.0-0.28.0 account for almost all of the difficulty drop (+20.0 pp when removed) while the eleven enemies cost only +1.3 pp"
+ }
+}

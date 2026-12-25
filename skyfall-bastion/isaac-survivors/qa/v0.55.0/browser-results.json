@@ -1,0 +1,2367 @@
+{
+  "checks": [
+    "English default and new version",
+    "Large rooms used by real demo",
+    "Live numeric controls",
+    "Invalid cap does not mutate game",
+    "Preferences persist; AI consent does not",
+    "Zero spawning stops waves without stopping time",
+    "WASD still moves after button focus",
+    "Spawn multiplier and cap affect real simulation",
+    "AI activates from toolbar",
+    "Pause freezes clock and preserves AI intent",
+    "WASD immediately cancels AI",
+    "Reset restores default spawn settings",
+    "Production AI explores connected rooms",
+    "Production AI collects gear",
+    "Canvas fills available viewport 1920x1080",
+    "World/client transform 1920x1080",
+    "Canvas fills available viewport 1280x720",
+    "World/client transform 1280x720",
+    "Canvas fills available viewport 390x844",
+    "World/client transform 390x844",
+    "Canvas fills available viewport 320x568",
+    "World/client transform 320x568",
+    "Canvas fills available viewport 844x390",
+    "World/client transform 844x390",
+    "Canvas fills available viewport 568x320",
+    "World/client transform 568x320",
+    "Wider desktop expands world view, not merely CSS stretch",
+    "Chinese UI labels are real UTF-8",
+    "Natural death remains possible; no AI health grants",
+    "Natural death automatically retries",
+    "Natural two-floor victory with production AI (seed 5)",
+    "the auto-started next attempt keeps the AI running",
+    "Explicit off stops automation",
+    "Menu cancels AI intent",
+    "No browser console errors"
+  ],
+  "errors": [],
+  "states": {
+    "exploration": {
+      "version": "0.55.0",
+      "mode": "playing",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 13
+      },
+      "autonomy": {
+        "enabled": true,
+        "route": "balanced",
+        "status": "boss",
+        "floor": 1,
+        "floorStart": 0.016666666666666666,
+        "wait": 0,
+        "nextDecision": 30.003333333332918,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": {
+          "x": 2656,
+          "y": 224
+        },
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": true
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": true
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": true
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": true
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": true
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 160,
+            "x": 648,
+            "y": -368,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 96,
+            "x": 304,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 128,
+            "x": 1056,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 160,
+            "x": 2184,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 96,
+            "x": 1840,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 672,
+            "w": 176,
+            "h": 128
+          }
+        ]
+      },
+      "floor": 1,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 3,
+      "time": 30,
+      "difficulty": 1.14,
+      "level": 1,
+      "xp": 3,
+      "xpNeeded": 20,
+      "coins": 1,
+      "bombs": 6,
+      "activeSlot": null,
+      "player": {
+        "x": 2654.6,
+        "y": 224.2,
+        "vx": 0,
+        "vy": 0,
+        "hp": 8,
+        "maxHp": 8,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 8,
+        "character": "isaac",
+        "invulnerable": false,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 0,
+        "hurtCooldownSeconds": 0,
+        "charge": 0
+      },
+      "items": {
+        "8": 1,
+        "14": 1,
+        "15": 1,
+        "223": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 3.5,
+        "shotsPerSecond": 3.1000000000000005,
+        "speed": 169,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 1.1505130372665815,
+        "damage": 1.0999999999999985,
+        "speed": 1.0085714285714285
+      },
+      "rocks": [],
+      "enemyCount": 13,
+      "enemies": [
+        {
+          "id": 14,
+          "kind": "hushFly",
+          "x": 2198,
+          "y": 156.8,
+          "hp": 4.3,
+          "maxHp": 11.5,
+          "damage": 1.0999999999999985,
+          "state": "walk"
+        },
+        {
+          "id": 16,
+          "kind": "dartFly",
+          "x": 2005.4,
+          "y": 109,
+          "hp": 5.8,
+          "maxHp": 5.8,
+          "damage": 1.0999999999999985,
+          "state": "walk"
+        },
+        {
+          "id": 13,
+          "kind": "frowningGaper",
+          "x": 1904,
+          "y": 417.6,
+          "hp": 8.9,
+          "maxHp": 11.5,
+          "damage": 1.0999999999999985,
+          "state": "walk"
+        },
+        {
+          "id": 15,
+          "kind": "horf",
+          "x": 2076.1,
+          "y": 562,
+          "hp": 11.5,
+          "maxHp": 11.5,
+          "damage": 1.0999999999999985,
+          "state": "idle",
+          "animation": "Shake",
+          "animationFrame": 237,
+          "cooldown": 0
+        }
+      ],
+      "deaths": [],
+      "chests": [],
+      "pickups": [],
+      "boss": {
+        "active": false,
+        "charge": 0,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 5,
+        "friendlyColors": [
+          "default"
+        ],
+        "friendlyShots": [
+          {
+            "x": 2334.6,
+            "y": 165.4,
+            "vx": -267.1,
+            "vy": -39.4,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 1.2
+          },
+          {
+            "x": 2422.5,
+            "y": 186,
+            "vx": -267.1,
+            "vy": -39.4,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 0.867
+          },
+          {
+            "x": 2481.4,
+            "y": 206.8,
+            "vx": -266.8,
+            "vy": -41.2,
+            "r": 4,
+            "variant": "familiar",
+            "scale": null,
+            "poison": false,
+            "age": 0.567
+          },
+          {
+            "x": 2512.7,
+            "y": 191.5,
+            "vx": -267.1,
+            "vy": -39.4,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 0.533
+          },
+          {
+            "x": 2600.8,
+            "y": 211.2,
+            "vx": -267.1,
+            "vy": -39.4,
+            "r": 5.69,
+            "variant": 0,
+            "scale": 1.0153,
+            "poison": false,
+            "age": 0.2
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "4 / 4",
+            "raw": {
+              "current": 8,
+              "max": 8
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.30",
+            "raw": 1.3,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.10",
+            "raw": 3.1000000000000005,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "3.50",
+            "raw": 3.5,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "9.00",
+            "raw": 9.000000000000002,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "1.00",
+            "raw": 1,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 2654.618093915955,
+          "y": 224.2109157979055
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          4,
+          5
+        ],
+        "deathEffects": 0,
+        "bloodStains": 3
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "playing",
+      "language": "en",
+      "expedition": {
+        "enabled": true,
+        "restartIn": null
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "viewports": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "canvas": {
+          "x": 0,
+          "y": 94,
+          "width": 1920,
+          "height": 986,
+          "top": 94,
+          "right": 1920,
+          "bottom": 1080,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 94,
+          "width": 1920,
+          "height": 986,
+          "top": 94,
+          "right": 1920,
+          "bottom": 1080,
+          "left": 0
+        },
+        "w": 1280,
+        "h": 657,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 1280,
+          "height": 657,
+          "zoom": 1.1,
+          "visibleRooms": [
+            4,
+            5,
+            6
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "canvas": {
+          "x": 0,
+          "y": 94,
+          "width": 1280,
+          "height": 626,
+          "top": 94,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 94,
+          "width": 1280,
+          "height": 626,
+          "top": 94,
+          "right": 1280,
+          "bottom": 720,
+          "left": 0
+        },
+        "w": 1022,
+        "h": 500,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 1022,
+          "height": 500,
+          "zoom": 1.1,
+          "visibleRooms": [
+            4,
+            5
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "canvas": {
+          "x": 0,
+          "y": 84,
+          "width": 390,
+          "height": 660,
+          "top": 84,
+          "right": 390,
+          "bottom": 744,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 84,
+          "width": 390,
+          "height": 660,
+          "top": 84,
+          "right": 390,
+          "bottom": 744,
+          "left": 0
+        },
+        "w": 780,
+        "h": 1320,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 780,
+          "height": 1320,
+          "zoom": 1.1,
+          "visibleRooms": [
+            5
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "canvas": {
+          "x": 0,
+          "y": 84,
+          "width": 320,
+          "height": 384,
+          "top": 84,
+          "right": 320,
+          "bottom": 468,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 84,
+          "width": 320,
+          "height": 384,
+          "top": 84,
+          "right": 320,
+          "bottom": 468,
+          "left": 0
+        },
+        "w": 640,
+        "h": 768,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 640,
+          "height": 768,
+          "zoom": 1.1,
+          "visibleRooms": [
+            5
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "canvas": {
+          "x": 0,
+          "y": 68,
+          "width": 844,
+          "height": 322,
+          "top": 68,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 68,
+          "width": 844,
+          "height": 322,
+          "top": 68,
+          "right": 844,
+          "bottom": 390,
+          "left": 0
+        },
+        "w": 1311,
+        "h": 500,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 1311,
+          "height": 500,
+          "zoom": 1.1,
+          "visibleRooms": [
+            4,
+            5
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "canvas": {
+          "x": 0,
+          "y": 68,
+          "width": 568,
+          "height": 252,
+          "top": 68,
+          "right": 568,
+          "bottom": 320,
+          "left": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 68,
+          "width": 568,
+          "height": 252,
+          "top": 68,
+          "right": 568,
+          "bottom": 320,
+          "left": 0
+        },
+        "w": 1127,
+        "h": 500,
+        "overflow": false,
+        "view": {
+          "camera": {
+            "x": 2654.618093915955,
+            "y": 224.2109157979055
+          },
+          "width": 1127,
+          "height": 500,
+          "zoom": 1.1,
+          "visibleRooms": [
+            4,
+            5
+          ],
+          "deathEffects": 0,
+          "bloodStains": 3
+        }
+      }
+    ],
+    "tried": {
+      "loss": [
+        {
+          "character": "magdalene",
+          "screen": "dead",
+          "time": 155.5
+        }
+      ],
+      "win": [
+        {
+          "character": "judas",
+          "screen": "dead",
+          "time": 160.15,
+          "seed": 5
+        },
+        {
+          "character": "cain",
+          "screen": "won",
+          "time": 161.3,
+          "seed": 5
+        }
+      ]
+    },
+    "naturalLoss": {
+      "version": "0.55.0",
+      "mode": "dead",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 14
+      },
+      "autonomy": {
+        "enabled": true,
+        "route": "balanced",
+        "status": "fight",
+        "floor": 2,
+        "floorStart": 79.33333333333012,
+        "wait": 0,
+        "nextDecision": 155.6033333333492,
+        "input": {
+          "x": -0.7071067811865475,
+          "y": 0.7071067811865476
+        },
+        "target": {
+          "x": 2675.950891356765,
+          "y": 161.08766469069394
+        },
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": true
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": true
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": true
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": true
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": true
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 96,
+            "x": 648,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 128,
+            "x": 1416,
+            "y": 160,
+            "w": 176,
+            "h": 128
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 160,
+            "x": 1040,
+            "y": 392,
+            "w": 160,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 96,
+            "x": 648,
+            "y": -336,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 128,
+            "x": 288,
+            "y": -120,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 160,
+            "x": 1040,
+            "y": -120,
+            "w": 160,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 96,
+            "x": 2184,
+            "y": 176,
+            "w": 176,
+            "h": 96
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 128,
+            "x": 1824,
+            "y": 392,
+            "w": 128,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 160,
+            "x": 1416,
+            "y": 656,
+            "w": 176,
+            "h": 160
+          }
+        ]
+      },
+      "floor": 2,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "trialItem": null,
+      "seed": 1,
+      "kills": 35,
+      "time": 155.5,
+      "difficulty": 2.19,
+      "level": 3,
+      "xp": 35,
+      "xpNeeded": 37,
+      "coins": 5,
+      "bombs": 0,
+      "activeSlot": {
+        "id": 45,
+        "remaining": 10.63333333333443,
+        "cooldown": 40,
+        "ready": false
+      },
+      "player": {
+        "x": 2635.2,
+        "y": 162.9,
+        "vx": -63.3,
+        "vy": 63.3,
+        "hp": 0,
+        "maxHp": 16,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 0,
+        "character": "magdalene",
+        "invulnerable": true,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 120,
+        "hurtCooldownSeconds": 2,
+        "charge": 0
+      },
+      "items": {
+        "8": 2,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "101": 1,
+        "108": 1,
+        "143": 1,
+        "336": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 0
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 4.08166632639171,
+        "shotsPerSecond": 3.3219623881819857,
+        "speed": 227.5,
+        "enemyTimeScale": 1
+      },
+      "threat": {
+        "health": 2.2780616017776696,
+        "damage": 1.8333333333333863,
+        "speed": 1.071428571428576
+      },
+      "rocks": [],
+      "enemyCount": 17,
+      "enemies": [
+        {
+          "id": 40,
+          "kind": "rageCreep",
+          "x": 1888.5,
+          "y": 251.2,
+          "hp": 22.8,
+          "maxHp": 22.8,
+          "damage": 1.8332777777778309,
+          "state": "walk"
+        },
+        {
+          "id": 51,
+          "kind": "flamingHopper",
+          "x": 2196.3,
+          "y": 204.6,
+          "hp": 45.6,
+          "maxHp": 45.6,
+          "damage": 1.8332777777778309,
+          "state": "jump"
+        },
+        {
+          "id": 59,
+          "kind": "attackFly",
+          "x": 2183.5,
+          "y": 50,
+          "hp": 11.4,
+          "maxHp": 11.4,
+          "damage": 1.8332777777778309,
+          "state": "walk"
+        },
+        {
+          "id": 46,
+          "kind": "chub",
+          "x": 2651.8,
+          "y": 171.6,
+          "hp": 144.6,
+          "maxHp": 797.3,
+          "damage": 3.6666666666667727,
+          "state": "charge",
+          "animation": "WalkAttack01Hori",
+          "animationFrame": 1,
+          "part": "Head",
+          "bossId": 46,
+          "pending": 0,
+          "swallowedBomb": false
+        },
+        {
+          "id": 47,
+          "kind": "chub",
+          "x": 2673.8,
+          "y": 182.7,
+          "hp": 144.6,
+          "maxHp": 797.3,
+          "damage": 3.6666666666667727,
+          "state": "walk",
+          "animation": "WalkBody01",
+          "animationFrame": 909,
+          "part": "Body01",
+          "bossId": 46,
+          "pending": 0,
+          "swallowedBomb": false
+        },
+        {
+          "id": 48,
+          "kind": "chub",
+          "x": 2692.7,
+          "y": 193.3,
+          "hp": 144.6,
+          "maxHp": 797.3,
+          "damage": 3.6666666666667727,
+          "state": "walk",
+          "animation": "WalkBody02",
+          "animationFrame": 251,
+          "part": "Body02",
+          "bossId": 46,
+          "pending": 0,
+          "swallowedBomb": false
+        },
+        {
+          "id": 60,
+          "kind": "charger",
+          "x": 2859.6,
+          "y": 240,
+          "hp": 3.3,
+          "maxHp": 45.6,
+          "damage": 1.8332777777778309,
+          "state": "charge",
+          "animation": "Attack Hori",
+          "animationFrame": 67,
+          "stall": 0
+        },
+        {
+          "id": 62,
+          "kind": "fly",
+          "x": 2765.5,
+          "y": 161.8,
+          "hp": 9.1,
+          "maxHp": 9.1,
+          "damage": 1.8332777777778309,
+          "state": "walk"
+        },
+        {
+          "id": 43,
+          "kind": "swarmSpider",
+          "x": 2197.4,
+          "y": 554.5,
+          "hp": 10.3,
+          "maxHp": 10.3,
+          "damage": 1.8332777777778309,
+          "state": "walk"
+        },
+        {
+          "id": 41,
+          "kind": "redBoomFly",
+          "x": 1980,
+          "y": 200.9,
+          "hp": 18.2,
+          "maxHp": 18.2,
+          "damage": 1.8332777777778309,
+          "state": "fly",
+          "animation": "Fly",
+          "animationFrame": 1917
+        }
+      ],
+      "deaths": [
+        {
+          "id": 56,
+          "kind": "charger",
+          "remaining": 0.48,
+          "age": 0.42
+        }
+      ],
+      "chests": [],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 2765.804195985942,
+          "y": 165.0816300005815
+        },
+        {
+          "kind": "coin",
+          "x": 2492.5107613290943,
+          "y": 163.02095029824795
+        },
+        {
+          "kind": "coin",
+          "x": 2837.959150038851,
+          "y": 124.82350613228436
+        },
+        {
+          "kind": "coin",
+          "x": 2485.875504062713,
+          "y": 257.5185613005614
+        },
+        {
+          "kind": "coin",
+          "x": 2742.7913195088463,
+          "y": 291.2488040021576
+        },
+        {
+          "kind": "coin",
+          "x": 2437.5345540737526,
+          "y": 214.23162191421804
+        },
+        {
+          "kind": "coin",
+          "x": 2545.03625608146,
+          "y": 195.57214015314287
+        }
+      ],
+      "boss": {
+        "active": true,
+        "charge": 30,
+        "required": 30,
+        "dead": false,
+        "exitReady": false
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 5,
+        "friendlyColors": [
+          "0.5,0.25,0.10000000149011612,0.8999999761581421,0,0,0,0,0,0,0",
+          "default"
+        ],
+        "friendlyShots": [
+          {
+            "x": 2773.3,
+            "y": 318.6,
+            "vx": 154.1,
+            "vy": 151.3,
+            "r": 7.16,
+            "variant": 0,
+            "scale": 1.2785,
+            "poison": false,
+            "age": 1.067
+          },
+          {
+            "x": 2484.2,
+            "y": 204.8,
+            "vx": -174.5,
+            "vy": 67.8,
+            "r": 7.16,
+            "variant": 0,
+            "scale": 1.2785,
+            "poison": false,
+            "age": 0.75
+          },
+          {
+            "x": 2463.5,
+            "y": 232,
+            "vx": -247.9,
+            "vy": 107,
+            "r": 4.75,
+            "variant": "familiar",
+            "scale": null,
+            "poison": false,
+            "age": 0.6
+          },
+          {
+            "x": 2719.7,
+            "y": 196.9,
+            "vx": 189.1,
+            "vy": 105.5,
+            "r": 7.16,
+            "variant": 0,
+            "scale": 1.2785,
+            "poison": false,
+            "age": 0.433
+          },
+          {
+            "x": 2656.9,
+            "y": 168.9,
+            "vx": 186.8,
+            "vy": 108.5,
+            "r": 7.16,
+            "variant": 0,
+            "scale": 1.2785,
+            "poison": false,
+            "age": 0.117
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke",
+          "smoke"
+        ],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "0 / 8",
+            "raw": {
+              "current": 0,
+              "max": 16
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.75",
+            "raw": 1.75,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.32",
+            "raw": 3.3219623881819857,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "4.08",
+            "raw": 4.08166632639171,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "9.00",
+            "raw": 9,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "0.80",
+            "raw": 0.7999999999999999,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "0.00",
+            "raw": 0,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "0%",
+            "raw": 0,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": {
+          "id": 45,
+          "name": "Yum Heart",
+          "remaining": 10.63333333333443,
+          "cooldown": 40,
+          "ready": false,
+          "status": "11 s",
+          "progress": 0.7341666666666392
+        },
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 2636.677828436758,
+          "y": 161.39226775754446
+        },
+        "width": 960,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          4,
+          5
+        ],
+        "deathEffects": 5,
+        "bloodStains": 14
+      },
+      "hudCanvas": {
+        "width": 720,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "active": {
+            "x": 4,
+            "y": 4,
+            "w": 42,
+            "h": 32
+          },
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 72
+          },
+          "map": {
+            "x": 673,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "dead",
+      "language": "en",
+      "expedition": {
+        "enabled": true,
+        "restartIn": 7.5
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    },
+    "natural": {
+      "version": "0.55.0",
+      "mode": "won",
+      "coordinates": "continuous world pixels; x right, y down; corridors 96/128/160 wide",
+      "roomSize": {
+        "width": 704,
+        "height": 448,
+        "interiorWidth": 640,
+        "interiorHeight": 384
+      },
+      "spawning": {
+        "rate": 1,
+        "cap": 96,
+        "alive": 34
+      },
+      "autonomy": {
+        "enabled": true,
+        "route": "balanced",
+        "status": "descend",
+        "floor": 2,
+        "floorStart": 79.34999999999678,
+        "wait": 0,
+        "nextDecision": 161.3366666666871,
+        "input": {
+          "x": 0,
+          "y": 0
+        },
+        "target": {
+          "x": 2665.766418069269,
+          "y": 219.70978083608762
+        },
+        "bombAt": 0
+      },
+      "world": {
+        "left": 0,
+        "top": -512,
+        "right": 3008,
+        "bottom": 960,
+        "rooms": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0,
+            "cx": 352,
+            "cy": 224,
+            "kind": "start",
+            "visited": true
+          },
+          {
+            "id": 1,
+            "x": 768,
+            "y": 0,
+            "cx": 1120,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": -512,
+            "cx": 352,
+            "cy": -288,
+            "kind": "treasure",
+            "visited": true
+          },
+          {
+            "id": 3,
+            "x": 768,
+            "y": -512,
+            "cx": 1120,
+            "cy": -288,
+            "kind": "shop",
+            "visited": true
+          },
+          {
+            "id": 4,
+            "x": 1536,
+            "y": 0,
+            "cx": 1888,
+            "cy": 224,
+            "kind": "combat",
+            "visited": true
+          },
+          {
+            "id": 5,
+            "x": 2304,
+            "y": 0,
+            "cx": 2656,
+            "cy": 224,
+            "kind": "boss",
+            "visited": true
+          },
+          {
+            "id": 6,
+            "x": 1536,
+            "y": 512,
+            "cx": 1888,
+            "cy": 736,
+            "kind": "relic",
+            "visited": true
+          },
+          {
+            "id": 7,
+            "x": 768,
+            "y": 512,
+            "cx": 1120,
+            "cy": 736,
+            "kind": "combat",
+            "visited": true
+          }
+        ],
+        "corridors": [
+          {
+            "a": 0,
+            "b": 1,
+            "axis": "x",
+            "width": 128,
+            "x": 648,
+            "y": 160,
+            "w": 176,
+            "h": 128
+          },
+          {
+            "a": 1,
+            "b": 4,
+            "axis": "x",
+            "width": 160,
+            "x": 1416,
+            "y": 144,
+            "w": 176,
+            "h": 160
+          },
+          {
+            "a": 1,
+            "b": 7,
+            "axis": "y",
+            "width": 96,
+            "x": 1072,
+            "y": 392,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 2,
+            "b": 3,
+            "axis": "x",
+            "width": 128,
+            "x": 648,
+            "y": -352,
+            "w": 176,
+            "h": 128
+          },
+          {
+            "a": 2,
+            "b": 0,
+            "axis": "y",
+            "width": 160,
+            "x": 272,
+            "y": -120,
+            "w": 160,
+            "h": 176
+          },
+          {
+            "a": 3,
+            "b": 1,
+            "axis": "y",
+            "width": 96,
+            "x": 1072,
+            "y": -120,
+            "w": 96,
+            "h": 176
+          },
+          {
+            "a": 4,
+            "b": 5,
+            "axis": "x",
+            "width": 128,
+            "x": 2184,
+            "y": 160,
+            "w": 176,
+            "h": 128
+          },
+          {
+            "a": 4,
+            "b": 6,
+            "axis": "y",
+            "width": 160,
+            "x": 1808,
+            "y": 392,
+            "w": 160,
+            "h": 176
+          },
+          {
+            "a": 7,
+            "b": 6,
+            "axis": "x",
+            "width": 96,
+            "x": 1416,
+            "y": 688,
+            "w": 176,
+            "h": 96
+          }
+        ]
+      },
+      "floor": 2,
+      "room": 5,
+      "roomKind": "boss",
+      "links": {
+        "left": 4
+      },
+      "trialItem": null,
+      "seed": 5,
+      "kills": 43,
+      "time": 161.3,
+      "difficulty": 2.22,
+      "level": 5,
+      "xp": 30,
+      "xpNeeded": 57,
+      "coins": 12,
+      "bombs": 0,
+      "activeSlot": null,
+      "player": {
+        "x": 2665.8,
+        "y": 219.7,
+        "vx": 0,
+        "vy": 0,
+        "hp": 10,
+        "maxHp": 10,
+        "soul": 0,
+        "blackMask": 0,
+        "totalHp": 10,
+        "character": "cain",
+        "invulnerable": false,
+        "shadowRemaining": 0,
+        "hurtCooldownTicks": 0,
+        "hurtCooldownSeconds": 0,
+        "charge": 0
+      },
+      "items": {
+        "3": 1,
+        "16": 1,
+        "46": 1,
+        "80": 1,
+        "108": 1,
+        "157": 1,
+        "232": 1,
+        "336": 1,
+        "355": 1,
+        "463": 1,
+        "707": 1
+      },
+      "effects": {
+        "belial": 0,
+        "bloodyLustHits": 4
+      },
+      "temporaryEffects": [],
+      "autoAim": true,
+      "stats": {
+        "damage": 9.080000047683715,
+        "shotsPerSecond": 3.9160135784465986,
+        "speed": 208,
+        "enemyTimeScale": 0.800000011920929
+      },
+      "threat": {
+        "health": 2.3082306255514715,
+        "damage": 1.852666666666735,
+        "speed": 1.0730857142857202
+      },
+      "rocks": [],
+      "enemyCount": 34,
+      "enemies": [
+        {
+          "id": 41,
+          "kind": "pooter",
+          "x": 2154,
+          "y": 254.2,
+          "hp": 4.6,
+          "maxHp": 27.7,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 59,
+          "kind": "leaper",
+          "x": 2332.4,
+          "y": 221.8,
+          "hp": 57.7,
+          "maxHp": 57.7,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 69,
+          "kind": "rotty",
+          "x": 2036.6,
+          "y": 214.3,
+          "hp": 36.9,
+          "maxHp": 36.9,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 73,
+          "kind": "skinny",
+          "x": 1959.5,
+          "y": 111.9,
+          "hp": 23.1,
+          "maxHp": 23.1,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 75,
+          "kind": "taintedHopper",
+          "x": 2328.7,
+          "y": 191.7,
+          "hp": 184.7,
+          "maxHp": 184.7,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 82,
+          "kind": "frowningGaper",
+          "x": 2093.1,
+          "y": 48,
+          "hp": 23.1,
+          "maxHp": 23.1,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 87,
+          "kind": "rockSpider",
+          "x": 2083.7,
+          "y": 48,
+          "hp": 72,
+          "maxHp": 72,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 90,
+          "kind": "iBlob",
+          "x": 2191.5,
+          "y": 312.4,
+          "hp": 34.6,
+          "maxHp": 34.6,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 48,
+          "kind": "tickingSpider",
+          "x": 2062.8,
+          "y": 555.8,
+          "hp": 30,
+          "maxHp": 30,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 54,
+          "kind": "splitRageCreep",
+          "x": 2141.1,
+          "y": 400,
+          "hp": 36.9,
+          "maxHp": 36.9,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 56,
+          "kind": "gaper",
+          "x": 1964.9,
+          "y": 405,
+          "hp": 60,
+          "maxHp": 60,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 58,
+          "kind": "iBlob",
+          "x": 1961.9,
+          "y": 405,
+          "hp": 34.6,
+          "maxHp": 34.6,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 60,
+          "kind": "drownedBoomFly",
+          "x": 2543,
+          "y": 381.3,
+          "hp": 18.5,
+          "maxHp": 18.5,
+          "damage": 1.8526111111111796,
+          "state": "fly",
+          "animation": "Fly",
+          "animationFrame": 1179
+        },
+        {
+          "id": 62,
+          "kind": "tintedSpider",
+          "x": 1937.9,
+          "y": 414.7,
+          "hp": 50.8,
+          "maxHp": 50.8,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 64,
+          "kind": "armyFly",
+          "x": 1936,
+          "y": 424.4,
+          "hp": 11.5,
+          "maxHp": 11.5,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 68,
+          "kind": "holyBony",
+          "x": 1935.5,
+          "y": 459.9,
+          "hp": 138.5,
+          "maxHp": 138.5,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 70,
+          "kind": "coalSpider",
+          "x": 2116.7,
+          "y": 400,
+          "hp": 34.6,
+          "maxHp": 34.6,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        },
+        {
+          "id": 74,
+          "kind": "charger",
+          "x": 1936,
+          "y": 484.7,
+          "hp": 46.2,
+          "maxHp": 46.2,
+          "damage": 1.8526111111111796,
+          "state": "walk",
+          "animation": "Move Up",
+          "animationFrame": 72,
+          "stall": 0
+        },
+        {
+          "id": 43,
+          "kind": "wraith",
+          "x": 2162.6,
+          "y": 400,
+          "hp": 23.1,
+          "maxHp": 23.1,
+          "damage": 1.8526111111111796,
+          "state": "walk"
+        }
+      ],
+      "deaths": [],
+      "chests": [],
+      "pickups": [
+        {
+          "kind": "coin",
+          "x": 2788.6414214570623,
+          "y": 277.96458707224735
+        },
+        {
+          "kind": "coin",
+          "x": 2733.213347225857,
+          "y": 313.1136140425618
+        },
+        {
+          "kind": "coin",
+          "x": 2478.499184908703,
+          "y": 229.30524800208664
+        },
+        {
+          "kind": "coin",
+          "x": 2483.9728105686454,
+          "y": 228.6055652895317
+        },
+        {
+          "kind": "coin",
+          "x": 2473.179438175991,
+          "y": 226.9914753237114
+        },
+        {
+          "kind": "coin",
+          "x": 2484.7029817722587,
+          "y": 232.2136695185051
+        },
+        {
+          "kind": "coin",
+          "x": 2473.7256974600105,
+          "y": 229.21859381583786
+        },
+        {
+          "kind": "coin",
+          "x": 2473.4791684768943,
+          "y": 234.31536934760666
+        },
+        {
+          "kind": "coin",
+          "x": 2482.059233250454,
+          "y": 235.11939404395676
+        },
+        {
+          "kind": "coin",
+          "x": 2485.889344277218,
+          "y": 230.267386178051
+        },
+        {
+          "kind": "coin",
+          "x": 2476.8779759352537,
+          "y": 226.3858981892368
+        },
+        {
+          "kind": "coin",
+          "x": 2789.558348486108,
+          "y": 178.3243931885028
+        },
+        {
+          "kind": "coin",
+          "x": 2723.8658162552447,
+          "y": 77.99593905988428
+        },
+        {
+          "kind": "coin",
+          "x": 2718.778523464832,
+          "y": 74.93103818479273
+        },
+        {
+          "kind": "coin",
+          "x": 2719.3508084562495,
+          "y": 101.02874161050367
+        },
+        {
+          "kind": "coin",
+          "x": 2795.060966705345,
+          "y": 335.5352118143093
+        }
+      ],
+      "boss": {
+        "active": true,
+        "charge": 30,
+        "required": 30,
+        "dead": true,
+        "exitReady": true
+      },
+      "projectiles": {
+        "bombs": [],
+        "friendly": 6,
+        "friendlyColors": [
+          "1,1,0.10000000149011612,1,0,0,0,0,0.2784300148487091,0,0.45489999651908875",
+          "0.4000000059604645,0.15000000596046448,0.3799999952316284,1,0,0,0,0,0.2784300148487091,0,0.45489999651908875"
+        ],
+        "friendlyShots": [
+          {
+            "x": 2518,
+            "y": 339.7,
+            "vx": 15.7,
+            "vy": 147.9,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 1.367
+          },
+          {
+            "x": 2534.3,
+            "y": 316.8,
+            "vx": -36.7,
+            "vy": 146.2,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 1.1
+          },
+          {
+            "x": 2562.8,
+            "y": 295.8,
+            "vx": -82,
+            "vy": 132.4,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 0.833
+          },
+          {
+            "x": 2599.6,
+            "y": 275.2,
+            "vx": -102.7,
+            "vy": 123.9,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 0.567
+          },
+          {
+            "x": 2633.2,
+            "y": 247.9,
+            "vx": -100.5,
+            "vy": 127.1,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 0.3
+          },
+          {
+            "x": 2659.5,
+            "y": 213.7,
+            "vx": -98.4,
+            "vy": 128.7,
+            "r": 8.72,
+            "variant": 1,
+            "scale": 1.5569,
+            "poison": false,
+            "age": 0.033
+          }
+        ],
+        "hostile": 0,
+        "hostileNative": [],
+        "hazards": [],
+        "visuals": [],
+        "beams": []
+      },
+      "upgradeChoices": 0,
+      "hud": {
+        "stats": [
+          {
+            "key": "health",
+            "label": "Red hearts",
+            "value": "5 / 5",
+            "raw": {
+              "current": 10,
+              "max": 10
+            }
+          },
+          {
+            "key": "speed",
+            "label": "Speed",
+            "value": "1.60",
+            "raw": 1.6,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 0
+            }
+          },
+          {
+            "key": "rate",
+            "label": "Tears",
+            "value": "3.92",
+            "raw": 3.9160135784465986,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 1
+            }
+          },
+          {
+            "key": "damage",
+            "label": "Damage",
+            "value": "9.08",
+            "raw": 9.080000047683715,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 2
+            }
+          },
+          {
+            "key": "range",
+            "label": "Range",
+            "value": "5.50",
+            "raw": 5.500000000000001,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 3
+            }
+          },
+          {
+            "key": "shotSpeed",
+            "label": "Shot speed",
+            "value": "0.60",
+            "raw": 0.6,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 4
+            }
+          },
+          {
+            "key": "nativeLuck",
+            "label": "Luck",
+            "value": "2.00",
+            "raw": 2,
+            "icon": {
+              "actor": "hudStats",
+              "frame": 5
+            }
+          },
+          {
+            "key": "projectiles",
+            "label": "Projectiles",
+            "value": "1",
+            "raw": 1
+          },
+          {
+            "key": "luck",
+            "label": "Bonus coin",
+            "value": "35%",
+            "raw": 0.35,
+            "icon": {
+              "actor": "hudPickups",
+              "frame": 0
+            }
+          },
+          {
+            "key": "enemyTimeScale",
+            "label": "Enemy pace",
+            "value": "80%",
+            "raw": 0.800000011920929,
+            "icon": {
+              "item": 232
+            }
+          },
+          {
+            "key": "discount",
+            "label": "Chest price",
+            "value": "100%",
+            "raw": 1,
+            "icon": {
+              "actor": "minimapIcons",
+              "anim": "IconChest"
+            }
+          }
+        ],
+        "deltas": {},
+        "active": null,
+        "item": null
+      },
+      "view": {
+        "camera": {
+          "x": 2665.7664180692705,
+          "y": 219.70978083608753
+        },
+        "width": 853,
+        "height": 537,
+        "zoom": 1.1,
+        "visibleRooms": [
+          5
+        ],
+        "deathEffects": 0,
+        "bloodStains": 27
+      },
+      "hudCanvas": {
+        "width": 640,
+        "height": 403,
+        "unit": 2,
+        "cssScale": 2,
+        "rects": {
+          "stats": {
+            "x": 4,
+            "y": 72,
+            "w": 33,
+            "h": 96
+          },
+          "map": {
+            "x": 593,
+            "y": 4,
+            "w": 43,
+            "h": 31
+          }
+        }
+      },
+      "screen": "won",
+      "language": "en",
+      "expedition": {
+        "enabled": true,
+        "restartIn": 7.3
+      },
+      "audio": {
+        "enabled": true,
+        "state": "running",
+        "buffers": 15
+      }
+    }
+  }
+}

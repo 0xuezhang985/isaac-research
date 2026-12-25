@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 68, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 67, in main
+    h=Harness();c=h.run_step(fixture());(O/'prototype.json').write_text(json.dumps(c,indent=2)+'\n',encoding='utf8');print(json.dumps(dict(phase=c['native']['phase'],boundary=c['native']['boundary'],events=c['native']['events'],instructions=h.stepInstructions)))
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 61, in run_step
+    self.u.emu_start(0x4186c0,0xffffffff,count=1200000);assert self.done and self.stepPhase,(self.bindPhase,self.bindBoundary,hex(self.u.reg_read(X.UC_X86_REG_EIP)))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)

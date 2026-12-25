@@ -1,0 +1,47 @@
+0041cc60: push ebp
+0041cc61: mov ebp, esp
+0041cc63: push -1
+0041cc65: push 0xaf1360
+0041cc6a: mov eax, dword ptr fs:[0]
+0041cc70: push eax
+0041cc71: push ecx
+0041cc72: push esi
+0041cc73: push edi
+0041cc74: mov eax, dword ptr [0xbf93b4]
+0041cc79: xor eax, ebp
+0041cc7b: push eax
+0041cc7c: lea eax, [ebp - 0xc]
+0041cc7f: mov dword ptr fs:[0], eax
+0041cc85: mov edi, ecx
+0041cc87: mov esi, dword ptr [ebp + 0xc]
+0041cc8a: lea ecx, [ebp - 0x10]
+0041cc8d: mov dword ptr [ebp - 0x10], esi
+0041cc90: call 0x414a80
+0041cc95: push esi
+0041cc96: mov ecx, edi
+0041cc98: call 0x415d20
+0041cc9d: mov esi, eax
+0041cc9f: cmp byte ptr [esi + 0x1c], 0
+0041cca3: jne 0x41ccbd
+0041cca5: mov dword ptr [ebp - 4], 0
+0041ccac: mov cl, 1
+0041ccae: mov edx, dword ptr [esi + 0x20]
+0041ccb1: push 0
+0041ccb3: push 0
+0041ccb5: call 0xa648b0
+0041ccba: add esp, 8
+0041ccbd: push 0x2c
+0041ccbf: push esi
+0041ccc0: call 0xaef15c
+0041ccc5: mov eax, dword ptr [ebp + 8]
+0041ccc8: add esp, 8
+0041cccb: mov ecx, dword ptr [ebp - 0x10]
+0041ccce: mov dword ptr [eax], ecx
+0041ccd0: mov ecx, dword ptr [ebp - 0xc]
+0041ccd3: mov dword ptr fs:[0], ecx
+0041ccda: pop ecx
+0041ccdb: pop edi
+0041ccdc: pop esi
+0041ccdd: mov esp, ebp
+0041ccdf: pop ebp
+0041cce0: ret 8

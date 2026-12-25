@@ -1,0 +1,48 @@
+0040cae0: push ebp
+0040cae1: mov ebp, esp
+0040cae3: cmp edx, dword ptr [ebp + 0xc]
+0040cae6: jne 0x40cb46
+0040cae8: push esi
+0040cae9: mov esi, dword ptr [ebp + 8]
+0040caec: sub edx, 4
+0040caef: jb 0x40cb02
+0040caf1: mov eax, dword ptr [ecx]
+0040caf3: cmp eax, dword ptr [esi]
+0040caf5: jne 0x40cb07
+0040caf7: add ecx, 4
+0040cafa: add esi, 4
+0040cafd: sub edx, 4
+0040cb00: jae 0x40caf1
+0040cb02: cmp edx, -4
+0040cb05: je 0x40cb3b
+0040cb07: mov al, byte ptr [ecx]
+0040cb09: cmp al, byte ptr [esi]
+0040cb0b: jne 0x40cb34
+0040cb0d: cmp edx, -3
+0040cb10: je 0x40cb3b
+0040cb12: mov al, byte ptr [ecx + 1]
+0040cb15: cmp al, byte ptr [esi + 1]
+0040cb18: jne 0x40cb34
+0040cb1a: cmp edx, -2
+0040cb1d: je 0x40cb3b
+0040cb1f: mov al, byte ptr [ecx + 2]
+0040cb22: cmp al, byte ptr [esi + 2]
+0040cb25: jne 0x40cb34
+0040cb27: cmp edx, -1
+0040cb2a: je 0x40cb3b
+0040cb2c: mov al, byte ptr [ecx + 3]
+0040cb2f: cmp al, byte ptr [esi + 3]
+0040cb32: je 0x40cb3b
+0040cb34: sbb eax, eax
+0040cb36: or eax, 1
+0040cb39: jmp 0x40cb3d
+0040cb3b: xor eax, eax
+0040cb3d: pop esi
+0040cb3e: test eax, eax
+0040cb40: jne 0x40cb46
+0040cb42: mov al, 1
+0040cb44: pop ebp
+0040cb45: ret 
+0040cb46: xor al, al
+0040cb48: pop ebp
+0040cb49: ret 

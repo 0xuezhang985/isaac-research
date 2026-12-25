@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 115, in main
+    add(fixture(),'first full NPC damage and pending consumption')
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 112, in add
+    try:cases.append(dict(label=label,**h.run(q)))
+                                        ^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 101, in run
+    after=self.prepare(q);self.exit=None;requests=[self.damage(d) for d in q['damage']['requests']];steps=[]
+                                                   ^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 89, in damage
+    self.u.emu_start(0x6d60a0,P.END+1,count=300000)
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Write to write-protected memory (UC_ERR_WRITE_PROT)

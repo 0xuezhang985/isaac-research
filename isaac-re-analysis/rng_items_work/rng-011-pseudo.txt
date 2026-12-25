@@ -1,0 +1,20 @@
+
+float10 FUN_007e9080(void)
+
+{
+  uint uVar1;
+  uint *in_ECX;
+  
+  uVar1 = *in_ECX;
+  if (uVar1 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar1 = uVar1 >> ((byte)in_ECX[1] & 0x1f) ^ uVar1;
+  uVar1 = uVar1 << ((byte)in_ECX[2] & 0x1f) ^ uVar1;
+  uVar1 = uVar1 >> ((byte)in_ECX[3] & 0x1f) ^ uVar1;
+  *in_ECX = uVar1;
+  return (float10)((float)((double)(int)uVar1 + (double)(&DAT_00bacb00)[-((int)uVar1 >> 0x1f)]) *
+                  2.3283062e-10);
+}
+

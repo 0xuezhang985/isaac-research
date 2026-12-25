@@ -1,0 +1,66 @@
+00408590: push ebp
+00408591: mov ebp, esp
+00408593: sub esp, 8
+00408596: push esi
+00408597: push edi
+00408598: mov edi, ecx
+0040859a: mov esi, dword ptr [edi + 0x98]
+004085a0: test esi, esi
+004085a2: je 0x408618
+004085a4: mov edx, dword ptr [esi + 0x30]
+004085a7: push ebx
+004085a8: mov ebx, dword ptr [edi + 0x20]
+004085ab: cmp edx, ebx
+004085ad: jne 0x4085b7
+004085af: mov eax, dword ptr [esi + 0x34]
+004085b2: cmp eax, dword ptr [edi + 0x24]
+004085b5: je 0x4085e4
+004085b7: mov eax, dword ptr [edi + 0x24]
+004085ba: mov ecx, esi
+004085bc: mov dword ptr [ebp - 8], ecx
+004085bf: mov dword ptr [ebp - 4], eax
+004085c2: cmp ebx, edx
+004085c4: jne 0x4085cb
+004085c6: cmp eax, dword ptr [ecx + 0x34]
+004085c9: je 0x4085e4
+004085cb: mov eax, dword ptr [ecx]
+004085cd: mov esi, dword ptr [ebp - 4]
+004085d0: push esi
+004085d1: push ebx
+004085d2: call dword ptr [eax + 0x44]
+004085d5: mov eax, dword ptr [ebp - 8]
+004085d8: mov dword ptr [eax + 0x30], ebx
+004085db: mov dword ptr [eax + 0x34], esi
+004085de: mov esi, dword ptr [edi + 0x98]
+004085e4: mov edx, dword ptr [esi + 0x38]
+004085e7: mov ebx, dword ptr [edi + 0x28]
+004085ea: cmp edx, ebx
+004085ec: jne 0x4085f6
+004085ee: mov eax, dword ptr [esi + 0x3c]
+004085f1: cmp eax, dword ptr [edi + 0x2c]
+004085f4: je 0x408617
+004085f6: mov ecx, dword ptr [edi + 0x2c]
+004085f9: mov dword ptr [ebp - 8], ecx
+004085fc: cmp ebx, edx
+004085fe: jne 0x408605
+00408600: cmp ecx, dword ptr [esi + 0x3c]
+00408603: je 0x408617
+00408605: mov eax, dword ptr [esi]
+00408607: push ecx
+00408608: push ebx
+00408609: mov ecx, esi
+0040860b: call dword ptr [eax + 0x48]
+0040860e: mov eax, dword ptr [ebp - 8]
+00408611: mov dword ptr [esi + 0x38], ebx
+00408614: mov dword ptr [esi + 0x3c], eax
+00408617: pop ebx
+00408618: mov ecx, dword ptr [ebp + 8]
+0040861b: lea eax, [edi + 0x98]
+00408621: push eax
+00408622: call 0x40c550
+00408627: mov eax, dword ptr [ebp + 8]
+0040862a: pop edi
+0040862b: pop esi
+0040862c: mov esp, ebp
+0040862e: pop ebp
+0040862f: ret 4

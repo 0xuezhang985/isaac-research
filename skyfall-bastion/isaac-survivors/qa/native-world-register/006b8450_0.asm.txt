@@ -1,0 +1,10 @@
+006b8450: cmp byte ptr [ecx + 0xc3c], 0
+006b8457: je 0x6b846c
+006b8459: mov eax, dword ptr [ecx + 0x168]
+006b845f: and eax, 0x20000000
+006b8464: or eax, 0
+006b8467: jne 0x6b846c
+006b8469: mov al, 1
+006b846b: ret 
+006b846c: xor al, al
+006b846e: ret 

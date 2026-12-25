@@ -1,0 +1,29 @@
+0040a1b0: push esi
+0040a1b1: mov esi, ecx
+0040a1b3: mov dword ptr [esi + 0x10], 0
+0040a1ba: mov dword ptr [esi + 0x18], 0
+0040a1c1: mov dword ptr [esi + 0x1c], 0
+0040a1c8: call 0x408c90
+0040a1cd: mov eax, dword ptr [esi + 4]
+0040a1d0: xor ecx, ecx
+0040a1d2: cmp dword ptr [eax + 0x1c], ecx
+0040a1d5: jbe 0x40a1f3
+0040a1d7: nop word ptr [eax + eax]
+0040a1e0: mov eax, dword ptr [esi + 8]
+0040a1e3: mov dword ptr [eax + ecx*4], 0
+0040a1ea: inc ecx
+0040a1eb: mov eax, dword ptr [esi + 4]
+0040a1ee: cmp ecx, dword ptr [eax + 0x1c]
+0040a1f1: jb 0x40a1e0
+0040a1f3: xor ecx, ecx
+0040a1f5: cmp dword ptr [eax + 0x24], ecx
+0040a1f8: jbe 0x40a213
+0040a1fa: nop word ptr [eax + eax]
+0040a200: mov eax, dword ptr [esi + 0xc]
+0040a203: mov dword ptr [eax + ecx*4], 0
+0040a20a: inc ecx
+0040a20b: mov eax, dword ptr [esi + 4]
+0040a20e: cmp ecx, dword ptr [eax + 0x24]
+0040a211: jb 0x40a200
+0040a213: pop esi
+0040a214: ret 

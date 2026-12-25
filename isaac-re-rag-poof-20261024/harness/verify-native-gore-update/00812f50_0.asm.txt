@@ -1,0 +1,180 @@
+00812f50: push ebp
+00812f51: mov ebp, esp
+00812f53: and esp, 0xfffffff8
+00812f56: sub esp, 0x34
+00812f59: push esi
+00812f5a: mov esi, ecx
+00812f5c: movaps xmm0, xmm3
+00812f5f: movss dword ptr [esp + 8], xmm0
+00812f65: mov eax, dword ptr [esi + 4]
+00812f68: test eax, eax
+00812f6a: je 0x8131ba
+00812f70: mov eax, dword ptr [eax + 0x10]
+00812f73: test eax, eax
+00812f75: je 0x8131ba
+00812f7b: mov eax, dword ptr [eax + 0x48]
+00812f7e: add eax, -9
+00812f81: cmp eax, 3
+00812f84: ja 0x813168
+00812f8a: mov eax, dword ptr [ebp + 0xc]
+00812f8d: movss xmm0, dword ptr [eax]
+00812f91: movss dword ptr [esp + 0xc], xmm0
+00812f97: movss xmm0, dword ptr [eax + 4]
+00812f9c: lea eax, [esp + 0x18]
+00812fa0: push eax
+00812fa1: movss dword ptr [esp + 0x14], xmm0
+00812fa7: call 0x81f8b0
+00812fac: movss xmm1, dword ptr [0xbacb70]
+00812fb4: movss xmm3, dword ptr [ebp + 0x18]
+00812fb9: movss xmm5, dword ptr [ebp + 0x14]
+00812fbe: xorps xmm3, xmm1
+00812fc1: addss xmm3, dword ptr [esp + 0x24]
+00812fc7: movss xmm2, dword ptr [esp + 8]
+00812fcd: xorps xmm5, xmm1
+00812fd0: movss xmm7, dword ptr [esp + 0x18]
+00812fd6: movaps xmm0, xmm2
+00812fd9: movss xmm4, dword ptr [esp + 0x2c]
+00812fdf: xorps xmm0, xmm1
+00812fe2: subss xmm7, xmm0
+00812fe6: movaps xmm6, xmm5
+00812fe9: addss xmm6, dword ptr [esp + 0x20]
+00812fef: addss xmm5, dword ptr [esp + 0x30]
+00812ff5: movss dword ptr [esp + 8], xmm3
+00812ffb: movss xmm3, dword ptr [esp + 0x28]
+00813001: subss xmm3, xmm0
+00813005: movss xmm0, dword ptr [ebp + 0x10]
+0081300a: xorps xmm0, xmm1
+0081300d: movaps xmm1, xmm6
+00813010: subss xmm4, xmm0
+00813014: movaps xmm0, xmm5
+00813017: subss xmm1, xmm7
+0081301b: subss xmm0, xmm3
+0081301f: movss dword ptr [esp + 0x14], xmm3
+00813025: comiss xmm0, xmm1
+00813028: ja 0x813030
+0081302a: movss xmm4, dword ptr [esp + 8]
+00813030: addss xmm2, dword ptr [esi + 0x14]
+00813035: movss xmm0, dword ptr [esi + 0x1c]
+0081303a: subss xmm0, dword ptr [ebp + 0x14]
+0081303f: movss xmm3, dword ptr [esp + 0xc]
+00813045: mov eax, dword ptr [esi + 4]
+00813048: maxss xmm3, xmm2
+0081304c: movss xmm2, dword ptr [esp + 0x10]
+00813052: mov eax, dword ptr [eax + 0x10]
+00813055: minss xmm3, xmm0
+00813059: movss xmm0, dword ptr [ebp + 0x10]
+0081305e: addss xmm0, dword ptr [esi + 0x18]
+00813063: mov eax, dword ptr [eax + 0x48]
+00813066: maxss xmm2, xmm0
+0081306a: movss xmm0, dword ptr [esi + 0x20]
+0081306f: subss xmm0, dword ptr [ebp + 0x18]
+00813074: minss xmm2, xmm0
+00813078: cmp eax, 9
+0081307b: jne 0x8130bc
+0081307d: comiss xmm7, xmm3
+00813080: jbe 0x813155
+00813086: comiss xmm4, xmm2
+00813089: jbe 0x813155
+0081308f: movaps xmm1, xmm7
+00813092: movaps xmm0, xmm4
+00813095: subss xmm1, xmm3
+00813099: subss xmm0, xmm2
+0081309d: comiss xmm0, xmm1
+008130a0: jbe 0x813152
+008130a6: mov eax, dword ptr [ebp + 8]
+008130a9: movaps xmm3, xmm7
+008130ac: movss dword ptr [eax], xmm3
+008130b0: movss dword ptr [eax + 4], xmm2
+008130b5: pop esi
+008130b6: mov esp, ebp
+008130b8: pop ebp
+008130b9: ret 0x14
+008130bc: cmp eax, 0xa
+008130bf: jne 0x8130fc
+008130c1: comiss xmm3, xmm6
+008130c4: jbe 0x813155
+008130ca: comiss xmm4, xmm2
+008130cd: jbe 0x813155
+008130d3: movaps xmm1, xmm3
+008130d6: movaps xmm0, xmm4
+008130d9: subss xmm1, xmm6
+008130dd: subss xmm0, xmm2
+008130e1: comiss xmm0, xmm1
+008130e4: jbe 0x813152
+008130e6: mov eax, dword ptr [ebp + 8]
+008130e9: movaps xmm3, xmm6
+008130ec: movss dword ptr [eax], xmm3
+008130f0: movss dword ptr [eax + 4], xmm2
+008130f5: pop esi
+008130f6: mov esp, ebp
+008130f8: pop ebp
+008130f9: ret 0x14
+008130fc: cmp eax, 0xb
+008130ff: jne 0x81311a
+00813101: movss xmm5, dword ptr [esp + 0x14]
+00813107: comiss xmm5, xmm3
+0081310a: jbe 0x813155
+0081310c: comiss xmm2, xmm4
+0081310f: jbe 0x813155
+00813111: movaps xmm1, xmm5
+00813114: subss xmm1, xmm3
+00813118: jmp 0x813130
+0081311a: cmp eax, 0xc
+0081311d: jne 0x813155
+0081311f: comiss xmm3, xmm5
+00813122: jbe 0x813155
+00813124: comiss xmm2, xmm4
+00813127: jbe 0x813155
+00813129: movaps xmm1, xmm3
+0081312c: subss xmm1, xmm5
+00813130: movaps xmm0, xmm2
+00813133: subss xmm0, xmm4
+00813137: comiss xmm0, xmm1
+0081313a: jbe 0x813152
+0081313c: mov eax, dword ptr [ebp + 8]
+0081313f: movaps xmm3, xmm5
+00813142: movss dword ptr [eax], xmm3
+00813146: movss dword ptr [eax + 4], xmm2
+0081314b: pop esi
+0081314c: mov esp, ebp
+0081314e: pop ebp
+0081314f: ret 0x14
+00813152: movaps xmm2, xmm4
+00813155: mov eax, dword ptr [ebp + 8]
+00813158: movss dword ptr [eax], xmm3
+0081315c: movss dword ptr [eax + 4], xmm2
+00813161: pop esi
+00813162: mov esp, ebp
+00813164: pop ebp
+00813165: ret 0x14
+00813168: addss xmm0, dword ptr [esi + 0x14]
+0081316d: mov ecx, dword ptr [ebp + 0xc]
+00813170: mov eax, dword ptr [ebp + 8]
+00813173: movss xmm1, dword ptr [ecx]
+00813177: maxss xmm1, xmm0
+0081317b: movss xmm0, dword ptr [esi + 0x1c]
+00813180: subss xmm0, dword ptr [ebp + 0x14]
+00813185: minss xmm1, xmm0
+00813189: movss xmm0, dword ptr [ebp + 0x10]
+0081318e: addss xmm0, dword ptr [esi + 0x18]
+00813193: movss dword ptr [eax], xmm1
+00813197: movss xmm1, dword ptr [ecx + 4]
+0081319c: maxss xmm1, xmm0
+008131a0: movss xmm0, dword ptr [esi + 0x20]
+008131a5: subss xmm0, dword ptr [ebp + 0x18]
+008131aa: minss xmm1, xmm0
+008131ae: movss dword ptr [eax + 4], xmm1
+008131b3: pop esi
+008131b4: mov esp, ebp
+008131b6: pop ebp
+008131b7: ret 0x14
+008131ba: mov eax, dword ptr [ebp + 0xc]
+008131bd: pop esi
+008131be: mov ecx, dword ptr [eax]
+008131c0: mov edx, dword ptr [eax + 4]
+008131c3: mov eax, dword ptr [ebp + 8]
+008131c6: mov dword ptr [eax], ecx
+008131c8: mov dword ptr [eax + 4], edx
+008131cb: mov esp, ebp
+008131cd: pop ebp
+008131ce: ret 0x14

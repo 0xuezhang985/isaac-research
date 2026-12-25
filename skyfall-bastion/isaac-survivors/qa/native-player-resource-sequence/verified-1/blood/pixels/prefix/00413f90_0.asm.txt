@@ -1,0 +1,42 @@
+00413f90: push esi
+00413f91: push edi
+00413f92: mov edi, dword ptr [ecx + 0x1c]
+00413f95: mov edx, dword ptr [edi]
+00413f97: test edx, edx
+00413f99: je 0x413fe0
+00413f9b: mov eax, dword ptr [ecx + 0x2c]
+00413f9e: mov eax, dword ptr [eax]
+00413fa0: add eax, edx
+00413fa2: cmp edx, eax
+00413fa4: jae 0x413fac
+00413fa6: movzx eax, byte ptr [edx]
+00413fa9: pop edi
+00413faa: pop esi
+00413fab: ret 
+00413fac: mov eax, dword ptr [ecx + 0x20]
+00413faf: mov eax, dword ptr [eax]
+00413fb1: test eax, eax
+00413fb3: je 0x413fe0
+00413fb5: test byte ptr [ecx + 0x3c], 4
+00413fb9: jne 0x413fe0
+00413fbb: mov esi, dword ptr [ecx + 0x38]
+00413fbe: cmp esi, eax
+00413fc0: cmovb esi, eax
+00413fc3: cmp esi, edx
+00413fc5: jbe 0x413fe0
+00413fc7: mov dword ptr [ecx + 0x38], esi
+00413fca: mov eax, dword ptr [edi]
+00413fcc: sub esi, eax
+00413fce: mov dword ptr [edi], eax
+00413fd0: mov eax, dword ptr [ecx + 0x2c]
+00413fd3: pop edi
+00413fd4: mov dword ptr [eax], esi
+00413fd6: mov eax, dword ptr [ecx + 0x1c]
+00413fd9: pop esi
+00413fda: mov eax, dword ptr [eax]
+00413fdc: movzx eax, byte ptr [eax]
+00413fdf: ret 
+00413fe0: pop edi
+00413fe1: or eax, 0xffffffff
+00413fe4: pop esi
+00413fe5: ret 

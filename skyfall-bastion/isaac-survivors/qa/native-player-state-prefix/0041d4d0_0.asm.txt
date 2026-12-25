@@ -1,0 +1,21 @@
+0041d4d0: push ebp
+0041d4d1: mov ebp, esp
+0041d4d3: and esp, 0xfffffff8
+0041d4d6: push dword ptr [ebp + 0x10]
+0041d4d9: push 0
+0041d4db: push dword ptr [ebp + 8]
+0041d4de: push edx
+0041d4df: push ecx
+0041d4e0: call 0x41d4c0
+0041d4e5: mov ecx, dword ptr [eax]
+0041d4e7: push dword ptr [eax + 4]
+0041d4ea: or ecx, 1
+0041d4ed: push ecx
+0041d4ee: call dword ptr [0xb18904]
+0041d4f4: or ecx, 0xffffffff
+0041d4f7: add esp, 0x1c
+0041d4fa: test eax, eax
+0041d4fc: cmovs eax, ecx
+0041d4ff: mov esp, ebp
+0041d501: pop ebp
+0041d502: ret 

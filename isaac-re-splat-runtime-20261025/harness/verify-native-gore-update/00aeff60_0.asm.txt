@@ -1,0 +1,19 @@
+00aeff60: push ecx
+00aeff61: lea ecx, [esp + 4]
+00aeff65: sub ecx, eax
+00aeff67: sbb eax, eax
+00aeff69: not eax
+00aeff6b: and ecx, eax
+00aeff6d: mov eax, esp
+00aeff6f: and eax, 0xfffff000
+00aeff74: cmp ecx, eax
+00aeff76: jb 0xaeff82
+00aeff78: mov eax, ecx
+00aeff7a: pop ecx
+00aeff7b: xchg esp, eax
+00aeff7c: mov eax, dword ptr [eax]
+00aeff7e: mov dword ptr [esp], eax
+00aeff81: ret 
+00aeff82: sub eax, 0x1000
+00aeff87: test dword ptr [eax], eax
+00aeff89: jmp 0xaeff74

@@ -1,0 +1,135 @@
+{
+  "at": "2026-10-24T21:17:24.116897+00:00",
+  "version": "1.03.34",
+  "status": "verified-bounded-runtime",
+  "runtimeIntegrated": true,
+  "newGameplayFix": true,
+  "acceptedMilestonesAdded": 0,
+  "ledgerAtRelease": 519,
+  "allReleaseChecksPassed": false,
+  "nativeComplete": false,
+  "externalClaudeReview": false,
+  "naturalCompletion": false,
+  "portable": {
+    "path": "SKYFALL-DESCENT.html",
+    "bytes": 24088054,
+    "sha256": "537673c7e472e547bd36d4fae7e28e60f15d821d1b4be7ae173d0b74013246e6",
+    "distribution": "local-only"
+  },
+  "assets": {
+    "items": 165,
+    "actors": 495
+  },
+  "tests": {
+    "targeted": 491,
+    "nativeLifecycleCases": 12,
+    "nativeLifecycleInstructions": 19249,
+    "onlineInteractionChecks": 7,
+    "full": {
+      "tests": 66466,
+      "pass": 66466,
+      "fail": 0,
+      "duration_ms": 20950.3421,
+      "log": "qa/telepathy-10334/rules-complete.log"
+    },
+    "initialFull": {
+      "tests": 66430,
+      "pass": 66412,
+      "fail": 18,
+      "log": "qa/telepathy-10334/rules.log"
+    },
+    "secondFull": {
+      "tests": 66442,
+      "pass": 66435,
+      "fail": 7,
+      "log": "qa/telepathy-10334/rules-second.log"
+    },
+    "preTailFull": {
+      "tests": 66442,
+      "pass": 66442,
+      "fail": 0,
+      "log": "qa/telepathy-10334/rules-final.log"
+    },
+    "nativeHeldCacheCases": 5,
+    "nativeCallerTailCases": 24,
+    "nativeCallerTailEvaluateEntryStops": 16,
+    "nativeNewInstructions": 66038,
+    "offlineInteractionChecks": 7,
+    "itemWiring": {
+      "collectibles": 165,
+      "trinkets": 8,
+      "total": 173,
+      "meaning": "Actual pickup/activation/render checks, not full behavior acceptance."
+    },
+    "normalClockSeconds": 45.168,
+    "manualClockForNormalRun": false,
+    "standardClientMovement": {
+      "iterations": 2,
+      "positionsX": [
+        309,
+        265.7
+      ],
+      "log": "qa/telepathy-10334/client-movement/validation.json"
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": []
+    },
+    "assetFingerprints": {
+      "checked": 719,
+      "unchangedPrevious": 717,
+      "newOriginalFiles": 2,
+      "passed": true
+    },
+    "auditRecheck": {
+      "tests": 41,
+      "pass": 41,
+      "fail": 0
+    },
+    "finalMetadata": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "log": "qa/telepathy-10334/final-metadata.log"
+    }
+  },
+  "limits": [
+    "Original costume overlay and full UseActiveItem call are unverified.",
+    "Original sound sample uses existing WebAudio adapter; native routing/mixer is not complete.",
+    "20-second cooldown is the approved survivor-mode adaptation, not native room charge timing.",
+    "No natural completion, native engine or external review; original historical Skyfall baseline drift and health-version issue remain open.",
+    "No complete new REA UseActiveItem dossier: first startup timed out, retry exceeded decompiler response buffer. No unchanged third retry."
+  ],
+  "goalPriority": "docs/GOAL-ITEMS-FIRST.md",
+  "verifiedAt": "2026-10-24T21:33:12.974661+00:00",
+  "rea": {
+    "newCompleteFunctionEvidence": false,
+    "reusedAddEffectEvidence": "ev_bd0e9a8ae1333e8723e8ee5e0ba83dc76e827b969e5d19fc9e1f4f367797bd56",
+    "attempts": [
+      {
+        "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea.json",
+        "result": "provider_timeout",
+        "startupDeadlineMs": 330000
+      },
+      {
+        "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea-retry.json",
+        "result": "execution_failure",
+        "startupDeadlineMs": 900000,
+        "cause": "GhidraRemoteError decompile_failed: Response buffer size exceeded for 0x5b39d0; automatic analysis completed, requested function dossier did not."
+      }
+    ]
+  },
+  "screenshotsViewed": [
+    "qa/telepathy-10334/http/used-tears.png",
+    "qa/telepathy-10334/offline/used-beam.png",
+    "qa/telepathy-10334/http/preview-zh.png",
+    "qa/telepathy-10334/client-movement/shot-1.png",
+    "qa/telepathy-10334/dashboard/desktop.png"
+  ],
+  "corrections": [
+    "Native192 fixture for all five current characters added separately, preserving old1269 samples.",
+    "Historical1.03.4 audit remains immutable; current165+8 gets its own runtime/browser audit.",
+    "Item-kind Node entrypoint delegates existing ElementTree parser; broken attribute-order regex no longer truncates scope.",
+    "Standard client supports A, not D/S aliases; invalid initial payload kept and actual A movement rerun."
+  ]
+}

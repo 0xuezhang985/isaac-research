@@ -1,0 +1,13 @@
+00414500: push ebp
+00414501: mov ebp, esp
+00414503: and esp, 0xfffffff8
+00414506: sub esp, 8
+00414509: lea eax, [esp]
+0041450c: push dword ptr [ebp + 8]
+0041450f: push eax
+00414510: call 0x4158b0
+00414515: mov eax, dword ptr [eax]
+00414517: add eax, 0x14
+0041451a: mov esp, ebp
+0041451c: pop ebp
+0041451d: ret 4

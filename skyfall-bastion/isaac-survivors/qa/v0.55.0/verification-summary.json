@@ -1,0 +1,135 @@
+{
+ "version": "0.55.0",
+ "verifiedAt": "2026-10-18T20:26:34.124Z",
+ "scope": "Family planner gains a non-enemy exclusion rule (94 rows dropped with named reasons: projectiles, spawned tumours, room props, effect-tier ids >= 900). With the plan cleaned, the Appear+Die+Fly family landed on the flying system from 0.54.0: Ring Fly 222:0 hp5, Dart Fly 256:0 hp5, Swarm 281:0 hp5 r14, Hush Fly 296:0 hp10 r9, Army Fly 868:0 hp5 r14.",
+ "ruleFiles": 100,
+ "ruleTests": 42624,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/enemies-054.test.mjs": "flyer list extended to 11; radii are an explicit table (17->13.6, 14->11.2, 9->7.2) instead of a single 17/20 assumption",
+  "test/animation-timeline.test.mjs": "tracks 1527 -> 1542",
+  "test/migration-dashboard.test.mjs": "partial entities 60 -> 65"
+ },
+ "updatedExpectations": [
+  "ordinary enemies 58 -> 63",
+  "actors 103 -> 108, layer tracks 1527 -> 1542",
+  "qa/enemy-families/plan.json now records 94 exclusions with reasons"
+ ],
+ "gate": {
+  "familyPlan": "qa/enemy-families/plan.json (excluded 94 rows, Appear+Die+Fly family listed)",
+  "flyingProof": "test/enemies-054.test.mjs counts world.fly/world.move per enemy body"
+ },
+ "evidence": "qa/v0.55.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "entitiesXml": "repentance/resources-dlc3/entities2.xml",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 66,
+  "ordinaryEnemies": 63,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.55.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 4,
+ "naturalDeaths": 26,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 143.22,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 143.22
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.85,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.85,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6951804,
+  "sha256": "0dbdefabd8eb5c69823d14496fbb59e5d7cbd7827dfc66c8d78e32181844d9b3",
+  "offlineRequests": 0,
+  "healthVersion": "0.55.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.55.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 63,
+  "bosses": 3,
+  "actors": 108,
+  "previousActors": 103,
+  "layerTracks": 1542,
+  "previousLayerTracks": 1527,
+  "backup": "qa/v0.54.0/backup-pre-flies2"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json",
+   "src/pixel/creatures.js"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Five more flyers share the one chase behaviour; Ring Fly/Dart Fly/Swarm/Hush Fly/Army Fly have no per-variant attack",
+  "The exclusion rule is name-and-id based; a studio-named enemy with a prop-like name would be dropped, and a prop with an enemy-like name would still slip through",
+  "Win rate fell to 13% (4/30) as flyers get denser; this is an observation, not yet tuned",
+  "Milestones remain 0/5"
+ ]
+}

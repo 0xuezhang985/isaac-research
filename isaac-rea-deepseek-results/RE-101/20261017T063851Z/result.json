@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-101",
+  "subjectKey": "collectible:48",
+  "taskStatus": "answered-static",
+  "scopeStatement": "collectible:48 普通被动缓存链：0x00763570 内 ID48 -> HasCollectible -> TearFlags(player+0x1488) bit1(TEAR_PIERCING) 的生产链，含清零/重建顺序、共存语义与一个下游拷贝入口。不含碰撞时消费点（属 RE-106）。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386, SizeOfImage 0x92c000",
+    "sourceVersion": "J460 baseline (hash verified this run); resource XML is repentance/resources-dlc3"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "WorkBuddy (no REA MCP tool directory in this session)",
+    "reaVersion": "6.4.0 (C:/Users/PC/AppData/Roaming/npm/rea.cmd)",
+    "provider": "ghidra 12.1.4 + JDK 21.0.12.1 declared healthy by `rea doctor`; provider open=false, no target opened",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA MCP tools absent from this host session (tool search returned no rea_* / open_binary)",
+      "open_binary not used on purpose: a Ghidra project/database would be created outside the mandated results directory",
+      "no new decompilation, no game launch, no prepared-execution experiment"
+    ],
+    "evidenceOrigin": "existing-ghidra-export + native-bytes + resource-record"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "VA 0x00c34b50 len 16 -> file offset 0x00832b50 (.data); VA 0x00c34b40 len 48; VA 0x00baa1d4/0x00baa244/0x00baa280/0x00baa2d0/0x00baa3a4/0x00baa528 len 8 (.rdata)"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/qa/native-brimstone/config-source-instructions.json",
+      "sha256": "a9b869296049105d74dad84995622e28a784b261b16073ae248d2073df6b33d6",
+      "range": "key \"00763570\" (12793 instructions, 0x00763570-0x007705ff)"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_retry/pseudocode/00763570.c",
+      "sha256": "eee3ace0b0935b078c6976480b79f29751459d8904293842b38bb0d641c338a9",
+      "range": "whole file (4636 lines); used lines around 2323 (piVar14[0x522]=DAT_00c79100), 2384-2392"
+    },
+    {
+      "id": "S4",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "full stream scan (20928 functions) for +0x1488, +0x410, 0xc34b50-0xc34b5f, 0x1574"
+    },
+    {
+      "id": "S5",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00435bf0.c",
+      "sha256": "b99257fba7fe261b955268a4f8e52d408cb890ac9b5549ce02aae11a0d4b465b",
+      "range": "whole file (BitSet128 operator|=)"
+    },
+    {
+      "id": "S6",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007706e0.c",
+      "sha256": "55d651864098bd104c469c8f0e5130e019a2773dab080b7a0369e316265b762d",
+      "range": "whole file (HasCollectible)"
+    },
+    {
+      "id": "S7",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/009305f0.c",
+      "sha256": "d5ff430aa0aa15c9d4a88f77d693f9bc68989d11390443876e6121923a68a907",
+      "range": "whole file (item-list scan, entry types {1,3,4})"
+    },
+    {
+      "id": "S8",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/005cd5c0.c",
+      "sha256": "a24e007b7f2bc5f65d0ad4b836d47d53f9e0227ac6d7385e36d045f4f4bea7a7",
+      "range": "whole file (setter: this+0x410..0x41c = 4 dwords)"
+    },
+    {
+      "id": "S9",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007aded0.c",
+      "sha256": "8054adf26d4f52c64f06b246b724c46333843f09dec84a79ffce3e0c01baccc7",
+      "range": "whole file (Entity_Knife spawn copying player+0x1488..0x1494)"
+    },
+    {
+      "id": "S10",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007ae030.c",
+      "sha256": "ffc4fce7d5db84936a6b2e11634168419c8f4acfe61f10998addd5012e6ade78",
+      "range": "whole file (second Entity_Knife spawn path)"
+    },
+    {
+      "id": "S11",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00755470.c",
+      "sha256": "f2e6574c490eca61ddc6fa602cd847180bc7c49dd57d9201857730e570c6c3f8",
+      "range": "lines around 613 (player init: 0x1488 zeroed, 0x1568=1.0f, 0x1574=0)"
+    },
+    {
+      "id": "S12",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00753da0.c",
+      "sha256": "5a82053632f4a97beb56ae04d455c41aab27c446a00dae8b332e47a4c0a296ac",
+      "range": "whole file (ctor: 0x1488/0x148c/0x1490/0x1494=0, 0x1498=1.0f, 0x149c=1.0f)"
+    },
+    {
+      "id": "S13",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00863e90.c",
+      "sha256": "f0994b6aeb79aa84c3b479c89cdc71055ce56a298e1278a67c6ab35adccc98da",
+      "range": "whole file (Lua cache-change notification, luaL_unref)"
+    },
+    {
+      "id": "S14",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/items.xml",
+      "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "range": "line 49 (id=48 CUPIDS_ARROW cache=tearflag); ids 222/237/306/336/358/379/392/677/132/159/185/69/316"
+    },
+    {
+      "id": "S15",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/scripts/enums.lua",
+      "sha256": "9737fc06f15ea26f397f8abe4ade01af105bdae1bec54b7ffbeacedd549dadb0",
+      "range": "4281-4312 (TEARFLAG helper + TearFlags table), 925-940 (CACHE_ flags)"
+    },
+    {
+      "id": "S16",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/symbols.jsonl",
+      "sha256": "not-hashed-this-run",
+      "range": "RTTI/vftable names for IsaacRepentancePlus::Entity_Tear (vftable 0x00b64eac)"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "从 0x763570 相关分支追 ID48 查询 -> 拥有/份数判断 -> 标志写入，核真实调用目标、位域和位宽。",
+      "status": "answered",
+      "findingIds": ["F1", "F2", "F3", "F4"]
+    },
+    {
+      "qid": "Q2",
+      "question": "重算如何清旧状态？无 48 / 一份 / 两份 / 移除 48，哪个字段发生什么变化？与 237 共存是 OR 还是覆盖或额外增效？",
+      "status": "answered",
+      "findingIds": ["F5", "F6", "F7"]
+    },
+    {
+      "qid": "Q3",
+      "question": "定位至少一个下游消费者入口交给 RE-106；给有依据的基线/重复/移除/共存向量。",
+      "status": "partial",
+      "findingIds": ["F8", "F9"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "player+0x1488 是 16 字节 BitSet128 TearFlags；player+0x1574 是 uint32 _cacheFlags，其 bit 0x20 为 CACHE_TEARFLAG，作为整段 tearflag 重建的门控。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S3", "S12", "S15"],
+      "instructionAddresses": ["0x007692b7", "0x007692bd", "0x007692d6", "0x00769426", "0x00753da0+ctor", "0x0086a163"],
+      "preconditions": "ECX(this) 为 Entity_Player（[EDI+0x2c]==1 等玩家判定）",
+      "limitations": "位图语义名 TearFlags 来自 Lua 属性注册字符串，不是符号表；16 字节上界由 ctor 在 0x1498 写 1.0f 反推",
+      "inferences": "0x1498/0x149c 是紧随其后的两个 float，不属于 TearFlags"
+    },
+    {
+      "id": "F2",
+      "claim": "ID48 的查询点是 0x007695fd `PUSH 0x30` + 0x00769601 `CALL 0x007706e0`，即 HasCollectible(48, false)，返回 bool；没有任何份数比较。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S6"],
+      "instructionAddresses": ["0x007695fb", "0x007695fd", "0x00769601", "0x00769606", "0x00769608"],
+      "preconditions": "玩家拥有 48 时 AL=1，跳转至 0x0076966b 置位",
+      "limitations": "HasCollectible 的完整语义（临时替换、角色形态门控）未逐分支展开，只按返回值用途判定为布尔",
+      "inferences": "份数不影响该路径：tearflag 段 708 条指令里取份数调用只出现 1 次且服务另一个位图"
+    },
+    {
+      "id": "F3",
+      "claim": "标志写入是 thiscall 的 128 位 `|=`：ECX = player+0x1488，src = 0x00c34b50，函数 FUN_00435bf0 对 4 个 dword 全做 OR。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S5"],
+      "instructionAddresses": ["0x0076966b", "0x00769671", "0x00769676", "0x00769426", "0x0076943b"],
+      "preconditions": "ECX 取自 [EBP-0x460]，该槽在 0x0076943b 被赋为 player+0x1488",
+      "limitations": "无",
+      "inferences": "写入是原地修改玩家字段，不经临时副本回写"
+    },
+    {
+      "id": "F4",
+      "claim": "TEAR_PIERCING 的常量 0x00c34b50 实测字节为 02 00 00 00 + 12x00，即 BitSet128(0x2,0,0,0) = dword0 bit1；按 enums.lua TEARFLAG(1) 对应 TEAR_PIERCING。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S15"],
+      "instructionAddresses": ["0x00c34b50 (VA)", "0x00c34b40 (VA)", "0x00c34b60 (VA)"],
+      "preconditions": "image base 0x00400000；文件偏移 0x00832b50 由 PE 节表映射得出",
+      "limitations": "常量内容是文件字节，不是运行期内存快照；.data 段无重定位到该处",
+      "inferences": "相邻常量 0x00020000(bit17) 与 0x00010000(bit16) 与 enums 的 TEAR_WAIT/TEAR_ORBIT 一致，交叉印证位序"
+    },
+    {
+      "id": "F5",
+      "claim": "TearFlags 每次重算都是先整体清零再重建：0x007692c6 载入 [0x00c79100]（16 个零字节，位于 .data 零填充虚拟尾部），0x007692d6 写入 [player+0x1488]。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S2", "S3"],
+      "instructionAddresses": ["0x007692c0", "0x007692c6", "0x007692d6"],
+      "preconditions": "player+0x1574 bit0x20 (CACHE_TEARFLAG) 已置位，否则整段跳过（JZ 0x00769c77）",
+      "limitations": "0x00c79100 的零值由 PE 节几何推断（RVA 0x879100 > .data rawsize 0x69e00，落在虚拟尾部），未做运行期读内存验证",
+      "inferences": "清除是消费型重算，不是增量维护"
+    },
+    {
+      "id": "F6",
+      "claim": "48、237、306、336、当前星座 306、形态 8、条目类型{1,3,4} 的 id237 七个条件 OR 进同一个 0xc34b50，因此 48 与 237 共存与单独 48 的 TearFlags 完全相同（无覆盖、无叠加、无额外增效）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S14"],
+      "instructionAddresses": ["0x007695fd", "0x0076960c", "0x0076961c", "0x0076962e", "0x0076963e", "0x0076964c", "0x0076965b", "0x0076966b"],
+      "preconditions": "七条判定互斥跳转到同一置位块 0x0076966b，任一成立即 OR 同一个位图",
+      "limitations": "0x0076961c 的 FUN_009305f0(237) 条目族语义（type 1/3/4）未定；items.xml 无 trinket 237",
+      "inferences": "0x0076963e 的 FUN_007c7960 推断为“当前星座 id”（HasCollectible(392) 门控 + 12 项常量表 + 与 306 比较）"
+    },
+    {
+      "id": "F7",
+      "claim": "段尾 0x00769c61 的 FUN_00863e90(player,0x20) 是 Lua cache 变更通知，不是清位；player+0x1574 的 0x20 位在本函数内未见清除指令。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S13"],
+      "instructionAddresses": ["0x00769c67", "0x00769c6a", "0x007692b2"],
+      "preconditions": "无",
+      "limitations": "全库扫 0x1574 与 AND/NOT 组合 0 命中，但不排除通过寄存器间接清除；清除点未定位",
+      "inferences": "推断由调用方在进入 0x00763570 前清除该位"
+    },
+    {
+      "id": "F8",
+      "claim": "player+0x1488 的第一个下游消费者是发射物生成：16 字节被按值拷入新实体；Entity_Tear 侧 setter 为 FUN_005cd5c0，目标字段 tear+0x410..0x41f。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S4", "S8", "S9", "S10", "S16"],
+      "instructionAddresses": ["0x00796c07", "0x00796c18", "0x0077c9cf", "0x007adf86", "0x007ae12f", "0x007a0ea8", "0x007ae29e", "0x007ae3bb", "0x007bf72c", "0x009f390a"],
+      "preconditions": "无",
+      "limitations": "未验证 Entity_Tear 类名与 FUN_005cd5c0 的绑定是唯一路径；+0x428 的 setter FUN_00456830 属另一类发射物",
+      "inferences": "泪弹在生成瞬间快照 TearFlags，之后玩家改动不影响已发射泪弹"
+    },
+    {
+      "id": "F9",
+      "claim": "有界否定：全量指令导出中不存在对 Entity_Tear 的 TearFlags（+0x410）直接 bit1 测试，碰撞时的贯穿消费点本卡未定位。",
+      "evidenceLevel": "unknown",
+      "sourceIds": ["S4"],
+      "instructionAddresses": [],
+      "preconditions": "搜索条件：TEST/AND/BT [reg+0x410],0x2 直接形式；以及 MOV reg,[reg+0x410] 后 12 条内 TEST/AND reg,0x2",
+      "limitations": "可能通过 BitSet128 辅助函数（0x00417170 / 0x00435c20 等）间接测试，本卡未追；也可能使用非 0x410 的字段偏移",
+      "inferences": "交 RE-106，建议从 Entity_Tear vtable 0x00b64eac 的 28 个虚函数逐个查 [this+0x410] 读取"
+    }
+  ],
+  "interface": {
+    "inputs": [
+      "player.HasCollectible(48) : bool",
+      "player.HasCollectible(237) : bool",
+      "itemList entry (type in {1,3,4}, id 237) : bool",
+      "player.HasCollectible(306) : bool",
+      "current zodiac sign id (FUN_007c7960, hypothesis) == 306 : bool",
+      "player.HasPlayerForm(8) : bool",
+      "player.HasCollectible(336) : bool"
+    ],
+    "persistentState": [
+      "player+0x1488 : TearFlags BitSet128, 16 bytes (4 x uint32, little-endian dwords)",
+      "player+0x1574 : uint32 _cacheFlags, bit 0x20 = CACHE_TEARFLAG (dirty gate)"
+    ],
+    "outputs": [
+      "player+0x1488 dword0 bit1 (0x00000002) set when any input is true",
+      "Lua cache notification for CACHE_TEARFLAG at 0x00769c6a (FUN_00863e90(player,0x20))"
+    ],
+    "units": [
+      "bit index 1 within a 128-bit BitSet128; dword = index/32, bit = index%32",
+      "no float, no frame/time unit involved in this mechanism"
+    ],
+    "updateOrder": [
+      "1. if (player+0x1574 & 0x20)==0 -> skip whole tearflag section (0x007692c0 JZ 0x00769c77)",
+      "2. clear player+0x1488..0x1497 with 16 zero bytes (0x007692c6/0x007692d6)",
+      "3. sequential OR of per-item/per-form flag constants into player+0x1488 (43 x FUN_00435bf0 calls)",
+      "4. FUN_00863e90(player,0x20) Lua cache notification (0x00769c6a)",
+      "5. fall through to the next cache section (0x00769c6f onward)"
+    ],
+    "rngEffects": [
+      "no RNG in the item-48 path itself",
+      "FUN_007c7960 (zodiac lookup) reads the Game Start Seed and indexes a 12-entry table; it does not draw a new random number per call in the observed instructions (hypothesis: it is a deterministic per-room sign lookup)"
+    ]
+  },
+  "vectors": [
+    {
+      "id": "V1",
+      "inputs": { "has48": false, "has237": false, "has306": false, "has336": false, "form8": false, "cacheTearflagDirty": true },
+      "expected": { "player+0x1488": "0x00000000 (dword0), other dwords determined by unrelated items", "bit1": 0 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x007692d6 clears 16 bytes; no 0xc34b50 OR executes because all seven conditions at 0x007695fd..0x00769667 fail"
+    },
+    {
+      "id": "V2",
+      "inputs": { "has48": true, "count48": 1, "cacheTearflagDirty": true },
+      "expected": { "player+0x1488": "0x00000002 (dword0)", "bit1": 1 },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x00769608 JNZ 0x0076966b -> OR with 0x00c34b50 = 0x00000002"
+    },
+    {
+      "id": "V3",
+      "inputs": { "has48": true, "count48": 2, "cacheTearflagDirty": true },
+      "expected": { "player+0x1488": "0x00000002 (dword0)", "identicalToV2": true },
+      "basis": "static-prediction",
+      "sourceIds": ["S2"],
+      "calculation": "HasCollectible returns bool; the tearflag section contains no count getter for 48, so count 2 cannot differ from count 1"
+    },
+    {
+      "id": "V4",
+      "inputs": { "had48": true, "has48": false, "cacheTearflagDirty": true },
+      "expected": { "bit1": 0, "note": "cleared only when CACHE_TEARFLAG is dirty and the rebuild runs" },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "full clear at 0x007692d6 then no OR -> bit1 stays 0"
+    },
+    {
+      "id": "V5",
+      "inputs": { "has48": true, "has237": true, "cacheTearflagDirty": true },
+      "expected": { "player+0x1488": "0x00000002 (dword0)", "identicalToV2": true },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "both conditions jump to the same OR of 0x00c34b50; OR is idempotent"
+    },
+    {
+      "id": "V6",
+      "inputs": { "has336": true, "has48": false, "cacheTearflagDirty": true },
+      "expected": { "bit1": 1, "note": "Dead Onion also sets TEAR_PIERCING through the same constant" },
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S2"],
+      "calculation": "0x0076965b HasCollectible(0x150) -> 0x0076966b OR 0xc34b50"
+    }
+  ],
+  "checks": [
+    { "name": "target sha256 matches card", "status": "passed", "evidenceFile": "report.md §0" },
+    { "name": "REA doctor ghidra/java healthy", "status": "passed", "evidenceFile": "../RE-000/20261017T063851Z/evidence/rea-doctor.txt" },
+    { "name": "REA MCP tool directory present in this host", "status": "failed", "evidenceFile": "report.md §0", "limitation": "tool search returned no rea_* tools; used existing exports instead" },
+    { "name": "constant 0x00c34b50 byte-verified against PE", "status": "passed", "evidenceFile": "pe_rva_read.py output (report.md §1)" },
+    { "name": "ID48 -> TEAR_PIERCING chain instruction-verified", "status": "passed", "evidenceFile": "evidence/tearflag-chain-00763570.txt" },
+    { "name": "no count getter for 48 inside tearflag section", "status": "passed", "evidenceFile": "report.md §2" },
+    { "name": "collision-time piercing consumer located", "status": "failed", "evidenceFile": "report.md §4 bounded negative", "limitation": "no direct bit1 test on +0x410 in the full instruction export" },
+    { "name": "CACHE_TEARFLAG clear site located", "status": "not-run", "evidenceFile": "report.md §6 U1", "limitation": "0x1574 AND/NOT scan returned 0 hits; needs caller analysis" },
+    { "name": "natural runtime / game launch", "status": "not-run", "evidenceFile": null, "limitation": "not authorized by the task package" },
+    { "name": "prepared-execution experiment", "status": "not-run", "evidenceFile": null, "limitation": "not required for a static answer; no isolated harness built" }
+  ],
+  "unknowns": [
+    {
+      "question": "player+0x1574 的 0x20 位在何处被清除",
+      "searched": "全量 instructions.jsonl.gz 中 0x1574 与 AND/NOT 组合；0x00763570 内 0x1574 全部 16 处访问",
+      "dependsOn": "callers of 0x00763570",
+      "nextQuery": "查 native_full/callgraph.jsonl 中 0x00763570 的 callers，逐个检查进入前的 cache 位处理"
+    },
+    {
+      "question": "碰撞时 TEAR_PIERCING 的真实消费点",
+      "searched": "TEST/AND/BT [reg+0x410],0x2 直接形式 0 命中；MOV reg,[reg+0x410] 后 12 条内位测试 3 命中均非 Entity_Tear",
+      "dependsOn": "Entity_Tear 虚函数表 0x00b64eac",
+      "nextQuery": "取 0x00b64eac 起 28 个有效代码指针，逐个查是否读 [this+0x410] 并调用 0x00417170/0x00435c20 做位图交集"
+    },
+    {
+      "question": "FUN_009305f0(237) 的条目族身份（type 1/3/4）",
+      "searched": "items.xml trinket 列表无 id 237；FUN_009305f0 伪代码只看类型过滤",
+      "dependsOn": "player+0x1508 容器条目类型的产生路径",
+      "nextQuery": "找向 player+0x1508 vector 写入 entry 的插入函数，确认 type 1/3/4 各由哪条拾取路径产生"
+    },
+    {
+      "question": "FUN_007c7960 是否确为当前星座 id",
+      "searched": "静态：HasCollectible(392 Zodiac) 门控 + 12 项常量表 0x00b6bb10 + 与 0x132 比较",
+      "dependsOn": "0x00b6bb10 起的 12 项常量内容",
+      "nextQuery": "读 0x00b6bb10 起 48 字节，核对是否等于 12 个星座道具 id"
+    },
+    {
+      "question": "48 在 player+0x1464 上的 +0.25xcount / +0.35xcount 两处数值累积的字段语义",
+      "searched": "0x00764efd（MULSS [0xbaa1d4]=0.25）、0x00766499 段（MULSS [0xbaa244]=0.35）、写入 0x007676c0 [EDI+0x1464]",
+      "dependsOn": "RE-201 对 0x1464 字段的独立取证",
+      "nextQuery": "交 RE-201；不要据本卡实现 48 的额外属性"
+    }
+  ],
+  "integrationNotes": [
+    "模型建议：tear 上使用 tearFlags:u128 + TEAR_PIERCING = 1n<<1n，而不是独立布尔加 237/306/336 各自分支。",
+    "生产端是布尔 OR，不看份数；重复持有 48 不叠加。",
+    "重算必须先整体清零再重建；Demo 若只做增量 |= 会出现“移除 48 后仍贯穿”。",
+    "TearFlags 在发射瞬间按 16 字节快照进泪弹实体，之后玩家改动不影响已发射泪弹。",
+    "原生 30/60Hz、伤害/射程单位换算不属本卡；本卡未给出任何时间或像素换算。",
+    "U5 的 +0.25/+0.35 累积仅为观测记录，未经 RE-201 确认前不得实现为 48 的属性加成。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

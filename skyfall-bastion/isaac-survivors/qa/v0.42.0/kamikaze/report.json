@@ -1,0 +1,123 @@
+{
+ "version": "0.42.0",
+ "passed": 14,
+ "checks": [
+  "version 0.42.0",
+  {
+   "name": "Kamikaze! is the active slot",
+   "detail": {
+    "id": 40,
+    "remaining": 0,
+    "cooldown": 30,
+    "ready": true
+   }
+  },
+  {
+   "name": "the blast costs real health (6 -> 4)",
+   "detail": {
+    "hp": 4,
+    "enemy": 0,
+    "rocks": 0,
+    "bombs": 0
+   }
+  },
+  {
+   "name": "a nearby enemy is damaged (80 -> 0)",
+   "detail": {
+    "hp": 4,
+    "enemy": 0,
+    "rocks": 0,
+    "bombs": 0
+   }
+  },
+  {
+   "name": "rocks inside the blast are removed",
+   "detail": {
+    "hp": 4,
+    "enemy": 0,
+    "rocks": 0,
+    "bombs": 0
+   }
+  },
+  "the fuse is immediate",
+  {
+   "name": "the 30 s cooldown starts",
+   "detail": {
+    "id": 40,
+    "remaining": 29.88333333333334,
+    "ready": false
+   }
+  },
+  "a second press on cooldown does nothing",
+  "trial menu lists 神风！",
+  {
+   "name": "Chinese preview names the blast",
+   "detail": "神风！"
+  },
+  "offline file is 0.42.0",
+  {
+   "name": "offline Kamikaze still hurts the player",
+   "detail": {
+    "hp": 6,
+    "after": 4
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "pickup": {
+   "x": 461.4,
+   "y": 224,
+   "vx": 130,
+   "vy": 0,
+   "hp": 6,
+   "maxHp": 6,
+   "soul": 0,
+   "blackMask": 0,
+   "totalHp": 6,
+   "character": "isaac",
+   "invulnerable": false,
+   "shadowRemaining": 0,
+   "hurtCooldownTicks": 0,
+   "hurtCooldownSeconds": 0,
+   "charge": 0
+  },
+  "blast": {
+   "before": {
+    "hp": 6,
+    "enemy": 80,
+    "rocks": 1
+   },
+   "after": {
+    "hp": 4,
+    "enemy": 0,
+    "rocks": 0,
+    "bombs": 0
+   }
+  },
+  "slot": {
+   "id": 40,
+   "remaining": 29.88333333333334,
+   "ready": false
+  },
+  "offline": {
+   "hp": 6,
+   "after": 4
+  }
+ },
+ "screenshots": [
+  "01-kamikaze.png",
+  "02-preview-zh.png",
+  "03-offline.png"
+ ]
+}

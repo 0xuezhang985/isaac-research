@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {nativeLilMonstroStep} from './native-lil-monstro.mjs';
+import {nativeCommonFamiliarProjectiles} from './projectile-candidate.mjs';
+import {nativeFollowParent} from 'file:///F:/xuhuohua/skyfall-bastion/isaac-survivors/native-familiar-follow.js';
+import {nativePositionStep} from 'file:///F:/xuhuohua/skyfall-bastion/isaac-survivors/native-motion.js';
+const read=n=>JSON.parse(fs.readFileSync(new URL(n,import.meta.url),'utf8'));
+const results={chargeTicks:0,projectileCases:0,projectileFields:0,followTicks:0,followFields:0,failures:[]};
+const eq=(a,b,key)=>{try{assert.deepEqual(a===0?0:a,b===0?0:b);}catch{results.failures.push({key,actual:a,expected:b});}};
+const c=read('charge-native-2.json');eq(c,read('charge-native-3.json'),'charge rerun');
+for(const row of c.cases){const s={...row.initial};for(const [i,t]of row.ticks.entries()){const r=nativeLilMonstroStep(s,t.input,c.animations,{random:()=>t.input.random});const out={fireDelay:s.fireDelay,shootTimer:s.shootTimer,direction:s.direction,flip:s.flip,events:r.events,draws:r.draws};eq(out,t.output,`${row.scenario}.${i}`);results.chargeTicks++;}}
+const p=read('projectile-native-1.json');eq(p,read('projectile-native-2.json'),'projectile rerun');
+for(const [i,row]of p.cases.entries()){let draws=0;const queries=[];const out=nativeCommonFamiliarProjectiles({...row.input,factoryHeight:-23.75,factoryRange:0,factoryConsumesRandom:false},()=>row.input.random[draws++],q=>{queries.push(q);return row.input.ownerParams;});eq(draws,row.output.draws,`draws${i}`);eq(queries,row.output.ownerQueries,`queries${i}`);eq(out.length,row.output.tears.length,`count${i}`);for(const [j,t]of row.output.tears.entries())for(const[k,v]of Object.entries(t)){eq(out[j][k==='heightOffset'?'range':k],v,`${i}.${j}.${k}`);results.projectileFields++;}results.projectileCases++;}
+for(const row of read('follow-native-1.json').cases){const q={x:0,y:0,vx:0,vy:0,friction:1,baseFriction:1,step:1,orbitX:0,orbitY:0,anchorX:0,anchorY:0,anchorVX:0,anchorVY:0,anchorCounter:0,anchorIndex:0,...row.initial},owner={type:1,x:120,y:60};const parent={type:3,variant:3,state:row.scenario==='skip-ineligible'?1:0,follower:true,parent:owner};const king={type:3,variant:109,alive:true,owner,parent:null,x:77,y:-35};for(const[i,t]of row.ticks.entries()){Object.assign(parent,t.parent);nativeFollowParent(q,{owner,parent:['orphan','king-fallback'].includes(row.scenario)?null:parent,kings:row.scenario==='king-fallback'?[king]:[],leash:row.leash});for(const[k,v]of Object.entries(t.follow)){eq(q[k],v,`${row.scenario}.${i}.follow.${k}`);results.followFields++;}Object.assign(q,nativePositionStep(q));for(const[k,v]of Object.entries(t.motion)){eq(q[k],v,`${row.scenario}.${i}.position.${k}`);results.followFields++;}results.followTicks++;}}
+fs.writeFileSync(new URL('comparison-final.json',import.meta.url),JSON.stringify(results,null,2));console.log(JSON.stringify({...results,failures:results.failures.slice(0,15)}));process.exitCode=results.failures.length?1:0;

@@ -1,0 +1,86 @@
+{
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "cases": [
+    {
+      "name": "SplatColor",
+      "address": "0x4e47a0",
+      "bytes": "8d81e4010000c3",
+      "base": "0x10000000",
+      "returned": "0x100001e4",
+      "offset": "0x1e4"
+    },
+    {
+      "name": "SplatColor",
+      "address": "0x4e47a0",
+      "bytes": "8d81e4010000c3",
+      "base": "0x10012340",
+      "returned": "0x10012524",
+      "offset": "0x1e4"
+    },
+    {
+      "name": "SplatColor",
+      "address": "0x4e47a0",
+      "bytes": "8d81e4010000c3",
+      "base": "0x11000000",
+      "returned": "0x110001e4",
+      "offset": "0x1e4"
+    },
+    {
+      "name": "GetColor",
+      "address": "0x505b60",
+      "bytes": "8d81f0000000c3",
+      "base": "0x10000000",
+      "returned": "0x100000f0",
+      "offset": "0xf0"
+    },
+    {
+      "name": "GetColor",
+      "address": "0x505b60",
+      "bytes": "8d81f0000000c3",
+      "base": "0x10012340",
+      "returned": "0x10012430",
+      "offset": "0xf0"
+    },
+    {
+      "name": "GetColor",
+      "address": "0x505b60",
+      "bytes": "8d81f0000000c3",
+      "base": "0x11000000",
+      "returned": "0x110000f0",
+      "offset": "0xf0"
+    }
+  ],
+  "instructions": 12,
+  "sources": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\004e47a0.c",
+      "sha256": "fee7ebd985110fdbec40d7c8a627045b5c3588bc8aa0156e5672d49204e84318"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00456380.c",
+      "sha256": "8f02412b1cfdbe7a9e5c5618d1095d6f735cce355a267d2d17c1d112476569d1"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00505b60.c",
+      "sha256": "f9cf1852cd8ad46a443f5e4e2da7944c1dc499137a049b2de70c6ff7b7e38095"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00866960.c",
+      "sha256": "294e0f08d6e1def3edd83fdb41d4248ea92659ccf9e6eb405c58977f72941493"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006b45c0.c",
+      "sha256": "3d8ab521d52d482001bad9742b0b740b1d88be6e6de8d1a7f2336b80be03cc24"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00495610.c",
+      "sha256": "e70b31a4e632797a6cc3865cfdb17fa5f1c8dff21a18a5120020018ac63d2956"
+    }
+  ],
+  "generatorSha256": "cd865ce16fe20fe858fce1ec726292203136cfe3999ba90833e1a34b9846fecc",
+  "registration": "0x866960: SplatColor getter0x4e47a0 setter0x456380; GetColor getter0x505b60",
+  "deathConsumer": "0x6b45c0 passes Entity+0x1e4 to the color of effect1000:7",
+  "limits": [
+    "Getter and static use evidence only, not complete original rendering or death effect execution."
+  ]
+}

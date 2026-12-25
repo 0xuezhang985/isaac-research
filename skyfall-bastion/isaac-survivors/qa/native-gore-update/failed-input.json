@@ -1,0 +1,635 @@
+{
+  "index": 72,
+  "label": "non-loop animation end does not falsely advance past its last frame",
+  "input": {
+    "world": {
+      "entry": "joined",
+      "entities": [
+        null
+      ],
+      "calls": [
+        0
+      ],
+      "mode": 0,
+      "roomType": 0,
+      "nextId": 999,
+      "enemyCount": 4,
+      "bossCount": 2,
+      "lists": {
+        "ordinary": {
+          "values": [],
+          "capacity": 16
+        },
+        "priority": {
+          "values": [],
+          "capacity": 16
+        },
+        "updates": {
+          "values": [],
+          "capacity": 16
+        },
+        "sorted": {
+          "values": [],
+          "capacity": 16
+        },
+        "familiar206": {
+          "values": [],
+          "capacity": 16
+        }
+      },
+      "cache": [],
+      "postFilters": [],
+      "postEvents": false,
+      "image": {
+        "entry": "effect",
+        "paths": [
+          [
+            "effects/Effect_033_ToothGibs.png",
+            "C:/fixture/0.png"
+          ]
+        ],
+        "existingFiles": [
+          "C:/fixture/0.png"
+        ],
+        "images": [
+          {
+            "name": "C:/fixture/0.png",
+            "flags": 1,
+            "texture": 100,
+            "params": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "refs": 1
+          }
+        ],
+        "primary": [
+          0
+        ],
+        "secondary": [],
+        "layers": [
+          {
+            "image": null,
+            "ready": 0,
+            "dirty": 0,
+            "params": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "calls": 1,
+        "effect": {
+          "binding": {
+            "entry": "joined",
+            "paths": [
+              "gfx/",
+              ""
+            ],
+            "caches": [
+              {
+                "keyName": "gfx/fixture.anm2",
+                "refs": 2,
+                "stale": false,
+                "layers": [
+                  {
+                    "name": "body",
+                    "sheet": "effects/Effect_033_ToothGibs.png"
+                  }
+                ],
+                "channels": [],
+                "defaultAnimation": "Gib01",
+                "animationCount": 8,
+                "eventCount": 0
+              }
+            ],
+            "requests": [
+              {
+                "filename": "fixture.anm2",
+                "loadGraphics": false
+              }
+            ],
+            "existingFiles": [],
+            "renderFlags": 0,
+            "sprite": {
+              "filename": "",
+              "defaultAnimation": "Old",
+              "flags": 128,
+              "shadowIndex": 5,
+              "ready": false,
+              "base": {
+                "frame": 2.5,
+                "playing": true,
+                "events": 7,
+                "history": 9,
+                "layers": [
+                  2,
+                  0
+                ],
+                "channels": [
+                  1
+                ]
+              },
+              "overlay": {
+                "frame": 2.5,
+                "playing": true,
+                "events": 7,
+                "history": 9,
+                "layers": [
+                  2,
+                  0
+                ],
+                "channels": [
+                  1
+                ]
+              }
+            },
+            "initSetup": {
+              "entry": "joined",
+              "request": {
+                "type": 1000,
+                "variant": 99,
+                "subtype": 1,
+                "seed": 17
+              },
+              "fillWord": 2779096485,
+              "overrides": [],
+              "position": {
+                "x": 10.25,
+                "y": -8.5
+              },
+              "velocity": {
+                "x": -2.25,
+                "y": 3.5
+              },
+              "stage": 1,
+              "frame": 100,
+              "gameFlags": 0,
+              "pendingCount": 2,
+              "points": [
+                {
+                  "x": 2,
+                  "y": 3
+                }
+              ],
+              "shapeCapacity": 64,
+              "oldShape": {
+                "radius": 3,
+                "scaleX": 1,
+                "scaleY": 1
+              },
+              "shapeRequest": {
+                "radius": 8,
+                "scaleX": 1,
+                "scaleY": 0.6,
+                "vertices": 8
+              },
+              "configs": [
+                {
+                  "type": 1000,
+                  "variant": 35,
+                  "subtype": 0,
+                  "friction": 0.875,
+                  "contactDamage": 1,
+                  "radius": 8,
+                  "scaleX": 1,
+                  "scaleY": 0.6,
+                  "mass": 10,
+                  "speed": 2.5,
+                  "health": 20,
+                  "stageHealth": 2,
+                  "vertices": 8,
+                  "loaded": true,
+                  "gridClass": "",
+                  "heapString": false
+                }
+              ],
+              "shapeConfig": 0,
+              "references": [
+                false,
+                false
+              ],
+              "luaReference": false,
+              "temporaryVector": [
+                3,
+                7
+              ],
+              "oldExtra": null,
+              "referenceNotify": false,
+              "factorySetup": {
+                "entry": "death",
+                "type": 1000,
+                "pool": {
+                  "cursor": -1,
+                  "activeDefault": 0,
+                  "activeOverrides": [],
+                  "flagsDefault": 0,
+                  "flagsOverrides": [],
+                  "laserDefault": 0,
+                  "laserOverrides": []
+                },
+                "calls": [
+                  1
+                ],
+                "factory": {
+                  "variant": 99,
+                  "subtype": 1,
+                  "seed": 17,
+                  "flags": 0,
+                  "position": {
+                    "x": 10.25,
+                    "y": -8.5
+                  },
+                  "velocity": {
+                    "x": -2.25,
+                    "y": 3.5
+                  },
+                  "mode": 1,
+                  "luaEnabled": false,
+                  "parent": null,
+                  "oldOwner": false
+                },
+                "emitter": {
+                  "seed": 5489,
+                  "variant": 35,
+                  "count": 4,
+                  "speed": 5,
+                  "subtype": 0
+                },
+                "audio": {
+                  "entry": "death",
+                  "soundId": 496,
+                  "tableSize": 497,
+                  "preloaded": true,
+                  "lastFrame": -1,
+                  "nextFrame": -1,
+                  "lastVolume": 0.5,
+                  "rngState": 1,
+                  "managerVolume": 1,
+                  "globalVolume": 1,
+                  "samples": [
+                    {
+                      "present": true,
+                      "loop": 0,
+                      "playing": 0,
+                      "paused": 0,
+                      "volume": 0.5,
+                      "pan": 0,
+                      "pitch": 1,
+                      "stream": false,
+                      "voiceLoop": 0,
+                      "voiceVolume": 0.5,
+                      "voicePan": 0,
+                      "voicePitch": 1,
+                      "handle": 0,
+                      "channels": 1,
+                      "sampleRate": 22050,
+                      "pcm": "0000ff7f00000080"
+                    }
+                  ],
+                  "poolStates": [
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116,
+                    4116
+                  ],
+                  "retiredSlot": -1,
+                  "retiredHandle": 0,
+                  "requests": [
+                    {
+                      "id": 496,
+                      "volume": 0.8,
+                      "delay": 2,
+                      "loop": 0,
+                      "pitch": 1,
+                      "pan": 0,
+                      "frame": 100
+                    }
+                  ],
+                  "death": {
+                    "entry": "direct",
+                    "entity": {
+                      "type": 10,
+                      "variant": 0,
+                      "boss": false,
+                      "removed": false,
+                      "flagsLo": 0,
+                      "flagsHi": 262144,
+                      "status218": 0,
+                      "stateC64": 0,
+                      "configBoss": false,
+                      "configFlags": 0,
+                      "goreCount": 4
+                    },
+                    "capacity": 32,
+                    "pendingRaw": [
+                      [
+                        1080033280,
+                        2779096485,
+                        32768,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                      ]
+                    ],
+                    "archiveRaw": [],
+                    "totals": [
+                      1080033280,
+                      32768,
+                      0
+                    ],
+                    "sourceWords": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "seed": 5489
+                  }
+                }
+              }
+            },
+            "animations": [
+              {
+                "name": "Gib01",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib02",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib03",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib04",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib05",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib06",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib07",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              },
+              {
+                "name": "Gib08",
+                "frameCount": 39,
+                "loop": false,
+                "layers": [
+                  [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9,
+                    11,
+                    13,
+                    15,
+                    39
+                  ]
+                ],
+                "channels": [],
+                "events": []
+              }
+            ]
+          },
+          "globalSeed": null,
+          "room": {
+            "type": 1,
+            "descriptor": true,
+            "id": 0,
+            "dataType": 1
+          },
+          "roomColor": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animationOwner": true,
+    "color": null,
+    "heightArgument": null,
+    "overrides": {
+      "animationSpeed": 39
+    },
+    "freeze": false,
+    "lifetime": -1,
+    "worldFlag": false,
+    "challenge22": false,
+    "roomSpeedMode": 0,
+    "roomShape": null,
+    "bounds": [
+      -20,
+      -20,
+      20,
+      20
+    ]
+  }
+}

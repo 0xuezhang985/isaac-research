@@ -1,0 +1,30 @@
+{
+ "schema": "tearflag-bit-site@1",
+ "bit": 24,
+ "value": "0x1000000",
+ "address": "0x0079725d",
+ "function": "not analysed by Ghidra auto-analysis; dumped by disassembling a window (DumpNear.java)",
+ "listing": [
+  "00797258  CALL 0x00417830            ; returns the player's tear-flag word",
+  "0079725d  AND EAX,0x1000000          ; test bit 24",
+  "00797262  XOR EDX,EDX",
+  "00797264  OR EAX,EDX",
+  "00797266  JNZ 0x0079740c             ; bit set -> leave the branch",
+  "0079726c  MOV ECX,[EBP-0x9ec]",
+  "00797272  LEA EAX,[EBP-0xa60]",
+  "00797278  PUSH EAX",
+  "00797279  CALL 0x004172d0",
+  "00797284  MOV dword ptr [EBP+0xafc],0x3f000000   ; 0.5f constant",
+  "00797298  CALL 0x00a104e0",
+  "007972a4  CALL 0x00428910",
+  "007972af  PUSH 0x0",
+  "007972b1  PUSH 0x1000000            ; the flag value, as an argument",
+  "007972b6  CALL 0x00456490            ; helper that applies a tear flag",
+  "007972c0  CALL 0x00417620            ; alternate branch when the selector is not 9",
+  "007972cc  CMP EAX,0x2"
+ ],
+ "reading": "the branch first tests bit 24 on the player flag word, and if it is absent it calls 0x00456490 with the flag value, so 0x456490 applies a tear flag to the player; the branch is selected by a value that is compared against 9 and 2",
+ "open_question": "the semantic name of bit 24 (what the flag makes tears do) is still unknown; only the apply path is evidenced",
+ "how_dumped": "DumpNear.java disassembles a window around an interior address because Ghidra auto-analysis never turned this region into code; the earlier DumpAt returned 0 functions for the same address",
+ "artifacts": ["F:/xuhuohua/isaac-re-analysis/ghidra-dump/bit24-near.txt"]
+}

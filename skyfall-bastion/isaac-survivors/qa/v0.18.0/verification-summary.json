@@ -1,0 +1,150 @@
+{
+ "version": "0.18.0",
+ "verifiedAt": "2026-10-18T01:52:05.882Z",
+ "scope": "UI rework toward the original Isaac HUD: integer-scaled HUD canvas with original HUD sprites and BMFont fonts, native stat format, streak notices, original minimap and boss bar, EID-style item text, touch controls only while playing, official Chinese item names. Gameplay unchanged.",
+ "ruleFiles": 95,
+ "ruleTests": 42277,
+ "ruleFailures": 0,
+ "newRuleFiles": {
+  "test/hud-canvas.test.mjs": 7
+ },
+ "updatedExpectations": [
+  "animation-timeline: 1176 tracks (+69 from six original HUD actors)",
+  "game: 44 crop exceptions (ui_streak 416x64 crops on 400x64 / 168x35 sheets, transparent exterior)",
+  "hud: stat rows in native units and %.2f; beam rows keep native shot speed/range, tick in the Brimstone note",
+  "samson: HUD shot speed and range in native units (1.31, 5.00)",
+  "tear-traits: native HUD order range before shot speed",
+  "bulk-items: Chinese label 移速"
+ ],
+ "nativeEvidence": {
+  "statHud": "0x84c2c0 rows 12 px apart, value at icon+16,+1, font object +0x4b03c = LuaMiniOutlined (loaded 0x953e84), \"%.2f\"",
+  "statValues": "0x84ca45: speed +0x1568, tears 30/(MaxFireDelay+1), damage +0x1470, range TearRange/40, shot speed +0x1464, luck +0x156c",
+  "pickups": "0x9a45ec \"%02d\"/\"%03d\", font object +0x4afa4 = PFTempestaSevenCondensed (loaded 0x953ddd)",
+  "streak": "0x8410d0 title +0x4aff0, subtitle +0x4b088; 0x951980 language table (English Upheaval/PFTempesta, Chinese UpheavalExtended/LanaPixel)",
+  "deltaColours": "0xb6e24c <color=FF3BF745>+%.2f, 0xb6e27c <color=FFF7513B>%.2f"
+ },
+ "fonts": {
+  "lua": {
+   "source": "afterbirthp/resources/font/luaminioutlined.fnt",
+   "glyphs": 95,
+   "pages": [
+    "assets/d97f200cbb12-luaminioutlined_0.png"
+   ]
+  },
+  "tempesta": {
+   "source": "afterbirthp/resources/font/pftempestasevencondensed.fnt",
+   "glyphs": 303,
+   "pages": [
+    "assets/a9882f98e09c-pftempestasevencondensed_0.png"
+   ]
+  },
+  "upheaval": {
+   "source": "afterbirthp/resources/font/upheaval.fnt",
+   "glyphs": 1060,
+   "pages": [
+    "assets/a2bbbfcd8806-upheaval_0.png"
+   ]
+  },
+  "lana": {
+   "source": "afterbirthp/resources/font/cjk/lanapixel.fnt",
+   "glyphs": 652,
+   "pages": [
+    "assets/c31d66db616d-lanapixel_0.png"
+   ]
+  }
+ },
+ "browserChecks": {
+  "timeline-results.json": 12,
+  "browser-results.json": 35,
+  "color-browser-results.json": 40,
+  "homing-browser-results.json": 15,
+  "runtime-offline-results.json": 11,
+  "multibeam-results.json": 27,
+  "active-time/report.json": 68,
+  "chub/results.json": 22,
+  "contact-corridors/report.json": 23,
+  "continuous/report.json": 23,
+  "damage-clock/report.json": 15,
+  "enemies/results.json": 21,
+  "health/report.json": 19,
+  "horf/report.json": 18,
+  "item-stats/report.json": 996,
+  "pyromaniac/report.json": 19,
+  "samson/report.json": 23,
+  "shadows/report.json": 32,
+  "trial/report.json": 305,
+  "dashboard/browser-report.json": 23,
+  "tear-traits-browser-results.json": 34,
+  "native-stats-browser-results.json": 29,
+  "hud/report.json": 171
+ },
+ "totalBrowserChecks": 1981,
+ "qaScriptChanges": [
+  "check-v0180-item-stats-browser: stats/item-text geometry from hudCanvas.rects (DOM mirrors are visually hidden); whole-device-pixel check replaces per-row DOM fit; native speed raw (x130)",
+  "check-v0180-samson: shot speed/range expectations in native units 1.31 / 5.00",
+  "check-v0180-shadows: stats/item-text geometry from hudCanvas.rects",
+  "v0.18.0/tear-traits-browser: native change order and Dead Onion shot speed 0.60",
+  "v0.18.0/native-stats-browser: speed 1.30, luck 1.00 (native format)",
+  "new v0.18.0/hud-browser.mjs (171 checks)"
+ ],
+ "naturalRuns": 30,
+ "naturalWins": 16,
+ "naturalDeaths": 14,
+ "naturalTimedOut": 0,
+ "gameplayChanged": false,
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 5105123,
+  "sha256": "651598aef8415f108a3fef196720860d12ddb60b6724c5746187999b29344e6f",
+  "offlineRequests": 0
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.18.0"
+ },
+ "assets": {
+  "actors": 43,
+  "items": 58,
+  "sourceRecords": 135,
+  "previousSourceRecords": 123,
+  "backup": "qa/v0.18.0/backup-from-0.17.0"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 101,
+  "changed": [
+   "src\\catalog.js",
+   "src\\expedition.js",
+   "src\\floors.js",
+   "src\\survival.js",
+   "src\\pixel\\pixel-game-view.js",
+   "src\\pixel\\pixel-view.js",
+   "index.html",
+   "package.json"
+  ]
+ },
+ "acceptedMilestonesAdded": 0,
+ "externalClaudeReview": false,
+ "visualReview": [
+  "hud/desktop-nearby.png",
+  "hud/desktop-streak.png",
+  "hud/desktop-boss.png",
+  "hud/desktop-zh.png",
+  "hud/desktop-pause.png",
+  "hud/390x844@3.png",
+  "hud/844x390@3.png",
+  "hud/568x320@1.png",
+  "hud/320x568@1.png",
+  "hud/offline.png",
+  "dashboard/desktop.png"
+ ],
+ "limits": [
+  "Absolute HUD coordinates (hearts, active slot, minimap, clock) are demo layout; only stat/pickup format and relative placement come from the EXE",
+  "Keys, trinkets, pockets and devil/angel chance HUD rows not ported (systems absent in the demo)",
+  "Chinese titles use LanaPixel, not UpheavalExtended page 1; LanaPixel lacks 镰 and 陨 (system-font fallback)",
+  "Menus, toolbar and settings remain DOM with system fonts (polish only)",
+  "World canvas scaling unchanged (non-integer)",
+  "Boss bar red tint and paper stretching are demo choices"
+ ]
+}

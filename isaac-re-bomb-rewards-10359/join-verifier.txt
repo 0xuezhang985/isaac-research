@@ -1,0 +1,26 @@
+ const joinedBytes=gunzipSync(read('qa/reward-bomb-hazards/producer-paths.json.gz'));
+ assert.equal(sha(joinedBytes),'334b9fcc801033e65f010f7f3b3ae3831942f1c08bd0f1485b9a5297be05f9df');
+ const joined=JSON.parse(joinedBytes),domains={},childKeys=new Set();let trajectories=0,blasts=0;
+ for(const {id,q,owner,expected,producerResult,selector,children} of joined){
+  const [v,count,seed,boost,playerType,,,,shifts]=q;
+  const p=nativeFamiliarReward({variant:v,count,seed,shifts},{valid:true,bff:!!boost,playerType});
+  assert.deepEqual([p.count,p.seed],[producerResult[0],producerResult[1]]);
+  assert.deepEqual(['spawn',p.spawn.type,p.spawn.variant,p.spawn.subtype,p.spawn.seed],producerResult[2].find(x=>x[0]==='spawn'));
+  const z=resolveResourcePickup({variant:p.spawn.variant,subtype:p.spawn.subtype,seed:p.spawn.seed,mode:0,ownerType:owner,items:[],unlocks:{sticky:true,lucky:true,goldCoin:true,goldBomb:true,blackSack:true}});
+  assert.deepEqual([z.variant,z.subtype,z.seed],selector);assert.equal(expected,z.variant+'.'+z.subtype);
+  (domains[id]??=[]).push(expected);const child=rewardBombConversion(z.variant,z.subtype);
+  if(child===null){assert.equal(children.length,0);continue;}
+  assert.deepEqual(children.map(c=>c.global),[1,0xffffffff]);childKeys.add('4.'+child+'.0');
+  for(const tr of children){
+   trajectories++;assert.deepEqual(tr.conversion,[['global'],['spawn',4,child,0,tr.global,[20,-28],[0,0],0],['remove']]);
+   const b=initRewardBomb(child,tr.global);assert.deepEqual([b.fuse,b.seed,b.damage,b.radius],tr.initial);
+   for(const [n,s,e] of tr.cycles){for(let i=0;i<n;i++)assert.equal(stepRewardBombFuse(b).action,'wait');
+    const req=stepRewardBombFuse(b);assert.equal(req.action,'blast');blasts++;
+    assert.deepEqual([b.fuse,b.seed,+b.spent,b.resetCounter,[b.vx,b.vy]],s);
+    assert.deepEqual(e[0],['blast',req.damage,req.flags,req.radius,[1,req.damageFlags,0,0]]);
+   }
+  }
+ }
+ for(const id of [131,362])assert.deepEqual(domains[id].sort(),['40.1','40.2','40.3','40.4','40.5','40.6','42.1']);
+ assert.deepEqual(domains[271].sort(),['40.1','40.2','42.1']);
+

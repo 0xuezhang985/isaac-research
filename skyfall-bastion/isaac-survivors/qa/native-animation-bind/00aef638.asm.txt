@@ -1,0 +1,36 @@
+00aef638 push 0xc
+00aef63a push 0xbd5b08
+00aef63f call 0xaf0430
+00aef644 mov byte ptr [ebp - 0x19], 0
+00aef648 mov ebx, dword ptr [ebp + 0xc]
+00aef64b mov eax, ebx
+00aef64d mov edi, dword ptr [ebp + 0x10]
+00aef650 imul eax, edi
+00aef653 mov esi, dword ptr [ebp + 8]
+00aef656 add esi, eax
+00aef658 mov dword ptr [ebp + 8], esi
+00aef65b and dword ptr [ebp - 4], 0
+00aef65f mov eax, edi
+00aef661 dec edi
+00aef662 mov dword ptr [ebp + 0x10], edi
+00aef665 test eax, eax
+00aef667 je 0xaef67e
+00aef669 sub esi, ebx
+00aef66b mov dword ptr [ebp + 8], esi
+00aef66e mov ecx, dword ptr [ebp + 0x14]
+00aef671 call dword ptr [0xb18a28]
+00aef677 mov ecx, esi
+00aef679 call dword ptr [ebp + 0x14]
+00aef67c jmp 0xaef65f
+00aef67e mov al, 1
+00aef680 mov byte ptr [ebp - 0x19], al
+00aef683 mov dword ptr [ebp - 4], 0xfffffffe
+00aef68a call 0xaef6ad
+00aef68f mov ecx, dword ptr [ebp - 0x10]
+00aef692 mov dword ptr fs:[0], ecx
+00aef699 pop ecx
+00aef69a pop edi
+00aef69b pop esi
+00aef69c pop ebx
+00aef69d leave 
+00aef69e ret 0x10

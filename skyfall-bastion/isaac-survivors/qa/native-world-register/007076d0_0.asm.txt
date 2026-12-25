@@ -1,0 +1,48 @@
+007076d0: push ebp
+007076d1: mov ebp, esp
+007076d3: mov eax, dword ptr [ebp + 8]
+007076d6: cmp dword ptr [eax], 0
+007076d9: jle 0x7076e1
+007076db: mov dword ptr [eax], 0
+007076e1: mov eax, dword ptr [ecx]
+007076e3: cmp eax, 0xd9
+007076e8: jg 0x707711
+007076ea: je 0x70774d
+007076ec: sub eax, 0xa
+007076ef: cmp eax, 0xc6
+007076f4: ja 0x707760
+007076f6: movzx eax, byte ptr [eax + 0x707774]
+007076fd: jmp dword ptr [eax*4 + 0x707764]
+00707704: cmp dword ptr [edx], 1
+00707707: jne 0x707760
+00707709: mov dword ptr [edx], 0
+0070770f: pop ebp
+00707710: ret 
+00707711: cmp eax, 0x32c
+00707716: jg 0x707741
+00707718: je 0x707739
+0070771a: sub eax, 0x129
+0070771f: je 0x707726
+00707721: sub eax, 2
+00707724: jne 0x707760
+00707726: mov dword ptr [ecx], 0xa
+0070772c: cmp dword ptr [edx], 0
+0070772f: jle 0x707760
+00707731: mov dword ptr [edx], 0
+00707737: pop ebp
+00707738: ret 
+00707739: mov dword ptr [ecx], 0xc
+0070773f: pop ebp
+00707740: ret 
+00707741: sub eax, 0x32e
+00707746: je 0x70775a
+00707748: sub eax, 0xa
+0070774b: jne 0x707760
+0070774d: cmp dword ptr [edx], 0
+00707750: jle 0x707760
+00707752: mov dword ptr [edx], 0
+00707758: pop ebp
+00707759: ret 
+0070775a: mov dword ptr [ecx], 0x55
+00707760: pop ebp
+00707761: ret 

@@ -1,0 +1,59 @@
+00424310: push ebp
+00424311: mov ebp, esp
+00424313: push -1
+00424315: push 0xaf192d
+0042431a: mov eax, dword ptr fs:[0]
+00424320: push eax
+00424321: sub esp, 8
+00424324: push esi
+00424325: push edi
+00424326: mov eax, dword ptr [0xbf93b4]
+0042432b: xor eax, ebp
+0042432d: push eax
+0042432e: lea eax, [ebp - 0xc]
+00424331: mov dword ptr fs:[0], eax
+00424337: mov edi, ecx
+00424339: mov dword ptr [ebp - 0x10], edi
+0042433c: mov dword ptr [edi], 0
+00424342: mov dword ptr [edi + 0x10], 0
+00424349: mov dword ptr [edi + 0x14], 0xf
+00424350: mov byte ptr [edi], 0
+00424353: lea esi, [edi + 0x18]
+00424356: mov dword ptr [ebp - 4], 0
+0042435d: push 0x14
+0042435f: mov dword ptr [ebp - 0x14], esi
+00424362: mov dword ptr [esi], 0
+00424368: mov dword ptr [esi + 4], 0
+0042436f: call 0xa0f4c0
+00424374: add esp, 4
+00424377: mov ecx, edi
+00424379: mov dword ptr [eax], eax
+0042437b: mov dword ptr [eax + 4], eax
+0042437e: mov dword ptr [eax + 8], eax
+00424381: mov word ptr [eax + 0xc], 0x101
+00424387: mov dword ptr [esi], eax
+00424389: mov dword ptr [edi + 0x20], 0
+00424390: mov dword ptr [edi + 0x24], 0
+00424397: mov dword ptr [edi + 0x28], 0
+0042439e: mov dword ptr [edi + 0x2c], 0
+004243a5: mov dword ptr [edi + 0x30], 0
+004243ac: mov dword ptr [edi + 0x34], 0
+004243b3: mov dword ptr [edi + 0x48], 0
+004243ba: mov dword ptr [edi + 0x4c], 0
+004243c1: mov dword ptr [edi + 0x50], 0
+004243c8: mov dword ptr [edi + 0x8c], 0
+004243d2: mov dword ptr [edi + 0x90], 0
+004243dc: mov dword ptr [edi + 0x94], 0
+004243e6: mov dword ptr [edi + 0x98], 0
+004243f0: mov dword ptr [edi + 0x9c], 0
+004243fa: mov dword ptr [edi + 0xa0], 0
+00424404: call 0x424440
+00424409: mov eax, edi
+0042440b: mov ecx, dword ptr [ebp - 0xc]
+0042440e: mov dword ptr fs:[0], ecx
+00424415: pop ecx
+00424416: pop edi
+00424417: pop esi
+00424418: mov esp, ebp
+0042441a: pop ebp
+0042441b: ret 

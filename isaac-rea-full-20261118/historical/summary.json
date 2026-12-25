@@ -1,0 +1,56 @@
+{
+  "scope": "historical primary plus successful historical retries",
+  "exeSHA256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "functions": 20928,
+  "availablePseudocode": 20925,
+  "failures": [
+    {
+      "address": "005b39d0",
+      "diagnostic": "Exception while decompiling 005b39d0: process: timeout\n"
+    },
+    {
+      "address": "005d4380",
+      "diagnostic": "Exception while decompiling 005d4380: process: timeout\n"
+    },
+    {
+      "address": "0062d300",
+      "diagnostic": "\nLow-level Error: Trying to construct memory range beyond end of address space: ram"
+    }
+  ],
+  "counts": {
+    "instructionByteObservations": 6573101,
+    "instructions": 1772881,
+    "functionsWithWarningMarker": 5051,
+    "callSites": 148187,
+    "computedCallSites": 35361,
+    "noListedTargetSites": 12596,
+    "rawRelativeCallTargetAgrees": 106538
+  },
+  "mismatchCount": 0,
+  "mismatchSample": [],
+  "sections": [
+    {
+      "name": ".text",
+      "totalBytes": 7430656,
+      "decodedBytes": 7149596,
+      "notDecodedRanges": 17805
+    },
+    {
+      "name": ".bind",
+      "totalBytes": 186376,
+      "decodedBytes": 9938,
+      "notDecodedRanges": 26
+    }
+  ],
+  "freshVsHistorical": {},
+  "functionDBSHA256": "dc69dec2010f76fcc73fd07186cad40f34a4db391d07187c44fa896f2dffc619",
+  "sourceFingerprints": {
+    "summary.json": "219ecc955d390817bf5c814ef72bf09ab6e53d9a85f4ed3177f1f27037b96fc8",
+    "functions.jsonl": "83f99f62a8721cc5caeecaa15a957d9022659f0e2cd367c1bd1e3180ea1ac6be",
+    "callgraph.jsonl": "335924ca94409152ae5fca72fc71e5bc11f629d905319d45ff8b80256b37d209",
+    "instructions.jsonl.gz": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+    "strings.jsonl": "0eeaf67d51a9b614cac4ad547285fb523751456c8ec71f7b1761fccdd61d41d9",
+    "symbols.jsonl": "ab819d91824a087c87662bad7bfab46fa101c8e71cc484d77239e9d275af4eaf",
+    "executable-coverage.jsonl": "09fb611ae4f7f030155f7351ab949d2d5d74769d311a850b842f82cdabbd9d1d"
+  }
+}

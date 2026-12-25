@@ -1,0 +1,30 @@
+0069da00: push ebx
+0069da01: mov ebx, ecx
+0069da03: mov eax, 0x2aaaaaab
+0069da08: push esi
+0069da09: push edi
+0069da0a: mov ecx, 0xc00
+0069da0f: mov edx, dword ptr [ebx + 4]
+0069da12: sub edx, dword ptr [ebx]
+0069da14: imul edx
+0069da16: sar edx, 2
+0069da19: mov edi, edx
+0069da1b: shr edi, 0x1f
+0069da1e: add edi, edx
+0069da20: call 0x40cf00
+0069da25: mov edx, dword ptr [ebx + 4]
+0069da28: mov esi, eax
+0069da2a: push ecx
+0069da2b: mov ecx, dword ptr [ebx]
+0069da2d: push esi
+0069da2e: call 0x42f7a0
+0069da33: add esp, 8
+0069da36: mov ecx, ebx
+0069da38: push 0x80
+0069da3d: push edi
+0069da3e: push esi
+0069da3f: call 0x42f660
+0069da44: pop edi
+0069da45: pop esi
+0069da46: pop ebx
+0069da47: ret 4

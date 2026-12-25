@@ -1,0 +1,231 @@
+{
+  "version": "1.03.10",
+  "status": "verified-bounded-common-control",
+  "portable": {
+    "bytes": 22755478,
+    "sha256": "214019a4652e724fd438279459aad0fcc3cb67d9702367bb09ca0d19c100b3a6"
+  },
+  "assets": {
+    "items": 164,
+    "actors": 490
+  },
+  "ledgerAtRelease": 481,
+  "acceptedMilestonesAdded": 0,
+  "limits": [
+    "Native control counters and animation selection only; full following, FireProjectile and special targeting remain unverified.",
+    "30 control ticks/second and continuous owner auto aim are explicit mode adapters; original input/clock/collision not recovered.",
+    "13 Bosses and special familiars still require fidelity rework; current Boss runtime checks are not native behavior acceptance.",
+    "Dark Esau still requests absent animation names; Rag Mega dedicated state machine remains missing.",
+    "8 natural expedition samples are not a natural completion or overall balance conclusion.",
+    "No milestone accepted; no original engine or 1:1 claim; no external Claude review."
+  ],
+  "at": "2026-10-23T23:47:29.240518+00:00",
+  "tests": {
+    "rules": 44288,
+    "targeted": 177,
+    "failed": 0,
+    "nativePreparedScenarios": 60,
+    "nativeControlTicks": 5760,
+    "nativeControlMismatches": 0,
+    "commonFamiliarsEachBrowser": 10,
+    "familiarsEachBrowser": 30,
+    "bossesEachBrowser": 13,
+    "itemAcquisitions": 172,
+    "normalClockSeconds": 45.176,
+    "dashboardChecks": 26,
+    "naturalSeeds": 8,
+    "naturalCompletionAccepted": false
+  },
+  "scope": {
+    "commonShooterVariants": 10,
+    "fullFamiliarBehaviorVerified": false,
+    "bossBehaviorChanges": 0,
+    "nativeEngineRecovered": false
+  },
+  "nativeEvidence": {
+    "sourceDirectory": "F:\\xuhuohua\\isaac-re-familiar-core-20261024",
+    "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "rea": {
+      "path": "F:\\xuhuohua\\isaac-re-familiar-core-20261024\\shooting-rea.json",
+      "sha256": "fc27cf4083eb75e90484b1bb23a8cd6053ddb896bc806a18fb170a6be1624774",
+      "evidenceId": "ev_fdaa08ec166ec33bf80ffba0023f2c016a589bf7786c70daee7fd94bc6684ccf",
+      "procedure": {
+        "address": "0x614b10",
+        "name": "FUN_00614b10",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x614b10",
+              "end": "0x61502d"
+            }
+          ],
+          "total_bytes": 1310,
+          "span_bytes": 1310,
+          "non_contiguous": false,
+          "contains_entry": true
+        },
+        "signature": "undefined FUN_00614b10()",
+        "locals": [
+          {
+            "description": "undefined4 local_14 @ Stack[-0x14]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_1c @ Stack[-0x1c]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_24 @ Stack[-0x24]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_28 @ Stack[-0x28]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_2c @ Stack[-0x2c]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_30 @ Stack[-0x30]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined local_34 @ Stack[-0x34]:1",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_38 @ Stack[-0x38]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined local_3c @ Stack[-0x3c]:1",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_4 @ Stack[-0x4]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_40 @ Stack[-0x40]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_44 @ Stack[-0x44]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_48 @ Stack[-0x48]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_4c @ Stack[-0x4c]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_60 @ Stack[-0x60]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_70 @ Stack[-0x70]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_c @ Stack[-0xc]:4",
+            "provenance": "ghidra-function-database"
+          },
+          {
+            "description": "undefined4 local_res0 @ Stack[0x0]:4",
+            "provenance": "ghidra-function-database"
+          }
+        ]
+      },
+      "unresolvedCalls": [
+        {
+          "address": "0x614f66",
+          "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+        },
+        {
+          "address": "0x614f81",
+          "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+        }
+      ],
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+        "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+        "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+        "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+        "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+        "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+        "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+        "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+        "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion."
+      ]
+    },
+    "probe": {
+      "path": "F:\\xuhuohua\\isaac-re-familiar-core-20261024\\shooting-probe-2.json",
+      "sha256": "e214e449ab5de39477548381b04d5555ef75c6a95e102fe7792cf546912f2652",
+      "caseCount": 60,
+      "tickCount": 5760,
+      "instructions": 860205,
+      "generatorSha256": "fbbd045fc9cb88faa2469b4cc2e5f71132eefb149b0efb0903cac9a5aa1305d7",
+      "limitations": [
+        "Owner/input/inventory are prepared; 0x771550 return value is injected, not a recovered trinket effect.",
+        "Direction initializer and special-target helper are fixtures; no native player input or King Baby targeting.",
+        "FireProjectile allocation/tear behavior and Sprite.Play implementation are intercepted, not executed.",
+        "No original Update scheduler, following/collision, RNG, damage, Boss behavior or complete engine validation."
+      ]
+    },
+    "entryChain": {
+      "path": "F:\\xuhuohua\\isaac-re-familiar-core-20261024\\entry-chain.json",
+      "sha256": "e1dd7878719f3c7908da93016bcf03f4e2919cde2e5cc1ff0abe9fc73368fb38"
+    },
+    "gameplayParity": false
+  },
+  "review": {
+    "diff": "qa/familiar-core-1040/source.diff",
+    "changes": "qa/familiar-core-1040/change-audit.json",
+    "externalClaudeReview": false
+  },
+  "sources": {
+    "content.js": "d9cbcfdf2746c1b66f0bc2a619fa569e0750bd3b75525d8c5747f8983e5cd72b",
+    "game.js": "202418eb878190a365e57565c7d484c47ad4e25718acac3ed69256566129dd9a",
+    "render.js": "06d7ccf6218d932104da78bbffb717f20f2fb4a35e43e232e842ea6b4a4fb903",
+    "migration-progress.json": "c2121a3d5fc3dd55a99bfdb772a262dc5e7c330178e6e734557878515a360a9c",
+    "package.json": "5d1394817ab87fd8887417359632feaf8bb790d74cdfbaa87c04b70f8dd0b6bb",
+    "index.html": "8a197cc5957a3016c6997fd865eb409cd424e8b27217aca54b1cb4f84fe8bc67",
+    "CHANGELOG.md": "420ee1ac9965771191338261c36c78dea7dc78a31ba1dd5238cc017239fdc9c2",
+    "progress.md": "68e73a110280b1b1f190f8ea11682fbf8f6f7c069ef0967c3fa7bdc69493b197",
+    "migration/status.json": "0d6c8bfd2e0c79d75b6e3a93829c08b00ef2c9a91d9ef92cee82d3ec6fe6dfed",
+    "migration/catalog.json": "c4d26a62981cc503391995b040b5989ea65aa9e4e9ddacc1073c7751be1246c1",
+    "docs/FAMILIAR-VTABLE.md": "eac5530d1a899400619d58189309a167e5614a2bd786789e01ecdd2e7d46a54e",
+    "docs/FAMILIAR-API-TABLE.md": "557507d70abac5ffd042d8fdf3b215d7dcf675378449542643495e07ef80677b",
+    "docs/FAMILIAR-ATTACKS.md": "25491aa7592f325563d0f180a531c2af5d6f7a729fec56ec987b4ec220479f19",
+    "docs/SIZE-FIELD.md": "9aba068e0f5290d38081dcbcdc2861ad219ce1dc39362a1e03febe668a191db5",
+    "test/familiar-063.test.mjs": "5951060cbb2bbd0ef28c39d2dcadbecb0606c8920c431afabc5f1ea434930348",
+    "test/familiar-099.test.mjs": "14285a322f213590f2c2adf9f6d1bc123cf0b5e46423f35adbfd54157b0f8457",
+    "test/tear-traits.test.mjs": "1139572fd979cbbc573d4e05e1c7629748fea8b72ba2a8ed50932158aad0b6d8",
+    "test/familiar-integration.test.mjs": "3fbd66395afc167f9dbb89e5e748fca15eea7ca7a2604af741f6647003b40d8f",
+    "docs/NATIVE-MECHANICS-NEXT.md": "62a33e71eb18016e39cca04e82979a5f5d5e9e019e38b53df24319cbdba267d3",
+    "native-familiar-shooting.js": "baf3893d9544547cee962c4222b564642c8c175f559f046ea71201b0f2790bc1",
+    "scripts/probe-native-familiar-shooting.py": "fbbd045fc9cb88faa2469b4cc2e5f71132eefb149b0efb0903cac9a5aa1305d7",
+    "test/native-familiar-shooting.test.mjs": "70b0d421f2b4d21b040afd827086ebb1107e89852776976926a71c6eb5b0d0fa",
+    "docs/FAMILIAR-COMMON-SHOOTING-1.03.10.md": "8a5c21c1cfa4d4d64d2483b580dbebc1f57acce856cbd4eb22af4bc7c708f16c",
+    "qa/familiar-core-1040/common-browser.mjs": "0cc698b6992c2397d6b1b125afa4e55e6f539e58f080ce2e0f08f244e53e77ba",
+    "qa/familiar-core-1040/native-shooting.json": "e214e449ab5de39477548381b04d5555ef75c6a95e102fe7792cf546912f2652",
+    "qa/familiar-core-1040/native-evidence.json": "ab01e75ca39c3ed60eb888f9feaf16692ba7e329c7f3b57bf83c6a3abf93da76",
+    "qa/familiar-core-1040/entry-chain.json": "e1dd7878719f3c7908da93016bcf03f4e2919cde2e5cc1ff0abe9fc73368fb38"
+  }
+}

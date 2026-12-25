@@ -1,0 +1,29 @@
+00930980: push ebp
+00930981: mov ebp, esp
+00930983: cmp byte ptr [ecx + 0x11], 0
+00930987: push esi
+00930988: push edi
+00930989: jne 0x9309b7
+0093098b: mov eax, dword ptr [ecx + 4]
+0093098e: mov ecx, dword ptr [ecx + 8]
+00930991: cmp eax, ecx
+00930993: je 0x9309b7
+00930995: mov edi, dword ptr [ebp + 8]
+00930998: mov esi, dword ptr [eax]
+0093099a: mov edx, dword ptr [esi]
+0093099c: cmp edx, 1
+0093099f: je 0x9309ab
+009309a1: cmp edx, 3
+009309a4: je 0x9309ab
+009309a6: cmp edx, 4
+009309a9: jne 0x9309b0
+009309ab: cmp dword ptr [esi + 4], edi
+009309ae: je 0x9309b9
+009309b0: add eax, 0x10
+009309b3: cmp eax, ecx
+009309b5: jne 0x930998
+009309b7: xor eax, eax
+009309b9: pop edi
+009309ba: pop esi
+009309bb: pop ebp
+009309bc: ret 4

@@ -1,0 +1,27 @@
+{
+  "version": "1.03.39",
+  "observedFailure": "qa/number-one-10339/natural-final/natural-run.json",
+  "wallSeconds": 364.848,
+  "floor": 5,
+  "kind": "ragmansRagling",
+  "cause": "Lethal damage is consumed after the native AI tick. Pending owned Ragling has hp<=0 but no generic deathAge; renderer chose generic Die based only on hp.",
+  "fix": "Use isRagFamily + familyFinalized to retain original frame/animation while pending or in revive lifecycle. No timing fallback, no native AI changes.",
+  "red": {
+    "tests": 7,
+    "passed": 1,
+    "failed": 6,
+    "path": "qa/number-one-10339/pending-death-red.tap"
+  },
+  "initialGreen": {
+    "tests": 425,
+    "passed": 422,
+    "failed": 3,
+    "cause": "Frozen test stopped before original initial state 0 had executed; assert state 3 before freezing, without loosening corpse assertions."
+  },
+  "finalGreen": {
+    "tests": 425,
+    "passed": 425,
+    "path": "qa/number-one-10339/pending-death-green-final.tap"
+  },
+  "fullNativeDeathPipelineVerified": false
+}

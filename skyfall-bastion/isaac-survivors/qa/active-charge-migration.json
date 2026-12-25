@@ -1,0 +1,458 @@
+{
+ "schema": "active-charge-migration@1",
+ "shippedActives": [
+  {
+   "id": 33,
+   "name": "#THE_BIBLE_NAME",
+   "nativeCharges": 4,
+   "cache": "flying"
+  },
+  {
+   "id": 34,
+   "name": "#THE_BOOK_OF_BELIAL_NAME",
+   "nativeCharges": 3,
+   "cache": "damage"
+  },
+  {
+   "id": 36,
+   "name": "#THE_POOP_NAME",
+   "nativeCharges": 1,
+   "cache": null
+  },
+  {
+   "id": 37,
+   "name": "#MR_BOOM_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 38,
+   "name": "#TAMMYS_HEAD_NAME",
+   "nativeCharges": 1,
+   "cache": null
+  },
+  {
+   "id": 39,
+   "name": "#MOMS_BRA_NAME",
+   "nativeCharges": 3,
+   "cache": null
+  },
+  {
+   "id": 40,
+   "name": "#KAMIKAZE_NAME",
+   "nativeCharges": 0,
+   "cache": null
+  },
+  {
+   "id": 41,
+   "name": "#MOMS_PAD_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 42,
+   "name": "#BOBS_ROTTEN_HEAD_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 44,
+   "name": "#TELEPORT_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 45,
+   "name": "#YUM_HEART_NAME",
+   "nativeCharges": 4,
+   "cache": null
+  },
+  {
+   "id": 47,
+   "name": "#DOCTORS_REMOTE_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 58,
+   "name": "#BOOK_OF_SHADOWS_NAME",
+   "nativeCharges": 3,
+   "cache": null
+  },
+  {
+   "id": 66,
+   "name": "#THE_HOURGLASS_NAME",
+   "nativeCharges": 2,
+   "cache": null
+  },
+  {
+   "id": 77,
+   "name": "#MY_LITTLE_UNICORN_NAME",
+   "nativeCharges": 4,
+   "cache": "speed"
+  },
+  {
+   "id": 78,
+   "name": "#BOOK_OF_REVELATIONS_NAME",
+   "nativeCharges": 6,
+   "cache": null
+  },
+  {
+   "id": 83,
+   "name": "#THE_NAIL_NAME",
+   "nativeCharges": 6,
+   "cache": "speed damage"
+  },
+  {
+   "id": 84,
+   "name": "#WE_NEED_TO_GO_DEEPER_NAME",
+   "nativeCharges": 6,
+   "cache": null
+  },
+  {
+   "id": 97,
+   "name": "#THE_BOOK_OF_SIN_NAME",
+   "nativeCharges": 4,
+   "cache": null
+  },
+  {
+   "id": 111,
+   "name": "#THE_BEAN_NAME",
+   "nativeCharges": 1,
+   "cache": null
+  },
+  {
+   "id": 164,
+   "name": "#THE_CANDLE_NAME",
+   "nativeCharges": 110,
+   "cache": null
+  }
+ ],
+ "assertions": {
+  "total": 152,
+  "files": 38
+ },
+ "byFile": [
+  {
+   "file": "active-charge-gate-260.test.mjs",
+   "count": 6,
+   "sample": [
+    "17: test('draining the native charges blocks further use even after the cooldown elapses', () => {",
+    "23: wait(g, g.activeSlot.cooldown + 0.1);",
+    "26: assert.equal(g.activeSlot.remaining, 0, 'the cooldown elapsed');"
+   ]
+  },
+  {
+   "file": "active-charge-gate-all-263.test.mjs",
+   "count": 2,
+   "sample": [
+    "7: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "19: g.activeSlot = { id, remaining: 0, cooldown: ACTIVE_COOLDOWNS[id] ?? 5 };"
+   ]
+  },
+  {
+   "file": "active-charge-tracking-258.test.mjs",
+   "count": 6,
+   "sample": [
+    "24: test('a successful use spends one native charge while the cooldown still gates timing', () => {",
+    "28: assert.equal(g.activeSlot.remaining, g.activeSlot.cooldown);",
+    "29: assert.equal(g.useActive(), false, 'cooldown still blocks a second use');"
+   ]
+  },
+  {
+   "file": "active-charges-257.test.mjs",
+   "count": 4,
+   "sample": [
+    "5: import {ACTIVE_COOLDOWNS, activeChargeInfo, makeActiveSlot} from '../active-items.js';",
+    "22: assert.ok(ACTIVE_COOLDOWNS[id] > 0, String(id) + ' still runs on the demo cooldown');",
+    "45: assert.deepEqual(Object.keys(slot).sort(), ['cooldown', 'id', 'remaining']);"
+   ]
+  },
+  {
+   "file": "active-cooldowns-141.test.mjs",
+   "count": 6,
+   "sample": [
+    "6: const qa = JSON.parse(fs.readFileSync(new URL('../qa/active-cooldown-compare.json', import.meta.url)));",
+    "9: const cooldowns = Object.keys(A.ACTIVE_COOLDOWNS);",
+    "10: assert.equal(cooldowns.length, 21);"
+   ]
+  },
+  {
+   "file": "active-items.test.mjs",
+   "count": 16,
+   "sample": [
+    "13: const g=fresh();assert.equal(g.player.hp,8);near(g.stats.speed,110.5);assert.deepEqual(g.activeSlot,{id:45,remaining:0,cooldown:40});assert.deepEqual(g.items,{});",
+    "16: const g=fresh('judas');assert.equal(g.player.hp,2);near(g.stats.damage,4.725);assert.equal(g.coins,3);assert.equal(g.activeSlot.id,34);assert.equal(g.activeSlot.remaining,0);",
+    "19: const g=fresh();g.player.hp=3;assert.equal(g.useActive(),true);assert.equal(g.player.hp,5);assert.equal(g.activeSlot.remaining,40);assert.equal(g.useActive(),false);assert.equal(g."
+   ]
+  },
+  {
+   "file": "actives-094.test.mjs",
+   "count": 3,
+   "sample": [
+    "5: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "12: for(const id of Object.keys(ACTIVE_COOLDOWNS))assert.ok(activeEffect(+id),`${id} has a row`);",
+    "13: for(const id of Object.keys(ACTIVE_EFFECTS))assert.ok(ACTIVE_COOLDOWNS[id],`${id} is a real active`);"
+   ]
+  },
+  {
+   "file": "actives.test.mjs",
+   "count": 12,
+   "sample": [
+    "6: import {ACTIVE_COOLDOWNS,makeActiveSlot,activeReady} from '../active-items.js';",
+    "13: test('three actives use the existing slot/cooldown path with demo survivor timers',()=>{",
+    "16: assert.equal(ACTIVE_COOLDOWNS[id]>0,true,`${id} cooldown`);"
+   ]
+  },
+  {
+   "file": "damage-clock.test.mjs",
+   "count": 6,
+   "sample": [
+    "9: test('ordinary half/full hits create 60/120 integer cooldown ticks',()=>{for(const [amount,ticks] of [[1,60],[1.49,60],[1.5,120],[2,120],[4,120]]){const g=fresh();g.hurt(amount);as",
+    "13: test('30/60/144 Hz rendering yields the same integer cooldown',()=>{for(const hz of [30,60,144]){const g=fresh();g.hurt(2);advance(g,1,hz);assert.equal(g.player.damageCooldown,60);",
+    "14: test('paused/dead/won clocks do not consume cooldown or fractional phase',()=>{for(const mode of ['paused','dead','won']){const g=fresh();g.hurt(1);g.step(1/144);g.mode=mode;const "
+   ]
+  },
+  {
+   "file": "enemy-behaviors.test.mjs",
+   "count": 2,
+   "sample": [
+    "19: test('Host gate7, attack event, completion and retained cooldown',()=>{",
+    "124: results.push({frame:g.enemyFrame,c:{x:c.x,y:c.y,state:c.state,anim:c.animationFrame},h:{state:h.state,frame:h.animationFrame,delay:h.hostDelay,cooldown:h.hostCooldown},shots:g.host"
+   ]
+  },
+  {
+   "file": "enemy-stats-241.test.mjs",
+   "count": 3,
+   "sample": [
+    "39: test('the remaining mismatches are named rather than hidden', () => {",
+    "40: const remaining = qa.hpMismatchRows.map(r => r.kind).sort();",
+    "41: assert.deepEqual(remaining, ['duke', 'egg', 'monstro'].sort());"
+   ]
+  },
+  {
+   "file": "expedition-settings.test.mjs",
+   "count": 4,
+   "sample": [
+    "15: test('zero rate freezes ambient timers, not difficulty or active cooldown; cap zero protects boss',()=>{",
+    "18: assert.equal(g.ordinaryCount,0);assert.equal(g.rooms[0].spawn,-1);assert.ok(g.time>9);assert.ok(g.activeSlot.remaining<g.activeSlot.cooldown);",
+    "68: test('AI heals through the real active cooldown and never rolls RNG just to decide',()=>{"
+   ]
+  },
+  {
+   "file": "frontier-actives-264.test.mjs",
+   "count": 1,
+   "sample": [
+    "18: test('the note keeps the remaining gap in view', () => {"
+   ]
+  },
+  {
+   "file": "game.test.mjs",
+   "count": 2,
+   "sample": [
+    "101: test('attack cooldown limits firing, and idle targeting does not fire into empty room',()=>{const g=fresh();g.room.spawn=999;step(g,1);assert.equal(g.shots.length,0);g.spawn('monst",
+    "129: const g=fresh();arena(g);assert.equal(g.interact(),true);assert.equal(g.boss.kind,'monstro');g.cooldown=0;assert.equal(g.world.contains(g.room.x, g.room.cy),false);"
+   ]
+  },
+  {
+   "file": "item-coverage-235.test.mjs",
+   "count": 1,
+   "sample": [
+    "25: // The five remaining differences are explained: native numbers exist and the items.xml cache is coarser than them."
+   ]
+  },
+  {
+   "file": "item-kinds-140.test.mjs",
+   "count": 4,
+   "sample": [
+    "21: test('the demo ships 21 actives and every one has a cooldown entry', () => {",
+    "25: const cooldowns = Object.keys(A.ACTIVE_COOLDOWNS || {});",
+    "26: assert.equal(cooldowns.length, 21);"
+   ]
+  },
+  {
+   "file": "item-pool-gaps-198.test.mjs",
+   "count": 1,
+   "sample": [
+    "29: test('the report explains why remaining passives need more than stats', () => {"
+   ]
+  },
+  {
+   "file": "kamikaze.test.mjs",
+   "count": 4,
+   "sample": [
+    "6: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "12: assert.equal(ACTIVE_COOLDOWNS[40],30);",
+    "23: assert.equal(g.activeSlot.remaining>0,true,'cooldown starts');"
+   ]
+  },
+  {
+   "file": "migration-status-151.test.mjs",
+   "count": 2,
+   "sample": [
+    "7: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "19: assert.equal(status.items.active.withCooldown, Object.keys(ACTIVE_COOLDOWNS).length);"
+   ]
+  },
+  {
+   "file": "native-add-poison.test.mjs",
+   "count": 5,
+   "sample": [
+    "37: test('forced application bypasses boss cooldown but does not refresh it to 240',()=>{",
+    "38: const q=base();q.entities[0].boss=true;q.entities[0].cooldown=70;",
+    "40: q.request.force=true;assert.equal(nativeAddPoison(q).entities[0].cooldown,70);"
+   ]
+  },
+  {
+   "file": "native-brimstone-control.test.mjs",
+   "count": 7,
+   "sample": [
+    "9: const base=()=>({flags34:0,baseDelay:10,charge:0,cooldown:-1,held:true,interpolation:false,target:{x:0,y:0},owner:{x:100,y:100,step:1},player:{field1e68:0},laser:null});",
+    "30: const q={...base(),cooldown:0};q.owner.step=.8;",
+    "31: q.cooldown=nativeBrimstonePreUpdate(q).cooldown;assert.equal(q.cooldown,Math.fround(-.8));"
+   ]
+  },
+  {
+   "file": "native-damage-cooldown.test.mjs",
+   "count": 2,
+   "sample": [
+    "5: const e=JSON.parse(fs.readFileSync(new URL('../qa/native-damage-cooldown-evidence.json',import.meta.url),'utf8'));",
+    "6: for(const [i,r] of e.cooldowns.entries())test(`raw cooldown numeric tail ${i}`,()=>{assert.equal(nativeDamageCooldown(r.input.units,r.input),r.native);assert.equal(r.clearedHighFla"
+   ]
+  },
+  {
+   "file": "native-damage-state.test.mjs",
+   "count": 2,
+   "sample": [
+    "10: for(const [i,r] of e.cooldown.entries())test(`native base cooldown ${i}`,()=>assert.equal(nativeDamageCooldownBase(r.input.units,r.input.mode),r.native));",
+    "11: for(const [i,r] of e.ticks.entries())test(`native cooldown decrement ${i}`,()=>assert.equal(nativeDamageCooldownTick(r.input),r.native));"
+   ]
+  },
+  {
+   "file": "native-effect-construction.test.mjs",
+   "count": 1,
+   "sample": [
+    "52: completedLoop:q=>q.continuation.emitter.remaining=1,"
+   ]
+  },
+  {
+   "file": "native-gore-emitter.test.mjs",
+   "count": 1,
+   "sample": [
+    "14: for(const [i,c] of proof.cases.filter(c=>c.input.entry==='remaining').entries())test(`prepared original NPC.Die branch really returns ${i}`,()=>{"
+   ]
+  },
+  {
+   "file": "native-movement-actions.test.mjs",
+   "count": 1,
+   "sample": [
+    "21: const rows=proof.cases.filter(r=>r.label==='double tap window and cooldown'&&r.actionState.field1e9c===0&&r.actionState.field1e90===0);"
+   ]
+  },
+  {
+   "file": "native-player-construction.test.mjs",
+   "count": 1,
+   "sample": [
+    "26: const x=c.native.continuation;assert.equal(c.native.boundary,'0x755470');assert.deepEqual(x.arguments,[1,0,0,c.input.seed]);assert.equal(x.playerIndex,0);assert.equal(x.controllerI"
+   ]
+  },
+  {
+   "file": "native-poison-tick.test.mjs",
+   "count": 6,
+   "sample": [
+    "30: const q=base(),e=q.setup.entities[0];e.flagsLo=0x4040;e.cooldown=240;e.poisonTicks=60;",
+    "31: const r=out(q);assert.equal(r.exit,'flag-0x4000');assert.equal(r.entities[0].cooldown,240);assert.equal(r.entities[0].poisonTicks,60);",
+    "36: assert.equal(request.kind,'damage-request');assert.deepEqual(request.sourceWords,Array(10).fill(0));assert.equal(request.flagsLo,0x8000);assert.equal(request.cooldown,30);"
+   ]
+  },
+  {
+   "file": "native-sound-submit.test.mjs",
+   "count": 1,
+   "sample": [
+    "18: test('cooldown suppresses RNG, commands and previous values without pretending a frame rate',()=>{"
+   ]
+  },
+  {
+   "file": "native-weapon-flags.test.mjs",
+   "count": 1,
+   "sample": [
+    "22: const q=base(),weapon={flags34:4,baseDelay:10,charge:0,cooldown:-1,held:true,interpolation:false,target:{x:0,y:0},owner:{x:0,y:0,step:1},player:{field1e68:0},laser:null};"
+   ]
+  },
+  {
+   "file": "player-health.test.mjs",
+   "count": 2,
+   "sample": [
+    "12: test('Yum Heart heals red, leaves soul untouched and starts timed cooldown',()=>{const g=fresh();g.addItem(428);g.addItem(45);g.player.hp=1;assert.equal(g.useActive(),true);assert.",
+    "19: test('zero red with remaining soul is still alive',()=>{const g=fresh();g.player.hp=0;g.changeHealth('soul',4);g.hurt(1);assert.equal(g.mode,'playing');assert.equal(g.player.soul,3"
+   ]
+  },
+  {
+   "file": "pool-weight.test.mjs",
+   "count": 3,
+   "sample": [
+    "5: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "13: assert.equal(ACTIVE_COOLDOWNS[34]>0,true,'34 is an active');",
+    "31: const actives=g.pools.treasure.filter(row=>ACTIVE_COOLDOWNS[row.id]);"
+   ]
+  },
+  {
+   "file": "poop.test.mjs",
+   "count": 2,
+   "sample": [
+    "6: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "13: assert.equal(ACTIVE_COOLDOWNS[36],20);"
+   ]
+  },
+  {
+   "file": "samson.test.mjs",
+   "count": 4,
+   "sample": [
+    "34: test('blocked cooldown, zero damage, and pause cannot build bonus',()=>{",
+    "57: test('actual descent resets the bonus without discarding owned item or active cooldown',()=>{",
+    "58: const g=arena();hit(g);g.addItem(34);g.useActive();const remaining=g.activeSlot.remaining;const room=g.rooms.find(r=>r.kind==='boss');"
+   ]
+  },
+  {
+   "file": "shadows.test.mjs",
+   "count": 9,
+   "sample": [
+    "9: test('touch pickup equips without activation; Q-use consumes timed charge',()=>{const g=new Game(data,42,'isaac',58);const p=g.room.pickups.find(p=>p.id===58);g.player.x=p.x;g.play",
+    "14: test('shield duration is stable at 30/60/144 Hz',()=>{for(const hz of [30,60,144]){const g=fresh();g.useActive();step(g,9,hz);assert.equal(g.shadowRemaining,1);step(g,1,hz);assert.",
+    "15: test('pause, death and victory freeze both effect and charge',()=>{for(const mode of ['paused','dead','won']){const g=fresh();g.useActive();g.mode=mode;step(g,15);assert.equal(g.sh"
+   ]
+  },
+  {
+   "file": "status-actives.test.mjs",
+   "count": 4,
+   "sample": [
+    "6: import {ACTIVE_COOLDOWNS,makeActiveSlot} from '../active-items.js';",
+    "10: test(\"Mom's Bra and Mom's Pad are wired actives with demo cooldowns\",()=>{",
+    "13: assert.equal(ACTIVE_COOLDOWNS[39],20);"
+   ]
+  },
+  {
+   "file": "stopwatch-trial.test.mjs",
+   "count": 3,
+   "sample": [
+    "6: import {ACTIVE_COOLDOWNS} from '../active-items.js';",
+    "67: assert.equal(itemDetails(g,id).mode,'nearby');g.player.x=p.x;g.step(1/60);assert.equal(Object.hasOwn(ACTIVE_COOLDOWNS,id)?g.activeSlot?.id:g.items[id],Object.hasOwn(ACTIVE_COOLDOWN",
+    "68: g.step(1/60);assert.equal(Object.hasOwn(ACTIVE_COOLDOWNS,id)?g.activeSlot?.id:g.items[id],Object.hasOwn(ACTIVE_COOLDOWNS,id)?id:1);g.floor=2;g.newFloor();assert.equal(g.room.pickup"
+   ]
+  },
+  {
+   "file": "survivor-time.test.mjs",
+   "count": 12,
+   "sample": [
+    "10: test('active cooldowns use elapsed game seconds, never kills, level-ups or room clears',()=>{",
+    "11: const g=fresh();g.activeSlot=makeActiveSlot(45,40);g.gainXp(xpNeeded(1));assert.equal(g.activeSlot.remaining,40);",
+    "12: const e=g.spawn('fly',{x:330,y:180});g.damageEnemy(e,100);assert.equal(g.activeSlot.remaining,40);"
+   ]
+  }
+ ],
+ "plan": [
+  "charges already gate use (done, additive): zero charges refuse use, a room transition or floor change refills",
+  "the remaining step is removing the parallel time cooldown, which is what the listed assertions still rely on",
+  "rewrite them to native semantics (use while charges remain, no time recharge) in one scripted pass"
+ ]
+}

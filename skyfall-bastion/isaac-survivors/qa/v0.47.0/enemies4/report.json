@@ -1,0 +1,179 @@
+{
+ "version": "0.47.0",
+ "passed": 15,
+ "checks": [
+  "version 0.47.0",
+  "a real run is under way",
+  {
+   "name": "Bony: native baseHP 8, radius 13x0.8",
+   "detail": {
+    "kind": "bony",
+    "hp": 8.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Mega Clotty: native baseHP 20, radius 13x0.8",
+   "detail": {
+    "kind": "megaClotty",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Rage Creep: native baseHP 10, radius 13x0.8",
+   "detail": {
+    "kind": "rageCreep",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "bony",
+     "hp": 8.01,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "megaClotty",
+     "hp": 20.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "rageCreep",
+     "hp": 10.01,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "Bony carries WalkHori/AttackHori",
+   "detail": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ]
+  },
+  {
+   "name": "Mega Clotty carries Attack/Hop",
+   "detail": [
+    "Hop",
+    "Appear",
+    "Attack",
+    "Idle"
+   ]
+  },
+  {
+   "name": "Rage Creep carries Walk/Attack",
+   "detail": [
+    "Walk",
+    "Attack"
+   ]
+  },
+  {
+   "name": "Mega Clotty sprays four shots (spawned 8)",
+   "detail": {
+    "spawned": 8
+   }
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.47.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "bony": 8,
+    "megaClotty": 20,
+    "rageCreep": 10
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "bony",
+    "hp": 8.01,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "megaClotty",
+    "hp": 20.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "rageCreep",
+    "hp": 10.01,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "bony": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ],
+   "megaClotty": [
+    "Hop",
+    "Appear",
+    "Attack",
+    "Idle"
+   ],
+   "rageCreep": [
+    "Walk",
+    "Attack"
+   ]
+  },
+  "behaviour": {
+   "spawned": 8
+  },
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "bony": 8,
+   "megaClotty": 20,
+   "rageCreep": 10
+  }
+ },
+ "screenshots": [
+  "01-three-more.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

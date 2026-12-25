@@ -1,0 +1,12 @@
+{
+ "schema": "native-stat-speed-probe@1",
+ "change": "speed ops are now derived from five-copy probes instead of two-copy probes",
+ "why": "the widened sample showed native speed reaching the 2.0 cap while the two-copy fit stopped at 1.5",
+ "evidence": {
+  "combos": 3000,
+  "highCopyCombos": 1000,
+  "highCopyMismatches": 0,
+  "mismatches": 0
+ },
+ "note": "shot speed already used five copies; speed now matches it"
+}

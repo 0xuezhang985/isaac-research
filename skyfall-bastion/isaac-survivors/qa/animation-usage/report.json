@@ -1,0 +1,1492 @@
+{
+ "sources": [
+  "active-items.js",
+  "animation-timeline.js",
+  "autonomy.js",
+  "beam-path.js",
+  "bitmap-font.js",
+  "chub.js",
+  "content.js",
+  "damage-clock.js",
+  "difficulty.js",
+  "enemy-behaviors.js",
+  "familiar-anim.js",
+  "game.js",
+  "hud-canvas.js",
+  "hud.js",
+  "main.js",
+  "native-add-poison.js",
+  "native-animation-bind.js",
+  "native-animation-metadata.js",
+  "native-bloody-lust.js",
+  "native-brimstone-control.js",
+  "native-chub-health.js",
+  "native-costume-animation.js",
+  "native-damage-queue.js",
+  "native-damage.js",
+  "native-effect-construction.js",
+  "native-effect-init.js",
+  "native-effect-remove.js",
+  "native-entity-init.js",
+  "native-entity-pool.js",
+  "native-fire-delay-finalize.js",
+  "native-fire-rate.js",
+  "native-flight.js",
+  "native-global-rng.js",
+  "native-gore-emitter.js",
+  "native-gore-update.js",
+  "native-grid-collision.js",
+  "native-grid-shape.js",
+  "native-health.js",
+  "native-horf.js",
+  "native-image-bind.js",
+  "native-input.js",
+  "native-inventory.js",
+  "native-invulnerability.js",
+  "native-item-queries.js",
+  "native-item-stats.js",
+  "native-jupiter-geometry.js",
+  "native-laser-timing.js",
+  "native-level-rooms.js",
+  "native-motion.js",
+  "native-movement-actions.js",
+  "native-movement-angle.js",
+  "native-movement-control.js",
+  "native-movement-null50.js",
+  "native-movement-preparation.js",
+  "native-npc-death.js",
+  "native-player-base-init.js",
+  "native-player-collision.js",
+  "native-player-construction.js",
+  "native-player-grid.js",
+  "native-player-init-rng.js",
+  "native-player-initial-defaults.js",
+  "native-player-input.js",
+  "native-player-inventory-init.js",
+  "native-player-shoot-gate.js",
+  "native-player-state-prefix.js",
+  "native-poison-cloud.js",
+  "native-poison-tick.js",
+  "native-projectiles.js",
+  "native-reference.js",
+  "native-resource-path.js",
+  "native-room-bounds.js",
+  "native-shape-growth.js",
+  "native-sound-submit.js",
+  "native-stat-model.js",
+  "native-stopwatch.js",
+  "native-tears-producer.js",
+  "native-tears.js",
+  "native-time-scale.js",
+  "native-trinkets.js",
+  "native-weapon-flags.js",
+  "native-world-register.js",
+  "native-world-step.js",
+  "pedestal-state.js",
+  "poop-state.js",
+  "render.js",
+  "spawn-settings.js",
+  "world.js"
+ ],
+ "actors": 152,
+ "actorsWithUnused": 53,
+ "unusedEntries": 339,
+ "rows": [
+  {
+   "kind": "projectile",
+   "animations": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13",
+    "DogmaTear1",
+    "DogmaTear2",
+    "DogmaTear3",
+    "DogmaTear4",
+    "DogmaTear5",
+    "DogmaTear6",
+    "DogmaTear7",
+    "DogmaTear8",
+    "DogmaTear9",
+    "DogmaTear10",
+    "DogmaTear11",
+    "DogmaTear12",
+    "DogmaTear13",
+    "DogmaElectricTear1",
+    "DogmaElectricTear2",
+    "DogmaElectricTear3",
+    "DogmaElectricTear4",
+    "DogmaElectricTear5",
+    "DogmaElectricTear6",
+    "DogmaElectricTear7",
+    "DogmaElectricTear8",
+    "DogmaElectricTear9",
+    "DogmaElectricTear10",
+    "DogmaElectricTear11",
+    "DogmaElectricTear12",
+    "DogmaElectricTear13"
+   ],
+   "unused": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13",
+    "DogmaTear1",
+    "DogmaTear2",
+    "DogmaTear3",
+    "DogmaTear4",
+    "DogmaTear5",
+    "DogmaTear6",
+    "DogmaTear7",
+    "DogmaTear8",
+    "DogmaTear9",
+    "DogmaTear10",
+    "DogmaTear11",
+    "DogmaTear12",
+    "DogmaTear13",
+    "DogmaElectricTear1",
+    "DogmaElectricTear2",
+    "DogmaElectricTear3",
+    "DogmaElectricTear4",
+    "DogmaElectricTear5",
+    "DogmaElectricTear6",
+    "DogmaElectricTear7",
+    "DogmaElectricTear8",
+    "DogmaElectricTear9",
+    "DogmaElectricTear10",
+    "DogmaElectricTear11",
+    "DogmaElectricTear12",
+    "DogmaElectricTear13"
+   ]
+  },
+  {
+   "kind": "minimapIcons",
+   "animations": [
+    "IconShop",
+    "IconSecretRoom",
+    "IconSuperSecretRoom",
+    "IconLibrary",
+    "IconTreasureRoom",
+    "IconAngelRoom",
+    "IconDevilRoom",
+    "IconDiceRoom",
+    "IconMiniboss",
+    "IconBoss",
+    "IconAmbushRoom",
+    "IconBossAmbushRoom",
+    "IconCurseRoom",
+    "IconSacrificeRoom",
+    "IconArcade",
+    "IconChestRoom",
+    "IconIsaacsRoom",
+    "IconBarrenRoom",
+    "IconLockedRoom",
+    "IconTreasureRoomGreed",
+    "IconPlanetarium",
+    "IconTeleporterRoom",
+    "IconTreasureRoomRed",
+    "IconHeart",
+    "IconCoin",
+    "IconKey",
+    "IconBomb",
+    "IconItem",
+    "IconTrinket",
+    "IconBattery",
+    "IconCard",
+    "IconPill",
+    "IconRune",
+    "IconChest",
+    "IconSlot",
+    "IconBeggar",
+    "IconLadder",
+    "IconUltraSecretRoom",
+    "IconMirrorRoom",
+    "IconMinecartRoom",
+    "IconPoop",
+    "IconPortal",
+    "ItemPoolChests"
+   ],
+   "unused": [
+    "IconSecretRoom",
+    "IconSuperSecretRoom",
+    "IconLibrary",
+    "IconDiceRoom",
+    "IconMiniboss",
+    "IconAmbushRoom",
+    "IconBossAmbushRoom",
+    "IconCurseRoom",
+    "IconSacrificeRoom",
+    "IconArcade",
+    "IconChestRoom",
+    "IconIsaacsRoom",
+    "IconBarrenRoom",
+    "IconLockedRoom",
+    "IconTreasureRoomGreed",
+    "IconPlanetarium",
+    "IconTeleporterRoom",
+    "IconTreasureRoomRed",
+    "IconHeart",
+    "IconCoin",
+    "IconKey",
+    "IconBomb",
+    "IconItem",
+    "IconTrinket",
+    "IconBattery",
+    "IconCard",
+    "IconPill",
+    "IconRune",
+    "IconSlot",
+    "IconBeggar",
+    "IconLadder",
+    "IconUltraSecretRoom",
+    "IconMirrorRoom",
+    "IconMinecartRoom",
+    "IconPoop",
+    "IconPortal",
+    "ItemPoolChests"
+   ]
+  },
+  {
+   "kind": "player",
+   "animations": [
+    "Pickup",
+    "Pickup_Online",
+    "Hit",
+    "Appear",
+    "Death",
+    "Sad",
+    "Happy",
+    "TeleportUp",
+    "TeleportDown",
+    "WalkLeft",
+    "WalkUp",
+    "WalkRight",
+    "WalkDown",
+    "HeadLeft",
+    "HeadUp",
+    "HeadRight",
+    "HeadDown",
+    "Trapdoor",
+    "MinecartEnter",
+    "Jump",
+    "Glitch",
+    "LiftItem",
+    "HideItem",
+    "UseItem",
+    "LostDeath",
+    "FallIn",
+    "HoleDeath",
+    "JumpOut",
+    "PickupWalkDown",
+    "PickupWalkLeft",
+    "PickupWalkUp",
+    "PickupWalkRight",
+    "LightTravel",
+    "LeapUp",
+    "SuperLeapUp",
+    "LeapDown",
+    "SuperLeapDown",
+    "ForgottenDeath",
+    "DeathTeleport"
+   ],
+   "unused": [
+    "Pickup_Online",
+    "Happy",
+    "TeleportUp",
+    "TeleportDown",
+    "Trapdoor",
+    "MinecartEnter",
+    "Glitch",
+    "LiftItem",
+    "HideItem",
+    "UseItem",
+    "LostDeath",
+    "FallIn",
+    "HoleDeath",
+    "JumpOut",
+    "PickupWalkDown",
+    "PickupWalkLeft",
+    "PickupWalkUp",
+    "PickupWalkRight",
+    "LightTravel",
+    "LeapUp",
+    "SuperLeapUp",
+    "LeapDown",
+    "SuperLeapDown",
+    "ForgottenDeath"
+   ]
+  },
+  {
+   "kind": "uiHearts",
+   "animations": [
+    "RedHeartFull",
+    "RedHeartHalf",
+    "BlueHeartFull",
+    "BlueHeartHalf",
+    "BlackHeartFull",
+    "BlackHeartHalf",
+    "WhiteHeartHalf",
+    "EmptyHeart",
+    "WhiteHeartOverlay",
+    "GoldHeartOverlay",
+    "CoinHeartFull",
+    "CoinHeartHalf",
+    "CoinEmpty",
+    "BoneHeartFull",
+    "BoneHeartHalf",
+    "BoneHeartEmpty",
+    "RottenBoneHeartFull",
+    "RottenBoneHeartHalf",
+    "RottenHeartFull",
+    "RottenHeartHalf",
+    "BrokenHeart",
+    "BrokenCoinHeart",
+    "CurseHeart",
+    "HolyMantle",
+    "HolyMantleWoodenCross",
+    "HolyMantleBlanket",
+    "HolyMantleHolyCard"
+   ],
+   "unused": [
+    "BlueHeartFull",
+    "BlueHeartHalf",
+    "BlackHeartFull",
+    "BlackHeartHalf",
+    "WhiteHeartHalf",
+    "WhiteHeartOverlay",
+    "GoldHeartOverlay",
+    "CoinHeartFull",
+    "CoinHeartHalf",
+    "CoinEmpty",
+    "BoneHeartFull",
+    "BoneHeartHalf",
+    "BoneHeartEmpty",
+    "RottenBoneHeartFull",
+    "RottenBoneHeartHalf",
+    "RottenHeartFull",
+    "RottenHeartHalf",
+    "BrokenHeart",
+    "BrokenCoinHeart",
+    "CurseHeart",
+    "HolyMantle",
+    "HolyMantleWoodenCross",
+    "HolyMantleBlanket",
+    "HolyMantleHolyCard"
+   ]
+  },
+  {
+   "kind": "bloodTear",
+   "animations": [
+    "BloodTear1",
+    "BloodTear2",
+    "BloodTear3",
+    "BloodTear4",
+    "BloodTear5",
+    "BloodTear6",
+    "BloodTear7",
+    "BloodTear8",
+    "BloodTear9",
+    "BloodTear10",
+    "BloodTear11",
+    "BloodTear12",
+    "BloodTear13"
+   ],
+   "unused": [
+    "BloodTear1",
+    "BloodTear2",
+    "BloodTear3",
+    "BloodTear4",
+    "BloodTear5",
+    "BloodTear6",
+    "BloodTear7",
+    "BloodTear8",
+    "BloodTear9",
+    "BloodTear10",
+    "BloodTear11",
+    "BloodTear12",
+    "BloodTear13"
+   ]
+  },
+  {
+   "kind": "cupidTear",
+   "animations": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13"
+   ],
+   "unused": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13"
+   ]
+  },
+  {
+   "kind": "cupidBloodTear",
+   "animations": [
+    "BloodTear1",
+    "BloodTear2",
+    "BloodTear3",
+    "BloodTear4",
+    "BloodTear5",
+    "BloodTear6",
+    "BloodTear7",
+    "BloodTear8",
+    "BloodTear9",
+    "BloodTear10",
+    "BloodTear11",
+    "BloodTear12",
+    "BloodTear13"
+   ],
+   "unused": [
+    "BloodTear1",
+    "BloodTear2",
+    "BloodTear3",
+    "BloodTear4",
+    "BloodTear5",
+    "BloodTear6",
+    "BloodTear7",
+    "BloodTear8",
+    "BloodTear9",
+    "BloodTear10",
+    "BloodTear11",
+    "BloodTear12",
+    "BloodTear13"
+   ]
+  },
+  {
+   "kind": "tear",
+   "animations": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13"
+   ],
+   "unused": [
+    "RegularTear1",
+    "RegularTear2",
+    "RegularTear3",
+    "RegularTear4",
+    "RegularTear5",
+    "RegularTear6",
+    "RegularTear7",
+    "RegularTear8",
+    "RegularTear9",
+    "RegularTear10",
+    "RegularTear11",
+    "RegularTear12",
+    "RegularTear13"
+   ]
+  },
+  {
+   "kind": "rock",
+   "animations": [
+    "normal",
+    "black",
+    "tinted",
+    "rubble",
+    "alt",
+    "rubble_alt",
+    "alt2",
+    "bombrock",
+    "big",
+    "superspecial",
+    "ss_broken",
+    "spiked",
+    "spiked_retracted",
+    "rubble_spiked",
+    "pillar",
+    "foolsgold"
+   ],
+   "unused": [
+    "rubble",
+    "rubble_alt",
+    "alt2",
+    "bombrock",
+    "superspecial",
+    "ss_broken",
+    "spiked",
+    "spiked_retracted",
+    "rubble_spiked",
+    "pillar",
+    "foolsgold"
+   ]
+  },
+  {
+   "kind": "door",
+   "animations": [
+    "Opened",
+    "Closed",
+    "Open",
+    "Close",
+    "Break",
+    "KeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "KeyOpenNoKey",
+    "GoldenKeyOpen",
+    "CoinClosed",
+    "CoinOpen"
+   ],
+   "unused": [
+    "KeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "KeyOpenNoKey",
+    "GoldenKeyOpen",
+    "CoinClosed",
+    "CoinOpen"
+   ]
+  },
+  {
+   "kind": "goldDoor",
+   "animations": [
+    "Opened",
+    "Closed",
+    "Open",
+    "Close",
+    "Break",
+    "KeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "KeyOpenNoKey",
+    "GoldenKeyOpen",
+    "CoinClosed",
+    "CoinOpen"
+   ],
+   "unused": [
+    "KeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "KeyOpenNoKey",
+    "GoldenKeyOpen",
+    "CoinClosed",
+    "CoinOpen"
+   ]
+  },
+  {
+   "kind": "chargeBar",
+   "animations": [
+    "BarEmpty",
+    "BarFull",
+    "BarOverlay12",
+    "BarOverlay6",
+    "BarOverlay4",
+    "BarOverlay3",
+    "BarOverlay2",
+    "BarOverlay1",
+    "BarOverlay5",
+    "BarOverlay8"
+   ],
+   "unused": [
+    "BarOverlay12",
+    "BarOverlay6",
+    "BarOverlay4",
+    "BarOverlay3",
+    "BarOverlay2",
+    "BarOverlay1",
+    "BarOverlay5",
+    "BarOverlay8"
+   ]
+  },
+  {
+   "kind": "bossDoor",
+   "animations": [
+    "Opened",
+    "Closed",
+    "Open",
+    "Close",
+    "Break",
+    "KeyOpen",
+    "GoldenKeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "CoinOpen",
+    "CoinClosed"
+   ],
+   "unused": [
+    "KeyOpen",
+    "GoldenKeyOpen",
+    "KeyClose",
+    "BrokenOpen",
+    "KeyClosed",
+    "CoinOpen",
+    "CoinClosed"
+   ]
+  },
+  {
+   "kind": "famRobobaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "ShootSide2",
+    "FloatShootSide2"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "FloatShootSide2"
+   ]
+  },
+  {
+   "kind": "famRobobaby20",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "ShootSide2",
+    "FloatShootSide2"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "FloatShootSide2"
+   ]
+  },
+  {
+   "kind": "famMongoBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "ShootSide2",
+    "FloatShootSide2"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "IdleSide2",
+    "FloatSide2",
+    "FloatShootSide2"
+   ]
+  },
+  {
+   "kind": "famAttackFly",
+   "animations": [
+    "Idle",
+    "LocustWrath",
+    "LocustPestilence",
+    "LocustFamine",
+    "LocustDeath",
+    "LocustConquest"
+   ],
+   "unused": [
+    "LocustWrath",
+    "LocustPestilence",
+    "LocustFamine",
+    "LocustDeath",
+    "LocustConquest"
+   ]
+  },
+  {
+   "kind": "scythe",
+   "animations": [
+    "Rotate6",
+    "Rotate5",
+    "Rotate4",
+    "Rotate3",
+    "Rotate2",
+    "Rotate1",
+    "Rotate"
+   ],
+   "unused": [
+    "Rotate6",
+    "Rotate5",
+    "Rotate4",
+    "Rotate3",
+    "Rotate2"
+   ]
+  },
+  {
+   "kind": "bloodGib",
+   "animations": [
+    "BloodGib01",
+    "BloodGib02",
+    "BloodGib03",
+    "Bone01",
+    "Bone02",
+    "Eye",
+    "Liver",
+    "Guts01",
+    "Guts02",
+    "Particle"
+   ],
+   "unused": [
+    "Bone01",
+    "Bone02",
+    "Guts01",
+    "Guts02",
+    "Particle"
+   ]
+  },
+  {
+   "kind": "holyBony",
+   "animations": [
+    "Glow",
+    "WalkDown",
+    "WalkUp",
+    "WalkRight",
+    "WalkLeft",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackRight",
+    "AttackLeft"
+   ],
+   "unused": [
+    "Glow",
+    "AttackDown",
+    "AttackRight",
+    "AttackLeft"
+   ]
+  },
+  {
+   "kind": "bloodSplat",
+   "animations": [
+    "Size1BloodStains",
+    "Size2BloodStains",
+    "Size3BloodStains",
+    "Size4BloodStains",
+    "Size5BloodStains",
+    "Size6BloodStains"
+   ],
+   "unused": [
+    "Size1BloodStains",
+    "Size2BloodStains",
+    "Size3BloodStains",
+    "Size5BloodStains"
+   ]
+  },
+  {
+   "kind": "charger",
+   "animations": [
+    "Move Hori",
+    "Move Down",
+    "Appear",
+    "Move Up",
+    "Attack Down",
+    "Attack Hori",
+    "Attack Up"
+   ],
+   "unused": [
+    "Move Hori",
+    "Move Up",
+    "Attack Down"
+   ]
+  },
+  {
+   "kind": "chub",
+   "animations": [
+    "WalkNormalHori",
+    "WalkNormalUp",
+    "WalkNormalDown",
+    "WalkBody01",
+    "WalkBody02",
+    "DeathHead",
+    "DeathBody01",
+    "DeathBody02",
+    "AppearHead",
+    "AppearBody01",
+    "AppearBody02",
+    "WalkSadHori",
+    "WalkSadDown",
+    "WalkChubbyHori",
+    "WalkChubbyDown",
+    "WalkAttack01Hori",
+    "WalkAttack01Down",
+    "WalkAttackUp",
+    "WalkAttack02Hori",
+    "WalkAttack02Down",
+    "SpitHori",
+    "SpitDown",
+    "SpitUp",
+    "PoopSide",
+    "PoopUp",
+    "PoopDown"
+   ],
+   "unused": [
+    "SpitHori",
+    "SpitDown",
+    "SpitUp"
+   ]
+  },
+  {
+   "kind": "famMaggy",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famBobby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLittleSteven",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLittleGish",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famDemonBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famGhostBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famRainbowBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famHarlequinBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famAbel",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famRottenBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLittleChubby",
+   "animations": [
+    "Idle",
+    "Float",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famHeadlessBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLilBrimstone",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "ChargeDown",
+    "ChargeSide",
+    "ChargeUp",
+    "FloatChargeDown",
+    "FloatChargeSide",
+    "FloatChargeUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famIncubus",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "ChargeDown",
+    "ChargeSide",
+    "ChargeUp",
+    "FloatChargeDown",
+    "FloatChargeSide",
+    "FloatChargeUp",
+    "FloatChargedDown",
+    "FloatChargedSide",
+    "FloatChargedUp",
+    "Shoot2Down",
+    "Shoot2Side",
+    "Shoot2Up"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famSeraphim",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famMultidimensionalBaby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLilLoki",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "famLilMonstro",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp",
+    "ChargeDown",
+    "ChargeSide",
+    "ChargeUp",
+    "FloatChargeDown",
+    "FloatChargeSide",
+    "FloatChargeUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "bobby",
+   "animations": [
+    "IdleDown",
+    "IdleSide",
+    "IdleUp",
+    "FloatDown",
+    "FloatSide",
+    "FloatUp",
+    "ShootDown",
+    "ShootSide",
+    "ShootUp",
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ],
+   "unused": [
+    "FloatShootDown",
+    "FloatShootSide",
+    "FloatShootUp"
+   ]
+  },
+  {
+   "kind": "bloodPoof",
+   "animations": [
+    "Poof",
+    "Poof_Small",
+    "Poof_Large1",
+    "Poof_Large2",
+    "Poof_Alt"
+   ],
+   "unused": [
+    "Poof_Small",
+    "Poof_Large2",
+    "Poof_Alt"
+   ]
+  },
+  {
+   "kind": "drownedCharger",
+   "animations": [
+    "Move Hori",
+    "Move Down",
+    "Appear",
+    "Move Up",
+    "Attack Down",
+    "Attack Hori",
+    "Attack Up"
+   ],
+   "unused": [
+    "Move Hori",
+    "Move Up",
+    "Attack Down"
+   ]
+  },
+  {
+   "kind": "taintedHopper",
+   "animations": [
+    "Hop",
+    "Hop2",
+    "Bestiary",
+    "Idle",
+    "Idle2",
+    "Appear"
+   ],
+   "unused": [
+    "Bestiary",
+    "Idle2"
+   ]
+  },
+  {
+   "kind": "trapdoor",
+   "animations": [
+    "Opened",
+    "Closed",
+    "Open Animation",
+    "Player Exit"
+   ],
+   "unused": [
+    "Open Animation",
+    "Player Exit"
+   ]
+  },
+  {
+   "kind": "bony",
+   "animations": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ],
+   "unused": [
+    "AttackDown"
+   ]
+  },
+  {
+   "kind": "blackBony",
+   "animations": [
+    "WalkDown",
+    "WalkUp",
+    "WalkHori",
+    "Appear",
+    "AttackDown",
+    "AttackUp",
+    "AttackHori"
+   ],
+   "unused": [
+    "AttackDown"
+   ]
+  },
+  {
+   "kind": "maw",
+   "animations": [
+    "Idle",
+    "Appear",
+    "Shoot",
+    "BodySegment"
+   ],
+   "unused": [
+    "BodySegment"
+   ]
+  },
+  {
+   "kind": "duke",
+   "animations": [
+    "Walk",
+    "Appear",
+    "Attack01",
+    "Attack02",
+    "Attack03",
+    "Death"
+   ],
+   "unused": [
+    "Attack03"
+   ]
+  },
+  {
+   "kind": "hudPickups",
+   "animations": [
+    "Idle",
+    "Destination"
+   ],
+   "unused": [
+    "Destination"
+   ]
+  },
+  {
+   "kind": "minimap",
+   "animations": [
+    "Frame",
+    "RoomOutline",
+    "RoomVisited",
+    "RoomUnvisited",
+    "RoomCurrent"
+   ],
+   "unused": [
+    "RoomOutline"
+   ]
+  },
+  {
+   "kind": "tracer",
+   "animations": [
+    "Spot"
+   ],
+   "unused": [
+    "Spot"
+   ]
+  }
+ ]
+}

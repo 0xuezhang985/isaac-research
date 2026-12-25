@@ -1,0 +1,74 @@
+00414250: push ebp
+00414251: mov ebp, esp
+00414253: push -1
+00414255: push 0xaf11fe
+0041425a: mov eax, dword ptr fs:[0]
+00414260: push eax
+00414261: sub esp, 0x14
+00414264: push ebx
+00414265: push esi
+00414266: push edi
+00414267: mov eax, dword ptr [0xbf93b4]
+0041426c: xor eax, ebp
+0041426e: push eax
+0041426f: lea eax, [ebp - 0xc]
+00414272: mov dword ptr fs:[0], eax
+00414278: mov edx, ecx
+0041427a: mov esi, dword ptr [ebp + 8]
+0041427d: mov dword ptr [ebp - 0x20], esi
+00414280: mov dword ptr [ebp - 0x10], 0
+00414287: mov dword ptr [ebp - 4], 0
+0041428e: xorps xmm0, xmm0
+00414291: mov dword ptr [esi], 0
+00414297: mov dword ptr [esi + 0x10], 0
+0041429e: mov dword ptr [esi + 0x14], 0xf
+004142a5: mov byte ptr [esi], 0
+004142a8: mov ebx, dword ptr [edx + 0x54]
+004142ab: mov eax, ebx
+004142ad: and al, 0x22
+004142af: mov dword ptr [ebp - 0x10], 2
+004142b6: movq qword ptr [ebp - 0x1c], xmm0
+004142bb: mov dword ptr [ebp - 0x14], 0
+004142c2: cmp al, 2
+004142c4: je 0x4142df
+004142c6: mov eax, dword ptr [edx + 0x38]
+004142c9: mov ecx, dword ptr [eax]
+004142cb: test ecx, ecx
+004142cd: je 0x4142df
+004142cf: mov eax, dword ptr [edx + 0x28]
+004142d2: cmp ecx, dword ptr [edx + 0x50]
+004142d5: cmovb ecx, dword ptr [edx + 0x50]
+004142d9: mov edi, dword ptr [eax]
+004142db: sub ecx, edi
+004142dd: jmp 0x414303
+004142df: test bl, 4
+004142e2: jne 0x4142fd
+004142e4: mov eax, dword ptr [edx + 0x34]
+004142e7: mov ebx, dword ptr [eax]
+004142e9: test ebx, ebx
+004142eb: je 0x4142fd
+004142ed: mov eax, dword ptr [edx + 0x24]
+004142f0: mov edi, dword ptr [eax]
+004142f2: mov eax, dword ptr [edx + 0x44]
+004142f5: mov ecx, dword ptr [eax]
+004142f7: sub ecx, edi
+004142f9: add ecx, ebx
+004142fb: jmp 0x414303
+004142fd: mov ecx, dword ptr [ebp - 0x18]
+00414300: mov edi, dword ptr [ebp - 0x1c]
+00414303: test edi, edi
+00414305: je 0x414310
+00414307: push ecx
+00414308: push edi
+00414309: mov ecx, esi
+0041430b: call 0x40ccd0
+00414310: mov eax, esi
+00414312: mov ecx, dword ptr [ebp - 0xc]
+00414315: mov dword ptr fs:[0], ecx
+0041431c: pop ecx
+0041431d: pop edi
+0041431e: pop esi
+0041431f: pop ebx
+00414320: mov esp, ebp
+00414322: pop ebp
+00414323: ret 4

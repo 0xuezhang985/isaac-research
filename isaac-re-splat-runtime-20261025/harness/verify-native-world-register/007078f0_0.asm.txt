@@ -1,0 +1,72 @@
+007078f0: push ebp
+007078f1: mov ebp, esp
+007078f3: and esp, 0xfffffff8
+007078f6: mov edx, dword ptr [ebp + 8]
+007078f9: sub esp, 0xc
+007078fc: mov ecx, dword ptr [edx + 0x28]
+007078ff: push ebx
+00707900: push esi
+00707901: push edi
+00707902: mov edi, dword ptr [0xc71678]
+00707908: cmp ecx, 0x3b6
+0070790e: je 0x7079a8
+00707914: cmp dword ptr [edi + 0x26614], 2
+0070791b: jl 0x707922
+0070791d: cmp ecx, 1
+00707920: je 0x70792c
+00707922: lea eax, [ecx - 0xa]
+00707925: cmp eax, 0x3dd
+0070792a: ja 0x70793c
+0070792c: mov eax, dword ptr [edx + 0x168]
+00707932: and eax, 0x20000000
+00707937: or eax, 0
+0070793a: jne 0x7079a8
+0070793c: mov eax, dword ptr [edx + 0x30]
+0070793f: mov esi, dword ptr [edi + 0x6774c]
+00707945: mov dword ptr [esp + 0xc], eax
+00707949: mov eax, dword ptr [edx + 0x2c]
+0070794c: mov dword ptr [esp + 0x10], eax
+00707950: mov dword ptr [esp + 0x14], ecx
+00707954: cmp esi, dword ptr [edi + 0x67750]
+0070795a: je 0x7079a8
+0070795c: lea eax, [esp + 0xc]
+00707960: push eax
+00707961: lea edx, [esp + 0x14]
+00707965: lea ecx, [esp + 0x18]
+00707969: call 0x7076d0
+0070796e: mov eax, dword ptr [edi + 0x67750]
+00707974: add esp, 4
+00707977: cmp esi, eax
+00707979: je 0x7079a8
+0070797b: mov edi, dword ptr [esp + 0xc]
+0070797f: mov ebx, dword ptr [esp + 0x10]
+00707983: mov edx, dword ptr [esp + 0x14]
+00707987: cmp dword ptr [esi], edx
+00707989: jne 0x7079a1
+0070798b: mov ecx, dword ptr [esi + 4]
+0070798e: test ecx, ecx
+00707990: js 0x707996
+00707992: cmp ecx, ebx
+00707994: jne 0x7079a1
+00707996: mov ecx, dword ptr [esi + 8]
+00707999: test ecx, ecx
+0070799b: js 0x7079b3
+0070799d: cmp ecx, edi
+0070799f: je 0x7079b3
+007079a1: add esi, 0xc
+007079a4: cmp esi, eax
+007079a6: jne 0x707987
+007079a8: xor al, al
+007079aa: pop edi
+007079ab: pop esi
+007079ac: pop ebx
+007079ad: mov esp, ebp
+007079af: pop ebp
+007079b0: ret 4
+007079b3: pop edi
+007079b4: pop esi
+007079b5: mov al, 1
+007079b7: pop ebx
+007079b8: mov esp, ebp
+007079ba: pop ebp
+007079bb: ret 4

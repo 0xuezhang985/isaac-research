@@ -1,0 +1,186 @@
+{
+ "schema": "adapter-ledger@1",
+ "total": 29,
+ "byKind": {
+  "adapter": 19,
+  "unmodelled": 9,
+  "fallback": 1
+ },
+ "rows": [
+  {
+   "file": "chub.js",
+   "line": 11,
+   "kind": "adapter",
+   "text": "Source ordinary 28.0.0 branches, with explicit world/scheduler adapters."
+  },
+  {
+   "file": "content.js",
+   "line": 5,
+   "kind": "adapter",
+   "text": "1.05.24: orbiting familiar; radius/speed/damage reuse the existing orbit mode defaults (adapters)."
+  },
+  {
+   "file": "content.js",
+   "line": 7,
+   "kind": "adapter",
+   "text": "1.05.24: orbiting familiar; radius/speed/damage reuse the existing orbit mode defaults (adapters)."
+  },
+  {
+   "file": "content.js",
+   "line": 9,
+   "kind": "adapter",
+   "text": "1.05.23: Lil Spewer; it spits, so it uses the shooting-familiar defaults (adapters)."
+  },
+  {
+   "file": "content.js",
+   "line": 11,
+   "kind": "adapter",
+   "text": "1.05.22: four more shooting familiars; fire/damage reuse the demo familiar defaults (adapters, not native numbers)."
+  },
+  {
+   "file": "content.js",
+   "line": 317,
+   "kind": "unmodelled",
+   "text": "1.05.17: entities2 eye; Shoot-bearing set, so the derived shooter branch fires it (extra states unmodelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 319,
+   "kind": "unmodelled",
+   "text": "1.05.17: entities2 lilHaunt; Shoot-bearing set, so the derived shooter branch fires it (extra states unmodelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 321,
+   "kind": "unmodelled",
+   "text": "1.05.17: entities2 bishop; Shoot-bearing set, so the derived shooter branch fires it (extra states unmodelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 343,
+   "kind": "unmodelled",
+   "text": "1.05.11: entities2 Soi Creep, Walk + attack-start/loop/end (attack not modelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 345,
+   "kind": "unmodelled",
+   "text": "1.05.11: entities2 The Thing, Walk + attack loop (not modelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 347,
+   "kind": "unmodelled",
+   "text": "1.05.11: entities2 Fly Trap, Walk + Attack01/02 (not modelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 349,
+   "kind": "unmodelled",
+   "text": "1.05.11: entities2 Dump, Walk + spout frames (not modelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 365,
+   "kind": "unmodelled",
+   "text": "1.05.7: entities2 Baby Long Legs, Walk + Lay Egg (egg spawn not modelled)."
+  },
+  {
+   "file": "content.js",
+   "line": 402,
+   "kind": "adapter",
+   "text": "movement speed is not in entities2, so both reuse the demo chase speeds of their base kind (adapter)."
+  },
+  {
+   "file": "content.js",
+   "line": 406,
+   "kind": "adapter",
+   "text": "Leaper reuse the hopper branch and Super Pooter the pooter branch; speed stays the base-kind adapter."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 5,
+   "kind": "adapter",
+   "text": "Continuous-map navigation, collision, targeting and slowdown are demo adapters."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 161,
+   "kind": "adapter",
+   "text": "fly() is the demo collision adapter: walls/locked gates block, rocks do not; a blocked axis reflects."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 224,
+   "kind": "adapter",
+   "text": "AI first, one q=1 friction/integration step, then demo collision adapter."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 403,
+   "kind": "fallback",
+   "text": "window lengths come from the actor's own animation lengths divided by its fps. EYE_CYCLE is only a fallback."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 427,
+   "kind": "adapter",
+   "text": "1.0 at 0.15 per tick. Chase range is the demo adapter; the factor values come from the recovered function."
+  },
+  {
+   "file": "enemy-behaviors.js",
+   "line": 447,
+   "kind": "adapter",
+   "text": "spider; the delay, the hatch delay and the per-layer cap are demo adapters, not native frame counts."
+  },
+  {
+   "file": "game.js",
+   "line": 40,
+   "kind": "adapter",
+   "text": "1.02.0: freeze duration for tear-flag bit 5 (0x20). The roll is native; the duration is a demo value."
+  },
+  {
+   "file": "game.js",
+   "line": 42,
+   "kind": "adapter",
+   "text": "1.03.0: slow duration for tear-flag bit 3 (0x8). The roll is native; the duration is a demo value."
+  },
+  {
+   "file": "game.js",
+   "line": 44,
+   "kind": "adapter",
+   "text": "1.04.0: fear duration for tear-flag bit 20. The roll is native; the duration is a demo value."
+  },
+  {
+   "file": "game.js",
+   "line": 235,
+   "kind": "unmodelled",
+   "text": "1.05.14: the vault rotates through the imported-but-unreachable free pools; cost semantics are not modelled."
+  },
+  {
+   "file": "game.js",
+   "line": 238,
+   "kind": "adapter",
+   "text": "1.05.21: the planetarium holds one planetarium-pool item. Natively the entrance is a special door; the demo adapter is that it appears on floor 2 only."
+  },
+  {
+   "file": "game.js",
+   "line": 341,
+   "kind": "adapter",
+   "text": "Continuous-world adapter: the room containing the target, not its spawn room."
+  },
+  {
+   "file": "native-horf.js",
+   "line": 1,
+   "kind": "adapter",
+   "text": "Ordinary Horf (12/0), J460. Source and adapter boundaries: docs/HORF-RUNTIME-SOURCE.md."
+  },
+  {
+   "file": "native-movement-preparation.js",
+   "line": 4,
+   "kind": "adapter",
+   "text": "No device driver, native scheduler or world-coordinate adapter is implied."
+  }
+ ],
+ "reading": "each row is a comment that declares a deliberate deviation, an unmodelled behaviour, a fallback, or a value with no native evidence"
+}

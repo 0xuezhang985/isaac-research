@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 137, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 132, in main
+    q=fixture();q['overrides']['animationSpeed']=speed;add(q,'non-loop animation end does not falsely advance past its last frame')
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 111, in add
+    try:cases.append(dict(label=label,**h.run_gore(q)))
+                                        ^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 96, in run_gore
+    self.u.emu_start(0x7033db,0xffffffff,count=600000);assert self.done and self.phase is not None,('Missing explicit gore boundary',hex(self.u.reg_read(X.UC_X86_REG_EIP)))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1063, in __hook_code_cb
+    callback(uc, address, size, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-gore-update.py", line 67, in hook
+    before=self.instructions;r=super().hook(u,a,size,_);self.goreInstructions+=self.instructions-before;return r
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 46, in hook
+    if not self.worldActive:return super().hook(u,a,size,_)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 52, in hook
+    if not self.imageActive:return super().hook(u,a,size,_)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 65, in hook
+    if not self.effectActive:return super().hook(u,a,size,_)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 115, in hook
+    if a not in self.pc:raise RuntimeError(f'Unrecovered bind instruction {a:#x}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unrecovered bind instruction 0x5d2420

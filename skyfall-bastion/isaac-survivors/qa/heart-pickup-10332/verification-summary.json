@@ -1,0 +1,474 @@
+{
+  "at": "2026-10-24T17:52:09.246491+00:00",
+  "version": "1.03.32",
+  "status": "verified-bounded-runtime",
+  "runtimeIntegrated": true,
+  "newGameplayFix": true,
+  "runtimeFixed": true,
+  "nativeCoreParityPassed": true,
+  "fullFamiliarAIParityAccepted": false,
+  "fullBossParityAccepted": false,
+  "fullWorldRuntimeParityPassed": false,
+  "allReleaseChecksPassed": false,
+  "acceptedMilestonesAdded": 0,
+  "ledgerAtRelease": 516,
+  "externalClaudeReview": false,
+  "naturalCompletion": false,
+  "naturalAttempt": {
+    "report": "qa/heart-pickup-10332-final/natural-run.json",
+    "reason": "wall-limit-300s",
+    "wallSeconds": 300.229,
+    "lastFloor": 4,
+    "lastGameTime": 300.25,
+    "manualTime": false,
+    "debugHooks": false,
+    "preparedInventory": false
+  },
+  "tests": {
+    "full": {
+      "tests": 65951,
+      "pass": 65951,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "qa/heart-pickup-10332-final/full-rules-release.txt"
+    },
+    "targeted": 125,
+    "nativeCore": {
+      "contactCases": 46,
+      "contactSteps": 603,
+      "updateCases": 24,
+      "updateSteps": 992,
+      "comparisons": 7566,
+      "differences": 0,
+      "firstDifferences": [],
+      "runtimeActors": [
+        {
+          "subtype": 1,
+          "key": "heart"
+        },
+        {
+          "subtype": 2,
+          "key": "pickupHalfHeart"
+        },
+        {
+          "subtype": 3,
+          "key": "pickupSoulHeart"
+        },
+        {
+          "subtype": 8,
+          "key": "pickupHalfSoulHeart"
+        },
+        {
+          "subtype": 6,
+          "key": "pickupBlackHeart"
+        }
+      ],
+      "diagnostics": [
+        {
+          "label": "6-full-achievement-locked",
+          "boundary": {
+            "address": "0x929a20",
+            "reason": "achievement-unlock-not-executed",
+            "receiver": "0x15000014",
+            "id": 80
+          }
+        },
+        {
+          "label": "subtype-4",
+          "reason": "Special heart or duplication is not connected by this ordinary runtime unit; scope remains open."
+        },
+        {
+          "label": "subtype-7",
+          "reason": "Special heart or duplication is not connected by this ordinary runtime unit; scope remains open."
+        },
+        {
+          "label": "subtype-11",
+          "reason": "Special heart or duplication is not connected by this ordinary runtime unit; scope remains open."
+        },
+        {
+          "label": "subtype-12",
+          "reason": "Special heart or duplication is not connected by this ordinary runtime unit; scope remains open."
+        },
+        {
+          "label": "flags-0-256",
+          "reason": "Special heart or duplication is not connected by this ordinary runtime unit; scope remains open."
+        }
+      ],
+      "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "captureSha256": "b1a93a039a6561a25b6ffddda8bcd48dedcfdafd3da0dc6a327e7937bb11d9b8",
+      "updateSha256": "f06f43d638c8df50267d0eaa22da98babdb4a6b713eb97f1c0e2e5804788f8aa",
+      "scope": "Runtime core compared to prior actual original execution. Ordinary stationary zero-price empty-inventory hearts only. No live broadphase, save achievement, full Player.Init, special heart or world unlink parity. Mode clock, contact and WebAudio remain explicit adapters."
+    },
+    "browser": {
+      "online-visible": {
+        "report": "qa/heart-pickup-10332-final/online-visible/report.json",
+        "sha256": "e9ec9cfb481f82a94aa36558751e6ca7f1b1f2c9815d976bfd79b912f5b43543",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 9
+      },
+      "offline-visible": {
+        "report": "qa/heart-pickup-10332-final/offline-visible/report.json",
+        "sha256": "fc981d3c4cf7f91ea3cea1ad833405f3606c8882890f510ada5bdf9b2295277a",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 9
+      },
+      "ai-final-online": {
+        "report": "qa/heart-pickup-10332-final/ai-final-online/report.json",
+        "sha256": "0427d99a70f4a03ed523ca0640f832d10778c669819ca346854b00eb70114159",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 4
+      },
+      "ai-final-offline": {
+        "report": "qa/heart-pickup-10332-final/ai-final-offline/report.json",
+        "sha256": "f0c359edd15cf833d912237f809067c3726fb72fcb9612b2fccf09bacc5164bb",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 4
+      },
+      "broad-online": {
+        "report": "qa/heart-pickup-10332-final/broad-online/report.json",
+        "sha256": "ea4cd50093bacfacd4580f200e8863fbf146b9487875d2ba3fa9bf3fac0932e5",
+        "preparedState": true,
+        "manualClock": true,
+        "familiars": 30,
+        "bosses": 13,
+        "fullBehaviorParity": false
+      },
+      "broad-offline": {
+        "report": "qa/heart-pickup-10332-final/broad-offline/report.json",
+        "sha256": "60c6ed3b7602fbd233e58624c046f8405d09b91f719aa0321203d381798c7973",
+        "preparedState": true,
+        "manualClock": true,
+        "familiars": 30,
+        "bosses": 13,
+        "fullBehaviorParity": false
+      },
+      "death-online": {
+        "report": "qa/heart-pickup-10332-final/death-online/report.json",
+        "sha256": "890d04328321c285e24de19127507301f893dab08a170dac2ea61e34b2067896",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 11
+      },
+      "death-offline": {
+        "report": "qa/heart-pickup-10332-final/death-offline/report.json",
+        "sha256": "447732c884c8d06bf2a961528b9240bf45b27b9112a7b574d2b22c676bbc5e21",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 11
+      },
+      "family-online": {
+        "report": "qa/heart-pickup-10332-final/family-online/report.json",
+        "sha256": "28efecfe23672372c8c5cd37af69f5e82de91aceb8ce3b7c2e41b929021cfc81",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 8
+      },
+      "family-offline": {
+        "report": "qa/heart-pickup-10332-final/family-offline/report.json",
+        "sha256": "8c68fa11e35d28a666e67faa0d8cf786c4e4eb45500bd59b33494d948745bc42",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 8
+      },
+      "bandage-online": {
+        "report": "qa/heart-pickup-10332-final/bandage-online/report.json",
+        "sha256": "40fae1e4eb6078d84a64d2a6d5c1bb616ffaf2e3b12c579faa414daba1ed7bdb",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 8
+      },
+      "bandage-offline": {
+        "report": "qa/heart-pickup-10332-final/bandage-offline/report.json",
+        "sha256": "e34519b93a1794ffbf26ba9521a0df3687dc43c9e562db7a3c43810fab42c189",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 8
+      },
+      "advanced-visible-final-online": {
+        "report": "qa/heart-pickup-10332-final/advanced-visible-final-online/report.json",
+        "sha256": "8e9030b5362ea4c3951f213bb692d52763359bb41a61de8515814a31907d98ae",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 4
+      },
+      "advanced-visible-final-offline": {
+        "report": "qa/heart-pickup-10332-final/advanced-visible-final-offline/report.json",
+        "sha256": "37c9536783e61ee8d6264cdebae8b18431dd6d6cce50aaf90801eaf09d7f4999",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 4
+      },
+      "fx-online": {
+        "report": "qa/heart-pickup-10332-final/fx-online/report.json",
+        "sha256": "7455fbb1e6848a740650b0d822c757437507ed8c727e27934cae3ff702264fdc",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 5
+      },
+      "fx-offline": {
+        "report": "qa/heart-pickup-10332-final/fx-offline/report.json",
+        "sha256": "5933e13ec87bab02240462aae06eed835a0d6edd29a99420fbe6fad70d05da03",
+        "preparedState": true,
+        "manualClock": true,
+        "cases": 5
+      }
+    },
+    "dashboard": {
+      "checks": 23,
+      "errors": []
+    },
+    "standardClientIterations": 2,
+    "browserProcesses": [
+      {
+        "name": "ai-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "ai-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "browser-visible-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "browser-visible-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "broad-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "broad-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "death-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "death-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "family-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "family-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "bandage-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "bandage-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "advanced-visible-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "advanced-visible-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "rag-fx-browser-online",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "rag-fx-browser-offline",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "all-items-browser",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "normal-clock",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "normal-king",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "normal-advanced",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "standard-client",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "offline-smoke",
+        "exitCode": 0,
+        "expectedExitCode": 0
+      },
+      {
+        "name": "http-smoke",
+        "exitCode": 1,
+        "expectedExitCode": 1
+      }
+    ],
+    "itemWiring": {
+      "cases": 172,
+      "report": "qa/heart-pickup-10332-final/browser/report.json",
+      "meaning": "Pickup/render/activation wiring only. No claim that expected item effects succeeded."
+    },
+    "normalClock": {
+      "wallSeconds": 45.189,
+      "samples": [
+        {
+          "version": "1.03.32",
+          "time": 5.12,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 10.13,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 15.15,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 20.17,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 25.18,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 30.18,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 35.2,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 40.22,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        },
+        {
+          "version": "1.03.32",
+          "time": 45.22,
+          "floor": 1,
+          "mode": "playing",
+          "screen": "playing",
+          "hp": 6,
+          "errors": 0
+        }
+      ],
+      "report": "qa/heart-pickup-10332-final/normal-clock.json"
+    },
+    "normalFamiliarReports": [
+      "qa/heart-pickup-10332-final/normal-king.json",
+      "qa/heart-pickup-10332-final/normal-advanced.json"
+    ]
+  },
+  "assets": {
+    "items": 164,
+    "actors": 495,
+    "originalFiles": 717,
+    "oldFilesUnchanged": 712,
+    "newOriginalWavs": 5
+  },
+  "portable": {
+    "file": "SKYFALL-DESCENT.html",
+    "bytes": 23850706,
+    "sha256": "e8f173c6feb86f003562eaf08ad6de3e85dd9e9a96b230bfc6abe4d80d4c5f1a",
+    "networkDependencies": 0,
+    "localOnly": true
+  },
+  "knownFailedGates": [
+    {
+      "gate": "HTTP health version",
+      "log": "qa/heart-pickup-10332-final/http-smoke.log",
+      "serviceRestarted": false
+    }
+  ],
+  "limits": [
+    "Ordinary red/soul/black resources only; special hearts/players and enabled achievement save are not accepted.",
+    "30Hz/world contact/App frame/650 audibility/WebAudio mixer/session seed are explicit mode adapters, not original-engine parity.",
+    "Bandage HP_DROP NPC death caller/source/queue and 1000:7 consumer remain open.",
+    "All familiar/Boss state machines and original content remain in scope; smoke checks do not accept full behavior.",
+    "No external review or milestone acceptance."
+  ],
+  "visualReviewed": [
+    "qa/heart-pickup-10332-final/offline-visible/black-2-collect.png",
+    "qa/heart-pickup-10332-final/broad-online/familiar-207.png",
+    "qa/heart-pickup-10332-final/dashboard/desktop.png"
+  ],
+  "milestoneDelivery": false
+}

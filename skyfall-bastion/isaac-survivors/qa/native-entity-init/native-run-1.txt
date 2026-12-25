@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-init.py", line 192, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-init.py", line 147, in main
+    h=Harness();cases=[]
+      ^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-entity-init.py", line 45, in __init__
+    for a,n in [(0xc3793c,8),(0xc7b640,8),(0xc7e854,4)]:self.put(a,self.pe.bytes_at(a,n))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-movement.py", line 125, in bytes_at
+    raise ValueError(f'Unbacked PE range {va:#x}+{size}')
+ValueError: Unbacked PE range 0xc7b640+8

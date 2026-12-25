@@ -1,0 +1,42 @@
+00aafdb0: push esi
+00aafdb1: mov esi, ecx
+00aafdb3: mov dword ptr [esi + 0x5c], 0
+00aafdba: mov dword ptr [esi + 0x50], 0xaafd80
+00aafdc1: cmp dword ptr [esi + 0x4c], 0
+00aafdc5: je 0xaafe32
+00aafdc7: mov eax, dword ptr [esi + 0x44]
+00aafdca: mov dword ptr [esi + 0x4c], 0
+00aafdd1: push 0xba9318
+00aafdd6: test eax, eax
+00aafdd8: je 0xaafde2
+00aafdda: push esi
+00aafddb: call eax
+00aafddd: add esp, 8
+00aafde0: jmp 0xaafdfb
+00aafde2: push 0xb9fcd8
+00aafde7: push 2
+00aafde9: call dword ptr [0xb18900]
+00aafdef: add esp, 4
+00aafdf2: push eax
+00aafdf3: call 0x8c5d50
+00aafdf8: add esp, 0xc
+00aafdfb: mov eax, dword ptr [esi + 0x44]
+00aafdfe: push 0xba935c
+00aafe03: test eax, eax
+00aafe05: je 0xaafe19
+00aafe07: push esi
+00aafe08: call eax
+00aafe0a: add esp, 8
+00aafe0d: mov dword ptr [esi + 0x144], 0
+00aafe17: pop esi
+00aafe18: ret 
+00aafe19: push 0xb9fcd8
+00aafe1e: push 2
+00aafe20: call dword ptr [0xb18900]
+00aafe26: add esp, 4
+00aafe29: push eax
+00aafe2a: call 0x8c5d50
+00aafe2f: add esp, 0xc
+00aafe32: mov dword ptr [esi + 0x144], 0
+00aafe3c: pop esi
+00aafe3d: ret 

@@ -1,0 +1,28 @@
+{
+  "before": "f02a14233d39c66880d2dea300eafb0739512b052286b6405d12820dd1e82e96",
+  "after": "cf68c91251102261357ca67a60e2745a508e65363cd120bb9357594e0c5ead08",
+  "pairs": [
+    {
+      "before": "digTiming,deriveExploders,EXPLOSION_DAMAGE,deriveAxisShooters",
+      "after": "digTiming,deriveAxisShooters",
+      "offsetBefore": 2470
+    },
+    {
+      "before": "    this.exploders=deriveExploders(data.actors);\n",
+      "after": "",
+      "offsetBefore": 15474
+    },
+    {
+      "before": "      this.deathEffects(e);\r\n      // The Death animation's Explosion frame is when the blast happens; death is deferred, so this is reachable.\r\n      if(this.exploders.has(e.kind)){e.explodeAt=Math.min(this.exploders.get(e.kind).seconds,e.deathDuration);e.exploded=false;}\n",
+      "after": "      // Animation Explosion is visual, not damage. Native exceptions live in deathEffects.\n      // See docs/NATIVE-DEATH-EVENTS.md; blood FX/finalizer remain separate pending work.\n      this.deathEffects(e);\n",
+      "offsetBefore": 43162
+    },
+    {
+      "before": "if(e.hp<=0){e.death-=dt;e.deathAge+=dt;if(e.explodeAt!==undefined&&!e.exploded&&e.deathAge>=e.explodeAt){e.exploded=true;this.blasts.push({x:e.x,y:e.y,damage:EXPLOSION_DAMAGE,tint:'death'});}this.move",
+      "after": "if(e.hp<=0){e.death-=dt;e.deathAge+=dt;this.move",
+      "offsetBefore": 65880
+    }
+  ],
+  "note": "Byte-exact replacements; original mixed line endings outside edited spans preserved.",
+  "reverseRestoresOriginalBytes": true
+}

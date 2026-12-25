@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "evidenceKind": "static-producer-consumer",
+  "target": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "literalNames": {
+    "0xb66ef4": "skin",
+    "0xb66f40": "root"
+  },
+  "nativeInstructions": 4060,
+  "playerConfigConstructor": "0x694490",
+  "playerConfigLoader": "0x6998d0",
+  "skinConsumer": "0x7bebb0",
+  "stringConcatenation": "0x421680",
+  "constructorLocalStackOffset": -66056,
+  "joinedStringLocalStackOffset": -66028,
+  "skinOffset": 28,
+  "stringLengthOffset": 44,
+  "sourceCandidates": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirthp\\resources\\players.xml",
+      "sha256": "cae5b4fbd29968cfec5ba128706318b97161976b9a1f99346efa32a14e1298ef",
+      "root": "gfx/characters/costumes/",
+      "skin": "Character_001_Isaac.png",
+      "joined": "gfx/characters/costumes/Character_001_Isaac.png",
+      "existingPngCandidates": [
+        {
+          "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirth\\resources\\gfx\\characters\\costumes\\Character_001_Isaac.png",
+          "bytes": 17928,
+          "sha256": "0b2e616820b17f5780c34c57543281977ac1f4c1ac40e980a23e8492c1ec9006"
+        },
+        {
+          "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\graphics\\resources\\gfx\\characters\\costumes\\Character_001_Isaac.png",
+          "bytes": 14335,
+          "sha256": "acb32e303231e940faad5d6cbb64218c7081389b77e1798abee05cfad5cc277f"
+        }
+      ]
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\repentance\\resources-dlc3\\players.xml",
+      "sha256": "d9bd5db8a1ea970f77a5f5cdec7809fc047aebfd6ccf9088921f5bf2faef3edd",
+      "root": "gfx/characters/costumes/",
+      "skin": "Character_001_Isaac.png",
+      "joined": "gfx/characters/costumes/Character_001_Isaac.png",
+      "existingPngCandidates": [
+        {
+          "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\afterbirth\\resources\\gfx\\characters\\costumes\\Character_001_Isaac.png",
+          "bytes": 17928,
+          "sha256": "0b2e616820b17f5780c34c57543281977ac1f4c1ac40e980a23e8492c1ec9006"
+        },
+        {
+          "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\graphics\\resources\\gfx\\characters\\costumes\\Character_001_Isaac.png",
+          "bytes": 14335,
+          "sha256": "acb32e303231e940faad5d6cbb64218c7081389b77e1798abee05cfad5cc277f"
+        }
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00421680.c",
+      "sha256": "4b439204332dc92a4e5fe9e2e808e6c95880f1b5bdac416fbd88170eaeda1a8c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00694490.c",
+      "sha256": "b4c00f1f409f7d0752e6365adb7f41a4c6a274c0d25a2f66977d8a49b403cc1c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\006998d0.c",
+      "sha256": "f024d0f06e4701b6d1609670004dbe308b6241dc917dbb37e7fe3bd8fa47c265"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\007bebb0.c",
+      "sha256": "e900f19435f8d64fb44d39d30abd621d2939b5a93774fff3f1f8c87040315211"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-analysis\\native_full\\pseudocode\\00952df0.c",
+      "sha256": "d23d3150b3c094253e72dbeea6bbc9406224a9069f36d345a89701e4e47ab3bb"
+    }
+  ],
+  "configLoaderExecuted": false,
+  "configTableAssignmentExecuted": false,
+  "livePlayerConfigModified": false,
+  "mountPriorityVerified": false,
+  "limits": [
+    "Static instructions identify root+skin into the temporary config at +0x1c; not an executed full XML loader or table replacement",
+    "Both matching PNG sources remain candidates; presence or equal hashes do not establish native mount priority",
+    "Live Init stays before 0x7bebb0; its empty prepared skin string must not be treated as a natural default"
+  ]
+}

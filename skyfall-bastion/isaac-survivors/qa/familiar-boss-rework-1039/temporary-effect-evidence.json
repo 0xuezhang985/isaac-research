@@ -1,0 +1,75 @@
+{
+  "directory": "F:\\xuhuohua\\isaac-re-temporary-effects-20261024",
+  "rea": {
+    "file": "F:\\xuhuohua\\isaac-re-temporary-effects-20261024\\add-effect-rea.json",
+    "sha256": "53bd464c10121f5d5b496abcfbacc2614ca77010812a94f60f5cb1ddd00b32b6",
+    "ok": true,
+    "evidenceId": "ev_bd0e9a8ae1333e8723e8ee5e0ba83dc76e827b969e5d19fc9e1f4f367797bd56",
+    "procedure": {
+      "address": "0x930220",
+      "name": "FUN_00930220",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x930220",
+            "end": "0x9302d1"
+          }
+        ],
+        "total_bytes": 178,
+        "span_bytes": 178,
+        "non_contiguous": false,
+        "contains_entry": true
+      },
+      "signature": "undefined FUN_00930220()",
+      "locals": []
+    },
+    "limitations": [
+      "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "References cover the complete Ghidra function-body AddressSet and exact entry. Dossier incoming edges omit sources owned by that function; procedure_references also retains those internal edges.",
+      "The dossier combines Ghidra FunctionManager, Listing, ReferenceManager, BasicBlockModel, and decompiler observations; provider-specific pseudocode and assembly are not cross-provider text invariants.",
+      "Resolved reference metadata identifies computed, indirect, external, call, jump, and data edges; unresolved targetless flows remain unknown, and function classifications distinguish thunks and externals.",
+      "Synthetic Ghidra entry-point references without actionable memory sources are omitted.",
+      "The Java bridge serializes one function request per Program and lets each decompilation run until it completes or the caller cancels.",
+      "Windows Ghidra P0 accepts native x86, x86-64, ARMNT (Thumb-2) and ARM64 PE applications and DLLs, and explicitly selected raw 6502 images; managed, hostile, sensitive, and mutable-path targets are unsupported.",
+      "The Windows bridge uses authenticated IPv4 loopback because Node path-based IPC does not expose Java AF_UNIX sockets; the endpoint file contains no bearer token.",
+      "Windows sessions require the matching packaged Windows x64 native addon, local NTFS targets and runtimes, and Windows 10 or later. Native handles enforce path admission, private DACLs, and Job Object ownership automatically.",
+      "The Ghidra Program references PDB isaac-ng_Submission.pdb (GUID 120cf2d3-3f0f-4989-8925-9e136317b419, age (hex) 3c, signature unknown, version RSDS); Ghidra reports load state unknown. Original names and types may be missing; an empty name search does not prove a procedure is absent. Use list_procedures and address-based analysis to inspect recovered functions. REA does not admit a caller-selected PDB companion."
+    ],
+    "unresolvedCalls": []
+  },
+  "probe": {
+    "file": "F:\\xuhuohua\\isaac-re-temporary-effects-20261024\\stats-probe-1.json",
+    "sha256": "77441688f3fa6b74145331ae5ea076d263aa4dd8a580abbd94d9c4f94b64c0ac",
+    "returnedCases": 660,
+    "failedCases": 0,
+    "isDifferentialAgainstGame": false,
+    "limits": "Native EvaluateItems returns on prepared ordinary player, effect records and empty room. No native XML loader, startup, UseCard producer, size/flying/familiar cache, collision, damage, original clock or presentation proof.",
+    "sources": [
+      {
+        "path": "F:\\xuhuohua\\isaac-re-analysis\\resource_work\\all_assets_by_pack\\repentance\\resources-dlc3\\items.xml",
+        "sha256": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\native_stat_runner.py",
+        "sha256": "8736d64eeb51a1aa95d9e9466a80cc4dd56c90869aa69b149db72165893c9026"
+      },
+      {
+        "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\probe-native-temporary-stats.py",
+        "sha256": "9dbc99b02514eeb4358dec589990a3f5d41eaa75959e4119658da2bd3ab3b6d7"
+      }
+    ]
+  },
+  "nativeComplete": false,
+  "runtimeChanged": false
+}

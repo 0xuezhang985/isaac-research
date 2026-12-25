@@ -1,0 +1,113 @@
+00aaddd0: push ebp
+00aaddd1: mov ebp, esp
+00aaddd3: push esi
+00aaddd4: mov esi, dword ptr [ebp + 8]
+00aaddd7: push edi
+00aaddd8: mov edi, dword ptr [ebp + 0xc]
+00aadddb: movzx ecx, si
+00aaddde: shr esi, 0x10
+00aadde1: test edi, edi
+00aadde3: jne 0xaaddec
+00aadde5: lea eax, [edi + 1]
+00aadde8: pop edi
+00aadde9: pop esi
+00aaddea: pop ebp
+00aaddeb: ret 
+00aaddec: push ebx
+00aadded: mov ebx, dword ptr [ebp + 0x10]
+00aaddf0: test ebx, ebx
+00aaddf2: je 0xaadef1
+00aaddf8: nop dword ptr [eax + eax]
+00aade00: mov edx, 0x15b0
+00aade05: cmp ebx, edx
+00aade07: cmovb edx, ebx
+00aade0a: sub ebx, edx
+00aade0c: mov dword ptr [ebp + 0x10], ebx
+00aade0f: cmp edx, 0x10
+00aade12: jl 0xaadeb4
+00aade18: mov ebx, edx
+00aade1a: shr ebx, 4
+00aade1d: mov eax, ebx
+00aade1f: neg eax
+00aade21: shl eax, 4
+00aade24: add edx, eax
+00aade26: movzx eax, byte ptr [edi]
+00aade29: add ecx, eax
+00aade2b: movzx eax, byte ptr [edi + 1]
+00aade2f: add esi, ecx
+00aade31: add ecx, eax
+00aade33: movzx eax, byte ptr [edi + 2]
+00aade37: add esi, ecx
+00aade39: add ecx, eax
+00aade3b: movzx eax, byte ptr [edi + 3]
+00aade3f: add esi, ecx
+00aade41: add ecx, eax
+00aade43: movzx eax, byte ptr [edi + 4]
+00aade47: add esi, ecx
+00aade49: add ecx, eax
+00aade4b: movzx eax, byte ptr [edi + 5]
+00aade4f: add esi, ecx
+00aade51: add ecx, eax
+00aade53: movzx eax, byte ptr [edi + 6]
+00aade57: add esi, ecx
+00aade59: add ecx, eax
+00aade5b: movzx eax, byte ptr [edi + 7]
+00aade5f: add esi, ecx
+00aade61: add ecx, eax
+00aade63: movzx eax, byte ptr [edi + 8]
+00aade67: add esi, ecx
+00aade69: add ecx, eax
+00aade6b: movzx eax, byte ptr [edi + 9]
+00aade6f: add esi, ecx
+00aade71: add ecx, eax
+00aade73: movzx eax, byte ptr [edi + 0xa]
+00aade77: add esi, ecx
+00aade79: add ecx, eax
+00aade7b: movzx eax, byte ptr [edi + 0xb]
+00aade7f: add esi, ecx
+00aade81: add ecx, eax
+00aade83: movzx eax, byte ptr [edi + 0xc]
+00aade87: add esi, ecx
+00aade89: add ecx, eax
+00aade8b: movzx eax, byte ptr [edi + 0xd]
+00aade8f: add esi, ecx
+00aade91: add ecx, eax
+00aade93: movzx eax, byte ptr [edi + 0xe]
+00aade97: add esi, ecx
+00aade99: add ecx, eax
+00aade9b: movzx eax, byte ptr [edi + 0xf]
+00aade9f: add esi, ecx
+00aadea1: add edi, 0x10
+00aadea4: add ecx, eax
+00aadea6: add esi, ecx
+00aadea8: sub ebx, 1
+00aadeab: jne 0xaade26
+00aadeb1: mov ebx, dword ptr [ebp + 0x10]
+00aadeb4: test edx, edx
+00aadeb6: je 0xaadec5
+00aadeb8: movzx eax, byte ptr [edi]
+00aadebb: inc edi
+00aadebc: add ecx, eax
+00aadebe: add esi, ecx
+00aadec0: sub edx, 1
+00aadec3: jne 0xaadeb8
+00aadec5: mov eax, 0x80078071
+00aadeca: mul ecx
+00aadecc: shr edx, 0xf
+00aadecf: imul eax, edx, 0xffff000f
+00aaded5: add ecx, eax
+00aaded7: mov eax, 0x80078071
+00aadedc: mul esi
+00aadede: shr edx, 0xf
+00aadee1: imul edx, edx, 0xffff000f
+00aadee7: add esi, edx
+00aadee9: test ebx, ebx
+00aadeeb: jne 0xaade00
+00aadef1: shl esi, 0x10
+00aadef4: pop ebx
+00aadef5: or esi, ecx
+00aadef7: pop edi
+00aadef8: mov eax, esi
+00aadefa: pop esi
+00aadefb: pop ebp
+00aadefc: ret 

@@ -1,0 +1,164 @@
+{
+  "version": "1.03.7",
+  "status": "verified-bounded",
+  "at": "2026-10-23T22:02:22.772503+00:00",
+  "scope": "Original visual resources wired; not complete native mechanics or full card pool.",
+  "assets": {
+    "items": 164,
+    "actors": 485,
+    "originalActorsAdded": 16
+  },
+  "portable": {
+    "bytes": 22369143,
+    "sha256": "3341b6f81ecebc004cdd1550a6961096813086ab9aec81ebf009ca1d36751e96",
+    "networkDependencies": 0,
+    "distribution": "local-only"
+  },
+  "tests": {
+    "rules": 44129,
+    "targeted": 46,
+    "failed": 0,
+    "browserAcquisitions": 172,
+    "visualScenesHttp": 14,
+    "visualScenesOffline": 14,
+    "normalClockSeconds": 45.299,
+    "dashboardChecks": 23,
+    "naturalCompletionAccepted": false
+  },
+  "nativeEvidence": {
+    "evidenceId": "ev_5e71c6985cfcb1413bca4a0866e3a1c0085fa1105bc3268ead27d1518b6e283d",
+    "source": "F:\\xuhuohua\\isaac-re-effects-20261024\\effect-init-rea.json",
+    "sha256": "cf6dcacb88bfddac01541de8bf892208a11c9c3122d9054174568c454de8aed4",
+    "target": {
+      "name": "isaac-ng.exe",
+      "digest": {
+        "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b"
+      },
+      "local_path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+      "format": "pe",
+      "architecture": "x86"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "profileDigest": "3de5374fadd78e0d56219c4afc6b4f2efac7101ff92b72faf375fb0070bbc896",
+    "procedure": "0x5cdb20",
+    "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+        {
+          "start": "0x5cdb20",
+          "end": "0x5cdc82"
+        },
+        {
+          "start": "0x5cdc8a",
+          "end": "0x5ce832"
+        },
+        {
+          "start": "0x5ceaea",
+          "end": "0x5cec3f"
+        },
+        {
+          "start": "0x5cedaa",
+          "end": "0x5d03fb"
+        },
+        {
+          "start": "0x5d1311",
+          "end": "0x5d1406"
+        },
+        {
+          "start": "0x5d1c75",
+          "end": "0x5d1f79"
+        }
+      ],
+      "total_bytes": 10415,
+      "span_bytes": 17498,
+      "non_contiguous": true,
+      "contains_entry": true
+    },
+    "relationshipCoverage": {
+      "status": "partial",
+      "limitations": [
+        "Ghidra's callee inventory omits targets of 5 call reference(s) or decoded call(s) without destinations."
+      ],
+      "limited_directions": [
+        "callees"
+      ],
+      "diagnostics": [
+        "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+      ]
+    },
+    "unresolvedCalls": [
+      {
+        "address": "0x5cdc8e",
+        "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+      },
+      {
+        "address": "0x5cf574",
+        "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+      },
+      {
+        "address": "0x5cf9aa",
+        "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+      },
+      {
+        "address": "0x5d1e13",
+        "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+      },
+      {
+        "address": "0x5d1ed0",
+        "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+      }
+    ],
+    "nativeRuntimeExecuted": false,
+    "staticChecks": [
+      "FUN_0040d0c0",
+      "FUN_0040a380",
+      "iVar7 == 10",
+      "iVar7 == 0x22"
+    ],
+    "limits": [
+      "Static decompiler output is not original source.",
+      "Default Ghidra profile differs from the prior repaired no-return export.",
+      "Five calls remain unresolved; recognized body is non-contiguous.",
+      "Effect.Update, complete effect lifecycle and 1:1 runtime remain unverified."
+    ]
+  },
+  "ledgerAtRelease": 477,
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "nativeComplete": 0,
+  "limits": [
+    "Full card pool and pocket lifecycle remain unimplemented.",
+    "Original effect damage/collision/creation scheduling incomplete.",
+    "Persistent cloud, ice block, ring/line laser, floor/status cues still contain authored rendering.",
+    "Native runtime was not executed; five unresolved calls in fresh static analysis.",
+    "Existing server health is cached at 1.03.5; actual game UI/runtime is 1.03.7."
+  ],
+  "sources": {
+    "item-render.js": "4787884911d43f2b0a8f142d9e7a874a7f98d5981992f5f9203884e80126dc6e",
+    "item-effects.js": "48dfbe39a0808fd1e451d9c604abee27f2fe08f970c61f32ec17006a0758bfd4",
+    "original-item-visuals.js": "32b43f169f71f703967a2cce600f46dbcd7d75a8ef22d9bcd3548f8ac634a41e",
+    "content.js": "bc019f6289182ec87249b60608fa75969416e3f34fef984f969a3cc520530a83",
+    "main.js": "bba614513a432c0eb2fe8233dedb8007081494a2ed6ae0286d71525702607830",
+    "game.js": "ab798a90ca47485b44df62930ad4fcde2bc17cfac76a13c3b380fd24295f945f",
+    "render.js": "189553906a195fc2500a6118f668ed2f85446663637ad6adca7415e549918b50",
+    "index.html": "d0d8e734c986f5c1d0c4b80dc015e222fe8ea51ac4f9410f86736c29b53d9d68",
+    "package.json": "495d5bd92a3bc7563e82038f88ee0ce266b5839a9ecaef4c9636336837664f4a",
+    "server.mjs": "15d83922aca539584a4c5d5bf5efab3ec9d0354545728c3cd9da93d3e2c0bffb",
+    "assets/data.json": "fa2e7b7227f21773ad0640df03e84f4e964c4b14c17cd2f1a44bfcd704ad6535",
+    "assets/SOURCE-MANIFEST.json": "e466cd256f96c5d592221bae510f1048bd0d81e08c2649d82c26995e88ddd1b1",
+    "migration-progress.json": "20aa5641e9cdb7c7e8bd1290e433926f7c7d608c0a99d1a7b23d5187fa1a1cd7",
+    "migration/status.json": "a9ad60a971c4b0bdce9a731b4e45485cffa95e9542aa770baccc1507e4d3778c",
+    "scripts/import-original-item-visuals.py": "bb8133a804de6a78bd04b0beb0c52c5cadfc825efa82995e83240d74c3d223c6",
+    "test/original-item-visuals.test.mjs": "7d3139a3ae0350e9d07e8ee8489febcf27b8804b39bf5f6e4647a423f83e7190",
+    "docs/ORIGINAL-EFFECTS-1.03.7.md": "d9d124c27229cd6f4116e9bdf5b309c8a2fa39d1cc50ae4427ab951cf7bcec57"
+  },
+  "review": {
+    "diff": "qa/native-effects-1037/source.diff",
+    "changes": "qa/native-effects-1037/change-audit.json"
+  }
+}

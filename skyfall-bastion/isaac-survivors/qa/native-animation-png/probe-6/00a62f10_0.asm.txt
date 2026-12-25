@@ -1,0 +1,50 @@
+00a62f10: push ebp
+00a62f11: mov ebp, esp
+00a62f13: push esi
+00a62f14: mov esi, dword ptr [ebp + 0xc]
+00a62f17: imul esi, dword ptr [ebp + 0x10]
+00a62f1b: cmp dword ptr [ebp + 8], 0
+00a62f1f: push edi
+00a62f20: je 0xa62f38
+00a62f22: test esi, esi
+00a62f24: je 0xa62f38
+00a62f26: push esi
+00a62f27: call dword ptr [0xb187e0]
+00a62f2d: mov edi, eax
+00a62f2f: add esp, 4
+00a62f32: test edi, edi
+00a62f34: je 0xa62f7f
+00a62f36: jmp 0xa62f3a
+00a62f38: xor edi, edi
+00a62f3a: cmp esi, 0x8000
+00a62f40: jbe 0xa62f6d
+00a62f42: push 0x8000
+00a62f47: push 0
+00a62f49: push edi
+00a62f4a: call 0xaf05e5
+00a62f4f: lea eax, [esi - 0x8000]
+00a62f55: push eax
+00a62f56: lea eax, [edi + 0x8000]
+00a62f5c: push 0
+00a62f5e: push eax
+00a62f5f: call 0xaf05e5
+00a62f64: add esp, 0x18
+00a62f67: mov eax, edi
+00a62f69: pop edi
+00a62f6a: pop esi
+00a62f6b: pop ebp
+00a62f6c: ret 
+00a62f6d: push esi
+00a62f6e: push 0
+00a62f70: push edi
+00a62f71: call 0xaf05e5
+00a62f76: add esp, 0xc
+00a62f79: mov eax, edi
+00a62f7b: pop edi
+00a62f7c: pop esi
+00a62f7d: pop ebp
+00a62f7e: ret 
+00a62f7f: mov ecx, dword ptr [ebp + 8]
+00a62f82: mov edx, 0xba64ec
+00a62f87: call 0xa64610
+00a62f8c: int3 

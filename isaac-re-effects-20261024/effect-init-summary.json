@@ -1,0 +1,102 @@
+{
+  "evidenceId": "ev_5e71c6985cfcb1413bca4a0866e3a1c0085fa1105bc3268ead27d1518b6e283d",
+  "source": "F:\\xuhuohua\\isaac-re-effects-20261024\\effect-init-rea.json",
+  "sha256": "cf6dcacb88bfddac01541de8bf892208a11c9c3122d9054174568c454de8aed4",
+  "target": {
+    "name": "isaac-ng.exe",
+    "digest": {
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b"
+    },
+    "local_path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+    "format": "pe",
+    "architecture": "x86"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "profileDigest": "3de5374fadd78e0d56219c4afc6b4f2efac7101ff92b72faf375fb0070bbc896",
+  "procedure": "0x5cdb20",
+  "body": {
+    "available": true,
+    "provenance": "ghidra-function-body-address-set",
+    "ranges": [
+      {
+        "start": "0x5cdb20",
+        "end": "0x5cdc82"
+      },
+      {
+        "start": "0x5cdc8a",
+        "end": "0x5ce832"
+      },
+      {
+        "start": "0x5ceaea",
+        "end": "0x5cec3f"
+      },
+      {
+        "start": "0x5cedaa",
+        "end": "0x5d03fb"
+      },
+      {
+        "start": "0x5d1311",
+        "end": "0x5d1406"
+      },
+      {
+        "start": "0x5d1c75",
+        "end": "0x5d1f79"
+      }
+    ],
+    "total_bytes": 10415,
+    "span_bytes": 17498,
+    "non_contiguous": true,
+    "contains_entry": true
+  },
+  "relationshipCoverage": {
+    "status": "partial",
+    "limitations": [
+      "Ghidra's callee inventory omits targets of 5 call reference(s) or decoded call(s) without destinations."
+    ],
+    "limited_directions": [
+      "callees"
+    ],
+    "diagnostics": [
+      "Only resolved Ghidra call references are returned; unresolved computed or indirect calls remain unknown, while function classifications distinguish thunks and externals."
+    ]
+  },
+  "unresolvedCalls": [
+    {
+      "address": "0x5cdc8e",
+      "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+    },
+    {
+      "address": "0x5cf574",
+      "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+    },
+    {
+      "address": "0x5cf9aa",
+      "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+    },
+    {
+      "address": "0x5d1e13",
+      "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+    },
+    {
+      "address": "0x5d1ed0",
+      "reason": "Instruction decoder identifies a call but ReferenceManager supplies no call destination"
+    }
+  ],
+  "nativeRuntimeExecuted": false,
+  "staticChecks": [
+    "FUN_0040d0c0",
+    "FUN_0040a380",
+    "iVar7 == 10",
+    "iVar7 == 0x22"
+  ],
+  "limits": [
+    "Static decompiler output is not original source.",
+    "Default Ghidra profile differs from the prior repaired no-return export.",
+    "Five calls remain unresolved; recognized body is non-contiguous.",
+    "Effect.Update, complete effect lifecycle and 1:1 runtime remain unverified."
+  ]
+}

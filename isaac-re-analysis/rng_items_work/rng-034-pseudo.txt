@@ -1,0 +1,22 @@
+
+void FUN_006ef890(void)
+
+{
+  uint uVar1;
+  int in_ECX;
+  
+  if (*(int *)(in_ECX + 4) == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"Error: Game Start Seed was not set.\n");
+  }
+  uVar1 = *(uint *)(in_ECX + 8);
+  if (uVar1 == 0) {
+                    /* WARNING: Subroutine does not return */
+    FUN_00a112c0(0x10,"RNG Seed is zero!\n");
+  }
+  uVar1 = uVar1 >> ((byte)*(undefined4 *)(in_ECX + 0xc) & 0x1f) ^ uVar1;
+  uVar1 = uVar1 << ((byte)*(undefined4 *)(in_ECX + 0x10) & 0x1f) ^ uVar1;
+  *(uint *)(in_ECX + 8) = uVar1 >> ((byte)*(undefined4 *)(in_ECX + 0x14) & 0x1f) ^ uVar1;
+  return;
+}
+

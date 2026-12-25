@@ -1,0 +1,3642 @@
+{
+  "at": "2026-10-24T21:33:51.954971+00:00",
+  "version": "1.03.34",
+  "status": "verified-bounded-runtime-not-milestone",
+  "goalStatusObserved": "active",
+  "priority": "items-first",
+  "acceptedMilestonesAdded": 0,
+  "verification": {
+    "at": "2026-10-24T21:17:24.116897+00:00",
+    "version": "1.03.34",
+    "status": "verified-bounded-runtime",
+    "runtimeIntegrated": true,
+    "newGameplayFix": true,
+    "acceptedMilestonesAdded": 0,
+    "ledgerAtRelease": 519,
+    "allReleaseChecksPassed": false,
+    "nativeComplete": false,
+    "externalClaudeReview": false,
+    "naturalCompletion": false,
+    "portable": {
+      "path": "SKYFALL-DESCENT.html",
+      "bytes": 24088054,
+      "sha256": "537673c7e472e547bd36d4fae7e28e60f15d821d1b4be7ae173d0b74013246e6",
+      "distribution": "local-only"
+    },
+    "assets": {
+      "items": 165,
+      "actors": 495
+    },
+    "tests": {
+      "targeted": 491,
+      "nativeLifecycleCases": 12,
+      "nativeLifecycleInstructions": 19249,
+      "onlineInteractionChecks": 7,
+      "full": {
+        "tests": 66466,
+        "pass": 66466,
+        "fail": 0,
+        "duration_ms": 20950.3421,
+        "log": "qa/telepathy-10334/rules-complete.log"
+      },
+      "initialFull": {
+        "tests": 66430,
+        "pass": 66412,
+        "fail": 18,
+        "log": "qa/telepathy-10334/rules.log"
+      },
+      "secondFull": {
+        "tests": 66442,
+        "pass": 66435,
+        "fail": 7,
+        "log": "qa/telepathy-10334/rules-second.log"
+      },
+      "preTailFull": {
+        "tests": 66442,
+        "pass": 66442,
+        "fail": 0,
+        "log": "qa/telepathy-10334/rules-final.log"
+      },
+      "nativeHeldCacheCases": 5,
+      "nativeCallerTailCases": 24,
+      "nativeCallerTailEvaluateEntryStops": 16,
+      "nativeNewInstructions": 66038,
+      "offlineInteractionChecks": 7,
+      "itemWiring": {
+        "collectibles": 165,
+        "trinkets": 8,
+        "total": 173,
+        "meaning": "Actual pickup/activation/render checks, not full behavior acceptance."
+      },
+      "normalClockSeconds": 45.168,
+      "manualClockForNormalRun": false,
+      "standardClientMovement": {
+        "iterations": 2,
+        "positionsX": [
+          309,
+          265.7
+        ],
+        "log": "qa/telepathy-10334/client-movement/validation.json"
+      },
+      "dashboard": {
+        "checks": 23,
+        "errors": []
+      },
+      "assetFingerprints": {
+        "checked": 719,
+        "unchangedPrevious": 717,
+        "newOriginalFiles": 2,
+        "passed": true
+      },
+      "auditRecheck": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0
+      },
+      "finalMetadata": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0,
+        "log": "qa/telepathy-10334/final-metadata.log"
+      }
+    },
+    "limits": [
+      "Original costume overlay and full UseActiveItem call are unverified.",
+      "Original sound sample uses existing WebAudio adapter; native routing/mixer is not complete.",
+      "20-second cooldown is the approved survivor-mode adaptation, not native room charge timing.",
+      "No natural completion, native engine or external review; original historical Skyfall baseline drift and health-version issue remain open.",
+      "No complete new REA UseActiveItem dossier: first startup timed out, retry exceeded decompiler response buffer. No unchanged third retry."
+    ],
+    "goalPriority": "docs/GOAL-ITEMS-FIRST.md",
+    "verifiedAt": "2026-10-24T21:33:12.974661+00:00",
+    "rea": {
+      "newCompleteFunctionEvidence": false,
+      "reusedAddEffectEvidence": "ev_bd0e9a8ae1333e8723e8ee5e0ba83dc76e827b969e5d19fc9e1f4f367797bd56",
+      "attempts": [
+        {
+          "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea.json",
+          "result": "provider_timeout",
+          "startupDeadlineMs": 330000
+        },
+        {
+          "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea-retry.json",
+          "result": "execution_failure",
+          "startupDeadlineMs": 900000,
+          "cause": "GhidraRemoteError decompile_failed: Response buffer size exceeded for 0x5b39d0; automatic analysis completed, requested function dossier did not."
+        }
+      ]
+    },
+    "screenshotsViewed": [
+      "qa/telepathy-10334/http/used-tears.png",
+      "qa/telepathy-10334/offline/used-beam.png",
+      "qa/telepathy-10334/http/preview-zh.png",
+      "qa/telepathy-10334/client-movement/shot-1.png",
+      "qa/telepathy-10334/dashboard/desktop.png"
+    ],
+    "corrections": [
+      "Native192 fixture for all five current characters added separately, preserving old1269 samples.",
+      "Historical1.03.4 audit remains immutable; current165+8 gets its own runtime/browser audit.",
+      "Item-kind Node entrypoint delegates existing ElementTree parser; broken attribute-order regex no longer truncates scope.",
+      "Standard client supports A, not D/S aliases; invalid initial payload kept and actual A movement rerun."
+    ]
+  },
+  "readOnlySourcesVerified": true,
+  "serverIndexVersionVerified": true,
+  "files": [
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\asset-source.json",
+      "bytes": 1352,
+      "sha256": "484f696d92b408074bbfea36565d8b57104b754a48d0cba50b5365b34c49be5f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\baseline.json",
+      "bytes": 101755,
+      "sha256": "45d1e424477742d05cc8fd15e24a1a65767eb7512af0c27b33ede79ca5c2cf25"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\current-game.diff",
+      "bytes": 467,
+      "sha256": "0f9f6b35ac4e2aef2e69d1314cdbc3440fe5fe276935accdef95c26a2fc8772e"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\evidence-index.json",
+      "bytes": 1852,
+      "sha256": "447212d1c3b37bde63eb1b179b84258185fd1e06db21172d22a18da8bcbdad84"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\native-held-cache.json",
+      "bytes": 4833,
+      "sha256": "d54e4db0746571c241ccb0accf8e03bf06d79cb5fcf6708a9315d7beee8a2000"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\native-lifecycle.json",
+      "bytes": 18211,
+      "sha256": "532af080611fac3abcc6c200d280413f06fe0e55235695a77f873b181509aaa4"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\native-use-tail.json",
+      "bytes": 10071,
+      "sha256": "6cc50ae5599b10418adbd4275c5b99bdfbcdbe7cede618541b16a8cd815701e0"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\active-effects.js",
+      "bytes": 1255,
+      "sha256": "e5249ad9cefce8590889d9583781bf1214abcffd9544ed806bfb9b40cc6f100b"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\active-items.js",
+      "bytes": 1436,
+      "sha256": "23bb66dc74f49a09ffbb3f7867b71ef4ea7d8e727c9aed6a567265f1a588028e"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\assets\\data.json",
+      "bytes": 13967804,
+      "sha256": "16f1ef3a5212d12d3f96fafee925932a5f84a62935850308c25223409ac3b9ea"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\assets\\SOURCE-MANIFEST.json",
+      "bytes": 194857,
+      "sha256": "cd54c27e620ce46f8c1d06c260564a653afdde72f8962346942dcb2ab77ba6d7"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\autonomy.js",
+      "bytes": 9258,
+      "sha256": "40483c77e9e1bea00eda05a8431284b78197c2ffccf3d7bfaf834c4c41252f8f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\CHANGELOG.md",
+      "bytes": 106121,
+      "sha256": "61581f3da26ee39191e77c4814205fab28ad185e9d25d36f51e15a2308fb49e6"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\content.js",
+      "bytes": 81167,
+      "sha256": "30a9e04ee1fa0091570d78fead445ecc5fcab82526e2f2abc20d4666dda48b6d"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\docs\\HANDOFF-2026-10-20.md",
+      "bytes": 4258,
+      "sha256": "321b571974a64ef3aace096d67aaddf76b4a21ea5f79f07faf80cf2c1c434a7a"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\docs\\HANDOFF-2026-10-21.md",
+      "bytes": 6352,
+      "sha256": "4117269905640b52f73ef4886a2187b5d2d6b04bdbacc777bb3f82b69e0a7fcd"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\docs\\MIGRATION-STATUS.md",
+      "bytes": 4088,
+      "sha256": "401f095c002df3504656496a4aae06e59dfff292c9df272c4f0a487c0b717b82"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "bytes": 119879,
+      "sha256": "77bf65acdac310f9580d7636c007d812126dc44320e40764aca825f9a953df1d"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\game.js",
+      "bytes": 109945,
+      "sha256": "7dff42213a260e61666a5deba66176aa1df8ad63f51e22aab6b1d5bd6840c634"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\index.html",
+      "bytes": 6246,
+      "sha256": "1fda307ce179927baebda23ecdebbe91974275e722d109523f20ba2f4d87cf08"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\package.json",
+      "bytes": 321,
+      "sha256": "f4cd3e04253c38b8216902de09ca5e5a97d5401b3644283cc1a05159268fddea"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\active-cooldown-compare.json",
+      "bytes": 6376,
+      "sha256": "095c63d31f672f5ed0acc0beef4d94e02db02d9af2abf4aa07be646e728eced7"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\item-coverage.json",
+      "bytes": 48004,
+      "sha256": "0580f30f20a416ebabfd2d933e8cd65c4a68003413fbf9c9c00f13dfec539480"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\item-kind-coverage.json",
+      "bytes": 9685,
+      "sha256": "1e9cb2c5dbe87c3d89018cb4850e7bf7acc73315b86d6eb236840c0661c3112d"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\item-pool-gaps.json",
+      "bytes": 932,
+      "sha256": "0299d3cc34ddd3a1f2e9f147a5f89758afc35661ce113b941fd2cf21c87786e5"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\item-reachability.json",
+      "bytes": 814,
+      "sha256": "a12571c511a3f05c1d75b75a62d7b708df4d4f087ecb961d643350d29ac1b5ea"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\literal-asset-audit.json",
+      "bytes": 327,
+      "sha256": "81dd14e6d946483a3792f3ba5a3479aaa1907277a04e53bcf22fd7f2c4fecedc"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\migration-frontier.json",
+      "bytes": 9951,
+      "sha256": "3bc728743a660186b731a6bec71c03ec94826e4621ac71f80051219356863ffc"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\qa\\migration-status.json",
+      "bytes": 598,
+      "sha256": "448a4eb96168b194a0d89f646ea7378bf0463367cc8b9924d537a99ff10097b4"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\render.js",
+      "bytes": 30751,
+      "sha256": "e4b91d1af8a30873cd8826c2d1acde33c51e26e5fe3db99ff809b00e1d392237"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\scripts\\import-assets.py",
+      "bytes": 38484,
+      "sha256": "c9353f2a70b5686aca13545d4d7a0304c8cd9b4a5d6ec321e99ec594a675ef3c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\scripts\\item-kind-coverage.mjs",
+      "bytes": 2268,
+      "sha256": "18572b032d02cd1523a855a4e5401e37be832444db4ba169eb44d95db58bb1e3"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\active-charges-257.test.mjs",
+      "bytes": 2318,
+      "sha256": "4f6bb19b08b116ecafe3151e8132f33fea2162217d918dcc96b94e1352f89067"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\active-cooldowns-141.test.mjs",
+      "bytes": 1223,
+      "sha256": "eff29a80e649b67b5b3657b0d6e79dc45268d7e6960bd67df0e8b4c6d3543645"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\game.test.mjs",
+      "bytes": 23512,
+      "sha256": "6f9ea3ac6128b2913c439c8b04408fa30552320f2e4653fe851d989dbf44aada"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\item-kinds-140.test.mjs",
+      "bytes": 1474,
+      "sha256": "484a53c1d395e6559a52724a4b0a36a1d518a0571cbae8b15938092b5946471f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\item-pool-gaps-198.test.mjs",
+      "bytes": 1255,
+      "sha256": "3234d7fc4e97d45db717e77e07c17dfac376a5c2f6f7c5d68dfdba05523e3584"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\item-runtime-audit.test.mjs",
+      "bytes": 3525,
+      "sha256": "b799b57e1b1216c59f841eaf93f0575edf02757d67b6771342aa2bb6748d3c2f"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\migration-dashboard.test.mjs",
+      "bytes": 5760,
+      "sha256": "3078bfd66d0edc2fd45da7ee0d5a832153d51be8c4518e6b82a5533c8127e4e9"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\pre-edit\\test\\native-falling-cache.test.mjs",
+      "bytes": 4209,
+      "sha256": "3ea8f19f3c9d88b6f65697a0d1b027ca83e4579528d17f4bb1964a41dd383e70"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\probe-held-cache.py",
+      "bytes": 4132,
+      "sha256": "c938e2a43835a5370b8f96d7236c1ec466a6b5fd5f5119293f4dbb59f744d50c"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\probe-use-tail.py",
+      "bytes": 2933,
+      "sha256": "988f656b42cccf3bf134c847d4014884cab57e8ff115e2ab077514cc27506ba6"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\probe.py",
+      "bytes": 2589,
+      "sha256": "491fd64df4f5260c7e4e489603377ba33a5229427e4023febbfab577ddbee23a"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\README.md",
+      "bytes": 3729,
+      "sha256": "9173f33299d35535dfc1d6d4a61df23aa11202016c852ab45e6a93c03358af93"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\source-changes.json",
+      "bytes": 8387,
+      "sha256": "e7c9015065097de117ca0d3c707be229e46255ae722a29ec50763e69d05b1317"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\source.diff",
+      "bytes": 24551,
+      "sha256": "9dfcb41f3debda687365ea854bf38ade45673d95ef1268f7e1f6b8f4dd624ba4"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea-retry.json",
+      "bytes": 35834,
+      "sha256": "d3546ff50ad223b55e8ce6badc0d2b215cc8daeebf44b489f362cce3677252d3"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea-retry.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea.json",
+      "bytes": 60731,
+      "sha256": "30c5cdc6b932a00f44b264d2747c988698874953f6b536916d426d26ac09d707"
+    },
+    {
+      "path": "F:\\xuhuohua\\isaac-re-telepathy-20261025\\use-active-rea.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\active-effects.js",
+      "bytes": 1295,
+      "sha256": "cace56d1322ec256a10b89e074e86eeaafc89d679b69c3e1175aa05cd18ebdac"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\active-items.js",
+      "bytes": 1443,
+      "sha256": "3eaa56751985bc19e2644748c07e933679937578ee746184903f7eb443693124"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\advanced-familiar-runtime.js",
+      "bytes": 7629,
+      "sha256": "b14b8b769b87641e3656187fe6344aed3a01bb01df55841893a786908440a8ce"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\animation-timeline.js",
+      "bytes": 3292,
+      "sha256": "ed6f86dafecee71c893f8694cec23b1a049ac5f086e591a4d407707d60fc799f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\assets\\data.json",
+      "bytes": 13968319,
+      "sha256": "8687043da46a3acef97d32e7cb6d2f4649ab13364a7335dc1b9ae080e5e64ba5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\assets\\SOURCE-MANIFEST.json",
+      "bytes": 195409,
+      "sha256": "cf5b44af836a650b41e38ae9781f7dc107b69ac88252b876171dfd2f4009d48a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\autonomy.js",
+      "bytes": 9302,
+      "sha256": "2d6b46cb4138b71d796d9201df7be154147be02ff07ae6087c7783ded692b661"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\beam-path.js",
+      "bytes": 2178,
+      "sha256": "e7903883bfb749ea222482b93ee5ff22d998b03241ae548adbf6bc075729e181"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\bitmap-font.js",
+      "bytes": 4657,
+      "sha256": "7ed1cf664a2be36ef0075967abe9311642c72a9c5edf8cf51fc9920bc0c2c37a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\bomb-flags.js",
+      "bytes": 2546,
+      "sha256": "3f81e863201b56f1c29bf69ff7a2dc483ff40546e730be05f641f9cf78c4d2f7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\card-catalog.js",
+      "bytes": 14204,
+      "sha256": "6eb4690dbf22bade0e36a383778dc13d3e4c2aec264252a9151bf5a440ad6ab9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\CHANGELOG.md",
+      "bytes": 106491,
+      "sha256": "a9dc3a82f36f34c9864e05d1dfdb342c3e03d655cd6672d5aacab0803e4f3dbd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\chub.js",
+      "bytes": 6832,
+      "sha256": "fe1fbd672de869d27438732000f79519c0d49b6ea0a7babce93ad5205013bbc2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\conditional-stats.js",
+      "bytes": 1005,
+      "sha256": "e066a68307cf3315721f0733604c5444ce02d07b76e960140413855daa04c2b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\content.js",
+      "bytes": 81459,
+      "sha256": "7ebfa9fc51eab3826a7f94a6cfc99006d6f8d9a0944f02fb6818405e47e8f107"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\creep-variants.js",
+      "bytes": 779,
+      "sha256": "418a8d8354c6c36bb3e61e260da34185d3acd615654c57f54951b0021cfff98e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\damage-clock.js",
+      "bytes": 1516,
+      "sha256": "7c08286066e79f02f3bb46345b4599a8d02529745f4ca968dda1a91ac24f09d5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\difficulty.js",
+      "bytes": 327,
+      "sha256": "57eacab61b66a8c5d5fdc9c32ff139c35a8460c1e94fba2ab2d68ede562725ab"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\GOAL-ITEMS-FIRST.md",
+      "bytes": 2276,
+      "sha256": "048eca416c5e9565883584ddf6e64b3e6ceddbb66001c00d81d6e86083059498"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\HANDOFF-2026-10-20.md",
+      "bytes": 4460,
+      "sha256": "669c604be87f0e591727de8d7dd6b586e4a09c05f28a56f964f7d0bb35f1f842"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\HANDOFF-2026-10-21.md",
+      "bytes": 6546,
+      "sha256": "478795d5833fd9a7674bfae4a8b5e180469a1cde7a690c0f6398f30691b9ccbf"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\MIGRATION-STATUS.md",
+      "bytes": 4358,
+      "sha256": "1b6c4789bc092f450fda02f631f08fd2e8611955e78291cea5544d564bab70cb"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\NATIVE-MECHANICS-NEXT.md",
+      "bytes": 119876,
+      "sha256": "57fcb41d8ac60cef6504d0c39c22101f0da38fd218e70798d0ce57e966191068"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\docs\\TELEPATHY-1.03.34.md",
+      "bytes": 3729,
+      "sha256": "9173f33299d35535dfc1d6d4a61df23aa11202016c852ab45e6a93c03358af93"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\encounters.js",
+      "bytes": 2345,
+      "sha256": "3247fd38585d63dbe1620d73a8613c180398429172ad4c7d57378ea5af5f65ea"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\enemy-behaviors.js",
+      "bytes": 29434,
+      "sha256": "67e4fee30fa4cf8416afac28839007d17212565ddda653b25e1129ca4f5bf409"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\enemy-composite.js",
+      "bytes": 616,
+      "sha256": "8eb4f551ae57f81cc311570e7a512022518397282a37d05b9e194558c72c295b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\enemy-hearts.js",
+      "bytes": 770,
+      "sha256": "b22afbd4ce2430d96d3ce0f893eb0218eb33ba7eb8eddcc8417c426eaeffafaf"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\enemy-spikes.js",
+      "bytes": 515,
+      "sha256": "b5a7557d0399bfe62fa24ca1666eda86c91d541174eccd1ba8373dc73bd813e8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-anim.js",
+      "bytes": 1156,
+      "sha256": "5513e81597e7feb930393e25c5dd0b95d5749f582af2ebce0e47b3e86a231d0a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-charge.js",
+      "bytes": 595,
+      "sha256": "27db302330662bfb71a6041bf753e4f2ba6c71823f27658f47e2c4f9c236bfd5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-contact-runtime.js",
+      "bytes": 2311,
+      "sha256": "d68692cfa8bb802a3fd5c7543e8fd079857b27b51f903c8e1d26386428ccbbe2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-effects.js",
+      "bytes": 4858,
+      "sha256": "7ee542e6bc0f7e6567f2ac5e23e3a776df4331d66829f79bf026f9bd51494f56"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-follow-runtime.js",
+      "bytes": 1938,
+      "sha256": "2d3a180c12f4ea4d138d6ea9a997949e2b4bcc13ce0a7beadc0b2655b9031a54"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-orbit-runtime.js",
+      "bytes": 1958,
+      "sha256": "de0c15c2d99358ebc2cae41ce258ca7d796f51d92053252549ac71fcf2072b6a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-projectile-runtime.js",
+      "bytes": 2266,
+      "sha256": "0f93deeeceef0d4acf3cd95e84a03e0671575c929d1203575a395c9b38a27d8d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\familiar-variants.js",
+      "bytes": 825,
+      "sha256": "f061c58022b0eee2e3a7e943fd78484c26034e89a5a59f2f126c4bb814334e22"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\floor-features.js",
+      "bytes": 6567,
+      "sha256": "9eadac1a502c3db050fd11eaa4679deac0fb9c104b8d27ce60449204d12815af"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\floor-render.js",
+      "bytes": 2250,
+      "sha256": "1e19932ed7b2b91d1dcf61219142d6fba3b3e46614297d7984c3514030b02c8f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\game.js",
+      "bytes": 110140,
+      "sha256": "e1c9441835534678c160f3288505e92eda138c8e59d5e05d9ec70562a3e5da83"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\heart-pickup-runtime.js",
+      "bytes": 2875,
+      "sha256": "ff9953bd35329a5d9436c8c508019ec1c1b53bf3514507114f032e82737bf8b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\hud-canvas.js",
+      "bytes": 16242,
+      "sha256": "37dee2803eeec252d369d21e2be1c3d29f7d1aa4c260bbb20acdfdac0073a09c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\hud.js",
+      "bytes": 17861,
+      "sha256": "e2023a3325a39c26f6e7c3b8754ff67c058547e8642e44f009edd6a616e0cef5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\index.html",
+      "bytes": 6246,
+      "sha256": "2edff9ff0b726ae56b47722dd3e3480614767e83c4278ed8403449d0dce02227"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-effects.js",
+      "bytes": 14493,
+      "sha256": "511ff5504d9ef730bb2bea13dbfe7dfe5e93f167488fb837d1512396c2820e86"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\item-render.js",
+      "bytes": 1920,
+      "sha256": "a22c38ef864e5cac328abed3d00971de368d0b4543c4e6cb1076277befc542e3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\king-familiar-runtime.js",
+      "bytes": 3343,
+      "sha256": "cd40833e66376f075acc1b9f60e410c62c96c4be5da9f236f5d4f327846c646b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\levels.js",
+      "bytes": 1765,
+      "sha256": "3e4f5825c0b7f844ef0cce44d39d86daf134cc6d7560b0a898a7577ea284fd7e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\main.js",
+      "bytes": 23527,
+      "sha256": "60af087e3865d536ca477de658e55b522475c0145c6c6f0061ef1b0e4b986e96"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\catalog.json",
+      "bytes": 4940287,
+      "sha256": "139718e0eaff7476f7d89145b35266301a2df40f9d7de3ab2e88487c4092e71a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\rooms.json",
+      "bytes": 9274970,
+      "sha256": "13aa3642cfda65312f7ee2d08740af913b907c027c6bcde28a45ff49f7adf513"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration\\status.json",
+      "bytes": 328217,
+      "sha256": "62166b4cc759ecf038045ea87622cd1d63b11ae91a7f210793066e7d85e8daa5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\migration-progress.json",
+      "bytes": 491812,
+      "sha256": "dbb2a0d236d3929faa90944ec4295f7a6842bfb510527079c0059d15ec60212d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-active-charges.js",
+      "bytes": 6678,
+      "sha256": "7902cd0c12c0fcba5fd5745ad432077d761b8e0357a2740d599d9c5e1db0ed79"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-add-poison.js",
+      "bytes": 6123,
+      "sha256": "6e5af5fedfbce5ebddf378b316d7f4776841d4351fed7149de8158661f23bafa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-advanced-familiar.js",
+      "bytes": 2942,
+      "sha256": "1f26c24c666c457414964b9a2dc1dc0d41bb7ae6e0a775af17faa442eeda666e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-animation-bind.js",
+      "bytes": 7749,
+      "sha256": "91cac9f0c308010c1dd20dfae45a4deac80be47e14f095bee494911c3ef85e73"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-animation-color.js",
+      "bytes": 2155,
+      "sha256": "e8aa2b2491791e94bfb227b2c4180d75d2196fbf56425509428761a850afa1c0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-animation-metadata.js",
+      "bytes": 3004,
+      "sha256": "95508ffebec2ab51533ebf6c86240d26f4af83cdebe95fc2c43f74de62f93a95"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-animation-playback.js",
+      "bytes": 2558,
+      "sha256": "9f1ab7bef732e7e5ce968af0b8265dfb39d9626d1323582c419884bb5101ddf1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-bloody-lust.js",
+      "bytes": 1124,
+      "sha256": "9765b8fa6b4318a70cc39fdbe19b77b7cf21a79045f50b26d00f520541009439"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-brimstone-control.js",
+      "bytes": 4683,
+      "sha256": "a8d79f786294ac68f9c13dd362ba6073f95136d3b0c8a4b5c97107b3cbe5b1eb"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-cache-stats.js",
+      "bytes": 593,
+      "sha256": "fc9f350c36c4dadc097edfab5b4f02d2cdf8b0536a178e05c3d5a66ecdb521af"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-chub-health.js",
+      "bytes": 1137,
+      "sha256": "2297445f40ff256eb5da4e1d8b18c04a438aaf3b48391281ea527caa68d7556d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-costume-animation.js",
+      "bytes": 6507,
+      "sha256": "fbd729e24c898778c3fe5c80664ef4d12ba4a6cd409ae745e51f6d61a2886801"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-damage-queue.js",
+      "bytes": 9951,
+      "sha256": "d9881bcbe9e21fcbe7a0eeaa8405f9c06605308220db80d593ed55d8fcec3abc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-damage.js",
+      "bytes": 2800,
+      "sha256": "2b9239152a7385071ee123f33df2de80298941a2084c76002e075cb94db78ef8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-dark-esau.js",
+      "bytes": 5400,
+      "sha256": "a0576cfff58e0b6bede6cc7cbd49fcd4bf17390f6d1de99976c92b7a61771703"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-dark-smoke.js",
+      "bytes": 2391,
+      "sha256": "d70a2c74e80cd876ce6a9e8a925df3b22f41e895afcc547de5f7dd48c4955660"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-effect-construction.js",
+      "bytes": 4688,
+      "sha256": "907ca3bd1dfc2e2f3a72b3c6b08dcc3be9800ec65242eca066c9b5e919f8e81b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-effect-init.js",
+      "bytes": 7401,
+      "sha256": "b85d67b6865cef9de03d49a334bd5c4dc43ad30095dbdcd81cd93e92add3f320"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-effect-motion.js",
+      "bytes": 867,
+      "sha256": "750f4525f1783dfa1dc5e3b8ec321a7e857eba2d23437a8639f2379ed69bd2a7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-effect-remove.js",
+      "bytes": 4831,
+      "sha256": "f5e1838cc13e9d4314cd3e9d7004ef7df47043f74c98da8124c17405578546a6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-entity-init.js",
+      "bytes": 10632,
+      "sha256": "3b18500916aafacf096a967dc4b98028f0cfec3efaae06dfdc01644ee8e0ab92"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-entity-pool.js",
+      "bytes": 7018,
+      "sha256": "60dff2b626b94082046509ad3095c49815d899971f948f31228dea08cdee54b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-falling-cache.js",
+      "bytes": 1897,
+      "sha256": "4fe510e11f9abda2a77f1e065d83edc6c9499375aaed68e64848751b01db51b7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-contact.js",
+      "bytes": 2923,
+      "sha256": "a14ee47a0d6c84b65011b24dd58855225750f95676a2041c6242f2cb14a554f0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-follow.js",
+      "bytes": 3854,
+      "sha256": "22bae9089e3520001813622b5178c0eaa999662446cf88ab5998c7a798d7d53a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-orbit.js",
+      "bytes": 3643,
+      "sha256": "5d2657a8dd7be2bcf80d378fbc6ba0a712d3c56c05053a4b93e59b7e7c89ef6c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-path.js",
+      "bytes": 4954,
+      "sha256": "1f8c6f33f8573b65612e6fe554d95e3a64e673b6f463c1a81d0a9bfded360efb"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-projectile.js",
+      "bytes": 6357,
+      "sha256": "07075378671937fc5ea46f1e25b609ed59a6519e6a207130f064c091059cc28a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-shooting.js",
+      "bytes": 3816,
+      "sha256": "4acc2f64f2476700549fa34e3236624bce2e9f7ef941961c4a8951a4fa231342"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-familiar-targeting.js",
+      "bytes": 4530,
+      "sha256": "d07ff6e680d95ae0152ff1ed8d9ff863344d53be4c080bdd3ad18ac01428a340"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-fire-delay-finalize.js",
+      "bytes": 3484,
+      "sha256": "800ce8988555243e8c2b75912918a74aa3648494d926f97301622254c6cecd5f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-fire-rate.js",
+      "bytes": 961,
+      "sha256": "a4dab071c5f52356f60b7f5c10d82d4d5e5082c4b5a941373360e02077e54410"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-flight.js",
+      "bytes": 651,
+      "sha256": "990eb5517e5a81b7d1a0384a6cc191481046ad8085c7cc81db20fb197b436846"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-global-rng.js",
+      "bytes": 2164,
+      "sha256": "6afa1939eb50635bb27d25483eb72f4fdffb203c616047e7398d5edc6921ce4b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-gore-emitter.js",
+      "bytes": 3355,
+      "sha256": "63b8edba8cdad277741059deb6b6c622377a23ebc57a684a238cc2a5bc1ed11f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-gore-update.js",
+      "bytes": 6061,
+      "sha256": "89f21e58fd5f78f6e6721e96cb9d11e4a8e62bb96545e500346b134d2fc4668c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-grid-collision.js",
+      "bytes": 4762,
+      "sha256": "4f53719f8ad3136c8b039433196212c73fdaab22b77c3566f9cd30f07251f10f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-grid-shape.js",
+      "bytes": 2393,
+      "sha256": "4a78de9443d6585c773467cb8bf37eab0c650ae1bc3b65af1f37eb9407ebfc50"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-health.js",
+      "bytes": 3375,
+      "sha256": "e972292a4112481cd04150b66b050fe328781107aaa5a3f5f7fcaf0ac7b2bd6d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-heart-pickup.js",
+      "bytes": 3001,
+      "sha256": "7e405219965e9c0c9f4988196dd7fc401dca407afcd5ee6f6ac61e49e29e9d7c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-horf.js",
+      "bytes": 1077,
+      "sha256": "c7441830dc387fbca2223760959dce0e23f9a0b7ef5e64ac7258949487ad329f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-image-bind.js",
+      "bytes": 7777,
+      "sha256": "a32255f21fcd0b614a2c1d0d664abe9abd4bb66ac8e15d1b04ebbc3d22c552df"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-input.js",
+      "bytes": 1897,
+      "sha256": "2a1d71995aa1cadf1c6c192d5a7222f0881da5c9a19157f11c5428e2798f6b43"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-inventory.js",
+      "bytes": 13839,
+      "sha256": "a6656fb531fe043aa32265a81bf6b102ea09e739c39b29a0986870ae66b287ca"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-invulnerability.js",
+      "bytes": 3079,
+      "sha256": "1f8f6b46af4c4fc389688a0d5eaa56966e4fa58b5273eb7c0585d679ea5b11fc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-item-queries.js",
+      "bytes": 573,
+      "sha256": "c18a6fbc5962e6b8aa9453143b8f54e300e76f76bba3f02443c8f77987facdd7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-item-stats-extra.js",
+      "bytes": 3403,
+      "sha256": "4abeeb4c0966aba6987e50c3dbe92be3a9df5acaf998506b93ff6a42472bf675"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-item-stats.js",
+      "bytes": 22578,
+      "sha256": "8b9541af66985dd32a54a348e24395e37946136200932763c425e2af72f7208c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-jupiter-geometry.js",
+      "bytes": 2479,
+      "sha256": "c7a838efb799f650d06245e657471c702e944e2ae3f3b1e17d1b52c8972a70a2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-laser-timing.js",
+      "bytes": 5247,
+      "sha256": "dc25f0e7a47cbf7cf0e3858279b4608c4073b3b096d7468fdbeb947492ec3458"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-level-rooms.js",
+      "bytes": 2818,
+      "sha256": "a1a4ccc9ff32b7cdb0e612211e1aa872a09120f37aea589959429788f7f391c3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-motion.js",
+      "bytes": 2767,
+      "sha256": "05c3d8ed5c96ef43fe68a845ef16a0bf3a770d480404c7acd349686551879099"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-movement-actions.js",
+      "bytes": 3689,
+      "sha256": "0e786827253ce6ce1940695cfaba57ada62834e0ecc8d4f06d122740eba427e4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-movement-angle.js",
+      "bytes": 2061,
+      "sha256": "8ff36786a02014efd529da0a9efd68aeba5b5b029c82295b45e024f3aa208a52"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-movement-control.js",
+      "bytes": 1756,
+      "sha256": "339a86ab5c11086db7eea9418d92ce5252965aad2bf89df31259a2838ee5e7b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-movement-null50.js",
+      "bytes": 1972,
+      "sha256": "a3305d48ffd160fee4ebf88bd2c9c36930640369e4a6697a0e04bc0eec650209"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-movement-preparation.js",
+      "bytes": 5155,
+      "sha256": "526256a74fbaf3c761b685878f924a1f402fc870e450a1e68785bcf86a382d93"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-npc-death.js",
+      "bytes": 4316,
+      "sha256": "0d6d8ba4f2c2286988ce18f70d32d882fcd7bede01e22bd75e371de7bb53726f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-pickup-sound.js",
+      "bytes": 933,
+      "sha256": "fa87c0f4e65ee0dd58e7b9d1ab3bf9dec576562717544dff6fc2a70d7363061a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-base-init.js",
+      "bytes": 3928,
+      "sha256": "c227cd0900f44f45088fa706325cc2238e5c9d6afb3f25e86c15adf6636b2fd6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-collision.js",
+      "bytes": 8760,
+      "sha256": "055810bee595d364ac015efe55052313fee6748174799d4ae609221eb4844f6f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-construction.js",
+      "bytes": 3304,
+      "sha256": "b38867cdafc7caadfa3cd5ddfd6b40d3116a3eeafda8ec2534dce6c536539b51"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-grid.js",
+      "bytes": 3502,
+      "sha256": "755687d49101917029f3d0d081ea95b39349071707adce3d62f9c534376e89d7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-init-rng.js",
+      "bytes": 1769,
+      "sha256": "641c41902ae25610a5d19b082562f61df5dab9b53d25c479651aa2dba27ebce2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-initial-defaults.js",
+      "bytes": 2162,
+      "sha256": "9fc6ed7eedc81580559f623402806cbea38808a5fe455998ed8d3c2a9fd1a53a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-input.js",
+      "bytes": 3082,
+      "sha256": "3861fe2760bfb3081908477d218d084be7600540502bcba09af8ccda1d5d57b7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-inventory-init.js",
+      "bytes": 2711,
+      "sha256": "0fd11a40f3196edd10bb9cf80af883425c3d1d601beff20d6e17c1c19904d098"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-shoot-gate.js",
+      "bytes": 3348,
+      "sha256": "6dc24d9a503d237caaf03a026ee2afcb11979eb7e9ed7122bde38be660b9232f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-player-state-prefix.js",
+      "bytes": 3613,
+      "sha256": "5b52638c27a6575896b5bd76c58387c51ee13131ac2b8f94b7579b128e12c563"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-poison-cloud.js",
+      "bytes": 5434,
+      "sha256": "7867f0c78ef92478e94592de59c3b0fcaffafbff1ab326b65bee7ce92cb02b5c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-poison-tick.js",
+      "bytes": 5084,
+      "sha256": "94bacdcf65ba2117d5160c39e95c932d291a25a58a28ffdcf7169d154e709939"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-projectile-death.js",
+      "bytes": 2548,
+      "sha256": "97fee1e49df75e542edbf1a1e5d7875f9aac0a54a76e18ff2741ac4e1d0d8200"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-projectile-orbit.js",
+      "bytes": 1445,
+      "sha256": "a9a0802408d30c59940daa420f5d600f57513073ec9c359767d44ce1ab9b3d48"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-projectiles.js",
+      "bytes": 6076,
+      "sha256": "120c224640909fae4d2b73bdd8118d1453c1da1d1c46a919c93c3e6ee91e4eb2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-rag-effects.js",
+      "bytes": 1977,
+      "sha256": "3bb5de171060c17d7f52d0c538ed6fc71808a7e23ee1aff0070a106f6842e8a1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-rag-mega.js",
+      "bytes": 8494,
+      "sha256": "d42e25cac53693e1d19a0facb853d2fff17afb847b0e1bb395ed3c0198ad145b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-ragling-control.js",
+      "bytes": 6650,
+      "sha256": "da895c6e33db420816a1006d7c1a04c27419199a8422d711d6eb5b9e8506d4b8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-ragling-lifecycle.js",
+      "bytes": 3200,
+      "sha256": "8dd62dccbd933250eafcd62144b8bbb8bc57d2a548bf16b7f540fce62956ef61"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-reference.js",
+      "bytes": 8474,
+      "sha256": "27010aa307de70104f5da5307a0240eadd357fea49bc16064614e096f13f238e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-resource-path.js",
+      "bytes": 1775,
+      "sha256": "03a9f49887b1d119492cb4f78fb2333c267f2a7caac75c2e0c71fa85d01088d3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-room-bounds.js",
+      "bytes": 3031,
+      "sha256": "bb71a33793a31553da39e36ae7d30e27b28eb40cc9b189e8b7b5de01f400d822"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-shape-growth.js",
+      "bytes": 3349,
+      "sha256": "e47c2c47e6286a5ef7c9cd0c8214cb2c4e2bdf0f1060fe8b040e4630615b3a3f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-sound-submit.js",
+      "bytes": 7483,
+      "sha256": "8a94436582191dcecda34578d690aaefda8e4c604811bc728cb350554ade2f2a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-stat-model.js",
+      "bytes": 5982,
+      "sha256": "3ada9555d605458b9e34e316c2ff54c5f6b1816976f05790def0846e610cbf63"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-stopwatch.js",
+      "bytes": 418,
+      "sha256": "008eeb15f308b90c66ff002c959626ef0f178d8b0f25f604dd8f4f9d3fb4da47"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-tear-flight.js",
+      "bytes": 3036,
+      "sha256": "a20c6ac5ae5dd10a2da45d1bc29042dd78734bb59ea0ea2a233b67c3b764fb87"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-tears-producer.js",
+      "bytes": 7011,
+      "sha256": "65b98ce65c9239e434d3ab6c3efd144c9c435eb025e148b76e5bf456615ca220"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-tears.js",
+      "bytes": 22341,
+      "sha256": "c93eae880cca3c182b7e907530bc4fe526b2a7dbb3272ae4bd62ea6feddc6b7f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-temporary-item-effects.js",
+      "bytes": 914,
+      "sha256": "85039395033c0d925b869de859f7fac0464187081f18467669e591099637ce4f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-time-scale.js",
+      "bytes": 4559,
+      "sha256": "03ff35c4a32e621de4a770ff0aa802711bf7729dbac19d805bb7cfa99292df43"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-trinkets.js",
+      "bytes": 6102,
+      "sha256": "284a9dbe89d7b8a1d5558fd3ecf4b7ebecce886d60301251184cdc0014f8c012"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-weapon-flags.js",
+      "bytes": 863,
+      "sha256": "7d9e915f87a2800de562932698b7b416119af10b04adc4513c7d90d907fa9ada"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-world-register.js",
+      "bytes": 7094,
+      "sha256": "2aa651475d97c8b53e5db1a56942e0adcffde2e737f3a4ccd96df0bea58538c6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\native-world-step.js",
+      "bytes": 5522,
+      "sha256": "13872222a9b54072a670d3d4e15f8ebe97cf31088a81b49943aaafc3bd7ddc3d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\original-item-visuals.js",
+      "bytes": 3116,
+      "sha256": "d93d901afd234d1634ff20174325f0f7ed1334b07c3c59fb1c2f5a60e94b55ad"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\package.json",
+      "bytes": 321,
+      "sha256": "9db9d8d3d5b3a77f5a95aa8a86e55cbd753d891f8f6dee395b6dc60057f737f8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\pedestal-state.js",
+      "bytes": 605,
+      "sha256": "6a5ba7ae3a83ac7c701c7a23362566b23fb758c056571f60a34bba4b066d169c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\pocket-cards.js",
+      "bytes": 9273,
+      "sha256": "a537d465718d78d93ff054e878fb6c5616be3edf8a82c57f6ee7ca4ad7f46f59"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\poop-state.js",
+      "bytes": 569,
+      "sha256": "4bdac07fd57e414bb2e559eb139ca476a2bf29e8b8a42730d939e63612074564"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\progress.md",
+      "bytes": 263464,
+      "sha256": "8cb357ed38a06e19c6883f8475fe4917f5cc9ef54f30a474621eb7a82fd2fcff"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\projectile-explosion-runtime.js",
+      "bytes": 2138,
+      "sha256": "a48faf05e5403d2d2ffdcfef1cad42003273cd2956af74963c426c1dc57bbd1b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\active-cooldown-compare.json",
+      "bytes": 6692,
+      "sha256": "c2546303830565573897faea875730441ad86eea442f8197f4b888b191621e5a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\item-coverage.json",
+      "bytes": 48651,
+      "sha256": "d2dd5b1b6f682b26885ffa58fef3b7e0881ee5b43126b9e83eb9408b17ebb7f2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\item-kind-coverage.json",
+      "bytes": 9685,
+      "sha256": "1e9cb2c5dbe87c3d89018cb4850e7bf7acc73315b86d6eb236840c0661c3112d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\item-pool-gaps.json",
+      "bytes": 932,
+      "sha256": "ec99df717beaf69f42707bd10b64df2ec98a65240042eb3c3708f8e806a102dc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\item-reachability.json",
+      "bytes": 814,
+      "sha256": "2c84e7f098f6c0e83939c4d2fc4a6f2332de1a648d8f7d87e4523a86f13bcc19"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\literal-asset-audit.json",
+      "bytes": 338,
+      "sha256": "0939630aef914fcb0f6de04124143fb4186b1f6ca87a67079cdfecd612b7f58d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.json",
+      "bytes": 2501590,
+      "sha256": "48eab304e0deee8a73e848aec2e0ec794e5ef7f8b7fc67ce52fdf9f8468c2899"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-dashboard\\current-coverage.md",
+      "bytes": 18242,
+      "sha256": "bd8af378701b508ee3e401ab3581c3408612afacebed28cf7e64888c79efd292"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-frontier.json",
+      "bytes": 9951,
+      "sha256": "86c2a4e0e2bd8f0f7fa3b95a1e4ed885280af726d8b81971cd49610a3aa4a072"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\migration-status.json",
+      "bytes": 598,
+      "sha256": "8ca995b9bbb2bee7e9393353f30da456b9d1e452d7b46df64778d11777586563"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\actions-initial.json",
+      "bytes": 110,
+      "sha256": "09907737df057e38b95e5f779161be42c413bbc15927311c6406ef253c63768d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\actions.json",
+      "bytes": 78,
+      "sha256": "04e18f74f658faffe27a2ef3e3210b9552d560a3354cf153e07e4af2c26dc48d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\all-items-browser.mjs",
+      "bytes": 3272,
+      "sha256": "683ec79d285c41bf0fedd751fdd0b5f6f5c0b1b0303f2988a926b1636cd01188"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\all-items.log",
+      "bytes": 57,
+      "sha256": "f90c00ac7177f2ca51bd21af64f9df8bdd861f80967514b780f7a2ec7645e553"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\asset-verification.json",
+      "bytes": 198983,
+      "sha256": "f869d013d3f0b532c288ad025dcc2e6021be9689953dce79083377ae74391720"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\assets.log",
+      "bytes": 127,
+      "sha256": "39254fed6890f03fe73e234da4890f915b4892c37198bd7a4d86ee5de6656c04"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\audit\\runtime.json",
+      "bytes": 588837,
+      "sha256": "08456f8efefdf1cc8cc4c81c48682c7f785f97c159da8a31bd319e84bf4be2c1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\audit-recheck.log",
+      "bytes": 3127,
+      "sha256": "a44aa1839555a9481661f82543c2f96a124b65ce0ebcad327b259ff32df36472"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-12.png",
+      "bytes": 52018,
+      "sha256": "98a5781441c7132e9540de988eb70ab0a6edb9c61da1742823faf7641ac098b9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-130.png",
+      "bytes": 51023,
+      "sha256": "7c3cd6ef21fc8cdf3a8f0a663146e9732addaf572b597c49e77efbbb09bcc7de"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-164.png",
+      "bytes": 56745,
+      "sha256": "4faf0479f9f678893c77f7d93bd78246bfa6d3aa10f5aae21dc79d8b4c06d868"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-181.png",
+      "bytes": 80168,
+      "sha256": "f4cd2ec7eb1281bebfd0b5b34c7b77b7609b89d94e7d728185085e9eede87ba6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-182.png",
+      "bytes": 53000,
+      "sha256": "a1c15407a55371b345a5d05ebb39209181cea324888a13ddac61673131bb3581"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-188.png",
+      "bytes": 51017,
+      "sha256": "721a2d13af095caba0d2c8da6914cc05e300bc024c5ba035f57600b990aa6a81"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-196.png",
+      "bytes": 51640,
+      "sha256": "56b10b80c393595df059fbed7edcd7a5fe1e066fbf7bcc2d6507bc5adbb8ee32"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-201.png",
+      "bytes": 51169,
+      "sha256": "b608aaaa61142636e1d465ecec4d3f7316404600f759ea6c186d6199a325aef6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-207.png",
+      "bytes": 52127,
+      "sha256": "d38a363de2bce7b14c92f0bf6bf2b18f03d4fe4f43a8898a2bee6f2818c6ab39"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-230.png",
+      "bytes": 51287,
+      "sha256": "bc67a30cfc3f944e0b3df90f275f98a31ee55b6de825f7c8f9a3f6a8af20e1fd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-267.png",
+      "bytes": 51606,
+      "sha256": "32a84248f1359bc0085a4bbc36d45cb3822c3b112209186c242bd369538fdd0b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-268.png",
+      "bytes": 51712,
+      "sha256": "7894aa3a93cd004ebb9610e8e607b7d793d8152f13aef8742619c1ccbcd0326a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-269.png",
+      "bytes": 51055,
+      "sha256": "9159562016888015e718b03cf3cf916f5cedbdb0361d86d8ae7ccd04455f9a68"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-275.png",
+      "bytes": 51863,
+      "sha256": "d4736b79653a3def68c9b567dd34a3e5387183143bf28a9bec17215f5b1c64f4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-301.png",
+      "bytes": 52494,
+      "sha256": "80c2d5b99b23509c3bfe8dfbaad8f4b5ce743fe96c438eae58b6a4a152c94fdb"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-322.png",
+      "bytes": 52313,
+      "sha256": "bb75e5b5a7b008f62f7ec197b10c4fe78ae1e66574842be8e573797bf1810679"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-360.png",
+      "bytes": 51019,
+      "sha256": "65cbd2b89a7a81f8ffc9f4450df888f063ad1d3a68a923821305fe5a43d5c9de"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-361.png",
+      "bytes": 52427,
+      "sha256": "0600c8599affe719807e3281e608bb9ced229cdb82b7cf9df1a8fa094346534f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-379.png",
+      "bytes": 51653,
+      "sha256": "f41e044c093548a83e691fc9356a3cec3d201aea81f5001369974660cc42b73d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-431.png",
+      "bytes": 51934,
+      "sha256": "404c349adcd74fdd57e60e0a5a65b4a2db4d91aba1ef896afe1d006a7f53b5e7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-439.png",
+      "bytes": 54124,
+      "sha256": "20b71b41b80d64c6fdb7889f5e51e75f95b16149f38c37486fa04580c70efcd1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-443.png",
+      "bytes": 51694,
+      "sha256": "d5e4366ef726d4bf1169538b504f5dd48e4250ea61682029041c4a5341169a39"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-463.png",
+      "bytes": 52329,
+      "sha256": "94079695904323971cd474cc7f6a9c239607b039d8da0e9ff3592b61373a69a6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-472.png",
+      "bytes": 52452,
+      "sha256": "bec6d1499be3de63bdf15ad2a44ef26c6c7af88dfce74b5c2534aba5f2131395"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-513.png",
+      "bytes": 51303,
+      "sha256": "7222e5a551cb1678201a44cd5e10aa4bba835065add2bc4f6963be064e931db8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-537.png",
+      "bytes": 52425,
+      "sha256": "3f78d3c2eabc738544fc0565e5cc4948c9bda65f53f2b017fae43e86549f7a6a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-554.png",
+      "bytes": 51317,
+      "sha256": "19596ec7bfeccb281ea286db0f3ce194138a6317fdb1db54cc60d8b7f87dbfb1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-596.png",
+      "bytes": 50897,
+      "sha256": "b7710332b69a3209f7217328d3ec122029176da32f85725fcf5a99c73e921b1f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-679.png",
+      "bytes": 51348,
+      "sha256": "d5b06d6339537cb1402d6b2067db9854bae1bbbdd534f80caa1ef69b23b07b57"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-73.png",
+      "bytes": 51887,
+      "sha256": "12781bf83318cf8a946fcca1c897710d45741bfee640d8ef7782941bb0433535"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-78.png",
+      "bytes": 54687,
+      "sha256": "c6bb3ed7587d2bd66a0f0ef5291c8c2228587aae5cf7ece2744ab651545c6c1a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-88.png",
+      "bytes": 51602,
+      "sha256": "6b995dceaa4e60c8350639c96d584a89b816fd9e6b82b823d0fcd14de7a60841"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\collectible-95.png",
+      "bytes": 51352,
+      "sha256": "131e683dbd4361ff91aef4e09b2f9c601478e8af959bfb13398bc842cf27a7be"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\report.json",
+      "bytes": 5615413,
+      "sha256": "2452bd5c9f2b427163052efd2c1712cdd52938cd3f18d1e03c4fd36e71d0fabc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\trinket-144.png",
+      "bytes": 44962,
+      "sha256": "4503fe4adb1ce895a45462cc0218d00cca5cdd14838d5e265e977f69939464e2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser\\trinket-9.png",
+      "bytes": 44927,
+      "sha256": "4e03a0ab992f5eb412a38314def4da7f9912b47b0214c4cc13c75ca38f4b7255"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser-offline.log",
+      "bytes": 41,
+      "sha256": "340c040b99059597ee6581cb4d5cce6b3208f3f0d50fd6c5848179e210942c9b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser-online.log",
+      "bytes": 42,
+      "sha256": "f9a43f65d3199bf483fd7d6312ea0c83eadaa22163a7049caf8ab17211e5c8c9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\browser.mjs",
+      "bytes": 4631,
+      "sha256": "930c4842ee571f114ddf55de4653e9e221cacffbe792c25e495eb90be0c91077"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\build.log",
+      "bytes": 74,
+      "sha256": "ca27178cb71c2a332909acdf4b52acc84e4d956b5750ddcde97e603076803c91"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\catalog-final.log",
+      "bytes": 137,
+      "sha256": "4aea8ca89f2c722d976f9e6f48b7b49c771943f03299f3052afce10491cf9d6c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\catalog.log",
+      "bytes": 137,
+      "sha256": "4aea8ca89f2c722d976f9e6f48b7b49c771943f03299f3052afce10491cf9d6c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client\\shot-0.png",
+      "bytes": 55189,
+      "sha256": "9cb5da34b4c1249ceb51bcb2730cd0924b48989c81af0f20273e031a85dbaeff"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client\\shot-1.png",
+      "bytes": 55189,
+      "sha256": "9cb5da34b4c1249ceb51bcb2730cd0924b48989c81af0f20273e031a85dbaeff"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client\\state-0.json",
+      "bytes": 6275,
+      "sha256": "e71b073f02bd3d9b0619b31b2f7ab069b452e2127b7a4618c917940d6c030e7e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client\\state-1.json",
+      "bytes": 6274,
+      "sha256": "2ddf811a2478ae730815357b5c8a51faa223b9fd29f8117e19c582eec84ba39b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement\\shot-0.png",
+      "bytes": 52041,
+      "sha256": "265c1bfea045d2d7c5a057d7372b61dc969d6e24b268fbe432166392bf0efe53"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement\\shot-1.png",
+      "bytes": 50728,
+      "sha256": "d0065531fe8c193bf786ad1169790ef8b752a67a792ea9db6f3417c3d8a4baf5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement\\state-0.json",
+      "bytes": 6318,
+      "sha256": "29e2e29151931588617e97e4acee1ba8491fdf5d0490705154169108492752d4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement\\state-1.json",
+      "bytes": 6663,
+      "sha256": "39ebe282a35c5a143c7114c739982dd2b1c6cde32ec48c0550876757b5bdabf7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement\\validation.json",
+      "bytes": 277,
+      "sha256": "bb86f00b5ffedcd68b1008a163e8e41a6334af1edadc9ea5dd953bad9ee60b8e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client-movement.log",
+      "bytes": 485,
+      "sha256": "f19dae2726a486f9571dc5de3ac41cb1ff2ca77f984bb420a58ee6f9f7983a9d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\client.log",
+      "bytes": 485,
+      "sha256": "1b1542097b6e54f4fe3a8086d1edafed3a82fc6594fea67bc8e92b6fcda40cea"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\cooldown-audit.log",
+      "bytes": 1222,
+      "sha256": "8f1a70bd214a64b9f1cf1b5167815a6e7a6f8cf8bcb64e72c48e01de50082389"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\coverage.log",
+      "bytes": 343,
+      "sha256": "843240b6ca792d54ce54539cbf34058e170335d5269ec179c61124314bd5f685"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard\\browser-report.json",
+      "bytes": 994,
+      "sha256": "a2e85a11c304e1ac0111ba117e9956366b9f15c9acac2a9dfe8c9a3e677a608b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard\\chinese-detail.png",
+      "bytes": 129928,
+      "sha256": "55d2c8df1e776b1c324f547fc59d7fb9000724ffa55e453b20e36a8d6cf2c41b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard\\desktop.png",
+      "bytes": 93790,
+      "sha256": "7a45ed60e4810201150e3d2626a6b1ea35384f21a82ebbebaf1e519adb48098a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard\\export.json",
+      "bytes": 1475580,
+      "sha256": "7499aa54969d294b145280fa6dc7136330be3d73b6a63da1194a2261d508e020"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard\\mobile.png",
+      "bytes": 48465,
+      "sha256": "7b4244c2cc0c2b61085e885930444617442b855253264844280979a6fe4fd799"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\dashboard.log",
+      "bytes": 27,
+      "sha256": "e886957ceeb4d752c4ae0e8eb0aba115911bcecfd14decacadfe38de9dbfcec8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\final-metadata.log",
+      "bytes": 1854,
+      "sha256": "40ae37f9edef8fe1d2a6d890e0fff3b8571e1bcdabcbab3056d8aab4f8ed212c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\frontier.log",
+      "bytes": 126,
+      "sha256": "521c073e6167242481b5c3644656d9d3ee043b234bb5b3805538761962bee897"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\http\\preview-en.png",
+      "bytes": 50954,
+      "sha256": "5b5e6aeed6dd38be3ea0549df0d9e0006dac04f7543535933941a8145a9a9273"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\http\\preview-zh.png",
+      "bytes": 60571,
+      "sha256": "f15c6d8c50a38fc2e51a7d813224a4d0f0f692484bc7a20f41964f25e2c0d3ec"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\http\\report.json",
+      "bytes": 748,
+      "sha256": "a4c564377a0ae81ed15926cc13e0d8e81921520f247c05bcbad0042449574d43"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\http\\used-beam.png",
+      "bytes": 57270,
+      "sha256": "f921f07db021ab33c443b189ab1b523e2ceabbdc23a5abadd1e96bd23fef354c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\http\\used-tears.png",
+      "bytes": 57082,
+      "sha256": "bcdffe11a05f21d48b34be66bd83f6faf53fb49f51d7e85dd67699ac70dd33dd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\kinds-corrected.log",
+      "bytes": 642,
+      "sha256": "79cf02fd4776159e53c8d51584f2d04fb8be731a1ddf894a1dc9908e3db74154"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\kinds.log",
+      "bytes": 831,
+      "sha256": "b9cdb309ba51cffd0ad689ef3943845b531a44e276c1511b9468e3a61ce70088"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\native-held-cache.json",
+      "bytes": 4833,
+      "sha256": "d54e4db0746571c241ccb0accf8e03bf06d79cb5fcf6708a9315d7beee8a2000"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\native-lifecycle.json",
+      "bytes": 18211,
+      "sha256": "532af080611fac3abcc6c200d280413f06fe0e55235695a77f873b181509aaa4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\native-use-tail.json",
+      "bytes": 10071,
+      "sha256": "6cc50ae5599b10418adbd4275c5b99bdfbcdbe7cede618541b16a8cd815701e0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\normal-clock.json",
+      "bytes": 1605,
+      "sha256": "dda86e43c078e264ab7afdc804d080e49a75f0ff2ec8f5b051486c09483eddf5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\normal-clock.log",
+      "bytes": 988,
+      "sha256": "4bac713547bb61af4f0db475da099ec53c694fe5ef0e60335ebe94f5f78d5af3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\normal-clock.mjs",
+      "bytes": 1472,
+      "sha256": "cfe3dcd27eaef21bdfa681638ee2154909d446cafeebd2e307922320549086cc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\normal-clock.png",
+      "bytes": 59932,
+      "sha256": "87cd8dbf10cc061b128801a9dde3f4331c0c65e1d1a11c3da6a1d0a4ac4feca1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\offline\\preview-en.png",
+      "bytes": 50954,
+      "sha256": "5b5e6aeed6dd38be3ea0549df0d9e0006dac04f7543535933941a8145a9a9273"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\offline\\preview-zh.png",
+      "bytes": 60571,
+      "sha256": "f15c6d8c50a38fc2e51a7d813224a4d0f0f692484bc7a20f41964f25e2c0d3ec"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\offline\\report.json",
+      "bytes": 747,
+      "sha256": "5eb975b0b6e85e2afb5e7c591e7d110baf49b7e18d1cf2c80e8405dff8bdd414"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\offline\\used-beam.png",
+      "bytes": 57270,
+      "sha256": "f921f07db021ab33c443b189ab1b523e2ceabbdc23a5abadd1e96bd23fef354c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\offline\\used-tears.png",
+      "bytes": 57082,
+      "sha256": "bcdffe11a05f21d48b34be66bd83f6faf53fb49f51d7e85dd67699ac70dd33dd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\pools.log",
+      "bytes": 87,
+      "sha256": "7a65403d587991f449a97547eced25b7f72bd436cb5fa0f5d68e53121c881022"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\probe-held-cache.py",
+      "bytes": 4132,
+      "sha256": "c938e2a43835a5370b8f96d7236c1ec466a6b5fd5f5119293f4dbb59f744d50c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\reachability.log",
+      "bytes": 87,
+      "sha256": "1577d57108a90ba359f5dc366e40d38dd823e2986e218b8100e518445234b05b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\rules-complete.log",
+      "bytes": 4048036,
+      "sha256": "33c1c096eb5e8bcd998c5edb40abf38158d2f2e8eb43137ed247a1c6cf676a4c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\rules-final.log",
+      "bytes": 4047012,
+      "sha256": "df60a9e3206dc00a05b699f5fad5a6040ba9d0f0b5ed111127e9c5eff02183da"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\rules-second.log",
+      "bytes": 4121942,
+      "sha256": "1a23f41f50bd6cfd934a78c06b1b11381daada4c5835275121b195a8a33ee324"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\rules.log",
+      "bytes": 4148766,
+      "sha256": "95568ac99aaf17c4496e4d2e89d09639c13f4ecbd89e9549a89b1c7ad84c0293"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\runtime-audit.log",
+      "bytes": 1084,
+      "sha256": "fc5ae9b42482d76dfdc2320f050b58d012e8f8ab063ead205e56b0033a621a8e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\status-corrected.log",
+      "bytes": 599,
+      "sha256": "aa007d6ef3fbd23c9355e817919296007c806181eafbf08777a8249692af6255"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\status.log",
+      "bytes": 593,
+      "sha256": "9b89f335e25371dd460ae5a4011b2c490aaa093e42cdfe003060ad2307bce9b8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\targeted.log",
+      "bytes": 35608,
+      "sha256": "9d2292bf0d68bb7c5863c6e2bccfba0365d67d531d05772158e9e91c478683e8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\telepathy-10334\\verification-summary.json",
+      "bytes": 4614,
+      "sha256": "cf71b34e7deb1f45d55e2664bde8d67364b41cb1de1d41577ab326ff2351de62"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\qa\\v1.03.34\\verification-summary.json",
+      "bytes": 4614,
+      "sha256": "cf71b34e7deb1f45d55e2664bde8d67364b41cb1de1d41577ab326ff2351de62"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\rag-family-damage.js",
+      "bytes": 444,
+      "sha256": "3c37155ecd58a320e2ae25fe41dc1a740d3a55395db78425271eb36513c57b18"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\ragling-runtime.js",
+      "bytes": 3686,
+      "sha256": "03086f3a388762f9b264b8b08dee1452b57f0263bf2d583c026e7d69f6c4e349"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\ragmega-runtime.js",
+      "bytes": 10607,
+      "sha256": "c3ea9a7ad953ed8bff8ed2aab03749ec5c9c2ba25f8d5052261e8927c8b6a137"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\render.js",
+      "bytes": 30811,
+      "sha256": "e452510a5de85ded0e80d9e17f91f5b02ca1e9cf4ccac28d48f2c0a48e73ddd3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\runtime-fault.js",
+      "bytes": 590,
+      "sha256": "f665349be4f393dd4859f0328977cc76f9d89f2562c4c98673a6b53f19a19647"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\import-assets.py",
+      "bytes": 38526,
+      "sha256": "38e85755a66749c85a2f1c7a72c20e2c92ac6d2580da84f2e3f639e44024d6d8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\item-kind-coverage.mjs",
+      "bytes": 369,
+      "sha256": "c6356eebc8ad55d39b00efa1244f68babaf1bb38f12c8289ded3f5681ec6baa3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\scripts\\item-kind-coverage.py",
+      "bytes": 1633,
+      "sha256": "b9050beadb6cda231736e7bf0f99cd4ee736c4fffd1d63cbeb5aa5cabf7debb5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\server.mjs",
+      "bytes": 1629,
+      "sha256": "1db7e3dab469cdb28a31577b3eb691e7afea252ef586cb5567d82e01491d4890"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\spawn-settings.js",
+      "bytes": 492,
+      "sha256": "2d5bd589aa2f2c8cf4aab91cb9f3636495bc4fd54bad48c5dfb6e23cda2999c9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\special-bosses.js",
+      "bytes": 3900,
+      "sha256": "3c1eb66b73cfec62a31c691bc3073080bf6a44cb361867293fe674201dd38a2f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\tear-flight-runtime.js",
+      "bytes": 1430,
+      "sha256": "f403fed4ab763f8dda0337978ca0876043e8dbcd0739b58458daf7793acee548"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\ablation-094.test.mjs",
+      "bytes": 1602,
+      "sha256": "7eba8f01e0da18641119c5405ed4c60de3491e1f7024661ce01521850a6c4ea6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\acid-flag-144.test.mjs",
+      "bytes": 4980,
+      "sha256": "ddfc83206c362932bcd40118cc72eb891bf0c148a683feab0a01a3250a7fea1e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-census-256.test.mjs",
+      "bytes": 1773,
+      "sha256": "a20be52ab8338d081905549bfefeba8d8e6592dabfc5f4f9ab2277277f701871"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-charge-gate-260.test.mjs",
+      "bytes": 1263,
+      "sha256": "e95c818fbef5c715a1672d68b4c549b6286c445559934ca0349110eb6b184ec7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-charge-gate-all-263.test.mjs",
+      "bytes": 938,
+      "sha256": "4d0f226c08cb0530c772c93feb8408aeed6e2a5a06c0484a9bd50895fcf6890b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-charge-semantics-261.test.mjs",
+      "bytes": 1073,
+      "sha256": "aa695c48084b971a88d2811403d83e9b03ef642b58868d6dba1b9f6ff87ee875"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-charge-tracking-258.test.mjs",
+      "bytes": 1530,
+      "sha256": "5c3b88ffe338e59beb2ed59d95ea93b7f254a287f013cfdf37ca5fb3cc8c1f07"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-charges-257.test.mjs",
+      "bytes": 2318,
+      "sha256": "a23a7189e3082fe717e308b0011fc376c0429059292ff90c3a6f5fb521514207"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-cooldowns-141.test.mjs",
+      "bytes": 1223,
+      "sha256": "d38fdd6096af69585478479ff0f7bb5921c477efe916dd2987f46b1df223364d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-items.test.mjs",
+      "bytes": 6587,
+      "sha256": "824cae5ee6604e8b268cf2d1c3b900ae81713ca665ec583eda888e79a94c2caa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-pickup-expedition.test.mjs",
+      "bytes": 5061,
+      "sha256": "8849b9b33a56f50febf6470a4986d1000ff3b2f234ba814ea0fc30b8887f6767"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\active-pickup-loop.test.mjs",
+      "bytes": 2134,
+      "sha256": "0b442052a0ff86a27711d512ce706e06de1464c8cc5f048ca34d5e0a7a2133fa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\actives-094.test.mjs",
+      "bytes": 2442,
+      "sha256": "9861fc901a05e22ea60ede53e9a7ae3d3f32f6d3400aa781a57035255ce166c5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\actives.test.mjs",
+      "bytes": 5720,
+      "sha256": "3debf235b6ed32a364f56891a2e267ccf8dd4595844216c3ab59af6f81ea6a95"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\adapter-ledger-231.test.mjs",
+      "bytes": 1454,
+      "sha256": "36c72a2d440df1136f4536e7ae5bd423fa3bf8aee2fa6d4558d5520fdb142442"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\admission-103.test.mjs",
+      "bytes": 1417,
+      "sha256": "e1683eec3f67d617e5cf52c72d01736cfc0eb9e3d5d1760890ba300a5f403f41"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\advanced-familiar-contact.test.mjs",
+      "bytes": 5955,
+      "sha256": "6dabcef0545ccb271ea579883322f810d5edf645062a9b2b87db8708f1f3ae6a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\advanced-familiar-movement.test.mjs",
+      "bytes": 4531,
+      "sha256": "9627a5670c1ae57b76d4181cbf66228e6979e997053e430593a19aad5fe976ce"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\animation-coverage.test.mjs",
+      "bytes": 2056,
+      "sha256": "081f478212fdef5acb4f4ff635b63f2ecce16b1147cac1d4196729c774095969"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\animation-fallback-194.test.mjs",
+      "bytes": 1638,
+      "sha256": "c60a76bd4eaa71502ab05d85edb021dc8cfe9d2db2057e13bc6c1c6e54ea8506"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\animation-reference-audit-176.test.mjs",
+      "bytes": 1127,
+      "sha256": "f246a1f6cf7ce8012c17241a6a8e01834ceda096da7f3f69c04d2b2d93f49f8b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\animation-timeline.test.mjs",
+      "bytes": 4391,
+      "sha256": "21a8bb4306b391ff7490f957685fe588d529bbbeef1f02365dd75c890c73f470"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\axis-shooters-232.test.mjs",
+      "bytes": 2577,
+      "sha256": "46739eb3b5b4f8d03a72d46715e02b0135cf63ad1631848a6520aaff3aa02907"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\axis-walk-169.test.mjs",
+      "bytes": 2636,
+      "sha256": "4f2dd194369fde2c91a3f4ef1eb8e7f7dbe7b257b6de14eba155d8dcf4192eb9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\bandage-fire-runtime.test.mjs",
+      "bytes": 4728,
+      "sha256": "a3e56fa853089521c7e2ab3212f6764d5c6cebd363390e8f71672d1ecec11a09"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\batch-candidates.test.mjs",
+      "bytes": 1951,
+      "sha256": "97209917c3a534a67d53cf98f90d06e74212cf2df34f863747aebf391cecf4e4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\bit24-investigation-170.test.mjs",
+      "bytes": 3139,
+      "sha256": "b910db92c61115baa74c910d8c0e95bd0180875167d3d666024e4e0bbf9709d3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\bomb-flags-076.test.mjs",
+      "bytes": 1911,
+      "sha256": "2dda70b9c62f995dc608ee433fdc6ee52086e947ad3d677bd4d1ea6a613249f1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\boom-fly-variants.test.mjs",
+      "bytes": 7817,
+      "sha256": "eba0b898d1fb7f9459f6014471e0bba7f590b775a35f5392188794c9d938349b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\boom-fly.test.mjs",
+      "bytes": 9070,
+      "sha256": "ec0c842b9d822cbb8d9f3fadcdf3fec33ce32350384d9b616b57390eb3036299"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\bulk-census-533.test.mjs",
+      "bytes": 444,
+      "sha256": "022e63343caa69b834cd6bdb026a3baa93083fe9aadff64b7108bce33e9d2c4f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\bulk-items.test.mjs",
+      "bytes": 6557,
+      "sha256": "6a292c51e4f1a941107f68cb9ff6838dfca25f845a91a4cf16c78c7dbb2dd13c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\cache-actives-513.test.mjs",
+      "bytes": 1030,
+      "sha256": "88904f5392567cf91bfaca166532acd4f9529cd62efa3534ef8a71a32ac1ea79"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\cache-coverage-097.test.mjs",
+      "bytes": 1446,
+      "sha256": "8463a723ea4034e4169a79846fb5fa0f425fa1f1ece89e1c54cf7c531f0ae1f0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\cache-plan-519.test.mjs",
+      "bytes": 1146,
+      "sha256": "d60e0588e277b6cb6274281caa4ba05c674f90536bc45a0a6d9374d785bbf186"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\cache-stat-model-516.test.mjs",
+      "bytes": 1326,
+      "sha256": "1f2001bcdc864e450f06c76ae312d800cd45b79ad8e49d9101f7adfa91c2ad65"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\cache-stats-515.test.mjs",
+      "bytes": 1274,
+      "sha256": "cb44071e29b5ba8ac1412bd4df7da67c58162d78df058bc11fb03ffcf0ad1e8d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charge-switch-dryrun-271.test.mjs",
+      "bytes": 902,
+      "sha256": "c7db096643672bf9dba4242b610eec89815f2be897cfe3c5a91fc7643d135af4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-assignment-253.test.mjs",
+      "bytes": 1879,
+      "sha256": "02f543db7ec511420af0d5b10b2bae44159792dc3e2adac977e4865107232f15"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-derivation-252.test.mjs",
+      "bytes": 1709,
+      "sha256": "fd89d8371995d4f4893e4ecc016334c5e0a6c1a5b9e0124de70d57fc9a16fe5b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-evidence-189.test.mjs",
+      "bytes": 1403,
+      "sha256": "96fd579ec8dd670c0575c82fe36a6709d1cfbf7af04cbbf2d9604d2d8ba69c43"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-evidence-250.test.mjs",
+      "bytes": 1074,
+      "sha256": "be3aba32160db2cf126d102824cf369fa79063b8d7c01ce15725ef1e008231dd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-phases-188.test.mjs",
+      "bytes": 2390,
+      "sha256": "1af21d28c3e422cae6b9fa445034ab16b56f8a7cc4ec3217f60dc89fd0723590"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\charger-timing-254.test.mjs",
+      "bytes": 2546,
+      "sha256": "61f261e008840f2aa9ea4c992969c587bbf258526610fee0f9b3c697e4a50899"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\chest-pools-199.test.mjs",
+      "bytes": 2550,
+      "sha256": "acf2bd616649407207978df3d3fd5fa57961e1b0bb7f73a352bb2b5109e36616"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\chub-crash-guard.test.mjs",
+      "bytes": 1883,
+      "sha256": "a3edaefe3d0f925585a92bb6bbd3ab47d611eea0e991b230acd2018e9a519dd1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\chub.test.mjs",
+      "bytes": 10433,
+      "sha256": "9e5b6f09a772e94ba1f48a839a84b294ebdbb028b6f0c36f70fc76f3ececadd8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\closing-120.test.mjs",
+      "bytes": 1137,
+      "sha256": "7f4647a6a433050e3a8a0c9307e76586d4874f20df4dd3850e89f0ba6e5b561b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\color-size-106.test.mjs",
+      "bytes": 1260,
+      "sha256": "e89d097fcd36c93f5d8699b47858efbfe2438b25aeb7f3b23b7f915ea14ee4fe"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\composite-bodies-573.test.mjs",
+      "bytes": 1545,
+      "sha256": "cb72870357fd69c03bc621ff78189773cd2391aaa774c0f24be9dbabf995daa1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\conditional-stats-096.test.mjs",
+      "bytes": 1705,
+      "sha256": "8b62490c9b47c54275d42f8702aa3ddfe3a9c1eff11273c00c60bf5ef05a2e45"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\contact-corridors.test.mjs",
+      "bytes": 5598,
+      "sha256": "305802469733548ae5a7e591ecf69e1559c97d535a67fba4d825b94e8065a1e2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\content-edit-helper-537.test.mjs",
+      "bytes": 2435,
+      "sha256": "7e649b9b81d172406ed27ea3ed89e1948916c248bef0edfbf64d6b6c3dd37227"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\content-integrity-558.test.mjs",
+      "bytes": 798,
+      "sha256": "994ec92850b2e18ad25ae1015224dc72bba23179b0f596122cc37190a38c0085"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\content-text-source-532.test.mjs",
+      "bytes": 711,
+      "sha256": "4905bec4ac01d22abcca880ef4a760d2078212804a2bae288849a93d52750b55"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\coverage-matrix-111.test.mjs",
+      "bytes": 1393,
+      "sha256": "da88b3ffbd5bb4b908f19244fafe6194102fdb667cdd137f30e4236843d6dfe0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\creep-survey-150.test.mjs",
+      "bytes": 999,
+      "sha256": "be8202063485a4205fed35edfa2276445c3e0bd2817e5fdf95ae803439fc4d7a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\curse-heart-price-204.test.mjs",
+      "bytes": 2431,
+      "sha256": "9f4fe5d1d72b13f79f944298628a654b8b371dc622bef55a5f20f4694fb05efa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\damage-clock.test.mjs",
+      "bytes": 4313,
+      "sha256": "f6f661786329b3cf2d3935c120a25beddd25a51b1670e3b49a870852c99fc883"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\dark-matter-blocker-161.test.mjs",
+      "bytes": 789,
+      "sha256": "2e45a03288b23c2d0a1484adc557607ab4f00fa0dade6693d6c0b2cd2b2dedfc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\deferred-explosion-230.test.mjs",
+      "bytes": 2221,
+      "sha256": "2d13148f29f86d7875e6f8ba821de4d323b58cdb8e347b6b4e5dce5937b1e1b3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\doc-addresses-116.test.mjs",
+      "bytes": 829,
+      "sha256": "6fd1f23a271742bc31a12117819d3d1f01c8d01a57581ec638ec7d7f51147788"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\egg-entity-219.test.mjs",
+      "bytes": 2236,
+      "sha256": "c577e230d1cd02cf3dd05d27ec2dcacb0a4d622b473a8cf43de20c707dee351b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\egg-event-timing-220.test.mjs",
+      "bytes": 1943,
+      "sha256": "aa2e20465c73c3c5cad445dff46c451a7b123b77cb18864815c4237ee97f24da"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\egg-layers-218.test.mjs",
+      "bytes": 2108,
+      "sha256": "22ebd33e395be3b3b45617cbb22cc0fa1679bc2944af99a2056514a836445337"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\encounter-progression.test.mjs",
+      "bytes": 3577,
+      "sha256": "ab25d93e4a515ef0104496389ad938881a386904deb93510fcdc2a40d9811c22"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-029.test.mjs",
+      "bytes": 2606,
+      "sha256": "1412f7fa0fe361dda73d6ac482560f99d5d3edb7d7e2567f97893d3dcbee762b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-030.test.mjs",
+      "bytes": 2588,
+      "sha256": "95c12014d91405ec61418c8dbd68ae147378b96da992aa43c977738135a04b59"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-031.test.mjs",
+      "bytes": 2255,
+      "sha256": "ac59f88bfd81545f1bde56cec040926b413c0651a7ace0fd149218d4ae4eef3a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-033.test.mjs",
+      "bytes": 2063,
+      "sha256": "b1c6ad1dbc58a55b44f35d56679e29d200e25c7e5870465abddf968ec9c3e2ee"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-034.test.mjs",
+      "bytes": 2109,
+      "sha256": "37ccfef92df3769191862ad16406724ccbdc5c1117c5a6c7c22f6068100af6b7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-035.test.mjs",
+      "bytes": 1824,
+      "sha256": "95c3830690871195cbf217e99756a384a22c77ba1c6f504b90553001952121ee"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-036.test.mjs",
+      "bytes": 2037,
+      "sha256": "e140f007fc6798209c51c9d6f02da803d58ad94f8df6e49a7734732f3a59289c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-041.test.mjs",
+      "bytes": 2013,
+      "sha256": "27da06e0262982ce5eec8e848718ae2395212ab816902fb4517b7f6b673e87dd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-043.test.mjs",
+      "bytes": 1974,
+      "sha256": "5e86486907ae42d19462441ffa25bdbdb7154e3acc11ed092830b632a0061097"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-044.test.mjs",
+      "bytes": 1958,
+      "sha256": "4dc058c7c0f2883292e39b16f868cc6ed5de0a4258453bb79a8f5017ebe6a26b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-046.test.mjs",
+      "bytes": 1694,
+      "sha256": "e6b3cd4db27b4dbb0977f11cdb46f04d385f60c244c302f7367e0a02fd802baf"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-054.test.mjs",
+      "bytes": 2688,
+      "sha256": "4a5fbcc142dc2ad031422b265e62f5807bc93cf46ff8207e5297647207b9cd0f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-057.test.mjs",
+      "bytes": 1967,
+      "sha256": "0fbc8ac1599d6aa44f55c9b682f8eb9b6c44f819858dff0aee19f8317b7eaa0a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-058.test.mjs",
+      "bytes": 2870,
+      "sha256": "ae0204f12b9ee18299bc65f40e6d1cda6bbdd690a15753d0eadc0415e83acc50"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-059.test.mjs",
+      "bytes": 2612,
+      "sha256": "068ae9c6df6fdad1975d87f156888e128135011e4d2bc4288c24be53bfc7698b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-061.test.mjs",
+      "bytes": 2460,
+      "sha256": "1d7bb93dc4e8b98981092faf0a424280f17b19139d2aa243ed401d01e10d31da"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-073.test.mjs",
+      "bytes": 2679,
+      "sha256": "a8c66f072d7cff06e86e4fd971d6bee2e909b1ba7444da7ec5037c7361212b2a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-074.test.mjs",
+      "bytes": 2050,
+      "sha256": "f66621ac8e7addb7d8ddff9d93c240e2f05cf1b8424950c9c391ce07910dd206"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-075.test.mjs",
+      "bytes": 2257,
+      "sha256": "fd3807e2249d87dde48302f89528fdc39fcc4611fb9bb9fc12bc85c1eacaa03b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-076.test.mjs",
+      "bytes": 1996,
+      "sha256": "5d440071958ba4d48c90f664aaf86dcf2b72aaaa1e357eff33b997edd4495020"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-077.test.mjs",
+      "bytes": 1778,
+      "sha256": "8a56f65c4a73816de3a1d89982ad6dd33a38c1ce4f509a463d7bc84403ac6a70"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-078.test.mjs",
+      "bytes": 2069,
+      "sha256": "1690593497f907bccadd21239fffdc8ec35b5abe1daf1198062edade5db1fe22"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-079.test.mjs",
+      "bytes": 1959,
+      "sha256": "25c7147a32f3b1725934f48d6f1b15856e0d4f2ebe138e7e78a9d4647f82317f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-080.test.mjs",
+      "bytes": 2211,
+      "sha256": "d6781693c160e3eee299d6fce98ed3da992a02be8157bb7c9f8bb5324a0709b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemies-083.test.mjs",
+      "bytes": 1902,
+      "sha256": "aa5047f214d3e388445a5c9030a1c2a2b27de0fd849cd9c4e5d4f72ede857e59"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-actor-integrity-178.test.mjs",
+      "bytes": 1216,
+      "sha256": "eb31dddd65decf7e145201ac1a69bcf96ce509fac4f2bc2c270281598a65db9c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-anim-families-168.test.mjs",
+      "bytes": 1834,
+      "sha256": "009fb8623ffea4cce12a688eba0a5d1a994016970ddc57e7e41235e44302d1ef"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-backlog-535.test.mjs",
+      "bytes": 1242,
+      "sha256": "396b16038aca995180c70994e5174b1fbed28403e7d430cc29660a9230d3bb2e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-base-stats.mjs",
+      "bytes": 214,
+      "sha256": "de9e1e33d5a77e86c6c6026ab8dd30b215442be8123afd6ca87089350ee0f4f3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-batch-179.test.mjs",
+      "bytes": 1928,
+      "sha256": "6683a816be382ed9759d41cbf72c2ba79094a176077a7da2782b09858083a61c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-batch-244.test.mjs",
+      "bytes": 2023,
+      "sha256": "786e9e99ed8a9ed3957c8684e9e4b2b95a383c17c0ba7f19b2a0221639eb7834"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-batch-248.test.mjs",
+      "bytes": 3402,
+      "sha256": "a8205e2c823fde5c0babf6b335421a2d9d126d9ac8986169a8740e971e7aa444"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-batch-preflight-178.test.mjs",
+      "bytes": 1245,
+      "sha256": "0ccfbfb33eb5c5526a2a4ee24cd31e1172429f174c87bbb6da00890bb9966265"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-behaviors.test.mjs",
+      "bytes": 10215,
+      "sha256": "2e25c758cc059625a81df31eccd19e6ed86b9d3c5815da033082414291dc09f5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-boss-flags-243.test.mjs",
+      "bytes": 1398,
+      "sha256": "42c518aad2199ab136c2061ae321385fcff7797cb4bba293d102cab61eb1b3c4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-chargers-249.test.mjs",
+      "bytes": 1876,
+      "sha256": "a58af0668a7374a0988d5da1a3e743c28f53ace5eae197239c5522c6b03a62ed"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-families-132.test.mjs",
+      "bytes": 1470,
+      "sha256": "6605dc553888dfd5c6df9eadf854a7eac5efa2c53b63b056c23b46b001efcec5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-family-conflicts-233.test.mjs",
+      "bytes": 2072,
+      "sha256": "4134ef4092f0ffe2f89f8ffd98a23ab1368a4148b59c829d9ece1f33bfebf26c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-fidelity.test.mjs",
+      "bytes": 1573,
+      "sha256": "1e2a6b4254bf4e4c928dcb61fbb2991877f7ee2aae005e50250d62b4b52a4833"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-flyers-136.test.mjs",
+      "bytes": 1835,
+      "sha256": "e79b319e6010f72913ce8962377576188657875bc031cc707835b3dbce604835"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-flying-234.test.mjs",
+      "bytes": 1356,
+      "sha256": "402a0ba56341b0326052aeaf56006e9662af557a5964dc9cc3cd793c0c6accfe"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-hoppers-246.test.mjs",
+      "bytes": 2897,
+      "sha256": "265d1b3df54472109592ed2e5c652cf119fe15e58cbb738132a645420c4f8914"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-lungers-135.test.mjs",
+      "bytes": 1599,
+      "sha256": "8028a609d30385df704f23b22ade7b605ceecff5c3ecb747ce909f1e81c6b429"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-pool-rationale.test.mjs",
+      "bytes": 859,
+      "sha256": "06b2f25a6cadc3477e1dc1f0e123ab8da33109479f91c362a8a06a8abd1750aa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-reachability-209.test.mjs",
+      "bytes": 1056,
+      "sha256": "ea102c91861753a387494fda130b0cd60e75922bcad6b342febc6cb164b5b2c2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-shooters-134.test.mjs",
+      "bytes": 1932,
+      "sha256": "dea5f8da273c44a01abaf23a725cad70727422c25a3d79fc0dd8ab040d279a9f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-stats-241.test.mjs",
+      "bytes": 2462,
+      "sha256": "1abefde1d891578f493f5927e939ff85cce4979ef6b19ebbe72248e4dff5fd91"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-tiers-210.test.mjs",
+      "bytes": 601,
+      "sha256": "97288defee7c551a3c6ce5f28340da1e8553da56b93ae8d6295310fc1edbdf10"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\enemy-tiers-211.test.mjs",
+      "bytes": 1024,
+      "sha256": "e92c47a7aeb44e0798f66ae78f8dc10557d611ecf17c3ddf34524ee5ffd4a170"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\expedition-settings.test.mjs",
+      "bytes": 5540,
+      "sha256": "58b118223828e70c9bfca4281d969ff9a284a3a6bc0cab8e8f76d6d5b05cf90c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\explicit-anim-branches-196.test.mjs",
+      "bytes": 1168,
+      "sha256": "103cf93d6d7a98543edc681097c5094ead8d19541d06a5a8053d6ab5c8946a8b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\exploders-229.test.mjs",
+      "bytes": 2144,
+      "sha256": "d31357a8ec41e6d91844eaa01af7f9d900b3f2648a794c8205190b6df0e295d2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\explosive-projectile.test.mjs",
+      "bytes": 7968,
+      "sha256": "40e7e0c5be1bb79a31bff228f54d40729383486670a5998d44990a8d40bfaa3a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\extra-state-shooters-208.test.mjs",
+      "bytes": 1749,
+      "sha256": "ea73f60a2af09e9048977fabd6818b6e0f5775b0b22981a80220e2f6032610fd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\eye-cycle-212.test.mjs",
+      "bytes": 2087,
+      "sha256": "f7962cac234f701aa28c1659c14eafd299ee2c81ce1ba1865739b6de2e82c0e5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\eye-cycle-assets-213.test.mjs",
+      "bytes": 2043,
+      "sha256": "fa531f777725b391006a5d0dbdde16f962a15acc5d004dd76aefa535203aa4c0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\eye-rest-214.test.mjs",
+      "bytes": 1394,
+      "sha256": "37c69a534c1b7973326908849c628c549bea9656273b9d529613d4f7c9b328e9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-063.test.mjs",
+      "bytes": 1895,
+      "sha256": "5951060cbb2bbd0ef28c39d2dcadbecb0606c8920c431afabc5f1ea434930348"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-067.test.mjs",
+      "bytes": 1729,
+      "sha256": "5c379469c47cdd3fe1ac479f71929cb87a6ec5e245e95afc1435d991b1382913"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-071.test.mjs",
+      "bytes": 1423,
+      "sha256": "54340621675fa60563c3bffd6fe70e18fea7fc5574eaffaab8f84e39ff280f5c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-084.test.mjs",
+      "bytes": 1782,
+      "sha256": "4af557a3b34387f3e517eeb91276d9a766dd356b478528c6dfcd171b31744bd1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-089.test.mjs",
+      "bytes": 1849,
+      "sha256": "a206fb55868120c338f61d955b74bf8af622bad4cb34e59af9e6a79d8e66d935"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-090.test.mjs",
+      "bytes": 1543,
+      "sha256": "0349d2e5ddf328c61860f6f04570cadb94e387bb0bba5e97c4064e6f967fa42d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-099.test.mjs",
+      "bytes": 2509,
+      "sha256": "14285a322f213590f2c2adf9f6d1bc123cf0b5e46423f35adbfd54157b0f8457"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-batch-237.test.mjs",
+      "bytes": 1680,
+      "sha256": "7e37f3530811c4088ed4c418f5c696d91316855691f231b55c45093b0bee8313"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-classification-096.test.mjs",
+      "bytes": 1187,
+      "sha256": "3ef94273a609c4b0b8a3fcc24728abaa3edd739ece48d5b055c36f367d8582d2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-contact-runtime.test.mjs",
+      "bytes": 5192,
+      "sha256": "f4c0700ac9b2114c058c3c6bfb4ee1174eb2625670d47cd74d248b6b00cd7459"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-damage-124.test.mjs",
+      "bytes": 1301,
+      "sha256": "6a11034843aa8c57bab96755f895a0e3eb57a7701a6a5cbfb0211694447b9cd7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-follow-runtime.test.mjs",
+      "bytes": 2979,
+      "sha256": "631002cb5cb43baef0dea009d8a85c3404dd4cffce24f4b96267aa932cfbc9db"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-integration.test.mjs",
+      "bytes": 7239,
+      "sha256": "85a2f692a5e09507dd43917b4d027dcbb3b72b63c4d8db446574ecc31ad1d801"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-jitter-128.test.mjs",
+      "bytes": 1615,
+      "sha256": "beda117456c6340cb34d6e0ec7bd02e7b5fd52238fb987e1321a2d7aec0bf75c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-native-identity.test.mjs",
+      "bytes": 1736,
+      "sha256": "bee01c170824f16faf9ed4c0f615a8d06b96c170e80b425ec5fb2e0e4a2d1322"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-projectile-runtime.test.mjs",
+      "bytes": 4406,
+      "sha256": "2ab0c00aef83ecc48197b78527e3918792a8d82200dc3a11b371a6093fe58f29"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-radius-129.test.mjs",
+      "bytes": 1426,
+      "sha256": "4d0addbb475c787b45cb41eb850e517b1b4c293445906e9f2f6542ba42ab1457"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\familiar-variants-123.test.mjs",
+      "bytes": 2050,
+      "sha256": "a32a3aaed4f6b83d5b549f051e03c85cd951ff2a28267d1e4814e2e3466cd7a4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\fear-104.test.mjs",
+      "bytes": 1610,
+      "sha256": "bc89d5e63eac82ebef580d788dd0cace30f3dc32be77da159a39c4283ad61dd8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\fear-application-175.test.mjs",
+      "bytes": 1586,
+      "sha256": "9a4593578ac183d439c1d40d9b74a688edb8ebfcaa5c428ee2b47170a6272012"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\field-map-069.test.mjs",
+      "bytes": 1601,
+      "sha256": "5308d6e91d035eafc78b5886d5cbeaa572a144a05011182ec53ef3ec7a777890"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\fireprojectile-params-131.test.mjs",
+      "bytes": 1550,
+      "sha256": "5c19e7dad7087b0ee1126e95ff98dc03de63a1bb5a5cf8673332dd125a48be1a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\flag-mask-coverage-167.test.mjs",
+      "bytes": 1499,
+      "sha256": "418bd029faa6e6e8877c897cc633b14d4382ada86cebde6c9e2929e6bdbaba41"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\flag-merge-165.test.mjs",
+      "bytes": 1065,
+      "sha256": "020bcaf130891f662374e7762d28fb77fd0bccd5c8919b7a2bd8d2c327a93bf2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\flight.test.mjs",
+      "bytes": 4590,
+      "sha256": "c328426bba02685fa7e33b61613093e568796bbd85f57042ac0cc1225a1cded2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\float-family-216.test.mjs",
+      "bytes": 2386,
+      "sha256": "f8794903868eebfe4d879fca5e53a6f3fe8b34cb0734505cdd6baf0fd488ba8d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\freeze-100.test.mjs",
+      "bytes": 1700,
+      "sha256": "ee40e99b6d31df6a5c2efc7615981f46e77623117f87a408c4dc4135bb0f66cd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\frontier-actives-264.test.mjs",
+      "bytes": 989,
+      "sha256": "db5fbf4b0be260d4320236b7fa375ee8af659227613db9c520e23562a69fdce3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\game.test.mjs",
+      "bytes": 23638,
+      "sha256": "42a0b8d2462763d6eb3dd20b4d9884d3f7d83cf34a5679e98f579bd7a2f0ee05"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\handoff-118.test.mjs",
+      "bytes": 1385,
+      "sha256": "1e454d92632681586b65810698e818092b40c0fd90d54d9b8ebd5328a28b21d1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\handoff-2026-10-21.test.mjs",
+      "bytes": 1271,
+      "sha256": "504e23f708f8504bccfbcba1a4ac508aabfa3c02debab6ef040aa5634f527fea"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\heart-pickup-runtime.test.mjs",
+      "bytes": 5903,
+      "sha256": "a81fdca89c46fab0db61624d7dc2e74513520409bd2cdc1a1aaeb41d356a3fcb"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\high-copy-validation.test.mjs",
+      "bytes": 1190,
+      "sha256": "17b28a60f8ab2f3ca14a81e2d534b4b2ff2be4b73cbdeb63e264e9c95fd02998"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\homing-beam.test.mjs",
+      "bytes": 5026,
+      "sha256": "f0661445bc498ef679af934d8ea318b255afef0dd7f10ce2ac5249dd34fd188e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\hop-event-timing-227.test.mjs",
+      "bytes": 2128,
+      "sha256": "d705e56af3a5430acafd7e4743b751c4a38872b6804b136a4b9001fead3e28fe"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\hop-family-180.test.mjs",
+      "bytes": 1842,
+      "sha256": "edd312759857835f8349e1304409a8e9ba1f0dcbf0c3ad6df084b7a8235f538a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\horf.test.mjs",
+      "bytes": 5259,
+      "sha256": "670708f57c038b658370219dd50f0df15d4d0ec897da7a63bd91424fe6bea65f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\host-family-205.test.mjs",
+      "bytes": 1829,
+      "sha256": "5a80a63fe3d46a8739ed4fb77d1392915ad4d8404442815e8b429f015cc3c3c8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\hud-canvas.test.mjs",
+      "bytes": 5509,
+      "sha256": "7eaafbefe2fd6f3752aadd98153f234b47370ea355978e9d9aa28f6921496528"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\hud.test.mjs",
+      "bytes": 6718,
+      "sha256": "8b40195f29d2e50a2ccb470a2a87afc1eec9763bfc1f49f6fe4e67a395076980"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\idle-family-186.test.mjs",
+      "bytes": 1441,
+      "sha256": "40b70ce1e89dfee014dbcd9628de5eb829e6db7d062a2a84e2e925d1d89d1b2e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\import-integrity-217.test.mjs",
+      "bytes": 1545,
+      "sha256": "94944be54b9ba899f16dd04a35db4b359f738156820f2222a6d467f8d3a73c94"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\import-pipeline-530.test.mjs",
+      "bytes": 1292,
+      "sha256": "4d9f9fb8baaae0f563b1c28f396e486b207f7206f1c4e96764a6d23c1560a205"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-consumer-pipeline.test.mjs",
+      "bytes": 2255,
+      "sha256": "02df8b8be74d982b11fa874cd502d045a0c53f831cbe0dcba661ca40ad1e8ce4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-coverage-235.test.mjs",
+      "bytes": 2190,
+      "sha256": "7466bca335f324e04c56e39f74c8df83c2124c8a93b5f7cb9148efc08d938776"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-fixes-1035.test.mjs",
+      "bytes": 17602,
+      "sha256": "0028a4d660ac00c596e8bad5871a4e6ddf9ebc4a431c322081d069aa53c52ccd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-fixes-1036.test.mjs",
+      "bytes": 10632,
+      "sha256": "1cbc7ec285adcd7405f82f6b3fd2ca84482480fb8f51330032287614736bd41d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-kinds-140.test.mjs",
+      "bytes": 1474,
+      "sha256": "a4d2acf24ec50e6da5028ed2cda322b4506e14f5bf44a46ea8e61d4471994c26"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-pool-gaps-198.test.mjs",
+      "bytes": 1255,
+      "sha256": "da4f7b53b5056632bbfbfff998235f79efcf289277cf481877127aad9aa68f24"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-reachability-224.test.mjs",
+      "bytes": 982,
+      "sha256": "a833c1e96ad2357f0e4de5f4ed1173a85f486307de75ed571846eb8e136e7907"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-reachability-225.test.mjs",
+      "bytes": 1192,
+      "sha256": "121816bda15f094d2b1a773f483cb4c8ef407e169c586d490d6107e14a9e3e8e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-runtime-audit.test.mjs",
+      "bytes": 4430,
+      "sha256": "e03e28e59009f383d075ac904cd23336c9bd8efd67b9d57c68695c31bfcc68d0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\item-stat-coverage-137.test.mjs",
+      "bytes": 1020,
+      "sha256": "2f89f3c9034ced92e32ae7a6509b99b82855e8e2c352a01c3d5500cb09840983"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\itempools-200.test.mjs",
+      "bytes": 1163,
+      "sha256": "40824e6747957bc14b0e9236829d72cdf75d59eaf56924adc3284ee4984edc6b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\kamikaze.test.mjs",
+      "bytes": 2008,
+      "sha256": "10d3e5680b92631ab9bef754f1e786b5eba36295d6282dc4729ce687c9142788"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\king-familiar-runtime.test.mjs",
+      "bytes": 5194,
+      "sha256": "e251a62b25841db7a9ed8e97bb3832f8f52a84491d274264d1945510668e13b3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\lay-event-timing-221.test.mjs",
+      "bytes": 2066,
+      "sha256": "6e277cbcf868a36512ff26598a167bdf62fade9452b5640ed018e306ca8f2830"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\levels-endless.test.mjs",
+      "bytes": 2154,
+      "sha256": "e3342caf6c1afb4cdf33ae68960fe6d31146a65a5dcdf8c830d8686a2a1307f3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\library-room-201.test.mjs",
+      "bytes": 2014,
+      "sha256": "eaa043635aaad9a1e587c0a911b8f0ea4c5b874d3fff66ab1483f687524214d4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\literal-asset-audit-177.test.mjs",
+      "bytes": 987,
+      "sha256": "99964942270284809fe2d91669e137a8f8ce122cfdb23ad0f96ca4f3b28638a1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\lunge-adapters-192.test.mjs",
+      "bytes": 1444,
+      "sha256": "063c920b4c06a6b7680218705d07a017b89ea2f95b5b32a4fe068390995c826a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-dashboard.test.mjs",
+      "bytes": 5760,
+      "sha256": "e7ab09ed312812fe92364d96807af01716cae430e18311137415e342039a6cf3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-frontier-255.test.mjs",
+      "bytes": 1728,
+      "sha256": "3f298434702b31a8702b7ad64c053f9f78ca0863d341c3afba460b656d32ddb9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-scanner.test.mjs",
+      "bytes": 897,
+      "sha256": "f229dfb5ac328039dfa6461097a5bec28697829450a1f3ec13646e2385046cfc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\migration-status-151.test.mjs",
+      "bytes": 2932,
+      "sha256": "3dde70bf34ab387193a2c40ab07cfcbfdb79ffdd0dda05e8dd2343e1e6fb74c3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\moms-box-518.test.mjs",
+      "bytes": 1064,
+      "sha256": "f9b710f58611ef29a66e43f8afdf22e1a38b865276e7027cc6af45c758b6c59e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\moms-box-522.test.mjs",
+      "bytes": 1076,
+      "sha256": "642a0ce203f9fe31212778e6e791f5a53e02b9234a3c73f741eb4fa54f943869"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\move-family-181.test.mjs",
+      "bytes": 1818,
+      "sha256": "9c0df2052add7a5019cc3a8a0777af2ccc5146b386057ab76d86c1cb4dd502f3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\move-render-193.test.mjs",
+      "bytes": 2055,
+      "sha256": "354fac31e8489d718aafa92c36ba97811e9957411b857e978252cec39aa5983d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\multibeam.test.mjs",
+      "bytes": 5956,
+      "sha256": "d72b619e181aa8b777664c5ee7abb7f863fcf3f1b0af4eaf6366afcdafa6651f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-add-poison.test.mjs",
+      "bytes": 4564,
+      "sha256": "95f823dd8930cda7aaf372b832167ec80ca86a98c561fdea4de8082a5a367ed9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-advanced-familiar.test.mjs",
+      "bytes": 2596,
+      "sha256": "01c5dfdea59552f37407af311e58d04d5d414d0e40c4b8dde58afa93286fac9f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-animation-bind.test.mjs",
+      "bytes": 3109,
+      "sha256": "3d56e3713ec12b234d6b043b0d19c3fcb12131acf679f656e331058a8987019d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-animation-cold-load.test.mjs",
+      "bytes": 5865,
+      "sha256": "96a521fd8430a72c0b2fac4d812aa712aa1912327595ec8c53fb8c46e18baad1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-animation-color.test.mjs",
+      "bytes": 3658,
+      "sha256": "10e14668b37919284c24939f603df77db6f3aee03ab8bf9e4dc00dfb91009b7f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-animation-metadata.test.mjs",
+      "bytes": 5279,
+      "sha256": "f0bf1c60636ed8a61f01d1c60abac3a213e85dae595d431d95481e90803331b0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-animation-playback.test.mjs",
+      "bytes": 2300,
+      "sha256": "4eb89773295ca81045d6d8209b729d523290c1831d6f1c0a08323d69ced0455a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-bandage-fire.test.mjs",
+      "bytes": 6485,
+      "sha256": "13051d4c72d490d011a46df6d086f9a3b54fdcf6f58a02490c789d0153925402"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-blood-sprite.test.mjs",
+      "bytes": 1196,
+      "sha256": "2f8538c6c1584916c439afd93a4295773bcaee68f39236f4879bcccf14c0b128"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-bloody-lust.test.mjs",
+      "bytes": 992,
+      "sha256": "e2da868bc92b73f7b7d9991d7639b912bae32fd43d65464b803eaa52aa4ffa12"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-brimstone-control.test.mjs",
+      "bytes": 5340,
+      "sha256": "d764fa6443a259d13240e158d568bff37f119de386a6003eb4c34efcb31cddc4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-chub-health.test.mjs",
+      "bytes": 924,
+      "sha256": "0e6e74df3f4ad20121693b2c5fa5061d15ec29032d90a44c7ec1677a4329f542"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-collectible-count.test.mjs",
+      "bytes": 5806,
+      "sha256": "e3bffb82ee9788c0812c72cf6a2906c2aac60e4dc3a824cd9b80f193ced9cc50"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-controller-init.test.mjs",
+      "bytes": 3554,
+      "sha256": "d1d6a6beab370a973628ddbd38b478a01de5e2e50e5659f5a1862c09d81034e5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-costume-animation.test.mjs",
+      "bytes": 6102,
+      "sha256": "a4e42754b0868bf976332a6a4131e00ce8862d862e4081cc87e31dc3b91402fd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-crown-resource.test.mjs",
+      "bytes": 5736,
+      "sha256": "64ae9e579627cd99a0f7de524a61c77eb28c08a9b211891ab0caea0f0366311c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-damage-cooldown.test.mjs",
+      "bytes": 1115,
+      "sha256": "51be3eb2be1e94461938bd29efeb0827d1c91ab0924866412f4240b98ed9428d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-damage-queue.test.mjs",
+      "bytes": 4071,
+      "sha256": "27ca5c6f75ae56296c873cb03d0b0abd2561e6fab247b3a4223a71b8f8f93021"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-damage-state.test.mjs",
+      "bytes": 1602,
+      "sha256": "675849228840dacb9f3f25086f17c634b43e5354ee991a400f95e81a6dedc082"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-dark-esau.test.mjs",
+      "bytes": 6466,
+      "sha256": "f11b70dd57215153edcba8a1059254feda279ba76d2b39d69cb7f36948d9ac0d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-dark-smoke.test.mjs",
+      "bytes": 6477,
+      "sha256": "fa85f2c4d2ef84f883bca87dd16f708211a747deda4a2d6d3b35b1e5b3f4aa48"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-effect-construction.test.mjs",
+      "bytes": 3705,
+      "sha256": "4f8d7c21b321d3b48eb2da087c670d6c3cad2d47034e9ab1b8f7352000d64b6a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-effect-init.test.mjs",
+      "bytes": 3620,
+      "sha256": "a6f223be4d9b9537d9d9a172fae7d0bee0777db2fed2682d8118056ce672f34b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-effect-remove.test.mjs",
+      "bytes": 6617,
+      "sha256": "fe18546a28a94cebd61712895857f5c07ab6f9fa9554c27e0deb1119295df95d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-entity-init.test.mjs",
+      "bytes": 4260,
+      "sha256": "ab75ef736f267378217d7acd2f430809c06ed9471951eccd692e5ad25f320bc2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-entity-pool.test.mjs",
+      "bytes": 5192,
+      "sha256": "e04698deb8308f676d35803261f9bb363aab5ab0aa3c5a10d31df62372f15119"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-falling-cache.test.mjs",
+      "bytes": 4737,
+      "sha256": "1dfc586b73c5695b7336875f8a89c056e64844ff056c1d3e9915af2852d37b8b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-contact.test.mjs",
+      "bytes": 3685,
+      "sha256": "018a2a99dd4c6cbb1c8ec0d5de62f499438ff09238f0edc2f3f6884aba04e8c7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-follow.test.mjs",
+      "bytes": 4075,
+      "sha256": "199dec9d9d44e064a051b1cb5d7d8d243bc1ef791aabe5aa60b84dca3950bb11"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-orbit.test.mjs",
+      "bytes": 5583,
+      "sha256": "39d7d6f9c9cd4adc6e4d8a3b00b7c0fef9d9cea5608daab1ab6cb2464edb6e61"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-projectile.test.mjs",
+      "bytes": 1357,
+      "sha256": "2ac816976c47451c003e9be15a926cafd80166bf8151b7710e23139133ad8dd1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-shooting.test.mjs",
+      "bytes": 3742,
+      "sha256": "70b0d421f2b4d21b040afd827086ebb1107e89852776976926a71c6eb5b0d0fa"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-familiar-targeting.test.mjs",
+      "bytes": 3200,
+      "sha256": "3fa47e47186fa038af50a0f3b6db1eccf7cc7527d230064d30a51cd542f832fd"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-fire-delay-finalize.test.mjs",
+      "bytes": 6040,
+      "sha256": "6d5ffc9e93ad7bbe2359adbca2b91a44171e432ffafbd54da8aa136da22281ec"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-fire-rate.test.mjs",
+      "bytes": 3516,
+      "sha256": "ea8e49bc34fd829a0269708a3903582c7e8d46566a52c860d9c2eb1536e795ad"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-global-rng.test.mjs",
+      "bytes": 5804,
+      "sha256": "9a36028f5dd324daf4fa5c6f4c4193bb0b61188f86b55333985eb6d74376faab"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-gore-emitter.test.mjs",
+      "bytes": 6620,
+      "sha256": "46af25ec19659de28db13a70d50b0b2032611ef33e3df88c2639939644da6125"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-gore-update.test.mjs",
+      "bytes": 2408,
+      "sha256": "5943e2a0a8df70245806c2e1b7373d3506bb5c7602a317a9ef4c94a92c1d4131"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-graphics-init.test.mjs",
+      "bytes": 5244,
+      "sha256": "a5c56f1131e1eeeae020bff3427b9d1957de56c02967b13f2bc74f290402d13d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-grid-collision.test.mjs",
+      "bytes": 6401,
+      "sha256": "8b0e8995a930cd93a51f6b9ec81ebced6d70febbe044e671afa0076d62548051"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-grid-shape.test.mjs",
+      "bytes": 4960,
+      "sha256": "f539bd0124b262e1956069c0330cae57a5c828a32064669ef293097b98105a4b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-health.test.mjs",
+      "bytes": 1991,
+      "sha256": "aa03dc4deef721a9bb71069243361d8f4b7c904c68c3f7a320fefe40af2ad656"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-horf.test.mjs",
+      "bytes": 603,
+      "sha256": "5bb4022015e28ae3a0eefd0c71c0a39af668b9e403d167cb385c48223882c523"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-image-bind.test.mjs",
+      "bytes": 5196,
+      "sha256": "c24be269ded4a482ea686aa31cf958bd6a603e8e7b88a4303dc12b54b44f7ff9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-input.test.mjs",
+      "bytes": 5857,
+      "sha256": "b496a8be08538881a5cc99d22cc26f37558ff02048c5f9bddc034e93d8e35602"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-inventory.test.mjs",
+      "bytes": 4282,
+      "sha256": "3eb52378a7a5caf7f11c978557a0c8df89cf4b275543f3bed0aeb5acf57e0f97"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-invulnerability.test.mjs",
+      "bytes": 1638,
+      "sha256": "9ea3c84931b4bd2b738a2bf6ad188bc758bfe0d3df9da59d9f0d81f623788ed0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-jupiter-geometry.test.mjs",
+      "bytes": 4855,
+      "sha256": "905b8b4be53c95275a48ddb13c13ddad480c7a12f3875798e756089811014e54"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-laser-timing.test.mjs",
+      "bytes": 6299,
+      "sha256": "65e4bc207ecf046a9f8e6127929e77b5bba3f91a51c6220644b5c3b083b93eba"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-motion.test.mjs",
+      "bytes": 5864,
+      "sha256": "e8fbdf6cfd224c11c99dfbabcc9e806dc518992216e8ba6b31d5d2324497fc3b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-movement-actions.test.mjs",
+      "bytes": 3307,
+      "sha256": "ffe86958ed4b4780f0642209ed73fb4eb70d8607b684dff68ad59922c3964841"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-movement-angle.test.mjs",
+      "bytes": 2287,
+      "sha256": "dff7f0311824d212ee64ccb7bcc2ff31b8fb18bf9671882bc0f96da20e6e043a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-movement-control.test.mjs",
+      "bytes": 2217,
+      "sha256": "7c553c1a52f807e8f623985537dc0675a181d9dd7d33fe988644f9c9f7d7ac4e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-movement-null50.test.mjs",
+      "bytes": 4387,
+      "sha256": "36ac3af43d277c6ef92a0ca811d58a162218e0757716fccb1e855ab990973212"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-movement-preparation.test.mjs",
+      "bytes": 1577,
+      "sha256": "d663a75e79af5bfe83a03fc89fe326e0169f95afa21ece41f0141dc7b66bb03c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-npc-death.test.mjs",
+      "bytes": 4549,
+      "sha256": "96904a5b42ff2049ec89c2a1428400b982fe9b2a6544b15c0c671b3d01f9d62b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-orbital-fire.test.mjs",
+      "bytes": 4026,
+      "sha256": "6343ca29fcd391b303ede80f55f953b5e20ba0b507959145f156955d93f69099"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-pickup-sound.test.mjs",
+      "bytes": 2909,
+      "sha256": "6ed4077b5ab8f7bd967dd073782ae13967987c07551d85a601bf696a893b432e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-animation-start.test.mjs",
+      "bytes": 11000,
+      "sha256": "db78fad05779eca757fcc8f4b94001d98591808d838701466b577a4a1e73a4a4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-anm-reference.test.mjs",
+      "bytes": 9017,
+      "sha256": "cf59a8b7593b250c365132ec312ffa7f8e2d6c5021611f93a007b32ab08e85a0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-base-init.test.mjs",
+      "bytes": 5584,
+      "sha256": "fadf5637592502f50c7c7bd06887c5bf2f188df1557189be574389bded86ae6a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-collision.test.mjs",
+      "bytes": 3333,
+      "sha256": "e1bdce9e6cc98e9f045073833f5a38e6ac03a2a291db6eeed243ed31bbd06291"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-config-load.test.mjs",
+      "bytes": 11746,
+      "sha256": "87b738c6d7f3d4c439a7e5940862da825ffcc9508e2106c75a9fb908ac2370c3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-construction.test.mjs",
+      "bytes": 5086,
+      "sha256": "46c2b469a7c450f92bda42c697f0e7b1fa93ff767bbff260b0a415c8b0a155d0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-grid.test.mjs",
+      "bytes": 4794,
+      "sha256": "815893a96a91885e25ae2e2dae1cb33061d2f9a48a8200d4bccb235fb6cf7747"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-init-rng.test.mjs",
+      "bytes": 5320,
+      "sha256": "3c9a243cd369ed35ff44d79411580dd919f4940417ed5a2ef89569ce42dc2229"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-initial-defaults.test.mjs",
+      "bytes": 3868,
+      "sha256": "637f6bd308c73f0500f2a5996e3b97f512206524b62c32b723160a2ce31ff570"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-input.test.mjs",
+      "bytes": 7024,
+      "sha256": "5da7b3fe446422b54fb91e77c44b8bb36f5d2e1e691ee1a467af39ddfb0ad01e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-inventory-init.test.mjs",
+      "bytes": 4790,
+      "sha256": "8438719ce5510e1cb330f39742394fe8e4dac493e1aabee9aa60661674952adc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-shoot-gate.test.mjs",
+      "bytes": 4445,
+      "sha256": "56719f485bf51cf2ef57898b72dd269c9693fd510be2d4a195ec43c2e4923604"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-player-state-prefix.test.mjs",
+      "bytes": 6043,
+      "sha256": "53796e8d646ce4d4515a2f166dbb70dbc070fdf4b68de2a6f7ae12a6fe8c6622"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-poison-cloud.test.mjs",
+      "bytes": 6281,
+      "sha256": "8340693b0b9f7105c12caf2bbc583701d214093d7a8bba8801c27e322a7c1f04"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-poison-tick.test.mjs",
+      "bytes": 5484,
+      "sha256": "560d361ed211e0d8787de148de571916a8157bd487959ffe571200e5ddacaace"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-projectile-orbit.test.mjs",
+      "bytes": 1794,
+      "sha256": "d60b0025bcbadbec7aacd148abd2c282c0d56ee6d793d058d1f22f9af1c0059d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-projectiles.test.mjs",
+      "bytes": 5516,
+      "sha256": "4654cdb281190451896551095b501d3ceb0766733e2f16f148975f5c68510541"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-rag-effects.test.mjs",
+      "bytes": 7702,
+      "sha256": "55370b89901fc79b44258b302ce7ceebb0bf82ac2955c67a128cba1770e75081"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-rag-mega.test.mjs",
+      "bytes": 6156,
+      "sha256": "6ce9c62a6f522ddbf44ea42658abd246b947fd3ab8f2c82e75400ca5b587fd08"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-ragling-control.test.mjs",
+      "bytes": 4238,
+      "sha256": "a2d8ad867927c91b4a91d8c42b6627570688de764665547a21be4a7b46ee08f3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-ragling-lifecycle.test.mjs",
+      "bytes": 4054,
+      "sha256": "cd553599359a00a1ecf073d3612a594c6f7c8bb59054611a8c9636f513384d54"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-reference.test.mjs",
+      "bytes": 7529,
+      "sha256": "2deac3c34c70bac9e855b0aed86af6c40704d95547d9d165e0a5b8835a7fcd32"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-resource-cache.test.mjs",
+      "bytes": 7283,
+      "sha256": "25a749efe0c35c3a6316c0c0c0fbec165d59fec5e40bbfd430ecd090b959c0fe"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-resource-sequence.test.mjs",
+      "bytes": 6897,
+      "sha256": "0701a16c7580dd4fb28599be63bee18ef13b122783024c89e8538c48b203fd49"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-room-bounds.test.mjs",
+      "bytes": 3749,
+      "sha256": "e4d4803a671f4b15ffe594976fa0294abcef8da4cc4192680df65165afc5d67c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-shape-growth.test.mjs",
+      "bytes": 4260,
+      "sha256": "87c87897743178f92428548bbb6c431ee6d324e86f623f7af03113786a2ab4b2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-sound-submit.test.mjs",
+      "bytes": 4134,
+      "sha256": "5141073d6f8ee4e9a02fffe321a62740752e27be056fcbc0800854422af77571"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-stat-extra-514.test.mjs",
+      "bytes": 1238,
+      "sha256": "66bc1c4bb42b731fc483be8cadaeedf0764e9ef52cb85ec58f1170866af451f8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-stat-model.test.mjs",
+      "bytes": 3629,
+      "sha256": "570fe65babc0b632c648e148f838f49f4eb9d2605784a8dd2207d197ed12ebef"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-tear-factory.test.mjs",
+      "bytes": 4003,
+      "sha256": "3f93532118e7879f078cc552f4005b85415471af76c9284401d9bf8e69883318"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-tear-flight.test.mjs",
+      "bytes": 2049,
+      "sha256": "fdfea332e40a98e1493f17c98a81a93f7a3d8609a16884460774c155c49c0e59"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-tears-producer.test.mjs",
+      "bytes": 5085,
+      "sha256": "1fca47d6f3768a1f9bfea887241f5963e4024bd83fe410bdd90140ca4e6126a5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-tears.test.mjs",
+      "bytes": 9784,
+      "sha256": "e22d949447d7258caedb11772919647889ad5a15d29270d0151f4549e292c359"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-time-scale.test.mjs",
+      "bytes": 5261,
+      "sha256": "4d4a5c0d4f3e5cda75a160b577234be6f9b619762f40c9734aa5026e62f31748"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-trinkets.test.mjs",
+      "bytes": 5212,
+      "sha256": "c5338c2c0e690e1e5b00a0442efd58d1633bce8873ba751d1f72a9f2a323b2f4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-weapon-flags.test.mjs",
+      "bytes": 2790,
+      "sha256": "bdbd044fa71da5cada237e7ef37e0a7bd48e10dd640e940ef739863893bb9b4c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-world-register.test.mjs",
+      "bytes": 4733,
+      "sha256": "3d4acd3a86db57fb01c11331a8940ecc63b6d2c73027d2236f44caa2e5e89dc8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\native-world-step.test.mjs",
+      "bytes": 5699,
+      "sha256": "c5757e66b01da7b2c0821c9f96e6b3e0d143796f6e50b2b2de012bf76b34915e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\new-signature-groups-564.test.mjs",
+      "bytes": 1395,
+      "sha256": "952b2b7aae81a984fa94ee8ca23daade70b6559496a96e31d64de0b41903134d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\next-stat-batch-279.test.mjs",
+      "bytes": 832,
+      "sha256": "cf80f89f5c5a3022e08063e6a1b26e428cb204cb7ec8a5580502a74fbc47763f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\orbit-familiars-239.test.mjs",
+      "bytes": 2488,
+      "sha256": "6498341710f3a974f79aa0e98a5b87a5d7c95ccf5294f3cd8c48e7363cefbabc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\orbit-levels-240.test.mjs",
+      "bytes": 2101,
+      "sha256": "7b9a240bcad5b128f274d79c2178e9f0752a738ebadf297dc6ebf979c570f925"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\orbital-fire-runtime.test.mjs",
+      "bytes": 4312,
+      "sha256": "b290e803c08d061b65ff3e986f52a8759b53139fdccf024b8b4de4d10b15272b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\original-item-visuals.test.mjs",
+      "bytes": 6506,
+      "sha256": "7d3139a3ae0350e9d07e8ee8489febcf27b8804b39bf5f6e4647a423f83e7190"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\p0-closure.test.mjs",
+      "bytes": 3554,
+      "sha256": "5c328938563f1f7fc2c50f42acb77800ff009ee2017744a4aa87c98113819986"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\passivecache-525.test.mjs",
+      "bytes": 1102,
+      "sha256": "85e805e42316db6f471bd6d492e9038570d5621218e689011c0250c06cf134f7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pedestal-088.test.mjs",
+      "bytes": 1250,
+      "sha256": "a650f191973502b75285663d2e47ff3ac2a4cb35dbd313562df381588aa79a36"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pickup-items.test.mjs",
+      "bytes": 4333,
+      "sha256": "9b90e8419e2043ffc69f0832e278981db7cacbdfad49178b4862b7f5f2a6eb7d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\planetarium-room-226.test.mjs",
+      "bytes": 1426,
+      "sha256": "b45ff48db0b2a7675cc3d30e92591ada7990e9e6196d031d731208a096c97139"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\player-085.test.mjs",
+      "bytes": 1321,
+      "sha256": "61560618b17ea6ec533d82b22d109a10eb4c70363e8fb875de5a9b89981a3047"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\player-086.test.mjs",
+      "bytes": 1350,
+      "sha256": "609aa5f3484f5d723790f0b0618ffcfd8ae9637af347d47ea3cb5abb86ded43d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\player-091.test.mjs",
+      "bytes": 1570,
+      "sha256": "7271c1b6a65568fe92bfac666be1b2b5bcc63190800dab4d850ca7be0583162d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\player-health.test.mjs",
+      "bytes": 5697,
+      "sha256": "388551734bd0698670e6c044aa4cdbce2dd94cb3b6f4060efcb4a09e796e2669"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pocket-cards.test.mjs",
+      "bytes": 10621,
+      "sha256": "1e300ddfc8620c19bdccfe285722dcc675d07d9d98c93e6ab249ccdc5752ce62"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pool-weight.test.mjs",
+      "bytes": 1902,
+      "sha256": "de3ecff57d4fa481deb7218a6fc9b9934fe1055e4804cf504117d5b90e3abe8b"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\poop-087.test.mjs",
+      "bytes": 1314,
+      "sha256": "eb28f2185844d5cab9740fc67b5e423394f548579fb745d5d0c11a3c1922ccc0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\poop.test.mjs",
+      "bytes": 2225,
+      "sha256": "eed2e245819f01d22db3616bae66d5c534406505cbb8bfcc65b97d2ad2e23f79"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\portable-integrity.test.mjs",
+      "bytes": 2223,
+      "sha256": "722d81166a592226cbaaf3f69c069924c3a6720e19e15846051a9e32fa8cba79"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\pyromaniac.test.mjs",
+      "bytes": 4371,
+      "sha256": "b5e1fbd5a9ca248bda00c01d298a04ca64ed5c32bab3e98c210d57588e4554f8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\ragling-runtime.test.mjs",
+      "bytes": 4575,
+      "sha256": "c7e30358f0f73e1bbd0c37ba65d9ff1b72654b27c25a5925cdb3be0d852053ff"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\ragmega-runtime.test.mjs",
+      "bytes": 8681,
+      "sha256": "30cda83f4848a5d70ede75250feb32f31cc908c2b2c579689f113a5e18e31ba5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\red-host-206.test.mjs",
+      "bytes": 1771,
+      "sha256": "4c8bbffc680e851a4600d27dddf191470c5bb1ca099da7e16fc762a0355abc2f"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\release-record-117.test.mjs",
+      "bytes": 1591,
+      "sha256": "17110dde8c41d71d8dbfd56db17582b649fa8c76f81de567a393c2edd330d8ce"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\render-clock-20261022.test.mjs",
+      "bytes": 1635,
+      "sha256": "41466c45af2759504d5e1f545a5d7da951f477a1b243dc138cda2d485c8ca0d4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\review-pipeline-20261022.test.mjs",
+      "bytes": 4485,
+      "sha256": "89df8187995d88af03a7dadfb3ab928a2f2468bf77cf0d51084297039bebc8e7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\review-runtime-20261022.test.mjs",
+      "bytes": 5556,
+      "sha256": "f4589c063421eaf70a6a37dbc9ae73c6e88b591224bc2316aa9ef6be52e6c8b9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\runtime-fault.test.mjs",
+      "bytes": 757,
+      "sha256": "eaa9fe5a3b037ba34981aef9c1a616c476a38096c1f904b5cb6a7fde49e48ce9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\samson.test.mjs",
+      "bytes": 8473,
+      "sha256": "7fe417d37fdc06fa4d47026d3a3e331b573692844c6a8dac56064941134089ff"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\scorpio-104.test.mjs",
+      "bytes": 1364,
+      "sha256": "647118aa05cf6b6c9fa2c4196694fdb066a58a25c6023f646046d9b021474ccf"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\scorpio.test.mjs",
+      "bytes": 2406,
+      "sha256": "aeb2cad1bc307b79c2898ba8998ca5f90de9fe3bb02fb94110870f9e46553e5c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\shadows.test.mjs",
+      "bytes": 5541,
+      "sha256": "8446193ca2b4297e9b2e6404ba705c8b4a20b0c3f5ec79d2852ffd3342a02c3a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\shake-family-182.test.mjs",
+      "bytes": 1733,
+      "sha256": "6feacebad282d744467ab1f5b60d251010b3e4cee09b793d1e4800f6ac62b7dc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\shooter-batch-207.test.mjs",
+      "bytes": 2024,
+      "sha256": "6d0f5c93b9d4499c6faff9384a888cc4c71836d77780adc0956c4f320b68baef"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\shooter-cadence-223.test.mjs",
+      "bytes": 2034,
+      "sha256": "f8f85b718d8dab24b7dfb2785a97c7db9cbc16eee671325a27e68eecf3d9316c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\shooter-event-timing-222.test.mjs",
+      "bytes": 2011,
+      "sha256": "690373813ec0ec06250eac6eeb5c890089226e37e3726d8927bb4474775b7db1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\soak-characters-143.test.mjs",
+      "bytes": 1863,
+      "sha256": "dfbce179381c1c5e7c96b9565aebc0d4a79c49b55dd93ed76868fb3df3394c78"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\soak-floors-174.test.mjs",
+      "bytes": 1768,
+      "sha256": "6a3df1280d5edd2e378377fcaf510bc6839a46e6246dba5f2142218e757c141c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\soak-invariants-142.test.mjs",
+      "bytes": 1995,
+      "sha256": "e56c521358aff8e17c051654a1085097dfaaf3c866df8f989a90c4782a7a6c20"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\soak-progression.test.mjs",
+      "bytes": 879,
+      "sha256": "7be0aab994a70ef80427522669ebffd5b6ec417125b63692b9d3734c3e2af1d8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\spikes-565.test.mjs",
+      "bytes": 720,
+      "sha256": "37d8c850b6ac518aef8db039a63126ea0da8fdb282d2791b4e6a46e39c6b4cd4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\spoon-color.test.mjs",
+      "bytes": 3394,
+      "sha256": "b3f8fee790835ca66ef8ca6d228613606cfffcd873635a110510747b3cacfd17"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\state-anim-coverage-195.test.mjs",
+      "bytes": 1458,
+      "sha256": "03786a7cb64156318c4c19783a4819b7ef6390b521ba960f061892279b699717"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\status-actives.test.mjs",
+      "bytes": 5039,
+      "sha256": "248a7fcbb0f15ec62cd538c50fdad65ccbab7579cfc2fb1be2e26a19026e4b78"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\stopwatch-trial.test.mjs",
+      "bytes": 5684,
+      "sha256": "a3b7ddcdbc31c760d9ffa81ba58dfba0d3bd51da2b8104a06b073d00b1b76ea9"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\survivor-time.test.mjs",
+      "bytes": 4834,
+      "sha256": "c9ab242dc76ab92c0d90fb27a9cd68cef892e9364de8956799712807347b72d2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tear-flight-runtime.test.mjs",
+      "bytes": 3597,
+      "sha256": "942f0140ac8162bfac145271192dcfaac919000260377aa4f4f3f1d9845f679e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tear-index-107.test.mjs",
+      "bytes": 1373,
+      "sha256": "ecc95638faf6902827496b9d25b5f74ba23a56f8053eb19446e0861b8dfebfa3"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tear-items.test.mjs",
+      "bytes": 5033,
+      "sha256": "ed6a8fab05d510e3133fd7a65515e392927cd150aa316c1359caa6af9df7de41"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tear-system.test.mjs",
+      "bytes": 7914,
+      "sha256": "f3cb1a015be4fd9d6f913f7062e44681ce6e54ea56c5762aad7d6e4ca8db6abc"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tear-traits.test.mjs",
+      "bytes": 8903,
+      "sha256": "42c9de187469c0c84e8a76c8490e7f0673c2c2798e1cb8389a7e2a6293d6ca58"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tearflag-coverage-103.test.mjs",
+      "bytes": 1322,
+      "sha256": "f7c9252ea7257f3d1f3048b08f17cfac4beeb9768654c953097274a46535091d"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tearflag-engine-coverage-197.test.mjs",
+      "bytes": 1280,
+      "sha256": "5b7f0dbd2b705a54f8daa599912221c671f7a365e11e8e21679fcf718369ccef"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\tearflag-runtime-105.test.mjs",
+      "bytes": 1476,
+      "sha256": "b55fa1a043b8e93a28523da5301667115f7be8cb24724cb44ba9df2d3a4f1d8e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\telepathy.test.mjs",
+      "bytes": 4584,
+      "sha256": "970b25a748a9c2b632c18d105e3e632e4c651953e2d6a19535e5de4db3f696ef"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\temporary-item-effects.test.mjs",
+      "bytes": 5833,
+      "sha256": "4c360c727608b3389d6160a42609fce683073b2485c83d1e2fec319bac3658c2"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\this-call-integrity-215.test.mjs",
+      "bytes": 1077,
+      "sha256": "e02f18f3286ab575a1ed0ea49aa85a7dfea658f6f54b39f76bb3dcf7edfe0e46"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-application-190.test.mjs",
+      "bytes": 1626,
+      "sha256": "789b063df2c1a3e62cd134ca17648b6fce101b25cdbfc9333ec2b96d0ce98e64"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-bit-coverage-190.test.mjs",
+      "bytes": 1174,
+      "sha256": "673296784542a70859458f2c069373b68373587de16f429bc0185a41d19e3322"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-icons-158.test.mjs",
+      "bytes": 1686,
+      "sha256": "87e40827522ad3bd24cf44adbb376ca9af856fc5a50632fec9ad34110e15d026"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-names-157.test.mjs",
+      "bytes": 1744,
+      "sha256": "f734710bcdb92a0fcb458b61476d2e4a8ce8947c5e3acae2a0443d41fcb5c4c8"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-pickup-155.test.mjs",
+      "bytes": 2354,
+      "sha256": "560d873180d4572a1a14d3426e11ff18712d4d6ecf5306888e7d902ce042fc2c"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-replay-153.test.mjs",
+      "bytes": 1577,
+      "sha256": "627a9818c95a6b97ce18b54ef48a0a579e9f880d8780a2b4085a19438d343b54"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-scope-152.test.mjs",
+      "bytes": 1136,
+      "sha256": "138e508cd818f963b5f2b0125d88988bd4852c4260910cfc406289a7fde6a825"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-slot-154.test.mjs",
+      "bytes": 2316,
+      "sha256": "dc4b058d0d6cdb851b475703031bb338c241d902ccdd71a7c3dcc1f62e2da6d5"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-swap-159.test.mjs",
+      "bytes": 1948,
+      "sha256": "6b84d73a16e1cc0bc8f4ebcf531f635388f717d7a5190f0c98de93dd32db4db4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\trinket-text-156.test.mjs",
+      "bytes": 967,
+      "sha256": "2e9e49d54ddb79ecab2feccb0094757249765bbddb3f0ca5e5e4d8b79c89bef1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\unknown-classification-563.test.mjs",
+      "bytes": 1064,
+      "sha256": "fd0bb888cb73fd482f876c842a56c0edf5212e5bc1d3c538a6e8a06d9b6aa42a"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\vault-prices-203.test.mjs",
+      "bytes": 2774,
+      "sha256": "c3ec909c566f799e3c0bade493ae94e9b6822a78f392b99af9082bd8a88461f0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\vault-room-202.test.mjs",
+      "bytes": 3001,
+      "sha256": "10efa4d31f72ee1db7c7741fa770aaac7f6367151b7784642ded4e2e4e3e662e"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\virgo-100.test.mjs",
+      "bytes": 2074,
+      "sha256": "cc2219d7ba965519f7537947999bf5f025f131c5856fbebd8bf850299438c6b0"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\word-bit-index-109.test.mjs",
+      "bytes": 1387,
+      "sha256": "01dbbf1694659786eb4887d956cf61f3ea1dc057c54311f337ba7e7392a0f7ba"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\word-bit-index-110.test.mjs",
+      "bytes": 814,
+      "sha256": "7d4c0a608a704ddd6650842a539813609743c17e455a0cdbd2f2c496592356a1"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\worm-dig-timing-228.test.mjs",
+      "bytes": 2416,
+      "sha256": "54c3b4544cf9392c5b8697dc90afdf6f51e895488185626b333138f4765ed954"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\zodiac-072.test.mjs",
+      "bytes": 1326,
+      "sha256": "fd70e23e2cd7394c8a397de1c2f6eada74640083448b5a25022309257bce9673"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\test\\zodiac-309.test.mjs",
+      "bytes": 1517,
+      "sha256": "6366e9c33de5d9c94ce3d10d968457fc43d027f3bbe9577b610e3919373fc2e6"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\trinket-catalog.js",
+      "bytes": 4006,
+      "sha256": "134a6f839db409079e131d0db3aa58495bbcb1c04125d6be25319913ccd0d1d4"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\trinket-flags.js",
+      "bytes": 726,
+      "sha256": "d5dfe8d9cb91998fe64cd7ae9a2c447b9d3818dedfa07a7c1a93157234005bdf"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\world.js",
+      "bytes": 5118,
+      "sha256": "f451dc0a5fc9050fee2e277bfb1a13d569f616e408e5ccd7fedf9b76bc8785b7"
+    },
+    {
+      "path": "F:\\xuhuohua\\skyfall-bastion\\isaac-survivors\\zodiac.js",
+      "bytes": 1274,
+      "sha256": "c6b60f2a48d66b261f8775c72204803f099a90253a40e86fc4168d7e16494846"
+    }
+  ]
+}

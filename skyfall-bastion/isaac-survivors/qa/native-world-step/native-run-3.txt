@@ -1,0 +1,44 @@
+{"mode": 0, "phase": "unrecovered-call", "boundary": "0x782af0", "events": [{"function": "0x6ae7d0", "actor": 0, "returnAddress": "0x418861"}, {"function": "0x5d4380", "actor": 0, "returnAddress": "0x41895c"}], "instructions": 1367}
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 74, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 72, in main
+    q=fixture();q['mode']=mode;c=h.run_step(q);cases.append(c);print(json.dumps(dict(mode=mode,phase=c['native']['phase'],boundary=c['native']['boundary'],events=c['native']['events'],instructions=h.stepInstructions)),flush=True)
+                                 ^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 61, in run_step
+    try:self.u.emu_start(0x4186c0,0xffffffff,count=1200000)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 769, in emu_start
+    raise self._hook_exception
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 363, in wrapper
+    return func(uc, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 1077, in __hook_mem_access_cb
+    callback(uc, access, address, size, value, user_data)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-step.py", line 33, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-shape-growth.py", line 35, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-construction.py", line 36, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-world-register.py", line 44, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-image-bind.py", line 50, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-init.py", line 63, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 54, in guard
+    return super().guard(u,access,a,size,value,_)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-npc-death.py", line 41, in guard
+    super().guard(u,access,a,size,value,_)
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-add-poison.py", line 44, in guard
+    raise RuntimeError(f'Unexpected AddPoison write {a:#x}+{size}')
+RuntimeError: Unexpected AddPoison write 0x14022e98+4

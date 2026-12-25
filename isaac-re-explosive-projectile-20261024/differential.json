@@ -1,0 +1,37 @@
+{
+  "status": "verified-bounded-runtime-model",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "newBlastCases": 178,
+  "groups": {
+    "query": 54,
+    "admission": 56,
+    "radius": 20,
+    "amount": 48
+  },
+  "newBlastInstructions": 2578,
+  "newUnownedFxCases": 18,
+  "newUnownedFxTicks": 426,
+  "newUnownedFxUpdateInstructions": 474012,
+  "reusedGasCases": 84,
+  "reusedGasEvidenceSha256": "d682b08a71f1433b6c13967cc587f3ce1a246026676f34e210775826d6550a9f",
+  "fieldAssertions": 7090,
+  "mismatches": 0,
+  "rawRepeatIdentical": true,
+  "blastSha256": "83bc01b775994229e514a172eee8e966033c703b8e22b37a3df2625839f1bb65",
+  "fxSha256": "03526901d4f86cc2ff45b8f43c3721b67f361b5b2e64e897bcfeb1194a2c4710",
+  "verifierSha256": "96674b6ca51fa22f7990cb3f64f97539a9d453b40a060adafbaba9ba7876dbee",
+  "models": {
+    "native-projectile-death.js": "97fee1e49df75e542edbf1a1e5d7875f9aac0a54a76e18ff2741ac4e1d0d8200",
+    "native-rag-effects.js": "3bb5de171060c17d7f52d0c538ed6fc71808a7e23ee1aff0070a106f6842e8a1"
+  },
+  "limits": [
+    "Separate prepared query/admission/radius/amount windows, not full BombDamage.",
+    "Spatial bucket production, line of sight, knockback, damage callbacks and grid destruction not executed.",
+    "Explicit inventory aggregate and mode input; no native startup/world claim.",
+    "Actual constructor executes separately; only scale/color defaults are projected back after warm Init. Empty player trinket aggregate, explicit Sprite owner/ready/speed; not contiguous natural construction. Cold loader/package priority/GPU unverified.",
+    "Original Init to graphics entry, and complete Effect.Update to return or real Remove entry. Original Remove/world/audio remain open.",
+    "Original Update for unowned effect1, spawnerType0; other explosion spawners/trinket scaling remain outside this test.",
+    "Gas Dwarf cases are reused original records, not additional native execution.",
+    "Runtime wiring is separately tested; full original owner/factory/damage/world pipeline remains incomplete."
+  ]
+}

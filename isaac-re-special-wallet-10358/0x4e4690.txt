@@ -1,0 +1,61 @@
+0x4e4690 push ebp
+0x4e4691 mov ebp, esp
+0x4e4693 and esp, 0xfffffff8
+0x4e4696 cvtss2sd xmm0, xmm0
+0x4e469a cvtss2sd xmm1, xmm1
+0x4e469e call 0xaf08ff
+0x4e46a3 cvtsd2ss xmm0, xmm0
+0x4e46a7 mov esp, ebp
+0x4e46a9 pop ebp
+0x4e46aa ret 
+0x4e46ab int3 
+0x4e46ac int3 
+0x4e46ad int3 
+0x4e46ae int3 
+0x4e46af int3 
+0x4e46b0 movss xmm0, dword ptr [ecx + 0x14]
+0x4e46b5 ret 
+0x4e46b6 int3 
+0x4e46b7 int3 
+0x4e46b8 int3 
+0x4e46b9 int3 
+0x4e46ba int3 
+0x4e46bb int3 
+0x4e46bc int3 
+0x4e46bd int3 
+0x4e46be int3 
+0x4e46bf int3 
+0x4e46c0 movss xmm0, dword ptr [ecx + 0x1c]
+0x4e46c5 ret 
+0x4e46c6 int3 
+0x4e46c7 int3 
+0x4e46c8 int3 
+0x4e46c9 int3 
+0x4e46ca int3 
+0x4e46cb int3 
+0x4e46cc int3 
+0x4e46cd int3 
+0x4e46ce int3 
+0x4e46cf int3 
+0x4e46d0 push ebp
+0x4e46d1 mov ebp, esp
+0x4e46d3 movss xmm6, dword ptr [edx + 0x1c]
+0x4e46d8 ucomiss xmm6, dword ptr [0xba9fe4]
+0x4e46df mov eax, dword ptr [ebp + 8]
+0x4e46e2 movss xmm4, dword ptr [edx]
+0x4e46e6 movss xmm3, dword ptr [edx + 4]
+0x4e46eb movss xmm2, dword ptr [edx + 8]
+0x4e46f0 movss xmm5, dword ptr [edx + 0xc]
+0x4e46f5 mulss xmm4, dword ptr [eax]
+0x4e46f9 mulss xmm3, dword ptr [eax + 4]
+0x4e46fe mulss xmm2, dword ptr [eax + 8]
+0x4e4703 mulss xmm5, dword ptr [eax + 0xc]
+0x4e4708 lahf 
+0x4e4709 test ah, 0x44
+0x4e470c jnp 0x4e4770
+0x4e470e movaps xmm1, xmm3
+0x4e4711 movaps xmm0, xmm4
+0x4e4714 mulss xmm0, dword ptr [0xbaa1b4]
+0x4e471c mulss xmm1, dword ptr [0xbaa374]
+0x4e4724 addss xmm1, xmm0
+0x4e4728 movaps xmm0, xmm2

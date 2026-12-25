@@ -1,0 +1,139 @@
+{
+ "version": "0.50.0",
+ "verifiedAt": "2026-10-18T19:00:13.130Z",
+ "scope": "Batch A completed and a previous round-3 mistake corrected. The three items excluded in 0.49.0 (Iron Bar 201, Abaddon 230, Sulfuric Acid 463) do NOT need a non-linear fit: their damage flows through the sampled damageUps path, and the model reproduces both copies exactly (201/463: 4.081666 -> 4.590207; 230: 5.85662 -> 7.506664). Six rule-accepted items now land: 110, 201, 228, 230, 463, 659.",
+ "ruleFiles": 100,
+ "ruleTests": 42590,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/tear-items.test.mjs": "201 moved out of the reviewed-out list; the six rule-accepted ids now assert classification \"tear item (rule):\""
+ },
+ "updatedExpectations": [
+  "data.items 107 -> 110; treasure 57 -> 59, devil 15 -> 16",
+  "trial menu 110 -> 113 options"
+ ],
+ "gate": {
+  "combos": "3000 native-vs-model combinations, 0 mismatches",
+  "perItem": "each of the six changes the demo stat its native sample predicts (range +60, damage +0.58, tears +1.7, damage +2.36 and speed +0.2, damage +0.58, range +100)"
+ },
+ "evidence": "qa/v0.50.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py",
+  "evidenceSha256": "81537a7f94e30467636a1beab7c555853d1426df66ad7103488062f46efcbd7b",
+  "modelSha256": "f76c20aae14d4e03571e9a55def9c360f886a720cc576b664c69a619942c2f5c",
+  "demoItems": 110,
+  "demoEntities": 50,
+  "ordinaryEnemies": 47,
+  "combos": 3000,
+  "comboMismatches": 0
+ },
+ "browserChecks": {
+  "total": 3351
+ },
+ "totalBrowserChecks": 3351,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.50.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 10,
+ "naturalDeaths": 20,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "judas",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 129.12,
+   "tried": [
+    {
+     "character": "magdalena",
+     "screen": "won",
+     "time": 158.6
+    },
+    {
+     "character": "judas",
+     "screen": "dead",
+     "time": 129.12
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 158.83,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 158.83,
+     "seed": 5
+    }
+   ]
+  }
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6637077,
+  "sha256": "ac6b3c1c7d33037d7f76b1e28b01f18a80c9101f94bce377f23d1bd21c760faa",
+  "offlineRequests": 0,
+  "healthVersion": "0.50.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.50.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 110,
+  "ordinaryEnemies": 47,
+  "bosses": 3,
+  "actors": 92,
+  "layerTracks": 1485,
+  "backup": "qa/v0.48.0/backup-pre-batchA"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; this session restored nothing and edited no original file."
+ },
+ "acceptedMilestonesAdded": 0,
+ "correction": {
+  "what": "0.49.0 excluded 201/463/230 claiming the additive fit could not express them",
+  "why": "only ops were inspected; their damage flows through the sampled damageUps arrays, which the model applies per copy count",
+  "proof": "model vs native damage: 201/463 4.081666 -> 4.590207 and 230 5.85662 -> 7.506664, both matching to 1e-4",
+  "lesson": "the gate must test model-vs-native, not the shape of one internal field"
+ },
+ "limits": [
+  "The six items are stats-only: their extra behaviours (if any) are not ported",
+  "Damage beyond 3 copies is extrapolated linearly from the sampled arrays",
+  "No milestone changes: attribute fidelity is not gameplay fidelity"
+ ]
+}

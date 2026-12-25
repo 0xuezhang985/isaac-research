@@ -1,0 +1,60 @@
+{
+  "capturedCases": 29,
+  "capturedSteps": 1152,
+  "modeledCases": 28,
+  "modeledSteps": 1137,
+  "diagnosticCases": [
+    {
+      "label": "flags-0-256",
+      "steps": 15,
+      "stop": "new-world-entity",
+      "boundary": {
+        "address": "0x6fe410",
+        "reason": "new-world-entity",
+        "caller": "0x428b42",
+        "args": [
+          5,
+          10,
+          536968972,
+          13088320,
+          0,
+          1,
+          2588892940
+        ],
+        "spawn": {
+          "type": 5,
+          "variant": 10,
+          "subtype": 1,
+          "seed": 2588892940,
+          "positionBits": {
+            "x": 1128439009,
+            "y": 1128404468
+          },
+          "velocityBits": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "reason": "Duplication branch: native Seek/stop, RNG, flash, reset and second-pickup factory boundary captured; complete duplicate lifecycle and independent branch model remain open."
+    }
+  ],
+  "assertions": 48509,
+  "differences": 0,
+  "firstDifferences": [],
+  "soundCalls": 19,
+  "deviceCommands": 323,
+  "wrongModelsRejected": {
+    "instantCollision": 699,
+    "skipWaitOnLastTick": 88,
+    "ignoreFreeze": 40,
+    "sameDropSound": 2,
+    "collisionOnlyAtEnd": 167,
+    "removeCollectImmediately": 44,
+    "zeroPriorClock": 46
+  },
+  "repeatByteIdentical": false,
+  "sourceSha256": "f06f43d638c8df50267d0eaa22da98babdb4a6b713eb97f1c0e2e5804788f8aa",
+  "peSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "scope": "Prepared stationary hearts: real Spawn/Init then full Pickup.Update/base animation and SFX/OpenAL-device commands. Collect is prepared, removal stops at real entry; rotten heart stops before 1000:7 Init. Duplication is diagnostic only. No health/collision consumer, full engine, runtime repair or milestone acceptance."
+}

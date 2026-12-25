@@ -1,0 +1,17 @@
+/* Static decompiler output; not original source. Address 0x0089f250 */
+
+void FUN_0089f250(void)
+
+{
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)lua_newuserdata();
+  *puVar1 = FUN_006831c0;
+  lua_pushcclosure();
+  lua_absindex();
+  lua_pushstring();
+  lua_rotate();
+  lua_rawset();
+  return;
+}
+

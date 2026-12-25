@@ -1,0 +1,353 @@
+{
+ "pe": {
+  "path": "F:\\xuhuohua\\isaac-re-analysis\\native_target\\isaac-ng.exe",
+  "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b"
+ },
+ "generatorSha256": "ad5d17e8a44dca912925f6a556b562daf8cf5181f003b7d8908897c3421d4c3b",
+ "constants": {
+  "heightFriction": {
+   "address": "0xbaa3e0",
+   "value": 0.9,
+   "use": "0x65a26c: base passed to 0x684cb0 for the falling-speed damping"
+  },
+  "heightGravity": {
+   "address": "0xbaa120",
+   "value": 0.1,
+   "use": "0x65a292: q*0.1 added to the falling speed every tick"
+  },
+  "landingHeight": {
+   "address": "0xbaada0",
+   "value": -5.0,
+   "use": "0x65aafb: height > -5 marks the projectile as landed"
+  },
+  "tearIndexScale": {
+   "address": "0xbaa6fc",
+   "value": 3.0,
+   "use": "0x6531c3: RegularTear index = trunc(3*scale+3)"
+  },
+  "fireWaveStep": {
+   "address": "0xbaa8d0",
+   "value": 30.0,
+   "use": "0x5d9201: fire wave step length"
+  },
+  "fireWaveScaleLoss": {
+   "address": "0xbaa0a0",
+   "value": 0.03,
+   "use": "0x5d92e8: fire jet scale = 1 - 0.03*frame"
+  },
+  "fireWaveMinScale": {
+   "address": "0xbaa198",
+   "value": 0.2,
+   "use": "0x5d945c: wave removed below this scale"
+  },
+  "fireJetRadius": {
+   "address": "0xbaa87c",
+   "value": 20.0,
+   "use": "0x5d90f5: fire jet damage radius"
+  },
+  "fireJetPlayerThreshold": {
+   "address": "0xbaa8d0",
+   "value": 30.0,
+   "use": "0x5d90be: 0x6fed60 player damage is 1 below this, else 2"
+  },
+  "explosionWaveStep": {
+   "address": "0xbaa950",
+   "value": 60.0,
+   "use": "0x5e3c47: explosion wave step length and blast radius"
+  }
+ },
+ "immediates": {
+  "projectileInitHeight": {
+   "address": "0x652bd5",
+   "bytes": "0000b8c1",
+   "use": "0x652b90 Init: height = -23"
+  },
+  "arcFallingSpeed": {
+   "address": "0x6cca3c",
+   "bytes": "000040c0",
+   "use": "0x6cb2e0: modes 0-5 falling speed -3"
+  },
+  "arcFallingAccel": {
+   "address": "0x6cca4a",
+   "bytes": "cdcccc3d",
+   "use": "0x6cb2e0: modes 0-5 falling accel 0.1"
+  },
+  "fireWaveSpawn": {
+   "address": "0x656fc0",
+   "bytes": "6894000000",
+   "use": "0x656fc0/0x6570aa: spawn effect 1000.148"
+  },
+  "explosionWaveSpawn": {
+   "address": "0x50fa96",
+   "bytes": "68bb000000",
+   "use": "0x50fa96: Tainted Boom Fly spawns 1000.187"
+  }
+ },
+ "colors": {
+  "bone": [
+   0.917647,
+   0.894118,
+   0.882353,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sickProjectile": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.5,
+   2.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sickSplat": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.63,
+   0.85,
+   0.32,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ranges": {
+  "boomFlyAI_0x50f280": {
+   "start": "0x50f280",
+   "end": "0x50fe40",
+   "sha256": "2c76b354790406dbc8a076e7b392240a8a927434065be07730535c15377f7fcd"
+  },
+  "fireProjectiles_0x6cb2e0": {
+   "start": "0x6cb2e0",
+   "end": "0x6ccd60",
+   "sha256": "eea3f5fc5fc3832ae48e125a47c591e7ec840e750117210941ac564c0ca13eb3"
+  },
+  "projectileParams_0x43ef30": {
+   "start": "0x43ef30",
+   "end": "0x43f020",
+   "sha256": "f0970fb33259930fbb520f7ef8bf308f0ac8381f156d5b484b8f17f191419926"
+  },
+  "projectileInit_0x652b90": {
+   "start": "0x652b90",
+   "end": "0x652df0",
+   "sha256": "fffaf48860980dc4baf89624175a039c8e59f59d61c9d7891eaae8e020a4d06e"
+  },
+  "projectileHeight_0x65a25e": {
+   "start": "0x65a25e",
+   "end": "0x65a2cc",
+   "sha256": "1d93409f6f472a9f5dec8b0a69376b778be2ea1e497318e602ee724a5b0285d2"
+  },
+  "projectileLanding_0x65aaf3": {
+   "start": "0x65aaf3",
+   "end": "0x65ab1d",
+   "sha256": "05f618266e08e94806da77f1074846f0ddc6e8ed07e4d97c57cb0d086f932dbe"
+  },
+  "projectileAnimation_0x6534d5": {
+   "start": "0x6534d5",
+   "end": "0x6534f3",
+   "sha256": "3070cb1b1f27e2ba9c7e0836ba260c14ce8fc286cce9748a7a566a657437b593"
+  },
+  "fireWaveFlags_0x656f5e": {
+   "start": "0x656f5e",
+   "end": "0x657140",
+   "sha256": "ab06e19b4b88c01055f3920710abf1856e0f3fba8fc05262c899cc4544574aca"
+  },
+  "fireWave_0x5d9154": {
+   "start": "0x5d9154",
+   "end": "0x5d949a",
+   "sha256": "2ee0194d4de140678c53e49deda8d7451666f8daec2330bf0592be581fa75ebb"
+  },
+  "fireJet_0x5d8f47": {
+   "start": "0x5d8f47",
+   "end": "0x5d9154",
+   "sha256": "4af775596ccca679766693177d714ad3970796bc594d1622cbced2ce3c04398e"
+  },
+  "explosionWave_0x5e3bcc": {
+   "start": "0x5e3bcc",
+   "end": "0x5e3dd8",
+   "sha256": "dccc224a9e33a0e33b1d8a6a9f6611163f06b02c9e6a5191f06b858f91cd117c"
+  },
+  "frictionScale_0x684cb0": {
+   "start": "0x684cb0",
+   "end": "0x684cda",
+   "sha256": "a8dde1e0f76d1759d2528934d618906c53eaf8e9db270ef9fe7d3107ee5085d5"
+  }
+ },
+ "pseudocodeSha256": {
+  "0050f280.c": "227b998794da175a58fda3c86daafe2591b53e63911db758ad1dafcbe0136f36",
+  "006cb2e0.c": "3bb4ed3753c5a83ac158e9a62e2b863f9a41a4b2ab75a1dd8fd999d0d8eaa26b",
+  "0043ef30.c": "27fc1ce4c86db91da7e358958ee3bab8e332349fc9235ad39929caf0753d60ff",
+  "00652b90.c": "87ac20934a48841cee248404a31607853892dfe768e8c57b85480ee3cbec3b24",
+  "0052db50.c": "4d83a59121fc232afa49c03abfdb2cfd94a31da6495fcb8aea629f0b48b9834e",
+  "006fed60.c": "065fca9896776207d7cb5dd6e8efc1e0f6a184e3d2393e97cafd7b4449117258",
+  "006d8240.c": "825bba19bef272a852dd9209590ad28001a1a779e0c178f638e7db009e00164c",
+  "0067f260.c": "179350eb9aad45ac88f9c826519210a777945fad7684b613cc5d84c5e37f985b",
+  "006ac710.c": "b2ef5b7ad69def853102c9ddb90982419565cb1cda1be5a5dbd0cf5df6ef9c20",
+  "00812f50.c": "5f441524b30ff308dfb7dfa753bba8f05367620bda3e192455e704bd973e496a"
+ },
+ "entities": {
+  "23.1.0": {
+   "name": "#DROWNED_CHARGER",
+   "anm2path": "023.001_Drowned Charger.anm2",
+   "baseHP": "22",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "0"
+  },
+  "25.0.0": {
+   "name": "#BOOM_FLY",
+   "anm2path": "025.000_Boom Fly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.1.0": {
+   "name": "#RED_BOOM_FLY",
+   "anm2path": "025.001_Red Boom Fly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.2.0": {
+   "name": "#DROWNED_BOOM_FLY",
+   "anm2path": "025.002_Drowned Boom Fly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.3.0": {
+   "name": "#DRAGON_FLY",
+   "anm2path": "025.003_dragonfly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.3.1": {
+   "name": "#DRAGON_FLY_X",
+   "anm2path": "025.003_dragonfly2.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.4.0": {
+   "name": "#BONE_FLY",
+   "anm2path": "025.004_bone fly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.5.0": {
+   "name": "#SICK_BOOM_FLY",
+   "anm2path": "025.005_sick boom fly.anm2",
+   "baseHP": "8",
+   "collisionRadius": "13",
+   "collisionDamage": "1",
+   "stageHP": "3"
+  },
+  "25.6.0": {
+   "name": "#TAINTED_BOOM_FLY",
+   "anm2path": "025.006_ultra boom fly.anm2",
+   "baseHP": "20",
+   "collisionRadius": "24",
+   "collisionDamage": "2",
+   "stageHP": "0",
+   "shieldStrength": "10"
+  }
+ },
+ "entitiesSource": {
+  "path": "repentance/resources-dlc3/entities2.xml",
+  "sha256": "81204e8ed292f7039a4ffcfdc9b3487915d2ed439fd29a9cb28ce1d8063cad75"
+ },
+ "roomPlacement": {
+  "00.special rooms.stb": {
+   "23.1": 6,
+   "25.1": 3,
+   "25.0": 4
+  },
+  "04.caves.stb": {
+   "25.0": 200,
+   "25.1": 56
+  },
+  "05.catacombs.stb": {
+   "25.1": 39,
+   "25.0": 109
+  },
+  "06.flooded caves.stb": {
+   "25.0": 161,
+   "25.1": 36,
+   "23.1": 133,
+   "25.2": 78
+  },
+  "07.depths.stb": {
+   "25.0": 78,
+   "25.1": 17
+  },
+  "08.necropolis.stb": {
+   "25.1": 16,
+   "25.0": 2,
+   "23.1": 2,
+   "25.2": 2
+  },
+  "09.dank depths.stb": {
+   "25.0": 83,
+   "25.1": 25
+  },
+  "10.womb.stb": {
+   "25.1": 40
+  },
+  "11.utero.stb": {
+   "25.1": 37
+  },
+  "12.scarred womb.stb": {
+   "25.1": 40
+  },
+  "14.sheol.stb": {
+   "25.0": 4
+  },
+  "15.cathedral.stb": {
+   "25.1": 2
+  },
+  "26.the void.stb": {
+   "23.1": 12
+  },
+  "28.dross.stb": {
+   "25.0": 157
+  },
+  "29.mines.stb": {
+   "25.3": 176
+  },
+  "30.ashpit.stb": {
+   "25.3": 114,
+   "25.4": 190
+  },
+  "33.corpse.stb": {
+   "25.5": 132
+  },
+  "36.backwards.stb": {
+   "25.0": 26,
+   "25.1": 9,
+   "25.6": 14,
+   "25.3": 31,
+   "25.4": 4
+  }
+ }
+}

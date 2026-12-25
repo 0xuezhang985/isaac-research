@@ -1,0 +1,179 @@
+{
+ "version": "0.57.0",
+ "passed": 16,
+ "checks": [
+  "version 0.57.0",
+  "a real run is under way",
+  {
+   "name": "Swarm Spider: native baseHP 4.5, radius 13x0.8",
+   "detail": {
+    "kind": "swarmSpider",
+    "hp": 4.5,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Tinted Rock Spider: native baseHP 22, radius 13x0.8",
+   "detail": {
+    "kind": "tintedSpider",
+    "hp": 22.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "Split Rage Creep: native baseHP 16, radius 13x0.8",
+   "detail": {
+    "kind": "splitRageCreep",
+    "hp": 16.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  },
+  {
+   "name": "all three keep native contact damage 1",
+   "detail": [
+    {
+     "kind": "swarmSpider",
+     "hp": 4.5,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "tintedSpider",
+     "hp": 22.02,
+     "r": 10.4,
+     "damage": 1
+    },
+    {
+     "kind": "splitRageCreep",
+     "hp": 16.02,
+     "r": 10.4,
+     "damage": 1
+    }
+   ]
+  },
+  {
+   "name": "Swarm Spider carries Hop/HopShort",
+   "detail": [
+    "Idle",
+    "HopShort",
+    "Hop",
+    "HopLong"
+   ]
+  },
+  {
+   "name": "Tinted Rock Spider carries Walk",
+   "detail": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ]
+  },
+  {
+   "name": "Split Rage Creep carries Walk/Attack",
+   "detail": [
+    "Walk",
+    "Attack"
+   ]
+  },
+  "Swarm Spider hops through the hopper branch",
+  {
+   "name": "the two walkers chase",
+   "detail": [
+    100.17738095238099,
+    80.14190476190458
+   ]
+  },
+  {
+   "name": "all three count as kills",
+   "detail": {
+    "before": 0,
+    "after": 3
+   }
+  },
+  "offline file is 0.57.0",
+  {
+   "name": "offline keeps the native HP",
+   "detail": {
+    "swarmSpider": 4.5,
+    "tintedSpider": 22,
+    "splitRageCreep": 16
+   }
+  },
+  {
+   "name": "offline package makes no network requests",
+   "detail": {
+    "requests": 0
+   }
+  },
+  {
+   "name": "no page or console errors",
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "states": {
+  "spawned": [
+   {
+    "kind": "swarmSpider",
+    "hp": 4.5,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "tintedSpider",
+    "hp": 22.02,
+    "r": 10.4,
+    "damage": 1
+   },
+   {
+    "kind": "splitRageCreep",
+    "hp": 16.02,
+    "r": 10.4,
+    "damage": 1
+   }
+  ],
+  "anims": {
+   "swarmSpider": [
+    "Idle",
+    "HopShort",
+    "Hop",
+    "HopLong"
+   ],
+   "tintedSpider": [
+    "Idle",
+    "Walk",
+    "IdleRock",
+    "Appear"
+   ],
+   "splitRageCreep": [
+    "Walk",
+    "Attack"
+   ]
+  },
+  "behaviour": {
+   "jumped": true
+  },
+  "moved": [
+   100.17738095238099,
+   80.14190476190458
+  ],
+  "kills": {
+   "before": 0,
+   "after": 3
+  },
+  "offline": {
+   "swarmSpider": 4.5,
+   "tintedSpider": 22,
+   "splitRageCreep": 16
+  }
+ },
+ "screenshots": [
+  "01-three-enemies.png",
+  "02-deaths.png",
+  "03-offline.png"
+ ]
+}

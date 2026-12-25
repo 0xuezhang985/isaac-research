@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "templateOnly": false,
+  "taskId": "RE-104",
+  "subjectKey": "enemies:25:0:0@317",
+  "taskStatus": "partial",
+  "scopeStatement": "entity 25 variant 0 (普通 Boom Fly) 的移动与碰墙。已闭合：0x006c2990->0x0050f280 的分派与可达路径、初始化/随机方向/摩擦/加速的正确性复核、AI 与通用积分的更新顺序、以及“墙壁反弹/越岩石/角落/出生阻塞”的消费者定位（0x006a9c90，由 config 字符串 gridCollision=\"walls\" 映射到模式字段 +0x184=3 选择）。未闭合：另一档状态 3/6/7 与 +0xf1c 目标分支的完整语义、网格类别(class)到具体障碍物的命名映射、外层步长 q(+0x39c) 的来源。不含：其他变体(1..6)、爆炸/投射物子实体、玩家碰撞 0x6ab440、地图生成。",
+  "target": {
+    "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+    "expectedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "observedSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "imageBase": "0x00400000",
+    "peFormat": "PE32 i386 (.text@VA 0x00001000 / raw 0x00000400; .rdata@VA 0x00718000 / raw 0x00716600)",
+    "sourceVersion": "J460 baseline (hash re-verified this run); resource XML = repentance/resources-dlc3"
+  },
+  "toolContext": {
+    "skillPath": "C:/Users/PC/.agents/skills/reverse-engineer-anything/SKILL.md",
+    "hostClient": "OpenCode (no REA MCP tool directory in this session)",
+    "reaVersion": "not invoked; existing Ghidra exports + read-only PE helper only",
+    "provider": "ghidra exports consumed read-only; open_binary NOT used",
+    "sessionTargetSha256": null,
+    "blockedOperations": [
+      "REA MCP tools absent from this host session (tool search returned no rea_* tools)",
+      "open_binary not used on purpose (would create a Ghidra project outside the mandated results dir)",
+      "no original EXE launch, no dynamic/prepared execution, no new decompilation run"
+    ],
+    "evidenceOrigin": "existing-ghidra-export + native-bytes + resource-record + existing-native-doc"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "native-bytes",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+      "sha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+      "range": "VA 0x00ba9ff4=float32 0x2f800000(2.3283064e-10=1/2^32); 0x00baa704=0x4048f5c3(3.14159274); 0x00baa3e0=0x3f666666(0.9); 0x00baa2b8=0x3ee66666(0.45); 0x00baa280=0x3ecccccd(0.4); 0x00baa1d4=0x3e800000(0.25); 0x00baa2d0=0x3f000000(0.5); 0x00baa454=0x3f800000(1.0); 0x00baa354=0x3f333333(0.7); 0x00baa120=0x3dcccccd(0.1); 0x00baa3a4=0x3f4ccccd(0.8); 0x00baaa94=0x43480000(200.0); 0x00baa87c=0x41a00000(20.0); 0x00baa85c=0x41800000(16.0); 0x00bacb40=0x7fffffff(abs mask); 0x00bacb70=0x80000000(-0.0 sign mask)"
+    },
+    {
+      "id": "S2",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/instructions.jsonl.gz",
+      "sha256": "329a0d94d24a20329b197c05eafd46385c01a7a8ae283ceb0cbbeb1bae5e4f7a",
+      "range": "instruction records used for callers/callees/address lookups: 006c2990->0050f280 @006c2d16; 00419e70 loop @0041a760..0041a78c; 006a9c90 @006aaa52/006aad37; 007f0800; 00812f50"
+    },
+    {
+      "id": "S3",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/0050f280.c",
+      "sha256": "227b998794da175a58fda3c86daafe2591b53e63911db758ad1dafcbe0136f36",
+      "range": "whole function 0x0050f280 Boom Fly AI (type 25 only)"
+    },
+    {
+      "id": "S4",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006a9c90.c",
+      "sha256": "40ffd5749e1aa914eb6857dba26a78ff72b01f164bc89082138aab1ca9dcd6b7",
+      "range": "whole function 0x006a9c90 = NPC entity-vs-grid collision/response (constructor-selected by +0x184)"
+    },
+    {
+      "id": "S5",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00812f50.c",
+      "sha256": "5f441524b30ff308dfb7dfa753bba8f05367620bda3e192455e704bd973e496a",
+      "range": "0x00812f50 = clamp position into room inner bounds (walls) with radius insets"
+    },
+    {
+      "id": "S6",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006a98b0.c",
+      "sha256": "57f5b43420e6f6f127d000b7ceab3732e9c21fd418eefc39c228bc6a264bf669",
+      "range": "0x006a98b0 entity-init-from-config: builds +0x184 from the config gridCollision string (none->0, walls->3, ground->5, nopits->6) and calls 0x006ac2a0 for the collision-point ring"
+    },
+    {
+      "id": "S7",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ac2a0.c",
+      "sha256": "7ed0fdc2a307e1ae9234014897f2490f95629bd36431286556c28b84270faf3f",
+      "range": "0x006ac2a0 = (re)build the +0x178 collision-point ring: numGridCollisionPoints points (cos,sin)(2k*pi/n)*radius*scale"
+    },
+    {
+      "id": "S8",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006ae820.c",
+      "sha256": "e9e9a654c70b0aeacfc75446ae6944ad20d5ecbbb51f8aa581e27a40f4f5fa3f",
+      "range": "0x006ae820 generic Entity::Update; LAB_006aeb95 = friction+velocity+position integration; resets +0x36c to +0x368"
+    },
+    {
+      "id": "S9",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/006c2990.c",
+      "sha256": "1f2813a31a8332b047d24d10ad3452862d054e0aea68ab660e89d7dba0e66ed1",
+      "range": "0x006c2990 NPC AI dispatcher (jump table at 0x6c4598, index = type+2)"
+    },
+    {
+      "id": "S10",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/00419e70.c",
+      "sha256": "6a0615ddaf311a5293dba289e66792a551f030645ebfd31343017c6df929f857",
+      "range": "0x00419e70 per-entity collision pass; 0041a760..0041a78c dispatches type==1 -> 0x6ab440 else -> 0x6a9c90(param 0)"
+    },
+    {
+      "id": "S11",
+      "kind": "existing-ghidra-export",
+      "path": "F:/xuhuohua/isaac-re-analysis/native_full/pseudocode/007f0800.c",
+      "sha256": "11e10309e93642ae7644b92ccb69393c7e8f637094d16fb0d7855ac86c7b66c3",
+      "range": "0x007f0800 grid-cell class query: <0 -> 4 (out of bounds); id<1000 -> 0; 3000..3999 -> 1; >=4000 -> 3; live grid entity -> its +0x3c"
+    },
+    {
+      "id": "S12",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/repentance/resources-dlc3/entities2.xml",
+      "sha256": "81204e8ed292f7039a4ffcfdc9b3487915d2ed439fd29a9cb28ce1d8063cad75",
+      "range": "entity id=25 variant=0 record: anm2path=025.000_Boom Fly.anm2, baseHP=8, stageHP=3, collisionDamage=1, collisionRadius=13, collisionMass=7, friction=1, gridCollision=walls, numGridCollisionPoints=12, tags=fly explosive_soul"
+    },
+    {
+      "id": "S13",
+      "kind": "resource-record",
+      "path": "F:/xuhuohua/isaac-re-analysis/resource_work/all_assets_by_pack/afterbirthp/resources/gfx/025.000_Boom Fly.anm2",
+      "sha256": "4474fe6e046dfe7fbc8b83ceed8545858a2167787514b413aed76bed206f36e3",
+      "range": "DefaultAnimation=Fly (2-frame loop); Appear animation present; no Death/Die animation"
+    },
+    {
+      "id": "S14",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/CHARGER-HOST-RUNTIME-SOURCE.md",
+      "sha256": "3f9c58c73b993160048bd136244d2ec17ae59c68c83c3c32b3adc5440b56f0f7",
+      "range": "1.1 field table (+0x33c..+0x3a4 etc.) and 1.2 update order: 0x6c4b30 calls 0x6c2990 (AI) then 0x6ae820 (generic update)"
+    },
+    {
+      "id": "S15",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-INPUT-COLLISION.md",
+      "sha256": "949d1739a5aef35af1922e750cb29ddcd35afc0ebfe97b83592adf7c071d7ecb",
+      "range": "player grid collision 0x6ab440 + response 0x6aba10..0x6ac289 (player path; NOT the NPC path 0x6a9c90)"
+    },
+    {
+      "id": "S16",
+      "kind": "existing-native-doc",
+      "path": "F:/xuhuohua/skyfall-bastion/isaac-survivors/docs/NATIVE-MOTION-UPDATE.md",
+      "sha256": "c97c5cba7b4240ef7ed098217d1c10df739a09dd374883af526a80398ff933e1",
+      "range": "per-step integration order and float32 rounding notes"
+    },
+    {
+      "id": "S17",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/function-0050f280.asm.txt",
+      "sha256": "cc685e76be3aadf3a2f1590c648b53c46e35c2f9ead19d28604cc99d3ab40ab1",
+      "range": "full 1324-instruction listing 0x0050f280..0x005106cc (derived this run from the existing export; produced inside the run dir)"
+    },
+    {
+      "id": "S18",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/dispatch-table-decode.txt",
+      "sha256": "aeb69d5bbaaae41be501088054c0563fbbd3cf97a6c180bab3d94e129ae3718f",
+      "range": "decoded 0x006c4598 dispatch table: case 0x0c occurs for type 25 only"
+    },
+    {
+      "id": "S19",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/constants-pe_rva_read.txt",
+      "sha256": "3d39af2f1e88d9ea8a8e989466bde438705961f217fc6b74934a7a9ddf66b529",
+      "range": "byte-level reads of 16 .rdata constants (see S1)"
+    },
+    {
+      "id": "S20",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/dispatch-callers-0050f280.txt",
+      "sha256": "60a7b8195ec824f5ad94fe817019e531e5cbbab44cea62eeb71b0a242e314f82",
+      "range": "only caller of 0x0050f280 = instruction 0x006c2d16 inside 0x006c2990"
+    },
+    {
+      "id": "S21",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/collision-consumer-00419e70.txt",
+      "sha256": "96274ea6bc45e63cca9e6724fe04bef355fb4badf1c68baae2738b8ac425f3f2",
+      "range": "0x0041a760..0x0041a78c: entity loop with type==7 skip, type==1 -> 0x6ab440, else -> 0x6a9c90"
+    },
+    {
+      "id": "S22",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/collision-consumer-006b0eb0.txt",
+      "sha256": "326d0dfd247f40ebca7071de4c6e4b37e522271bbef17c28a94a27e0b54f9659",
+      "range": "0x006b0ff1 CALL 0x006a9c90 (non-player branch of the half-step move helper)"
+    },
+    {
+      "id": "S23",
+      "kind": "rea-evidence",
+      "path": "F:/xuhuohua/isaac-rea-deepseek-results/RE-104/20261017-085801Z-opencode/evidence/addresses-this-run.txt",
+      "sha256": "4014069041cf0bd5734742f6ee8334a8f3a16ce04d927a827df7a3c1e400cd7e",
+      "range": "本卡交叉地址索引：0x6c2d16(分派) / 0x50f330..0x50f39f(初始化) / 0x50f636(摩擦0.9) / 0x50fd83..0x50fef1(巡航尾部) / 0x41a760..0x41a77c(碰撞遍历) / 0x6a9d23+0x6aa01c(CALL 812f50) / 0x6aaa52(CALL 00a0ffc0 归一化) / 0x6aad37..0x6aad5a(反弹) / 0x6a9fc9(CALL 7f0780) / 0x6aa964(CALL 812c90) / 0x6aab6d(CALL 6ac530) / 0x6a98b0(模式映射)"
+    }
+  ],
+  "questions": [
+    {
+      "qid": "Q1",
+      "question": "复核分派与普通变体可达路径；初始化、随机方向/速度、状态转移、摩擦/加速、RNG 次数和动画更新顺序。",
+      "status": "answered",
+      "findingIds": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
+    },
+    {
+      "qid": "Q2",
+      "question": "墙壁反弹、越岩石、角落与出生阻塞在哪个消费者实现？不能仅凭 walls 标签推断全部行为。",
+      "status": "partial",
+      "findingIds": ["F9", "F10", "F11", "F12", "F13", "F14", "F15"]
+    },
+    {
+      "qid": "Q3",
+      "question": "输出普通变体状态机和原字段/单位、空场/岩石/水平竖直墙/角落向量；排除其他变体，不猜外层步长。",
+      "status": "partial",
+      "findingIds": ["F1", "F4", "F5", "F9", "F10", "F13", "F16", "F17"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "分派复核成立：0x006c2990 用 type(+0x28) 查 0x006c4598 的字节表（index=type+2）选 case，case 0x0c 只对应 type 25，且 0x0050f280 的唯一调用点就是 0x006c2990 内 0x006c2d16。卡片线索 0x6c2d14/0x6c2d16 正确。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S9", "S18", "S20"],
+      "instructionAddresses": ["0x006c2990", "0x006c2d16", "0x006c4598"],
+      "recordKey": "instructions.jsonl.gz callers(0050f280)=[{function:006c2990, instruction:006c2d16}]",
+      "preconditions": ["同一 EXE hash", "type 存于实体 +0x28"],
+      "limitations": ["表解码为读取 PE 字节后自行展开；未在运行时验证 jump 目标"],
+      "inferences": ["普通变体与其它变体共用 0x0050f280，靠 +0x2c(variant) 分流；本卡只覆盖 variant 0"]
+    },
+    {
+      "id": "F2",
+      "claim": "更新顺序：同一逻辑帧内先跑 AI 再跑通用积分。0x006c4b30 在 0x6c9513/0x6c9890 调 0x6c2990（AI），在 0x6c982f 调 0x6ae820（Entity::Update）。因此 AI 写出的 +0x360/+0x364 与 +0x36c 由随后的通用更新积分成位置。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S2", "S8", "S14"],
+      "instructionAddresses": ["0x006c9513", "0x006c982f", "0x006c9890", "0x006ae820"],
+      "recordKey": "callees(006c4b30) contains 006c2990 and 006ae820",
+      "preconditions": ["同一 EXE hash"],
+      "limitations": ["顺序结论的一手证据来自本仓库既有文档 S14 的 §1.2 加上调用点共存；未做运行时插桩"],
+      "inferences": ["AI 必须假定 +0x39c(q) 已由宿主设好；AI 自身不改 q"]
+    },
+    {
+      "id": "F3",
+      "claim": "初始化（AI state 0，仅在 +0xb64==0 时走）：写 +0xb64=4 与 +0x184=3，然后只消耗 1 次 RNG(0x006eef60) 得到 angle=rand/2^32*2*pi，再把 velocity(+0x360,+0x364) 设为 (cos(angle), sin(angle))——0x0041d540=cos 写 +0x360，0x0041d520=sin 写 +0x364。初速模长为 1.0（每步原生单位）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S3", "S17", "S19"],
+      "instructionAddresses": ["0x0050f29e", "0x0050f330", "0x0050f33a", "0x0050f344", "0x0050f361", "0x0050f369", "0x0050f37b", "0x0050f38c", "0x0050f397", "0x0050f39f"],
+      "recordKey": "0050f280 asm: MOV [EDI+0x184],0x3 ; MOV [EDI+0xb64],0x4 ; CALL 0x006eef60 ; MULSS [0x00ba9ff4] ; MULSS [0x00baa704] ; CALL 0x0041d540 ; CALL 0x0041d520",
+      "preconditions": ["+0xb64 初始 0", "0x006eef60 = 游戏 RNG（uint32）"],
+      "limitations": ["未在运行时读 RNG 值验证 angle 的分布", "0x0041d540/0x0041d520 的 sin/cos 命名取自反编译导出（未逐指令核对 libm 内部）"],
+      "inferences": ["方向在出生时一次性均匀分布在 [0,2π)"]
+    },
+    {
+      "id": "F4",
+      "claim": "摩擦（每个 AI 帧，所有状态共用）：0x0050f636 处 +0x36c *= 0.9（0x00baa3e0=0.9f）。由于 0x6ae820 在积分末尾把 +0x36c 复位为 +0x368（=config friction=1.0），所以积分实际用的是 f=0.9。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S8", "S12", "S17", "S19"],
+      "instructionAddresses": ["0x0050f62e", "0x0050f636", "0x0050f63d", "0x006ae820"],
+      "recordKey": "0050f280 asm 0050f639 MULSS XMM1,[0x00baa3e0]; 006ae820 line 235 [+0x36c]=[+0x368]",
+      "preconditions": ["config friction=1（S12）", "0x6ae820 的末尾复位未被跳过"],
+      "limitations": ["若宿主在 AI 前没有复位 +0x36c，则 0.9 会逐帧连乘；本卡未验证复位时序的运行时效果"],
+      "inferences": ["有效每帧速度保留因子 f=0.9"]
+    },
+    {
+      "id": "F5",
+      "claim": "巡航加速（state 4 的公共尾部入口 0x0050fd83）：speed 初值 0.45f（0x00baa2b8）；variant==2 时 0.4f（0x00baa280）；若 0x009be080(9, DAT_00c71678+0x1baa8, 1)!=0 且 (flags&0x20000000)==0 则 0.25f（0x00baa1d4）。方向取当前速度分量的符号（0x00fe10..0x00fe44，符号掩码 0x00bacb70）。随后 +0x360/0x364 += speed*sign(v)*q/+0x36c。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S17", "S19"],
+      "instructionAddresses": ["0x0050fd83", "0x0050fdae", "0x0050fdb2", "0x0050fdc2", "0x0050fde1", "0x0050fdfa", "0x0050fe10", "0x0050fe26", "0x0050feb0"],
+      "recordKey": "0050f280 asm: MOVSS [0x00baa2b8]->[ESP+0x24]; variant2 -> [0x00baa280]; FUN_009be080 -> [0x00baa1d4]; XORPS XMM0,[0x00bacb70]; DIVSS by [+0x36c]",
+      "preconditions": ["state==4", "0x009be080 返回布尔语义未闭合"],
+      "limitations": ["0x009be080 的判据（疑为房间/难度相关开关）未查；未做运行时验证"],
+      "inferences": ["无碰撞且无目标时速度单调趋近终端值 speed/(1-f)=4.5（f=0.9）"]
+    },
+    {
+      "id": "F6",
+      "claim": "当 +0xf1c != -1（存在目标 id）时，tail 在 0x0050fe4a 之后追加一项：用 0x006d82d0(&vec2) 取一个方向向量，再以 0.5*|(speed,speed)| 缩放后加到加速向量上。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S17", "S19"],
+      "instructionAddresses": ["0x0050fe4a", "0x0050fe65", "0x0050fe7a", "0x0050fe9c", "0x0050feac"],
+      "recordKey": "0050f280 asm 0050fe7a CALL 0x006d82d0 ; MULSS XMM1,[0x00baa2d0]",
+      "preconditions": ["+0xf1c 是目标实体 id", "+0xf1c==-1 表示无目标"],
+      "limitations": ["0x006d82d0 的返回值语义（目标方向/单位向量？）与 +0xf1c 的写入者未查明"],
+      "inferences": ["有目标时普通变体会朝目标额外加速；本条只到“追加一项”为止"]
+    },
+    {
+      "id": "F7",
+      "claim": "0x0050f280 自身不含任何碰撞/墙壁逻辑：它只写 velocity(+0x360/0x364)、friction(+0x36c)、state(+0xb64)、模式(+0x184)、动画标签（+0x48 组件，0x0040a380）；没有任何对网格碰撞例程的调用。位置积分在 0x6ae820，碰墙在别处。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S17"],
+      "instructionAddresses": ["0x0050f280", "0x0050f62e", "0x0050fb69", "0x0050fd74"],
+      "recordKey": "callees(0050f280) 中无 006a9c90 / 006ab440 / 006a89f0 等碰撞目标",
+      "preconditions": ["Ghidra 导出的 callees 覆盖完整"],
+      "limitations": ["结论基于导出而非逐指令手工列出全部 call"],
+      "inferences": ["卡片警告成立：不能从 AI 推断出碰墙行为"]
+    },
+    {
+      "id": "F8",
+      "claim": "RNG 消耗：本函数里可点的 0x006eef60 调用出现在初始化（1 次，0x0050f344）、state 9 的投射物生成循环（每份 3 次，如 0x0050f856/0x0050f8ba/0x0050f8c1）、以及变体分支（0x0050fa79 等）。普通变体在 state 4 巡航帧不消耗 RNG。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S17"],
+      "instructionAddresses": ["0x0050f344", "0x0050f856", "0x0050f8ba", "0x0050f8c1", "0x0050f94b", "0x0050f988", "0x0050fa79", "0x00510362"],
+      "recordKey": "0050f280 asm: CALL 0x006eef60 sites",
+      "preconditions": ["0x006eef60 = 游戏 RNG（uint32）"],
+      "limitations": ["每条路径的精确次数只保证我列出的这些站点；变体分支内部的次数属于其它变体，不在本卡范围"],
+      "inferences": ["普通变体巡航是可预测的（无 RNG），只在出生与死亡/投射物时有 RNG"]
+    },
+    {
+      "id": "F9",
+      "claim": "碰墙消费者 = 0x006a9c90：每帧的实体碰撞遍历 0x00419e70 在 0x0041a760..0x0041a78c 对房间里每个实体取 type(+0x28)，type==7 跳过，type==1(玩家) 走 0x006ab440，其余全部走 0x006a9c90(param=0)。所以 entity 25 的碰墙由 0x006a9c90 实现，且是“能改速度”的模式（param=0 而非只查询）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S10", "S21", "S22"],
+      "instructionAddresses": ["0x0041a760", "0x0041a766", "0x0041a769", "0x0041a76e", "0x0041a770", "0x0041a775", "0x0041a77c", "0x006b0ff1"],
+      "recordKey": "00419e70 asm 0041a770 CMP EAX,0x1 ; JNZ 0041a77c ; CALL 0x006a9c90",
+      "preconditions": ["0x419e70 的参数含实体表 base(+0x44)/count(+0x4c)", "玩家 type=1"],
+      "limitations": ["0x419e70 的游戏循环祖先链只追到直接调用者 0x4186c0（其调用者为 0x802980/0x8318a0/0x90d640/0x92f1c0），未闭合到 0x6c4b30"],
+      "inferences": ["0x6a9c90 是 NPC 侧唯一的网格碰撞响应实现；0x6ab440 因断言只接受 Entity_Player 不能用于 entity 25"]
+    },
+    {
+      "id": "F10",
+      "claim": "模式字段 +0x184 由 config 字符串映射而来：0x006a98b0 里 none->0、walls->3、ground->5、nopits->6，无 gridCollision 字符串时按是否有碰撞点环给 (有点->5 / 无点->3)，非法串报 \"Invalid grid collision class\"。Boom Fly config 写的是 gridCollision=\"walls\"，与 AI 在初始化写的 3 完全一致。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S1", "S6", "S12"],
+      "instructionAddresses": ["0x006a98b0", "0x006a98f0", "0x0050f33a"],
+      "recordKey": "006a98b0: FUN_0040cae0(\"walls\",5)!=0 -> [+0x184]=3",
+      "preconditions": ["config +0xc4 指向 gridCollision 字符串"],
+      "limitations": ["字符串比较函数 0x0040cae0 的大小写/长度语义未逐字节核对"],
+      "inferences": ["+0x184=3 就是“walls”语义，而不是 numGridCollisionPoints"]
+    },
+    {
+      "id": "F11",
+      "claim": "墙壁夹取：0x006a9c90 在 0x006a9c?? 先调 0x00812f50(&proj, pos, 0,0,0)，把位置投影/夹回房间内矩形（房间对象的 +0x14..+0x20 边界）。模式 1/2/3/5/6/7 会把位置写成投影值并置 +0x190=1，并按轴累加法向：模式 1 只 x、模式 2 只 y、模式 3/5/6/7 两轴（模式 3 的 x 轴符号与模式 1 相反）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S5"],
+      "instructionAddresses": ["0x006a9c90", "0x006a9d23", "0x00812f50"],
+      "recordKey": "006a9c90 asm 006a9d23 CALL 0x00812f50; C lines 67-150 (mode 1/2/3/5/6/7 clamps); 00812f50 lines 27-48 (in_ECX+0x14/0x18/0x1c/0x20 bounds)",
+      "preconditions": ["+0x184 != 0", "+0x3d4 == 0"],
+      "limitations": ["0x00812f50 的两个分支（grid 类型 9..12 走网格中心投影，否则走房间矩形）哪个适用于 Boom Fly 的碰撞未闭合"],
+      "inferences": ["水平墙/竖直墙由该夹取与法向逐轴累加产生；角落命中会同时得到两轴法向"]
+    },
+    {
+      "id": "F12",
+      "claim": "反弹公式（0x006a9c90 尾部）：法向 (local_38,local_34) 先在 0x006aaa52 经 0x00a0ffc0 就地归一化（0x00a0ffc0 = v/=sqrt(v·v)），存入 +0x19c/+0x1a0；dot = -(n·v)（0x6aad6f 之前的 fVar18）；若 dot>=0（正在离开障碍）直接返回不反弹；否则 restitution = dot*1.8-0.1（0x006aad37 之前，含按 type 的 1.4/1.2 特例），v += restitution*n；最后 v *= (1 - 0.5*(-dot)/|v|²)。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S1"],
+      "instructionAddresses": ["0x006aaa52", "0x006aad37", "0x006aad4a", "0x006aad5a", "0x006aad6f", "0x006aad83", "0x006aad9e"],
+      "recordKey": "006a9c90 asm: LEA ECX,[ESP+0x48]; CALL 0x00a0ffc0 ; MULSS XMM0,[EDI+0x19c]; ADDSS XMM0,[EDI+0x360]",
+      "preconditions": ["碰撞点环非空 (+0x178 != +0x17c)", "|v|²>0", "存在阻断类别格"],
+      "limitations": ["法向累加后是否还有其它增益未闭合；1.8/0.1 常量所在地址未逐字节读取（取反编译字面值）"],
+      "inferences": ["反弹不是完美镜面：法向分量被 -0.8 倍并加 -0.1 偏移，另有 (1-0.5*|dot|/|v|²) 的整体衰减"]
+    },
+    {
+      "id": "F13",
+      "claim": "越岩石由类别谓词决定，且“walls”模式确实只让一部分格子阻挡：0x007f0800 返回 4=越界(p<0)、0=空(id<1000)、1=id 3000..3999、3=id>=4000、活体网格实体返回其 +0x3c。0x006a9c90 的环采样按模式选谓词——模式 5: 类别!=0 阻挡；模式 7: !=1；模式 6: !=0 且 !=1；默认（含模式 3）: 仅类别==4 或 ==5 阻挡，其余（含 0/1/3）视为可通行。因此 entity 25 的 12 点环不会把岩石(1/3) 当阻挡，只对越界/类别 5 生效，同时靠 0x00812f50 的矩形夹取保证不出房间。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4", "S11"],
+      "instructionAddresses": ["0x006a9c90", "0x007f0800"],
+      "recordKey": "006a9c90 C lines 227,254,287,393,539,562,587,609 (class predicates per mode); 007f0800 returns 0/1/3/4",
+      "preconditions": ["房间网格表在 in_ECX+0x24/+0x76c"],
+      "limitations": ["把 0/1/3/4/5 命名回“空/岩石/墙/坑”需要网格实体侧的类别表，本卡未闭合；与 NATIVE-INPUT-COLLISION.md 记录的 12/6 次迭代属于玩家路径 0x6ab440，与 0x6a9c90 的 12/8/6/8 不是同一函数"],
+      "inferences": ["“越岩石”= 类别谓词放行 + 矩形夹取兜底；不能仅凭 walls 标签断定会有岩石碰撞"]
+    },
+    {
+      "id": "F14",
+      "claim": "出生阻塞/短路：0x006a9c90 开头 param==0 时先清 +0x190；若 +0x3d4 != 0 直接返回；+0x184==0 直接返回；碰撞点环为空 (+0x178==+0x17c) 时在采样前就返回（位置会被 1/2/3/5/6/7 分支夹取但不会反弹）。param=1(queryOnly) 时只纠位置、不写 +0x194/+0x198 旧速度、不置 +0x190、不改速度。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4"],
+      "instructionAddresses": ["0x006a9c90"],
+      "recordKey": "006a9c90 C lines 53-62, 203-206, 405-411",
+      "preconditions": ["+0x3d4 为“本帧不做碰撞”标志（命名未闭合）"],
+      "limitations": ["+0x3d4 的写入者与语义未查明；出生瞬间的时序未做运行时观察"],
+      "inferences": ["出生在墙里时靠夹取+二分位置纠偏推出，而不是靠反弹"]
+    },
+    {
+      "id": "F15",
+      "claim": "0x006a9c90 还有 mode-4/网格实体分支（模式 4 = 坑/地面：用 0x007f0780 取当前格类别，4/5 时做推出，并且只对 type 3 的某些变体做特殊交互），以及模式 6 里针对 0x4b 变体的轿子式交互；这些不属于普通 Boom Fly（模式 3）。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S4"],
+      "instructionAddresses": ["0x006a9c90"],
+      "recordKey": "006a9c90 C lines 152-202 (mode 4) and 294-373 (mode 6 special)",
+      "preconditions": ["+0x184 in {4,6}"],
+      "limitations": ["仅说明存在性，未逐条闭合其数值行为（超出本卡）"],
+      "inferences": ["普通变体不会走这些分支"]
+    },
+    {
+      "id": "F16",
+      "claim": "状态机（普通变体可见部分，均在 0x0050f280 内）：state 0 初始化 -> 4；state 4 = 巡航（走公共尾部 0x0050fd83）；state 5 = 把 +0x334/+0x338 回填到 velocity 后回 4，并在 +0x190==0 时清空 +0x334/+0x338；state 0x10 = 减速到 (+0x334,+0x338)：velocity = (spare - pos)*0.1，同时 +0x350/+0xbb0 做弹簧；state 8/9 只由 variant 4/6 路径写入；[+0x173]!=0（已死）时跳过状态分支直接走摩擦与死亡分支。函数内实际写 +0xb64 的值只有 4、8、9。",
+      "evidenceLevel": "static-instruction",
+      "sourceIds": ["S3", "S17", "S1"],
+      "instructionAddresses": ["0x0050f4ca", "0x0050f4e7", "0x0050f4ed", "0x0050f537", "0x0050f546", "0x0050f62e", "0x0050f655", "0x0050f798", "0x0050fd74", "0x005106f9"],
+      "recordKey": "0050f280: MOV [EDI+0xb64] sites = 0x4 (0050f330/0050f537/0050f798), 0x8 (0050fd74), 0x9 (005106f9)",
+      "preconditions": ["state 是共享字段 +0xb64"],
+      "limitations": ["state 3/6/7 的比较块位于 0x0050f69a..0x0050fb62，本次只读到结构未逐条展开；哪些外部写入者把它们设成 3/6/7 未查明"],
+      "inferences": ["普通变体生命周期就是 0->4(巡航)->(死) 这一条主线"]
+    },
+    {
+      "id": "F17",
+      "claim": "动画更新顺序：AI 只通过 0x0040a380 对 +0x48 处的动画组件下发标签（例如 0x0050fb69/0x0050fd7e），anm2 的默认动画 Fly 是 2 帧循环、Appear 存在、无 Death/Die；帧推进由通用更新侧完成（顺序见 F2）。state 0 不显式播 Appear。",
+      "evidenceLevel": "resource-record",
+      "sourceIds": ["S3", "S13", "S14", "S17"],
+      "instructionAddresses": ["0x0050fb69", "0x0050fd7e", "0x0040a380"],
+      "recordKey": "025.000_Boom Fly.anm2 DefaultAnimation=Fly; 0050f280 CALL 0x0040a380 with label strings",
+      "preconditions": ["+0x48 是动画/标签组件"],
+      "limitations": ["“帧推进在 0x6ae820 内”来自文档 S14 的 §1.2，本次未逐指令核对 0x6ae820 的动画推进段"],
+      "inferences": ["AI 读到的是上一帧的动画事件掩码，因此顺序不能颠倒"]
+    }
+  ],
+  "interface": {
+    "inputs": [
+      { "field": "_entity", "offset": "+0x28", "width": "int32", "unit": "EntityType", "note": "分派键；25=BOOM_FLY" },
+      { "field": "variant", "offset": "+0x2c", "width": "int32", "unit": "enum", "note": "0=普通；本卡只覆盖 0" },
+      { "field": "AI state", "offset": "+0xb64", "width": "int32", "unit": "enum", "note": "0/4/5/8/9/0x10 等；本函数只写 4/8/9" },
+      { "field": "grid collision mode", "offset": "+0x184", "width": "int32", "unit": "enum", "note": "由 config 字符串决定：none=0 walls=3 ground=5 nopits=6；Boom Fly=3" },
+      { "field": "step q", "offset": "+0x39c", "width": "float32", "unit": "dimensionless", "note": "宿主每帧设；本卡不推断其来源、不猜数值" },
+      { "field": "RNG", "width": "uint32", "unit": "draw", "note": "0x006eef60；初始化 1 次" }
+    ],
+    "persistentState": [
+      { "field": "position", "offset": "+0x33c/+0x340", "width": "float32 x2", "unit": "native units (40 units = 1 tile)" },
+      { "field": "velocity", "offset": "+0x360/+0x364", "width": "float32 x2", "unit": "native units per step at q=1" },
+      { "field": "friction used this update", "offset": "+0x36c", "width": "float32", "unit": "dimensionless", "note": "AI 乘 0.9；0x6ae820 末尾回填 +0x368" },
+      { "field": "base friction", "offset": "+0x368", "width": "float32", "unit": "dimensionless", "note": "= config friction = 1.0" },
+      { "field": "spare vec2", "offset": "+0x334/+0x338", "width": "float32 x2", "note": "state 5 回填成速度；state 0x10 当作目标位置用——同一字段两种用法" },
+      { "field": "collision-point ring", "offset": "+0x178 (begin) / +0x17c (end)", "width": "float32 x2 each", "note": "count=(end-begin)/8=numGridCollisionPoints=12" },
+      { "field": "collided-with-grid byte", "offset": "+0x190", "width": "uint8", "note": "由 0x6a9c90 写；Lua 暴露名 CollidesWithGrid" },
+      { "field": "saved old velocity", "offset": "+0x194/+0x198", "width": "float32 x2" },
+      { "field": "collision normal", "offset": "+0x19c/+0x1a0", "width": "float32 x2", "note": "0x6a9c90 写入的“离开障碍”单位法向" },
+      { "field": "dead/exploded byte", "offset": "+0x173", "width": "uint8" },
+      { "field": "flags", "offset": "+0x168/+0x16c", "width": "uint32 x2", "note": "0x200=冻结语义、0x20000000、0x4000(插值) 等" },
+      { "field": "target id", "offset": "+0xf1c", "width": "int32", "note": "-1 = 无目标" },
+      { "field": "rotation/speed accumulator", "offset": "+0x350", "width": "float32" },
+      { "field": "rotation velocity", "offset": "+0xbb0", "width": "float32" }
+    ],
+    "outputs": [
+      { "field": "velocity", "offset": "+0x360/+0x364", "note": "consumer = 0x6ae820 的积分；再由 0x6a9c90 在碰撞后改" },
+      { "field": "position", "offset": "+0x33c/+0x340", "note": "由 0x6ae820 与 0x6a9c90 共同写" },
+      { "field": "collided byte", "offset": "+0x190", "note": "供动画/AI/脚本读" },
+      { "field": "animation label", "offset": "+0x48 component", "note": "0x0040a380" }
+    ],
+    "units": [
+      "position: 原生单位，房间格心 x=(index%w)*40+40, y=(index/w)*40+120（格距 40）",
+      "velocity: 每步原生单位（q=1 时即每逻辑步位移）；不含“每秒像素”换算",
+      "friction/q/angle: 无量纲 / 无量纲 / 弧度",
+      "restitution: dot*1.8-0.1 中的 1.8 与 0.1 均为无量纲"
+    ],
+    "updateOrder": [
+      "[0] 宿主设 q=+0x39c（来源未追，不猜）",
+      "[1] AI 分派 0x006c2990 -> 0x0050f280：state 0 消耗 1 次 RNG 并写初速；其余状态先做 +0x36c *= 0.9，再按状态分支；state 4 走 0x0050fd83 尾部：读 speed、取 sign(v)、v += speed*q/+0x36c",
+      "[2] 通用更新 0x006ae820（LAB_006aeb95）：a = f/(f+q-f*q)（q=1 时 a=f），v *= a，p += q*v（先 y 后 x 的舍入顺序须保留），最后 +0x36c = +0x368",
+      "[3] 碰撞遍历 0x00419e70：逐实体 type!=1 且 !=7 -> 0x006a9c90(param=0)：清 +0x190 -> 0x00812f50 夹取房间矩形 -> 环采样 -> 法向/反弹/二分位置纠偏 -> 写 +0x190、+0x194/+0x198、+0x19c/+0x1a0"
+    ],
+    "rngEffects": [
+      "0x006eef60 是全局游戏 RNG（uint32）。初始化方向恰消耗 1 次；state 9 的投射物生成每份消耗 3 次；普通变体 state 4 巡航帧 0 次。"
+    ]
+  },
+  "vectors": [
+    {
+      "id": "V1-init-direction",
+      "inputs": { "state": 0, "rng_u32": "r", "one_over_2pow32": "0x2f800000", "two_pi": "0x40c90fdb (=0x4048f5c3(pi) 用 pi*2 形式)" },
+      "expected": "angle = (double)r * 2.3283064e-10 * 2*pi ; velocity.x = cos(angle) ; velocity.y = sin(angle) ; state=4 ; +0x184=3 (|v|=1.0)",
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S3", "S17"],
+      "calculation": "0050f280 asm 0050f344 CALL 0x006eef60; 0050f361 MULSS [0x00ba9ff4]; 0050f369 MULSS [0x00baa704]; 0050f37b CALL 0x0041d540 -> [+0x360]; 0050f38c CALL 0x0041d520 -> [+0x364]; 0050f330 MOV [+0xb64],4; 0050f33a MOV [+0x184],3",
+      "limitations": "quadrant/顺序按反编译导出命名；未做运行时观测"
+    },
+    {
+      "id": "V2-empty-room-cruise",
+      "inputs": { "state": 4, "variant": 0, "baseFriction": 1.0, "frictionUsed": 0.9, "speed": 0.45, "q": 1.0, "target": "none (+0xf1c == -1)", "isRoomFlag0x9be080": 0, "noCollision": true, "v0": "(1.0*cos a, 1.0*sin a)" },
+      "expected": "逐帧 V_{n+1} = 0.9*V_n + 0.45*sign(V_n) 分量式；闭式 V_n = 4.5 - 3.5*0.9^n（同号分量）。位置 p_{n+1} = p_n + V_{n+1}。初速 1.0 起算：V_1=1.35, V_2=1.665, V_3=1.9485, V_4=2.20365, V_5=2.433285，终端 4.5（原生单位/步）。",
+      "basis": "static-prediction",
+      "sourceIds": ["S1", "S8", "S12", "S17"],
+      "calculation": "AI: f=0.9, V_a = V + 0.45*sign(V)/f = V + 0.5*sign(V); 0x6ae820 (q=1): a=f=0.9, V' = 0.9*V_a = 0.9V+0.45*sign(V); p += q*V'。fixed point 0.45/0.1=4.5",
+      "limitations": "成立条件：baseFriction 恰为 1.0、无目标项、无碰撞、0x009be080 返回 0；若宿主未在 AI 前回填 +0x36c=+0x368，则 0.9 会连乘、闭式不成立"
+    },
+    {
+      "id": "V3-horizontal-wall-bounce",
+      "inputs": { "mode": 3, "normal": "n=(-1,0) 或 (1,0)（累加环采样得到，0x6aaa52 处归一化）", "v_in": "(4.5, 0) 朝墙", "restitution_formula": "dot*1.8-0.1, dot=-(n.v)", "damping": "1 - 0.5*(-dot)/|v_after_add|^2" },
+      "expected": "n=(1,0), v=(4.5,0): dot=-4.5; restitution=-8.2; v1x=4.5-8.2=-3.7; |v1|²=13.69; damp=1-0.5*4.5/13.69=0.83564; v2x=-3.0919 → 以约 3.09 反向离开（进 4.5 出约 3.09，约 69%）。同时位置被二分沿 n 纠偏回墙内。",
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "006a9c90: dot=-(n.v) at 0x6aad6f-ctx; restitution=dot*1.8-0.1; [+0x360]+=rest*n at 0x6aad3a; |v|^2 at 0x6aad6f..0x6aad83; damping=1-0.5*(-dot)/|v|² at line 622",
+      "limitations": "1.8/0.1 取反编译字面值未逐字节读常量；法向归一化已由 0x006aaa52 的 0x00a0ffc0 保证；若环采样未命中（只有矩形夹取命中）则不反弹、只夹位置"
+    },
+    {
+      "id": "V4-vertical-wall-bounce",
+      "inputs": { "mode": 3, "n": "(0,1)", "v_in": "(0,4.5)" },
+      "expected": "同 V3 换成 y 轴：dot=-4.5, restitution=-8.2, v1y=-3.7, 阻尼后 v2y≈-3.0919",
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "同 V3，分量独立累加",
+      "limitations": "同 V3"
+    },
+    {
+      "id": "V5-corner-bounce",
+      "inputs": { "mode": 3, "n": "归一化后的 (±1,±1)/sqrt(2)（两轴同时累加）", "v_in": "朝两墙的 (vx,vy)" },
+      "expected": "n̂ = (sx,sy)/sqrt(2)，dot = -(n̂·v) = -(|vx|+|vy|)/sqrt(2)（朝角落时）；restitution = 1.8*dot-0.1；v += restitution*n̂ → 两分量同时被压回；随后整体阻尼。方向反转并衰减，不产生贴墙滑动。",
+      "basis": "static-prediction",
+      "sourceIds": ["S4"],
+      "calculation": "mode 3 分支对 x/y 各累加一次符号（C lines 129-146），归一化在 0x006aaa52，反弹在 0x006aad37",
+      "limitations": "未给具体数值（取决于进入角落的 vx/vy 与环上被命中的点数）；法向是“环上被阻点偏移之和”的方向，不是几何角平分线，故不能断言等于 (±1,±1)/sqrt2"
+    },
+    {
+      "id": "V6-rock-pass-through",
+      "inputs": { "mode": 3, "ring_count": 12, "ring_radius": 13, "scale": "config 缩放（+0x370/+0x374/+0x378）", "cell_class_rock": "1 或 3", "cell_class_wall": 4 },
+      "expected": "环点落在类别 1/3 的格子时不进入 local_6c/local_70（不累加、不反弹），也不进入二分阻断判定 → 飞过岩石；只有类别 4（越界）或 5 触发。因此“越岩石”成立的最小充分条件就是默认谓词 (class != 4 && class != 5)。",
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S11"],
+      "calculation": "006a9c90 C lines 393 (`if ((iVar7 == 4) || (iVar7 == 5))`) 与 609 (`if ((iVar9 != 4) && (iVar9 != 5))`)",
+      "limitations": "把 1/3 命名成“岩石”需要网格实体侧类别表；本卡只证明 0/1/3 被放行、4/5 被阻挡"
+    },
+    {
+      "id": "V7-spawn-inside-wall",
+      "inputs": { "mode": 3, "spawn_pos": "在墙格内", "flag_0x3d4": 0, "ring": "非空" },
+      "expected": "先被 0x00812f50 夹回房间矩形（+0x190=1 且法向按轴记录），再由环采样/二分沿 -n̂ 把位置推出，速度按 V3/V4 的公式改；若环采样未命中则仅夹取并写 +0x19c/+0x1a0、速度不变（早退 405-411）。若 +0x3d4 != 0 则本帧完全不处理。",
+      "basis": "static-prediction",
+      "sourceIds": ["S4", "S5"],
+      "calculation": "006a9c90 C lines 56-58 (+0x3d4 early-out), 67 (0x00812f50), 405-411 (no-contact early-out), 618-619 (position correction)",
+      "limitations": "+0x3d4 的写入者/语义未闭合，出生瞬间的先后顺序未做运行时观察"
+    },
+    {
+      "id": "V8-rng-budget",
+      "inputs": { "path": "spawn -> state 4 cruise (no target, no death)", "frames": "n" },
+      "expected": "RNG 总数 = 1（仅初始化）；state 4 每帧 0 次。",
+      "basis": "static-prediction",
+      "sourceIds": ["S17"],
+      "calculation": "CALL 0x006eef60 站点：0050f344（init）与 state 8/9/variant 块",
+      "limitations": "若走 state 9（生成投射物）或变体块，会额外消耗；那些路径不在本卡范围内"
+    }
+  ],
+  "checks": [
+    { "name": "JSON 结构符合 OUTPUT-TEMPLATE.json", "status": "passed", "evidenceFile": "result.json / sources.json / vectors.json / checks.json", "limitation": "五个合同文件均已生成；JSON 由本机 python -m json.tool 解析通过（见 checks.json 备注）" },
+    { "name": "目标 EXE hash 与卡片一致", "status": "passed", "evidenceFile": "certutil -hashfile isaac-ng.exe SHA256", "limitation": "只验证 hash，不启动进程" },
+    { "name": "分派表字节级复核（case 0x0c = type 25 only）", "status": "passed", "evidenceFile": "evidence/dispatch-table-decode.txt", "limitation": "表解码 + 调用点交叉验证（65c 唯一调用点）" },
+    { "name": "唯一调用点 = 0x006c2d16", "status": "passed", "evidenceFile": "evidence/dispatch-callers-0050f280.txt", "limitation": "来自既有导出 callers 查询" },
+    { "name": "常量逐字节读取", "status": "passed", "evidenceFile": "evidence/constants-pe_rva_read.txt", "limitation": "16 个 .rdata 常量；未读 1.8/0.1/0.5 三个反弹常量" },
+    { "name": "碰撞消费者定位（非玩家 -> 0x6a9c90）", "status": "passed", "evidenceFile": "evidence/collision-consumer-00419e70.txt", "limitation": "只证明该遍历的自身分派；未闭合其游戏循环祖先" },
+    { "name": "模式字段来源（config 字符串 -> +0x184）", "status": "passed", "evidenceFile": "S6 反编译 + S12 配置记录", "limitation": "字符串比较例程大小写语义未逐字节核对" },
+    { "name": "运行时验证（自然运行/准备执行）", "status": "not-run", "evidenceFile": null, "limitation": "本卡按规则不做动态实验：不启动原 EXE、不做插桩、不做内存读写" },
+    { "name": "状态 3/6/7 与 +0xf1c 目标分支闭合", "status": "failed", "evidenceFile": null, "limitation": "0x0050f69a..0x0050fb62 只读到结构；+0xf1c 的写入者与 0x006d82d0 返回值语义未查明" },
+    { "name": "网格类别到障碍物名称的映射", "status": "failed", "evidenceFile": null, "limitation": "0x007f0800 的返回值只到数值 0/1/3/4/5；实体侧类别表未查" }
+  ],
+  "unknowns": [
+    {
+      "question": "state 3 / 6 / 7 三个分支的完整语义，以及谁把 +0xb64 设成这些值",
+      "searched": "0x0050f280 全量 asm（1324 条）中所有 +0xb64 访问点；0x0050f4e7/0x0050f641 两处分派头；写入点只有 4/8/9",
+      "dependsOn": "AI 状态字段 +0xb64 的外部写入者",
+      "nextQuery": "在 instructions.jsonl.gz 里扫 \"0xb64\" 的写指令（mov dword ptr [reg+0xb64]），排除 0x0050f280 自身，列出所有写入函数并逐个看其前置条件"
+    },
+    {
+      "question": "+0xf1c（目标 id）的写入者、0x006d82d0 的返回向量语义",
+      "searched": "0x0050f280 asm 0x0050fe4a..0x0050feac；callees(0x0050f280) 中 0x006d82d0 一处",
+      "dependsOn": "目标搜寻/敌人定位子系统",
+      "nextQuery": "pseudo 006d82d0 全读 + callers(006d82d0)；再扫 \"0xf1c\" 写入点，确认是否等于玩家/最近实体 id"
+    },
+    {
+      "question": "网格类别 0/1/3/4/5 分别对应哪些障碍物；岩石到底落在哪一类",
+      "searched": "0x007f0800 的返回值分支（<0->4, id<1000->0, 3000..3999->1, >=4000->3, 活体实体->+0x3c）；0x006a9c90 各模式的类别谓词",
+      "dependsOn": "网格实体（GridEntity）侧的类别字段 +0x3c 写入者与房间 +0x24/+0x76c 表的内容",
+      "nextQuery": "找 007f0800 里 iVar2+0x3c 的写入者（网格实体构造），再找 id 打包规则（type*1000+...）的生成处，确定 1000/3000/4000 阈值对应的类型名"
+    },
+    {
+      "question": "0x00812f50 的网格中心投影分支（grid 类型 9..12）与矩形夹取分支，哪个覆盖 Boom Fly；房间 +0x14/+0x18/+0x1c/+0x20 是内墙还是外墙",
+      "searched": "0x00812f50 全文（117 行）；0x006a9c90 调用点 0x006a9c?? 传 (0,0,0)",
+      "dependsOn": "房间对象 0x0064bxxx 的字段语义",
+      "nextQuery": "找 0x00812f50 的 in_ECX 是谁（调用点 ECX 来源），并读房间 +0x14/+0x18/+0x1c/+0x20 的写入者"
+    },
+    {
+      "question": "+0x3d4（本帧禁止碰撞/冻结）与 +0x190 的完整生命周期",
+      "searched": "0x006a9c90 开头；+0x190 的 setter 在 0x006a9c90 与 0x00665a80(getter)",
+      "dependsOn": "实体冻结/传送等系统的字段",
+      "nextQuery": "扫 \"0x3d4\" 写入点，列出全部写入函数与其条件"
+    },
+    {
+      "question": "0x009be080(9, DAT_00c71678+0x1baa8, 1) 的判据（决定 speed 是否降到 0.25）",
+      "searched": "0x0050fde1 调用点；未读函数体",
+      "dependsOn": "全局 0x1baa8 处对象",
+      "nextQuery": "pseudo 009be080 全读，确认参数 9 的含义与返回布尔语义"
+    }
+  ],
+  "integrationNotes": [
+    "移植顺序不能颠倒：AI 先写 velocity/friction，再由通用更新积分位置，最后由碰撞遍历改速度/位置。若在自己的引擎里把碰撞放在积分前，会得到不同的反弹点。",
+    "0x36c 是“本次积分用的摩擦”，0x368 是基准值；每帧 AI 先把 0x36c 乘 0.9 再积分，积分末尾回填。若复刻时只保留一个摩擦字段，等价形式是 f=0.9*base 且 AI 直接用 f 做除数。",
+    "反弹不是镜面：v += (dot*1.8-0.1)*n̂ 再做整体 (1-0.5*|dot|/|v|²) 衰减。不要用“完美弹性”替代。",
+    "gridCollision=walls 的真实语义 = “只被越界(类别4)/类别5 阻挡 + 被房间矩形夹回”，岩石(类别 0/1/3)不阻挡。把它实现成“与所有网格实体碰撞”会与原生不符。",
+    "固定 12 个环采样点（radius 13 × config 缩放）决定了碰撞的“粗细”：它不是圆形包围盒的精确圆，而是 12 边形近似。",
+    "adaptation（留给 Claude/实现方决定）：0x009be080 与 +0xf1c 目标分支未闭合，若在自研模式里需要“同速巡航”，可用 V2 的闭式（f=0.9, speed=0.45, 终端 4.5 原生单位/步）作为占位，但必须标记为未验证的替代。",
+    "本卡不含其他变体、死亡爆炸（variant 0 -> 0x00700060 半径 40）与 state 9 投射物，避免把非普通变体行为并入。"
+  ],
+  "runtimeIntegrated": false,
+  "gameFilesModified": false,
+  "milestoneAcceptanceClaimed": false
+}

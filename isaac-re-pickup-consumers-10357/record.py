@@ -1,0 +1,19 @@
+from pathlib import Path
+import hashlib,json,datetime as dt,collections
+N=Path(__file__).parent;W=Path('F:/xuhuohua/skyfall-bastion/isaac-survivors');Q=W/'qa/reward-resource-pipeline';now=dt.datetime.now(dt.timezone.utc);uid='reward-resource-pipeline-10356';doc='docs/REWARD-RESOURCE-PIPELINE.md';ev='qa/reward-resource-pipeline/verification.json'
+def read(f):return json.loads(f.read_bytes())
+def replace(f,obj):
+ raw=f.read_bytes();nl=b'\r\n' if raw.count(b'\r\n')==raw.count(b'\n') and b'\n' in raw else b'\n';out=(json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode().replace(b'\n',nl);f.write_bytes(out)
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+s=read(Q/'contact.json');summ=dict(unit=uid,demoVersion='1.03.56',newPlayableItems=0,nativeComplete=False,acceptedMilestonesAdded=0,counts=s['counts'],selector=dict(baseline=5142,independentUnlocks=1088,rare=48,total=6278,wrongModelsRejected=7),producer=dict(covered=222,otherTypes=250,joinedProfiles=444,families=[94,131,271,362,500]),world=dict(total=60,fromProducer=18,explicit=42,sourceSha256=s['peSha256'],contacts='direct prepared player collision; no broadphase'),ghidraHelpers=read(N/'ghidra-helpers.json')['evidence_id'],repro={f:sha(N/f) for f in ['matrix-a.json','mixed-a.json','rare-a.json','joined-selection-a.json','end-to-end-a.json','full_selector.py','joined.py','live_batch.py','producer_join.py','matrix.py','rare.py','mixed.py']},packageUnchangedSHA256=sha(W/'SKYFALL-DESCENT.html'),localRawDirectory=str(N),focused=13,release=False)
+assert summ['packageUnchangedSHA256']==read(W/'qa/v1.03.56/verification-summary.json')['portable']['sha256']
+(Q/'verification.json').write_text(json.dumps(summ,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+p=W/'migration-progress.json';j=read(p);assert j['playableVersion']=='1.03.56' and not any(d['id']==uid for d in j['workUnits']);j['workUnits'].append(dict(id=uid,title='五种跟班共用资源选择器及拾取生命周期取证（非新增可玩）',version='1.03.56',at=now.isoformat(),status='verified-bounded',source=doc,verification=ev,runtimeIntegrated=False,newPlayableItems=0,nativeComplete=False,acceptedMilestonesAdded=0));j['updatedAt']=now.isoformat();j['nextWork']='先将已验证的普通硬币与炸弹收取共用消费者接入生产：入账一次、99 上限、Collect 延迟消失、音效与 AI 排除；再补幸运/金色币、黏币解除、危险炸弹与福袋内部生成。按依赖成批开放 94/131/271/362/500，389 仍需符文选择。不要重跑已闭合的 6,278 组选择器作为新增进展。';replace(p,j)
+p=W/'migration/status.json';j=read(p)
+notes={94:('Ordinary coins collected; sticky coin remains; special coin consumers incomplete.','普通硬币收取与黏币触碰已取证；幸运/金色币消费者未闭合。'),131:('Bomb wallet and hazard spawn requests captured; live bomb lifecycle incomplete.','单双炸弹入账、金炸弹标记及危险炸弹生成请求已取证；特殊实体未闭合。'),271:('Coin and bomb legs have downstream evidence; mixed rewards incomplete.','硬币和炸弹支路取得下游证据；混合掉落未闭合。'),362:('Coin and bomb legs have downstream evidence; other rewards incomplete.','硬币和炸弹支路取得下游证据；其他奖励未闭合。'),500:('Regular and black sack selection verified; sack contents unresolved.','普通与黑福袋选择器已验证；开袋的实际内容仍未闭合。')}
+for k,msg in notes.items():
+ id=next(k2 for k2 in j['entries'] if k2.startswith('familiars:collectible:'+str(k)+'@'));entry=j['entries'][id];assert entry['state']=='partial';entry['note']=list(msg);entry['evidence']+= [doc,ev];entry['reviewedAt']=now.isoformat()
+j['updatedAt']=now.isoformat();replace(p,j)
+for name,line in [('progress.md','五种跟班清房奖励共用选择器：6,278 个准备态、222 个实际生产请求、60 个原版生命周期场景。34 次收取到消失，3 次黏币保留、10 次危险炸弹生成请求，13 次未闭合。未改独立包或道具池。'),('docs/NATIVE-MECHANICS-NEXT.md','当前奖励消费者下一步以普通硬币/炸弹入账与收取动画为先；未闭合的特殊币、危险炸弹和袋内掉落不入池。'),('docs/EIGHT-BATCH-ENGINE.md','跟班清房奖励已由旧的局部选择窗口推进至整函数及实际拾取生命周期；这是 1.03.56 上的取证，不增加可玩数量。')]:
+ p=W/name;raw=p.read_bytes();nl=b'\r\n' if raw.count(b'\r\n')==raw.count(b'\n') else b'\n';p.open('ab').write(nl+('## '+now.date().isoformat()+' · 共用资源消费者批量证据\n'+line+' 见 ['+doc.split('/')[-1]+']('+('' if name.startswith('docs/') else 'docs/')+doc.split('/')[-1]+')。\n').encode().replace(b'\n',nl))
+

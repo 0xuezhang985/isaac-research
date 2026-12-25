@@ -1,0 +1,103 @@
+00a17f40: push ebp
+00a17f41: mov ebp, esp
+00a17f43: push -1
+00a17f45: push 0xb11067
+00a17f4a: mov eax, dword ptr fs:[0]
+00a17f50: push eax
+00a17f51: sub esp, 0xc
+00a17f54: push ebx
+00a17f55: push esi
+00a17f56: push edi
+00a17f57: mov eax, dword ptr [0xbf93b4]
+00a17f5c: xor eax, ebp
+00a17f5e: push eax
+00a17f5f: lea eax, [ebp - 0xc]
+00a17f62: mov dword ptr fs:[0], eax
+00a17f68: mov edi, ecx
+00a17f6a: mov dword ptr [ebp - 0x10], edi
+00a17f6d: mov ebx, dword ptr [ebp + 8]
+00a17f70: test ebx, ebx
+00a17f72: je 0xa18057
+00a17f78: cmp byte ptr [ebx], 0
+00a17f7b: je 0xa18057
+00a17f81: mov ecx, ebx
+00a17f83: call 0xa159d0
+00a17f88: mov esi, eax
+00a17f8a: mov dword ptr [ebp + 8], eax
+00a17f8d: and esi, 0x7fff
+00a17f93: mov edi, dword ptr [edi + esi*4 + 0x108]
+00a17f9a: test edi, edi
+00a17f9c: je 0xa18057
+00a17fa2: push ecx
+00a17fa3: mov ecx, ebx
+00a17fa5: call 0xa15ab0
+00a17faa: mov edx, dword ptr [ebp - 0x10]
+00a17fad: add esp, 4
+00a17fb0: mov ebx, dword ptr [ebp + 8]
+00a17fb3: xor ecx, ecx
+00a17fb5: mov dword ptr [ebp - 0x14], eax
+00a17fb8: cmp dword ptr [edi + 4], ebx
+00a17fbb: jne 0xa17fc2
+00a17fbd: cmp dword ptr [edi + 8], eax
+00a17fc0: je 0xa17fe1
+00a17fc2: mov eax, ecx
+00a17fc4: inc ecx
+00a17fc5: cmp eax, 0x8000
+00a17fca: jae 0xa17fe1
+00a17fcc: mov eax, dword ptr [ebp - 0x14]
+00a17fcf: inc esi
+00a17fd0: and esi, 0x7fff
+00a17fd6: mov edi, dword ptr [edx + esi*4 + 0x108]
+00a17fdd: test edi, edi
+00a17fdf: jne 0xa17fb8
+00a17fe1: cmp dword ptr [edx + esi*4 + 0x108], 0
+00a17fe9: lea edi, [edx + esi*4]
+00a17fec: je 0xa18057
+00a17fee: cmp ecx, 0x8000
+00a17ff4: jae 0xa18057
+00a17ff6: mov esi, dword ptr [ebp + 0xc]
+00a17ff9: test esi, esi
+00a17ffb: je 0xa18041
+00a17ffd: push 0xc2c
+00a18002: call 0xa0f4c0
+00a18007: add esp, 4
+00a1800a: mov dword ptr [ebp + 8], eax
+00a1800d: mov dword ptr [ebp - 4], 0
+00a18014: test eax, eax
+00a18016: je 0xa1803d
+00a18018: push dword ptr [edi + 0x108]
+00a1801e: mov ecx, eax
+00a18020: call 0xa68a50
+00a18025: mov dword ptr [esi], eax
+00a18027: mov al, 1
+00a18029: mov ecx, dword ptr [ebp - 0xc]
+00a1802c: mov dword ptr fs:[0], ecx
+00a18033: pop ecx
+00a18034: pop edi
+00a18035: pop esi
+00a18036: pop ebx
+00a18037: mov esp, ebp
+00a18039: pop ebp
+00a1803a: ret 8
+00a1803d: xor eax, eax
+00a1803f: mov dword ptr [esi], eax
+00a18041: mov al, 1
+00a18043: mov ecx, dword ptr [ebp - 0xc]
+00a18046: mov dword ptr fs:[0], ecx
+00a1804d: pop ecx
+00a1804e: pop edi
+00a1804f: pop esi
+00a18050: pop ebx
+00a18051: mov esp, ebp
+00a18053: pop ebp
+00a18054: ret 8
+00a18057: xor al, al
+00a18059: mov ecx, dword ptr [ebp - 0xc]
+00a1805c: mov dword ptr fs:[0], ecx
+00a18063: pop ecx
+00a18064: pop edi
+00a18065: pop esi
+00a18066: pop ebx
+00a18067: mov esp, ebp
+00a18069: pop ebp
+00a1806a: ret 8

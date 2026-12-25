@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 243, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 239, in main
+    q=fixture();q['entry']='joined';q['initSetup']=row['input'];add(q,'same original factory/Init stack continues through warm binding')
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 199, in add
+    try:cases.append(dict(label=label,**h.run_bind(q)))
+                                        ^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 188, in run_bind
+    if joined:assert self.bindReturn==0x5cdba0
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

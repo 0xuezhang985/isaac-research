@@ -1,0 +1,142 @@
+{
+ "version": "0.52.0",
+ "verifiedAt": "2026-10-18T19:51:59.823Z",
+ "scope": "Batch C: a tolerated-consumer rule. A consumer carried by at least five items the port already ships (counted from assets/data.json plus the static base list) is tolerated, so a new passive whose only foreign consumers are tolerated enters as stats-only. One item landed: Bozo (513, damage +0.1, tolerated 0x7729d0 + 0x794e50). Also measured why the remaining statful candidates are still blocked.",
+ "ruleFiles": 100,
+ "ruleTests": 42604,
+ "ruleFailures": 0,
+ "updatedRuleFiles": {
+  "test/tear-items.test.mjs": "stats-only group is rule-agnostic: any \"stat only (...)\" classification that names \"not ported\" or \"tolerated\" passes, so new rules do not break the guard"
+ },
+ "updatedExpectations": [
+  "data.items 113 -> 114; treasure 61 -> 62",
+  "trial menu 116 -> 117 options"
+ ],
+ "gate": {
+  "combos": "3000 low-copy + 1000 high-copy native-vs-model combinations, 0 mismatches",
+  "perItem": "Bozo moves demo damage 3.500 -> 3.600, matching its native +0.1 sample"
+ },
+ "evidence": "qa/v0.52.0/browser-suite-summary.json",
+ "nativeInputs": {
+  "executable": "F:/xuhuohua/isaac-re-analysis/native_target/isaac-ng.exe",
+  "executableSha256": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+  "generator": "scripts/extract-native-item-stats.py (TOLERATED_CONSUMERS rule)",
+  "evidenceSha256": "a71f013b3b825211442e861383997a39f2bc576a8938513699d797e40aa86ad4",
+  "modelSha256": "56034892acbbc16fac772b2f6dd6c22daa28b3fe793e5a951d0e33b1dc73daa3",
+  "demoItems": 114,
+  "demoEntities": 50,
+  "ordinaryEnemies": 47,
+  "combos": 3000,
+  "combosHigh": 1000,
+  "comboMismatches": 0,
+  "comboMismatchesHigh": 0
+ },
+ "blockingAnalysis": {
+  "candidates": 78,
+  "admittedByTolerance": 1,
+  "reasons": {
+   "queried outside 0x763570 (multi-consumer)": 60,
+   "unsupported tear flags": 16,
+   "not in demo pools": 7,
+   "other xml attributes": 4
+  },
+  "reading": "the tolerated rule has almost no remaining reach because most statful candidates sit behind unsupported tear flags or multi-consumer sets; the flag/sprite gap is the real bottleneck"
+ },
+ "browserChecks": {
+  "total": 3427
+ },
+ "totalBrowserChecks": 3427,
+ "browserScripts": 48,
+ "browserSuiteSummary": "qa/v0.52.0/browser-suite-summary.json (all 48 scripts exit 0)",
+ "naturalRuns": 30,
+ "naturalWins": 8,
+ "naturalDeaths": 22,
+ "naturalTimedOut": 0,
+ "varianceStudy": {
+  "version": "0.47.0",
+  "runs": 75,
+  "wins": 28,
+  "winRate": 37.3,
+  "evidence": "qa/v0.47.0/variance-results.json"
+ },
+ "naturalWitnesses": {
+  "loss": {
+   "character": "magdalene",
+   "seed": 1,
+   "screen": "dead",
+   "seconds": 232.5,
+   "tried": [
+    {
+     "character": "magdalene",
+     "screen": "dead",
+     "time": 232.5
+    }
+   ]
+  },
+  "win": {
+   "character": "judas",
+   "seed": 5,
+   "screen": "won",
+   "seconds": 204.03,
+   "tried": [
+    {
+     "character": "judas",
+     "screen": "won",
+     "time": 204.03,
+     "seed": 5
+    }
+   ]
+  },
+  "note": "both witnesses took over 200 s, consistent with the longer games the floor-skip active creates"
+ },
+ "portable": {
+  "path": "SKYFALL-DESCENT.html",
+  "bytes": 6649496,
+  "sha256": "1566a087de5f932b3011337779db6d414237546ae0891fd64da67ba7265d03af",
+  "offlineRequests": 0,
+  "healthVersion": "0.52.0"
+ },
+ "health": {
+  "ok": true,
+  "game": "isaac-skyfall-descent",
+  "version": "0.52.0"
+ },
+ "assets": {
+  "characters": 5,
+  "items": 114,
+  "ordinaryEnemies": 47,
+  "bosses": 3,
+  "actors": 92,
+  "layerTracks": 1485,
+  "backup": "qa/v0.50.0/backup-pre-batchB"
+ },
+ "originals": {
+  "checked": 109,
+  "unchanged": 93,
+  "changed": [
+   "src/catalog.js",
+   "src/expedition.js",
+   "src/floors.js",
+   "src/main.js",
+   "src/survival.js",
+   "src/pixel/boss-art-loader.js",
+   "src/pixel/boss-redesign.js",
+   "src/pixel/boss-sheet-frames.js",
+   "src/pixel/creatures.js",
+   "src/pixel/fx-sprites.js",
+   "src/pixel/pixel-game-view.js",
+   "src/pixel/pixel-hud.js",
+   "src/pixel/pixel-view.js",
+   "src/pixel/sprites.js",
+   "index.html",
+   "package.json"
+  ],
+  "note": "Read-only comparison against qa/baseline.json; nothing restored or edited."
+ },
+ "acceptedMilestonesAdded": 0,
+ "limits": [
+  "Bozo is stats-only; 0x7729d0 and 0x794e50 behaviour is not ported",
+  "The tolerated rule admits almost nothing else; 16 statful items stay blocked by unsupported tear flags",
+  "Milestones remain 0/5: attribute fidelity is not gameplay fidelity"
+ ]
+}

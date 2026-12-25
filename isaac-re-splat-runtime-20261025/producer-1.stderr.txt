@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 60, in main
+    for variant in [0,9,16,27,33,34,38,40]:rows.append(dict(kind='geometry',**h.geometry(seed,variant)))
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 38, in geometry
+    self.setup(seed,variant);before=self.rng_snapshot();phase=self.run_window(0x66a0aa);sp=self.u.reg_read(X.UC_X86_REG_ESP);request=None
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 26, in setup
+    prior=self.prepare_world(seed,[0,0,0,.08,0,0,0,0,0,0,0])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\probe.py", line 95, in prepare_world
+    constructed=G.Harness.run_construct(self,G.fixture())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-effect-construction.py", line 77, in run_construct
+    prior=None;B.Harness.run_bind(self,B.fixture());actor=E.POOL
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-animation-bind.py", line 172, in run_bind
+    self.deathActive=False;D.Harness.prepare(self,D.fixture());actor=None;start={'bind':0x40bd50,'load':0x40db90,'add':0x40e110,'release':0x40e2b0}[q['entry']]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-damage-queue.py", line 66, in prepare
+    after=super().prepare(q);self.qfull=q;d=q['damage'];a=P.ACTORS+q['target']*P.STRIDE;self.counter=1000;self.pi(C.LUA,C.LUA+0x100);self.pi(0xc79c48,0);self.pi(0xc79c4c,0);self.pi(0xc7f600,0);self.pb(C.ROOM+0x72a1,d['roomFlag'])
+          ^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-poison-tick.py", line 47, in prepare
+    before=self.instructions;self.updating=False;after=P.Harness.run(self,q['setup']);self.preparationInstructions+=self.instructions-before
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\xuhuohua\skyfall-bastion\isaac-survivors\scripts\verify-native-add-poison.py", line 121, in run
+    self.u.emu_start(0x6ad500,END+1,count=300000)
+  File "F:\xuhuohua\isaac-re-analysis\python_deps\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Unhandled CPU exception (UC_ERR_EXCEPTION)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "F:\xuhuohua\isaac-re-splat-runtime-20261025\producer-probe.py", line 65, in main
+    (B/('failure-'+out.stem+'.json')).write_text(json.dumps(dict(completed=len(rows),pc=hex(h.u.reg_read(X.UC_X86_REG_EIP)),phase=h.phase),indent=2)+'\n',encoding='utf8');raise
+                                                                                                                                  ^^^^^^^
+AttributeError: 'Harness' object has no attribute 'phase'

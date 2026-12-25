@@ -1,0 +1,35 @@
+0067f580: push ebp
+0067f581: mov ebp, esp
+0067f583: push -1
+0067f585: push 0xaf7b6e
+0067f58a: mov eax, dword ptr fs:[0]
+0067f590: push eax
+0067f591: sub esp, 8
+0067f594: push esi
+0067f595: mov eax, dword ptr [0xbf93b4]
+0067f59a: xor eax, ebp
+0067f59c: push eax
+0067f59d: lea eax, [ebp - 0xc]
+0067f5a0: mov dword ptr fs:[0], eax
+0067f5a6: mov eax, edx
+0067f5a8: mov esi, ecx
+0067f5aa: mov dword ptr [ebp - 0x14], esi
+0067f5ad: mov dword ptr [ebp - 0x10], 0
+0067f5b4: mov dword ptr [esi], 0
+0067f5ba: mov dword ptr [esi + 4], 0
+0067f5c1: mov dword ptr [esi + 8], 0
+0067f5c8: mov dl, byte ptr [ebp + 8]
+0067f5cb: mov ecx, eax
+0067f5cd: mov dword ptr [ebp - 4], 0
+0067f5d4: push esi
+0067f5d5: mov dword ptr [ebp - 0x10], 1
+0067f5dc: call 0x67f420
+0067f5e1: add esp, 4
+0067f5e4: mov eax, esi
+0067f5e6: mov ecx, dword ptr [ebp - 0xc]
+0067f5e9: mov dword ptr fs:[0], ecx
+0067f5f0: pop ecx
+0067f5f1: pop esi
+0067f5f2: mov esp, ebp
+0067f5f4: pop ebp
+0067f5f5: ret 

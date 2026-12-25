@@ -1,0 +1,13 @@
+00a64800: push ebp
+00a64801: mov ebp, esp
+00a64803: and esp, 0xfffffff8
+00a64806: mov eax, dword ptr [ebp + 8]
+00a64809: xor edx, edx
+00a6480b: push 0
+00a6480d: xor cl, cl
+00a6480f: push dword ptr [eax]
+00a64811: call 0xa648b0
+00a64816: add esp, 8
+00a64819: mov esp, ebp
+00a6481b: pop ebp
+00a6481c: ret 8

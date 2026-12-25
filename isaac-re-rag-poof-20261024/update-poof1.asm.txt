@@ -1,0 +1,61 @@
+005d47d8 mov eax, dword ptr [ebp - 0xf4c]
+005d47de add eax, 0x48
+005d47e1 mov dword ptr [ebp - 0x4224], eax
+005d47e7 mov ecx, dword ptr [ebp - 0xf4c]
+005d47ed add ecx, 0x48
+005d47f0 call 0x407420
+005d47f5 movzx ecx, al
+005d47f8 test ecx, ecx
+005d47fa je 0x5d4814
+005d47fc mov edx, dword ptr [ebp - 0xf4c]
+005d4802 movss xmm0, dword ptr [edx + 0x474]
+005d480a movss dword ptr [ebp - 0x18e8], xmm0
+005d4812 jmp 0x5d4831
+005d4814 mov eax, dword ptr [ebp - 0xf4c]
+005d481a movss xmm0, dword ptr [eax + 0x474]
+005d4822 xorps xmm0, xmmword ptr [0xbacb70]
+005d4829 movss dword ptr [ebp - 0x18e8], xmm0
+005d4831 push ecx
+005d4832 movss xmm0, dword ptr [ebp - 0x18e8]
+005d483a movss dword ptr [esp], xmm0
+005d483f mov ecx, dword ptr [ebp - 0x4224]
+005d4845 call 0x43ee80
+005d484a mov ecx, dword ptr [ebp - 0xf4c]
+005d4850 cmp dword ptr [ecx + 0x34], 0x43
+005d4854 je 0x5d4b7a
+005d485a mov edx, dword ptr [ebp - 0xf4c]
+005d4860 cmp dword ptr [edx + 0x34], 0x199
+005d4867 je 0x5d4b7a
+005d486d mov eax, dword ptr [ebp - 0xf4c]
+005d4873 cmp dword ptr [eax + 0x450], 0
+005d487a jne 0x5d4b7a
+005d4880 mov ecx, dword ptr [ebp - 0xf4c]
+005d4886 movss xmm0, dword ptr [ecx + 0x474]
+005d488e ucomiss xmm0, dword ptr [0xba9fe4]
+005d4895 lahf 
+005d4896 test ah, 0x44
+005d4899 jp 0x5d4995
+005d489f mov ecx, dword ptr [0xc71678]
+005d48a5 call 0x708250
+005d48aa test eax, eax
+005d48ac jle 0x5d4995
+005d48b2 mov edx, dword ptr [ebp - 0xf4c]
+005d48b8 add edx, 0x48
+005d48bb mov dword ptr [ebp - 0x4228], edx
+005d48c1 push 0xb636d0
+005d48c6 lea ecx, [ebp - 0x1a8]
+005d48cc call 0x40c340
+005d48d1 mov dword ptr [ebp - 4], 0
+005d48d8 push 1
+005d48da lea eax, [ebp - 0x1a8]
+005d48e0 push eax
+005d48e1 mov ecx, dword ptr [ebp - 0x4228]
+005d48e7 call 0x40bd50
+005d48ec mov dword ptr [ebp - 4], 0xffffffff
+005d48f3 lea ecx, [ebp - 0x1a8]
+005d48f9 call 0x40bf20
+005d48fe mov ecx, dword ptr [ebp - 0xf4c]
+005d4904 add ecx, 0x48
+005d4907 mov dword ptr [ebp - 0x422c], ecx
+005d490d push 0
+005d490f push 0xb1bc54

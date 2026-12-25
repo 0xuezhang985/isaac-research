@@ -1,0 +1,38 @@
+{
+ "schema": "content-text-source@1",
+ "tables": [
+  {
+   "path": "afterbirth/resources/translationstrings.ini",
+   "bytes": 666,
+   "lines": 30,
+   "mentionsItemKeys": false
+  },
+  {
+   "path": "afterbirthp/resources/translationstrings.ini",
+   "bytes": 1243,
+   "lines": 53,
+   "mentionsItemKeys": false
+  },
+  {
+   "path": "afterbirthp_jp/resources.jp/translationstrings.ini",
+   "bytes": 1675,
+   "lines": 53,
+   "mentionsItemKeys": false
+  },
+  {
+   "path": "afterbirth_jp/resources.jp/translationstrings.ini",
+   "bytes": 952,
+   "lines": 30,
+   "mentionsItemKeys": false
+  },
+  {
+   "path": "afterbirth_kr/resources.kr/translationstrings.ini",
+   "bytes": 827,
+   "lines": 30,
+   "mentionsItemKeys": false
+  }
+ ],
+ "repentanceTable": false,
+ "conclusion": "the packs ship small translationstrings.ini files (UI strings) and none of them carries item name keys, and repentance has no table at all; item names and descriptions therefore cannot be generated from the packs and stay curated in the import spec",
+ "consequence": "scripts/import-item.mjs keeps requiring name/quote/desc in its spec, and the plan must mark that text as curated so nobody mistakes it for extracted data"
+}

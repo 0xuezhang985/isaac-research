@@ -1,0 +1,60 @@
+{
+  "expectedFailingMutations": [
+    {
+      "mutation": "always-visible",
+      "file": "path-model.mjs",
+      "replacement": [
+        "q.pathClear=lineCheck(q,from,to)",
+        "q.pathClear=true"
+      ],
+      "exitCode": 1,
+      "differences": 35191,
+      "report": "F:\\xuhuohua\\isaac-re-familiar-obstacle-path-20261024\\mutations\\always-visible\\comparison.json"
+    },
+    {
+      "mutation": "wrong-threshold",
+      "file": "path-model.mjs",
+      "replacement": [
+        "q.grid[i]>=950",
+        "q.grid[i]>=951"
+      ],
+      "exitCode": 1,
+      "differences": 384,
+      "report": "F:\\xuhuohua\\isaac-re-familiar-obstacle-path-20261024\\mutations\\wrong-threshold\\comparison.json"
+    },
+    {
+      "mutation": "wrong-heap-tie",
+      "file": "path-model.mjs",
+      "replacement": [
+        "heap[child].cost>=heap[child+1].cost",
+        "heap[child].cost>heap[child+1].cost"
+      ],
+      "exitCode": 1,
+      "differences": 2972,
+      "report": "F:\\xuhuohua\\isaac-re-familiar-obstacle-path-20261024\\mutations\\wrong-heap-tie\\comparison.json"
+    },
+    {
+      "mutation": "no-return-deadzone",
+      "file": "control-model.mjs",
+      "replacement": [
+        "target?0:6400",
+        "target?0:0"
+      ],
+      "exitCode": 1,
+      "differences": 8544,
+      "report": "F:\\xuhuohua\\isaac-re-familiar-obstacle-path-20261024\\mutations\\no-return-deadzone\\comparison.json"
+    },
+    {
+      "mutation": "wrong-bandage-speed",
+      "file": "control-model.mjs",
+      "replacement": [
+        "q.variant===47?2.2:1.8",
+        "[47,72].includes(q.variant)?2.2:1.8"
+      ],
+      "exitCode": 1,
+      "differences": 6036,
+      "report": "F:\\xuhuohua\\isaac-re-familiar-obstacle-path-20261024\\mutations\\wrong-bandage-speed\\comparison.json"
+    }
+  ],
+  "allDetected": true
+}

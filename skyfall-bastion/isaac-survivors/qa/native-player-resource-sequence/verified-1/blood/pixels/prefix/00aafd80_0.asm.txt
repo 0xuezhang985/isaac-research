@@ -1,0 +1,19 @@
+00aafd80: push ebp
+00aafd81: mov ebp, esp
+00aafd83: push edi
+00aafd84: mov edi, dword ptr [ebp + 8]
+00aafd87: push dword ptr [ebp + 0x10]
+00aafd8a: push 1
+00aafd8c: mov ecx, dword ptr [edi + 0x5c]
+00aafd8f: push dword ptr [ebp + 0xc]
+00aafd92: mov eax, dword ptr [ecx]
+00aafd94: call dword ptr [eax + 0x14]
+00aafd97: cmp eax, dword ptr [ebp + 0x10]
+00aafd9a: jne 0xaafd9f
+00aafd9c: pop edi
+00aafd9d: pop ebp
+00aafd9e: ret 
+00aafd9f: mov edx, 0xba9308
+00aafda4: mov ecx, edi
+00aafda6: call 0xa64610
+00aafdab: int3 

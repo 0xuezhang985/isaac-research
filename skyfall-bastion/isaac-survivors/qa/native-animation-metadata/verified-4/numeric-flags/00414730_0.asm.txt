@@ -1,0 +1,67 @@
+00414730: push ebp
+00414731: mov ebp, esp
+00414733: push -1
+00414735: push 0xaf12f0
+0041473a: mov eax, dword ptr fs:[0]
+00414740: push eax
+00414741: push ebx
+00414742: push esi
+00414743: push edi
+00414744: mov eax, dword ptr [0xbf93b4]
+00414749: xor eax, ebp
+0041474b: push eax
+0041474c: lea eax, [ebp - 0xc]
+0041474f: mov dword ptr fs:[0], eax
+00414755: mov edi, ecx
+00414757: mov ecx, dword ptr [edi]
+00414759: lea ebx, [edi + 0xc]
+0041475c: cmp ecx, ebx
+0041475e: je 0x4147b9
+00414760: mov eax, ecx
+00414762: neg eax
+00414764: and eax, 3
+00414767: mov esi, dword ptr [ecx + eax]
+0041476a: mov eax, dword ptr [edi + 0x10010]
+00414770: test eax, eax
+00414772: je 0x41477c
+00414774: push ecx
+00414775: call eax
+00414777: add esp, 4
+0041477a: jmp 0x4147b1
+0041477c: mov edx, dword ptr [0xc7de78]
+00414782: test edx, edx
+00414784: je 0x41478b
+00414786: add edx, 0x30
+00414789: jmp 0x414790
+0041478b: mov edx, 0xc7f618
+00414790: test ecx, ecx
+00414792: je 0x4147aa
+00414794: mov eax, dword ptr [ecx - 4]
+00414797: add ecx, -4
+0041479a: sub dword ptr [edx], eax
+0041479c: push ecx
+0041479d: sbb dword ptr [edx + 4], 0
+004147a1: call dword ptr [0xb187dc]
+004147a7: add esp, 4
+004147aa: mov dword ptr [ebp - 4], 0xffffffff
+004147b1: mov dword ptr [edi], esi
+004147b3: mov ecx, esi
+004147b5: cmp esi, ebx
+004147b7: jne 0x414760
+004147b9: mov eax, ebx
+004147bb: mov dword ptr [edi], ebx
+004147bd: neg eax
+004147bf: and eax, 3
+004147c2: add eax, ebx
+004147c4: mov dword ptr [edi + 4], eax
+004147c7: lea eax, [edi + 0x1000c]
+004147cd: mov dword ptr [edi + 8], eax
+004147d0: mov ecx, dword ptr [ebp - 0xc]
+004147d3: mov dword ptr fs:[0], ecx
+004147da: pop ecx
+004147db: pop edi
+004147dc: pop esi
+004147dd: pop ebx
+004147de: mov esp, ebp
+004147e0: pop ebp
+004147e1: ret 

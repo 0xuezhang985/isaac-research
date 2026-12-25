@@ -1,0 +1,51 @@
+004141a0: push esi
+004141a1: mov esi, ecx
+004141a3: test byte ptr [esi + 0x3c], 1
+004141a7: mov dword ptr [esi], 0xb1b190
+004141ad: je 0x4141f6
+004141af: mov eax, dword ptr [esi + 0x20]
+004141b2: mov ecx, dword ptr [eax]
+004141b4: test ecx, ecx
+004141b6: je 0x4141c1
+004141b8: mov eax, dword ptr [esi + 0x30]
+004141bb: mov edx, dword ptr [eax]
+004141bd: add edx, ecx
+004141bf: jmp 0x4141cb
+004141c1: mov eax, dword ptr [esi + 0x2c]
+004141c4: mov ecx, dword ptr [esi + 0x1c]
+004141c7: mov edx, dword ptr [eax]
+004141c9: add edx, dword ptr [ecx]
+004141cb: mov eax, dword ptr [esi + 0xc]
+004141ce: mov eax, dword ptr [eax]
+004141d0: sub edx, eax
+004141d2: cmp edx, 0x1000
+004141d8: jb 0x4141ec
+004141da: mov ecx, dword ptr [eax - 4]
+004141dd: add edx, 0x23
+004141e0: sub eax, ecx
+004141e2: add eax, -4
+004141e5: cmp eax, 0x1f
+004141e8: ja 0x414240
+004141ea: mov eax, ecx
+004141ec: push edx
+004141ed: push eax
+004141ee: call 0xaef15c
+004141f3: add esp, 8
+004141f6: mov eax, dword ptr [esi + 0xc]
+004141f9: mov ecx, esi
+004141fb: mov dword ptr [eax], 0
+00414201: mov eax, dword ptr [esi + 0x1c]
+00414204: mov dword ptr [eax], 0
+0041420a: mov eax, dword ptr [esi + 0x2c]
+0041420d: mov dword ptr [eax], 0
+00414213: mov eax, dword ptr [esi + 0x10]
+00414216: mov dword ptr [eax], 0
+0041421c: mov eax, dword ptr [esi + 0x20]
+0041421f: mov dword ptr [eax], 0
+00414225: mov eax, dword ptr [esi + 0x30]
+00414228: mov dword ptr [eax], 0
+0041422e: and dword ptr [esi + 0x3c], 0xfffffffe
+00414232: mov dword ptr [esi + 0x38], 0
+00414239: pop esi
+0041423a: jmp dword ptr [0xb184a0]
+00414240: call dword ptr [0xb18894]

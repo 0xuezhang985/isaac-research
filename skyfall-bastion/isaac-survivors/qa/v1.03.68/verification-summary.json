@@ -1,0 +1,272 @@
+{
+  "version": "1.03.68",
+  "workUnit": "sack-battery-10368",
+  "status": "local development build; not milestone delivery",
+  "acceptedMilestones": 0,
+  "acceptedMilestonesAdded": 0,
+  "newPlayableItems": [],
+  "nativeComplete": false,
+  "naturalWinVerified": false,
+  "ledgerAtRelease": 568,
+  "assets": {
+    "items": 187,
+    "actors": 562,
+    "sounds": 48
+  },
+  "portable": {
+    "bytes": 30591566,
+    "sha256": "7a30be6b920f686b255622ffac8a14f631acb6a021723d8d65ce962e3940a57f"
+  },
+  "shippedAuditDir": "qa/sack-battery-10368/final-shipped/",
+  "itemAudit": {
+    "runtime": "qa/sack-battery-10368/final-item-runtime/runtime.json",
+    "browser": "qa/sack-battery-10368/release-item-browser/report.json",
+    "browserRows": 195,
+    "boundary": "Pickup/render/activation wiring only. No claim that expected item effects succeeded.",
+    "scope": {
+      "collectibles": 187,
+      "passives": 122,
+      "actives": 26,
+      "familiars": 39,
+      "trinkets": 8,
+      "characters": 5,
+      "enemyRegistered": 374
+    }
+  },
+  "nativeEvidence": {
+    "pe": "3bdfc8bae0dc7e334b76009d0ad45dfbb16ee5f00c06ffbc3a0094e34d44616b",
+    "rea": "ev_7762daa972a95829f3f5a5e2ac2cd0dbf0f11cfda5a93e19a6fe0d41b2129e0b",
+    "summaries": {
+      "sacks": {
+        "rows": 1248,
+        "sha256": "ad727786f3700279153b7c1f306fa7fc85c449f6ce5fa7a3c5920c273b2ea9de"
+      },
+      "charge": {
+        "rows": 612,
+        "sha256": "1c8348d843b5358554eac565347e578523a4d76e40f8eff8d06b2d6e3d8b06a2"
+      },
+      "selector": {
+        "rows": 2656,
+        "sha256": "c8a2aa648c3b98fb435240ca168d0d976ae415d18478b4167e6180fb0913d235"
+      },
+      "book": {
+        "rows": 3222,
+        "sha256": "a7e3ba9d3fd976a5375f6848943d6a777c0d51a4f9e0c5cb9b8d0fa7a3497131"
+      },
+      "book-pockets": {
+        "rows": 350,
+        "sha256": "2c52bf41a47dcd5dec8e62b5984aa7df742714e1865cc3b22f81a9792006e0b5"
+      }
+    },
+    "offlineRoutes": [
+      [
+        1,
+        "70"
+      ],
+      [
+        2,
+        "300"
+      ],
+      [
+        3,
+        "30"
+      ],
+      [
+        4,
+        "20"
+      ],
+      [
+        10,
+        "40"
+      ],
+      [
+        12,
+        "battery1"
+      ],
+      [
+        13,
+        "10"
+      ],
+      [
+        652,
+        "battery3"
+      ]
+    ],
+    "portableSha256": "7a30be6b920f686b255622ffac8a14f631acb6a021723d8d65ce962e3940a57f",
+    "report": "qa/sack-battery-10368/final/verification.json",
+    "casesTotal": 8088
+  },
+  "consumerBrowser": "qa/sack-battery-10368/final/browser.json",
+  "normalClock": {
+    "wallSeconds": 45.191,
+    "seed": 17,
+    "debug": false,
+    "kind": "normal RAF expedition; not a completion gate",
+    "start": {
+      "floor": 1
+    },
+    "end": {
+      "mode": "playing",
+      "time": 45.6,
+      "kills": 10,
+      "floor": 1,
+      "autonomy": true
+    },
+    "errors": [],
+    "net": []
+  },
+  "dashboard": {
+    "served": "in-process browser request fixture; not a localhost service check",
+    "checks": [
+      [
+        "en",
+        "actives:collectible:97@94"
+      ],
+      [
+        "en",
+        "familiars:collectible:500@496"
+      ],
+      [
+        "zh",
+        "actives:collectible:97@94"
+      ],
+      [
+        "zh",
+        "familiars:collectible:500@496"
+      ]
+    ],
+    "reads": [
+      "migration.html",
+      "migration/style.css",
+      "migration/app.js",
+      "migration/plan.js",
+      "migration/model.js",
+      "content.js",
+      "native-familiar-rewards.js",
+      "orbital-family.js",
+      "migration/catalog.json",
+      "migration-progress.json",
+      "migration/status.json"
+    ],
+    "errors": []
+  },
+  "sourceCheck": {
+    "config": {
+      "entities2.xml": "81204e8ed292f7039a4ffcfdc9b3487915d2ed439fd29a9cb28ce1d8063cad75",
+      "items.xml": "ee567ed920b1bcada61f2a2d65e48563286fe7e8bf00363ad763ac2aa3ae64b7",
+      "sounds.xml": "319db2f91effe5a53522993593ed4416901dc21e51679d808790c61e1d2ec37a"
+    },
+    "actors": {
+      "pickupBattery": "938120317d8499eb257d8a5529b827a12d9e6a4585572a6c96ce9cd3bd10ecd8",
+      "pickupMicroBattery": "e1b69d4ef389500b70543f2f434a3cd0d2c5d8b0ccb51cfe32b0dd27c7f55ae9",
+      "pickupMegaBattery": "be17d42111ef1f4fa1fe743b65c04ea4aa0907d0c160225fb83b31e27c1a925e"
+    },
+    "sounds": {
+      "pickupSfx170_0": "2e65e7b67e8ffb250195d9aa72642f5ae7e30584042c923d3befbbb20f3ce76a",
+      "pickupSfx171_0": "e8e4092a5ca8fb7c14ae8230e6f6e041f103442b887e6b5bbe51a5b7ccdc9825",
+      "pickupSfx218_0": "2e65e7b67e8ffb250195d9aa72642f5ae7e30584042c923d3befbbb20f3ce76a"
+    }
+  },
+  "screenshots": [
+    "qa/sack-battery-10368/final/battery1-ground.png",
+    "qa/sack-battery-10368/final/battery3-ground.png",
+    "qa/sack-battery-10368/final/battery1.png",
+    "qa/sack-battery-10368/final/battery3.png",
+    "qa/sack-battery-10368/normal.png",
+    "qa/sack-battery-10368/dashboard-en.png",
+    "qa/sack-battery-10368/dashboard-zh.png"
+  ],
+  "fullRegression": {
+    "tests": 91694,
+    "pass": 91694,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0,
+    "report": "qa/sack-battery-10368/full-regression.log"
+  },
+  "standardClient": "qa/sack-battery-10368/standard/state-0.json",
+  "family": {
+    "version": "1.03.68",
+    "originalCases": 2118,
+    "selectorCases": 6278,
+    "joinedProfiles": 444,
+    "producers": 8,
+    "active": [
+      94,
+      96,
+      98,
+      131,
+      271
+    ],
+    "blocked": [
+      362,
+      389,
+      500
+    ],
+    "nuggetsSha256": "798353d8aa7ff1989e73fad4e342beedbdf343ab464043a2eef1dc1e471d3b21",
+    "nuggetSourceIds": [
+      131,
+      271,
+      362
+    ],
+    "resourcesSha256": "db185fcf32a6f4fb466e26c134a35aefdad252daa829e73034566bb3695e65f9",
+    "hazardsSha256": "c60e2cbb1192f5bcf6b686c7de32bc6db99e775ea75ff8a75a0ff5a634db3118",
+    "hazardBodies": [
+      "4.18.0",
+      "4.3.0",
+      "4.4.0"
+    ],
+    "frontierSha256": "7a47ef91e91715e1a52788b9f4ed0282064458ab1feb5413a704c453e275e952",
+    "offlineSha256": "52cd59df6129e65660ecdaa1119f7e934f10313d121510d9b8c36ef2a49eca58",
+    "portableSha256": "7a30be6b920f686b255622ffac8a14f631acb6a021723d8d65ce962e3940a57f",
+    "newPlayable": null,
+    "newPlayableIds": null,
+    "previousFamily": null,
+    "fixedWitnesses": [
+      {
+        "id": 271,
+        "requests": 15,
+        "report": "fixed-271/browser-all-drops.json",
+        "sha256": "4d2628a27a1e14d61fbf916bef566b081bd28fff2192936f9b3989ca8c0a8198"
+      }
+    ],
+    "nativePocketInputs": "07716aa901f5fcdc0d8298832b5ab1cd3609e95c14898d077126e86c11e77b5b",
+    "runeConsumerReport": "rune-consumers/report.json",
+    "runeConsumerSHA256": "739323417bc3185afd1d932ff9261cdda16e9a4323d0dd3a65f320b636b8dc81",
+    "runeOutcomes": 28,
+    "runeConsumers": [
+      32,
+      37,
+      39
+    ],
+    "milestonesAdded": 0
+  },
+  "freshReplay": {
+    "recipe": "sack-battery",
+    "freshCaptures": [
+      "a.json",
+      "b.json",
+      "battery-a.json",
+      "battery-b.json",
+      "selectors-a.json",
+      "selectors-b.json",
+      "book-final-a.json",
+      "book-final-b.json",
+      "book-pockets-a.json",
+      "book-pockets-b.json"
+    ],
+    "pinnedStaticEvidence": "ev_7762daa972a95829f3f5a5e2ac2cd0dbf0f11cfda5a93e19a6fe0d41b2129e0b",
+    "builtHtml": "standalone.html",
+    "portableSha256": "7a30be6b920f686b255622ffac8a14f631acb6a021723d8d65ce962e3940a57f",
+    "verifiedAt": "2026-11-19T09:14:57.040179+00:00",
+    "gate": "numeric pairs, live runtime and offline browser; not milestone acceptance",
+    "privateDirectory": "F:/xuhuohua/isaac-re-batch-book-and-batteries-10368",
+    "byteIdentical": true
+  },
+  "sourceIntegrity": {
+    "sourceAndLocalMatches": 827,
+    "dataSha256": "85de5cfe221f858f52bcef17d45bff0e304b1b58824430556ff1f078e23c59e8",
+    "manifestSha256": "aa71ed5cd8b098c9efdb2457ae77a0f2f06799951bf89780c6ab894d79a7306e"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": "1.03.1",
+  "status": "verified-bounded-review-repairs",
+  "at": "2026-10-22T00:29:36.735882+00:00",
+  "ruleTests": {
+    "tests": 43817,
+    "passed": 43817,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test --test-concurrency=4 --test-timeout=90000 test/*.test.mjs",
+    "log": "qa/review-fixes/rules.log"
+  },
+  "smoke": {
+    "checks": 10,
+    "normalRAF": true,
+    "frozenRAFDetected": true,
+    "evidence": "qa/smoke/report.json"
+  },
+  "browser": {
+    "at": "2026-10-22T00:24:48.504Z",
+    "results": [
+      {
+        "kind": "http",
+        "normalTime": 0.47,
+        "faultCount": 1,
+        "faultMode": "fault",
+        "diagnosticExport": true,
+        "networkRequests": 0
+      },
+      {
+        "kind": "offline",
+        "normalTime": 0.42,
+        "faultCount": 1,
+        "faultMode": "fault",
+        "diagnosticExport": true,
+        "networkRequests": 0
+      },
+      {
+        "kind": "unhandled-rejection",
+        "faultCount": 1
+      }
+    ]
+  },
+  "normalClock": {
+    "wallSeconds": 45.167,
+    "gameSeconds": 45.18,
+    "faults": 0,
+    "evidence": "qa/review-fixes/normal-clock.json"
+  },
+  "controlledMechanics": {
+    "passed": true,
+    "manualClock": true,
+    "evidence": "qa/review-fixes/mechanics-browser.json"
+  },
+  "migrationDashboard": {
+    "checks": 23,
+    "errors": [],
+    "evidence": "qa/migration-dashboard/browser-report.json"
+  },
+  "naturalPilot": {
+    "seeds": 8,
+    "survivedAt420SimulatedSeconds": 3,
+    "naturalDeaths": 5,
+    "exceptions": 0,
+    "naturalCompletionClaimed": false,
+    "rendered": false,
+    "evidence": "qa/review-fixes/natural.json"
+  },
+  "controlledSoak": {
+    "verifiedTransitions": 10,
+    "fromFloor": 1,
+    "toFloor": 11,
+    "naturalGameplay": false,
+    "evidence": "qa/review-fixes/soak.log"
+  },
+  "portable": {
+    "bytes": 21019925,
+    "sha256": "12bfa3002d430a9a93b829c977c4c5758580c30972fd28944350507509a131df",
+    "offlineBrowserVerified": true,
+    "externalNetworkRequests": 0
+  },
+  "acceptedMilestonesAdded": 0,
+  "acceptedMilestones": 0,
+  "automation": "PAUSED",
+  "limits": [
+    "No original-engine, 1:1 feel, full-content or milestone completion claim.",
+    "Native composite AI and damage sharing remain unverified.",
+    "Natural pilot is a small sample, not a difficulty-balance acceptance.",
+    "Game validation is Chromium-only; long-duration and mobile memory testing remain open.",
+    "Batch source writes are preflighted and rolled back on synchronous failure; abrupt process termination still requires replay of the fixed plan."
+  ]
+}
